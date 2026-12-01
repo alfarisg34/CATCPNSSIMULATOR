@@ -79,6 +79,10 @@ export default async function SimulasiListPage() {
                       <span className="rounded-full bg-blue-100 px-3 py-1 text-[11px] font-bold text-blue-800">
                         STANDAR RESMI BKN
                       </span>
+                    ) : sim.durationMinutes <= 0 ? (
+                      <span className="rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-bold text-emerald-800">
+                        LATIHAN BEBAS (TANPA WAKTU)
+                      </span>
                     ) : (
                       <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold text-slate-700">
                         PAKET LATIHAN
@@ -86,7 +90,9 @@ export default async function SimulasiListPage() {
                     )}
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600">
                       <Clock className="h-4 w-4 text-blue-700" />
-                      {sim.durationMinutes} Menit
+                      {sim.durationMinutes > 0
+                        ? `${sim.durationMinutes} Menit`
+                        : "Tanpa Waktu"}
                     </span>
                   </div>
 

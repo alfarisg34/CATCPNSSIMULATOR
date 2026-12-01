@@ -38,9 +38,10 @@ export async function POST(
   });
 
   if (existing) {
+    const hasTimer = simulation.durationMinutes > 0;
     const expiresAt =
       existing.startedAt.getTime() + simulation.durationMinutes * 60 * 1000;
-    if (Date.now() >= expiresAt) {
+    if (hasTimer && Date.now() >= expiresAt) {
       await finalizeAttempt(existing.id);
     } else if (!forceNew) {
       return NextResponse.json({ attemptId: existing.id });

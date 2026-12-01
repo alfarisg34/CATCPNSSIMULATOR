@@ -36,7 +36,7 @@ export interface InitialAnswerState {
 interface CatExamClientProps {
   attemptId: string;
   simulationTitle: string;
-  expiresAtMs: number;
+  expiresAtMs: number | null;
   questions: ExamQuestionItem[];
   initialAnswers: InitialAnswerState[];
 }
@@ -75,7 +75,9 @@ export function CatExamClient({
   });
 
   const [secondsLeft, setSecondsLeft] = useState(() =>
-    Math.max(0, Math.floor((expiresAtMs - Date.now()) / 1000))
+    expiresAtMs !== null
+      ? Math.max(0, Math.floor((expiresAtMs - Date.now()) / 1000))
+      : 0
   );
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -104,8 +106,9 @@ export function CatExamClient({
     }
   }, [attemptId, router, submitting]);
 
-  // Live countdown timer
+  // Live countdown timer (only when simulation has a timer)
   useEffect(() => {
+    if (expiresAtMs === null) return;
     const interval = setInterval(() => {
       const remaining = Math.max(
         0,
@@ -196,7 +199,7 @@ export function CatExamClient({
     };
   }, [answers, questions]);
 
-  const isLowTime = secondsLeft <= 300; // < 5 menit
+  const isLowTime = expiresAtMs !== null && secondsLeft <= 300; // < 5 menit
 
   const options = [
     { key: "A", text: currentQuestion.optionA },
@@ -232,16 +235,23 @@ export function CatExamClient({
               </span>
             )}
 
-            <div
-              className={`flex items-center gap-2 rounded-xl px-3.5 py-2 font-mono text-sm font-bold border ${
-                isLowTime
-                  ? "border-red-300 bg-red-50 text-red-700 animate-pulse"
-                  : "border-slate-200 bg-slate-50 text-slate-900"
-              }`}
-            >
-              <Clock className="h-4 w-4" />
-              <span>{formatTimer(secondsLeft)}</span>
-            </div>
+            {expiresAtMs !== null ? (
+              <div
+                className={`flex items-center gap-2 rounded-xl px-3.5 py-2 font-mono text-sm font-bold border ${
+                  isLowTime
+                    ? "border-red-300 bg-red-50 text-red-700 animate-pulse"
+                    : "border-slate-200 bg-slate-50 text-slate-900"
+                }`}
+              >
+                <Clock className="h-4 w-4" />
+                <span>{formatTimer(secondsLeft)}</span>
+              </div>
+            ) : (
+              <div className="flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800">
+                <Clock className="h-4 w-4" />
+                <span>Tanpa Batas Waktu</span>
+              </div>
+            )}
 
             <button
               type="button"

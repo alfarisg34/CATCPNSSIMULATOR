@@ -306,6 +306,10 @@ export default async function DashboardPage() {
                         <span className="rounded-full bg-blue-100 px-2.5 py-0.5 text-[11px] font-bold text-blue-800">
                           STANDAR RESMI BKN
                         </span>
+                      ) : sim.durationMinutes <= 0 ? (
+                        <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
+                          TANPA WAKTU
+                        </span>
                       ) : (
                         <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700">
                           LATIHAN TERARAH
@@ -313,7 +317,9 @@ export default async function DashboardPage() {
                       )}
                       <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
                         <Clock className="h-3.5 w-3.5" />
-                        {sim.durationMinutes} Menit
+                        {sim.durationMinutes > 0
+                          ? `${sim.durationMinutes} Menit`
+                          : "Tanpa Waktu"}
                       </span>
                     </div>
                     <h3 className="mt-3 font-bold text-slate-900 text-sm leading-snug">

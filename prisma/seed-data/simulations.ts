@@ -96,4 +96,69 @@ export const SEED_SIMULATIONS: SeedSimulation[] = [
       ...TKP_QUESTIONS.slice(30, 35),
     ],
   },
+  // ==================== 5 PAKET TANPA BATAS WAKTU ====================
+  {
+    slug: "latihan-bebas-skd-lengkap-tanpa-waktu",
+    title: "Latihan Bebas SKD Lengkap — Tanpa Batas Waktu (110 Soal)",
+    description:
+      "Paket lengkap 110 soal (30 TWK, 35 TIU, 45 TKP) tanpa timer untuk belajar santai, mendalami pola soal, dan mengecek Passing Grade tanpa tekanan waktu.",
+    durationMinutes: 0,
+    isOfficialFormat: false,
+    passingGradeTwk: 65,
+    passingGradeTiu: 80,
+    passingGradeTkp: 166,
+    questions: [...TWK_QUESTIONS, ...TIU_QUESTIONS, ...TKP_QUESTIONS],
+  },
+  {
+    slug: "latihan-bebas-twk-tanpa-waktu",
+    title: "Latihan Bebas TWK — Wawasan Kebangsaan Tanpa Waktu (30 Soal)",
+    description:
+      "Latihan mandiri 30 soal TWK (Nasionalisme, Integritas, Bela Negara, Pilar Negara, Bahasa Indonesia) tanpa batas waktu.",
+    durationMinutes: 0,
+    isOfficialFormat: false,
+    passingGradeTwk: 65,
+    passingGradeTiu: 0,
+    passingGradeTkp: 0,
+    questions: [...TWK_QUESTIONS],
+  },
+  {
+    slug: "latihan-bebas-tiu-tanpa-waktu",
+    title: "Latihan Bebas TIU — Verbal, Numerik & Figural Tanpa Waktu (35 Soal)",
+    description:
+      "Latihan mandiri 35 soal TIU tanpa timer agar Anda leluasa melatih ketelitian hitungan, deret angka, silogisme, dan penalaran analitis.",
+    durationMinutes: 0,
+    isOfficialFormat: false,
+    passingGradeTwk: 0,
+    passingGradeTiu: 80,
+    passingGradeTkp: 0,
+    questions: [...TIU_QUESTIONS],
+  },
+  {
+    slug: "latihan-bebas-tkp-tanpa-waktu",
+    title: "Latihan Bebas TKP — Karakteristik Pribadi Tanpa Waktu (45 Soal)",
+    description:
+      "Latihan mandiri 45 soal TKP (skala bobot 1–5) tanpa batas waktu untuk memahami pola pilihan jawaban bernilai 5 terbaik.",
+    durationMinutes: 0,
+    isOfficialFormat: false,
+    passingGradeTwk: 0,
+    passingGradeTiu: 0,
+    passingGradeTkp: 166,
+    questions: [...TKP_QUESTIONS],
+  },
+  {
+    slug: "latihan-bebas-campuran-hots-tanpa-waktu",
+    title: "Latihan Bebas Campuran HOTS — Tanpa Batas Waktu (30 Soal)",
+    description:
+      "Paket 30 soal campuran (10 TWK, 10 TIU, 10 TKP) tanpa timer untuk latihan harian yang fokus pada pemahaman konsep.",
+    durationMinutes: 0,
+    isOfficialFormat: false,
+    passingGradeTwk: 25,
+    passingGradeTiu: 25,
+    passingGradeTkp: 38,
+    questions: [
+      ...TWK_QUESTIONS.slice(10, 20),
+      ...TIU_QUESTIONS.slice(15, 25),
+      ...TKP_QUESTIONS.slice(15, 25),
+    ],
+  },
 ];

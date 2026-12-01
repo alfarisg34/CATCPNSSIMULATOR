@@ -54,10 +54,13 @@ export default async function CatExamPage({
     redirect(`/simulasi/hasil/${attempt.id}`);
   }
 
-  const expiresAtMs =
-    attempt.startedAt.getTime() + attempt.simulation.durationMinutes * 60 * 1000;
+  const hasTimer = attempt.simulation.durationMinutes > 0;
+  const expiresAtMs = hasTimer
+    ? attempt.startedAt.getTime() +
+      attempt.simulation.durationMinutes * 60 * 1000
+    : null;
 
-  if (Date.now() >= expiresAtMs) {
+  if (expiresAtMs !== null && Date.now() >= expiresAtMs) {
     await finalizeAttempt(attempt.id);
     redirect(`/simulasi/hasil/${attempt.id}`);
   }
