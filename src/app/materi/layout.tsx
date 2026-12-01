@@ -43,7 +43,8 @@ export default async function MateriLayout({
     estimatedMinutes: estimateStudyMinutes(
       m.content,
       m._count.exampleQuestions,
-      m.category
+      m.category,
+      m.slug
     ),
   }));
 

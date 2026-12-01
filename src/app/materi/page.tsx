@@ -3,7 +3,10 @@ import { redirect } from "next/navigation";
 import { ArrowRight, BookOpen, Clock, HelpCircle, Lock } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { estimateStudyMinutes } from "@/lib/study-time";
+import {
+  estimateStudyMinutes,
+  formatStudyDuration,
+} from "@/lib/study-time";
 import { ModuleProgressToggle } from "@/components/ModuleProgressToggle";
 import { SkdCategory } from "@prisma/client";
 
@@ -56,6 +59,7 @@ export default async function MateriPage({
     prisma.module.findMany({
       select: {
         id: true,
+        slug: true,
         category: true,
         content: true,
         _count: { select: { exampleQuestions: true } },
@@ -79,7 +83,8 @@ export default async function MateriPage({
     const mins = estimateStudyMinutes(
       m.content,
       m._count.exampleQuestions,
-      m.category
+      m.category,
+      m.slug
     );
     totalMinutes += mins;
     if (completedSet.has(m.id)) {
@@ -154,7 +159,7 @@ export default async function MateriPage({
             <div className="rounded-xl bg-blue-50/70 px-3 py-2 border border-blue-100">
               <div className="text-[11px] text-blue-700">Sisa Waktu</div>
               <div className="font-bold text-blue-900">
-                {remainingMinutes} menit
+                {formatStudyDuration(remainingMinutes)}
               </div>
             </div>
           </div>
@@ -168,7 +173,8 @@ export default async function MateriPage({
             const estMinutes = estimateStudyMinutes(
               mod.content,
               mod._count.exampleQuestions,
-              mod.category
+              mod.category,
+              mod.slug
             );
             return (
               <div
@@ -188,7 +194,7 @@ export default async function MateriPage({
                     </span>
                     <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500">
                       <Clock className="h-3 w-3 text-slate-400" />
-                      ~{estMinutes} Menit
+                      ~{formatStudyDuration(estMinutes)}
                     </span>
                   </div>
                   <h2 className="mt-3 text-base font-bold text-slate-900 group-hover:text-blue-800">

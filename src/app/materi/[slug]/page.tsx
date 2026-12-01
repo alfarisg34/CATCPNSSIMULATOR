@@ -10,7 +10,10 @@ import {
 } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { estimateStudyMinutes } from "@/lib/study-time";
+import {
+  estimateStudyMinutes,
+  formatStudyDuration,
+} from "@/lib/study-time";
 import materiPdfsMap from "@/lib/materi-pdfs.json";
 import { ExampleQuizSection } from "@/components/ExampleQuizSection";
 import { ModuleProgressToggle } from "@/components/ModuleProgressToggle";
@@ -75,7 +78,8 @@ export default async function ModuleDetailPage({
   const estMinutes = estimateStudyMinutes(
     mod.content,
     mod.exampleQuestions.length,
-    mod.category
+    mod.category,
+    mod.slug
   );
 
   return (
@@ -124,7 +128,7 @@ export default async function ModuleDetailPage({
             </span>
             <span className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600">
               <Clock className="h-3.5 w-3.5 text-blue-700" />
-              Estimasi Belajar: ~{estMinutes} Menit
+              Estimasi Belajar: ~{formatStudyDuration(estMinutes)}
             </span>
             <h1 className="w-full mt-1 text-2xl sm:text-3xl font-bold text-slate-900">
               {mod.title}
@@ -153,7 +157,8 @@ export default async function ModuleDetailPage({
               const childEst = estimateStudyMinutes(
                 child.content,
                 child._count.exampleQuestions,
-                child.category
+                child.category,
+                child.slug
               );
               return (
                 <Link
@@ -168,7 +173,9 @@ export default async function ModuleDetailPage({
                     <div className="mt-1.5 flex items-center gap-2 text-[11px] font-semibold text-blue-700">
                       <span>{child._count.exampleQuestions} Soal</span>
                       <span className="text-slate-400">·</span>
-                      <span className="text-slate-500">~{childEst}m</span>
+                      <span className="text-slate-500">
+                        ~{formatStudyDuration(childEst, true)}
+                      </span>
                     </div>
                   </div>
                   <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-blue-700 shrink-0 mt-0.5" />

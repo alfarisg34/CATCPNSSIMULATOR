@@ -4,6 +4,7 @@ import pymupdf
 
 OUT_DIR = os.path.join("public", "materi-pdfs")
 MANIFEST_PATH = os.path.join("src", "lib", "materi-pdfs.json")
+STATS_PATH = os.path.join("src", "lib", "materi-pdf-stats.json")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 # Verified book_page -> PDF 0-based index: idx = book_page + offset - 1
@@ -127,9 +128,11 @@ SUBBAB_PDF_RANGES: dict[str, list[tuple[str, int, int]]] = {
 total_bytes = 0
 total_files = 0
 manifest: dict[str, list[str]] = {}
+stats: dict[str, dict[str, int]] = {}
 
 for slug, ranges in SUBBAB_PDF_RANGES.items():
     urls: list[str] = []
+    slug_pages = 0
     if len(ranges) == 1:
         book_key, start_bp, end_bp = ranges[0]
         out_doc = pymupdf.open()
@@ -138,6 +141,7 @@ for slug, ranges in SUBBAB_PDF_RANGES.items():
         to_idx = end_bp + offset - 1
         if 0 <= from_idx <= to_idx < len(src_doc):
             out_doc.insert_pdf(src_doc, from_page=from_idx, to_page=to_idx)
+        slug_pages += len(out_doc)
         out_name = f"{slug}.pdf"
         out_path = os.path.join(OUT_DIR, out_name)
         out_doc.save(out_path, deflate=True, garbage=4)
@@ -156,6 +160,7 @@ for slug, ranges in SUBBAB_PDF_RANGES.items():
             to_idx = end_bp + offset - 1
             if 0 <= from_idx <= to_idx < len(src_doc):
                 out_doc.insert_pdf(src_doc, from_page=from_idx, to_page=to_idx)
+            slug_pages += len(out_doc)
             out_name = f"{slug}-sumber-{idx}.pdf"
             out_path = os.path.join(OUT_DIR, out_name)
             out_doc.save(out_path, deflate=True, garbage=4)
@@ -164,9 +169,13 @@ for slug, ranges in SUBBAB_PDF_RANGES.items():
             total_files += 1
             urls.append(f"/materi-pdfs/{out_name}")
     manifest[slug] = urls
+    stats[slug] = {"sources": len(ranges), "pages": slug_pages}
 
 with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
     json.dump(manifest, f, indent=2)
+
+with open(STATS_PATH, "w", encoding="utf-8") as f:
+    json.dump(stats, f, indent=2)
 
 print(
     f"Split {total_files} PDFs for {len(SUBBAB_PDF_RANGES)} modules into {OUT_DIR} "

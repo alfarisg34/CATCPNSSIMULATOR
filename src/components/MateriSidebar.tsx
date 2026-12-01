@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { formatStudyDuration } from "@/lib/study-time";
 import { useState } from "react";
 import {
   BookOpen,
@@ -199,7 +200,7 @@ export function MateriSidebar({ modules, completedIds }: MateriSidebarProps) {
                             <span className="leading-snug">{bab.title}</span>
                             <div className="flex items-center gap-1 shrink-0">
                               <span className="text-[10px] text-slate-400 font-normal">
-                                ~{bab.estimatedMinutes}m
+                                ~{formatStudyDuration(bab.estimatedMinutes, true)}
                               </span>
                               {babDone && (
                                 <CheckCircle2 className="h-3 w-3 text-emerald-600" />
@@ -248,7 +249,7 @@ export function MateriSidebar({ modules, completedIds }: MateriSidebarProps) {
                                       </span>
                                       <div className="flex items-center gap-1 shrink-0">
                                         <span className="text-[10px] text-slate-400 font-normal">
-                                          ~{sub.estimatedMinutes}m
+                                          ~{formatStudyDuration(sub.estimatedMinutes, true)}
                                         </span>
                                         {subDone && (
                                           <CheckCircle2 className="h-3 w-3 text-emerald-600" />
