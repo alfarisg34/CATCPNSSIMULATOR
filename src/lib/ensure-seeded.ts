@@ -22,6 +22,20 @@ export async function runSeed() {
     });
   }
 
+  const existingUser2 = await prisma.user.findUnique({
+    where: { username: "alfarisidnanghilmana" },
+  });
+  if (!existingUser2) {
+    await prisma.user.create({
+      data: {
+        username: "alfarisidnanghilmana",
+        name: "Alfarisi Dnan Ghilmana",
+        passwordHash: await hashPassword("alfari123"),
+        role: "USER",
+      },
+    });
+  }
+
   const existingAdmin = await prisma.user.findUnique({
     where: { username: "admin" },
   });
