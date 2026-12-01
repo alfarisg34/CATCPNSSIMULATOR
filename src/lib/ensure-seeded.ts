@@ -82,6 +82,18 @@ export async function runSeed() {
         },
       });
     } else {
+      if (
+        existingMod.content !== mod.content ||
+        existingMod.description !== mod.description
+      ) {
+        await prisma.module.update({
+          where: { id: existingMod.id },
+          data: {
+            content: mod.content,
+            description: mod.description,
+          },
+        });
+      }
       const existingCount = await prisma.exampleQuestion.count({
         where: { moduleId: existingMod.id },
       });

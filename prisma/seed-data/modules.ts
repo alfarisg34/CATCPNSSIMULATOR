@@ -32,23 +32,43 @@ export const SEED_MODULES: SeedModule[] = [
     description:
       "Memahami semangat kebangsaan, persatuan dalam keberagaman, sejarah pergerakan nasional, dan implementasi nilai nasionalisme bagi ASN.",
     order: 1,
-    content: `## Pengertian Nasionalisme
-Nasionalisme adalah suatu paham yang menciptakan dan mempertahankan kedaulatan sebuah negara dengan mewujudkan satu konsep identitas bersama untuk sekelompok manusia yang mempunyai tujuan atau cita-cita yang sama dalam mewujudkan kepentingan nasional.
+    content: `## A. Pengertian Nasionalisme
+- **Definisi Umum**: Nasionalisme adalah paham atau ajaran untuk mencintai bangsa dan negara sendiri; kesadaran keanggotaan suatu bangsa yang secara potensial maupun aktual bersama-sama mencapai, mempertahankan, dan mengabdikan jati diri, integritas, kemakmuran, dan kekuatan suatu bangsa.
+- **Secara Etimologi**: Berasal dari kata *nasional* dan *isme*, yaitu paham kebangsaan yang mengandung makna kesadaran dan semangat cinta tanah air.
+- **Menurut Hans Kohn**: Nasionalisme merupakan suatu paham yang memandang bahwa kesetiaan tertinggi individu harus diserahkan kepada negara kebangsaan.
+- **Nasionalisme Pancasila**: Pandangan atau paham kecintaan manusia Indonesia terhadap bangsa dan tanah airnya yang didasarkan pada nilai-nilai Pancasila (menempatkan persatuan dan kepentingan bangsa di atas kepentingan pribadi/golongan).
 
-### Poin Penting dalam SKD CPNS
-1. **Nasionalisme dalam Konteks NKRI**: Menempatkan persatuan, kesatuan, serta kepentingan bangsa dan negara di atas kepentingan pribadi atau golongan (Sila ke-3 Pancasila).
-2. **Tonggak Sejarah Pergerakan Nasional**:
-   - **20 Mei 1908**: Berdirinya **Budi Utomo** (Hari Kebangkitan Nasional) oleh dr. Sutomo dan mahasiswa STOVIA.
-   - **28 Oktober 1928**: **Sumpah Pemuda** — satu nusa, satu bangsa, satu bahasa: Indonesia.
-   - **17 Agustus 1945**: Proklamasi Kemerdekaan RI.
-3. **Bentuk Sikap Nasionalisme ASN**:
-   - Mencintai dan menggunakan produk dalam negeri.
-   - Menjaga netralitas ASN dari politik praktis dan konflik suku, agama, ras, serta antargolongan (SARA).
-   - Mematuhi hukum dan peraturan perundang-undangan yang berlaku di seluruh wilayah NKRI.
+### 5 Jenis Nasionalisme
+1. **Nasionalisme Humaniter**: Setiap bangsa berhak memperjuangkan kesejahteraan bangsanya berdasarkan caranya sendiri dengan tetap menghormati bangsa lain.
+2. **Nasionalisme Jacobin**: Nasionalisme yang demokratis, tetapi cenderung doktriner dan fanatik terhadap bangsa lain.
+3. **Nasionalisme Tradisional**: Menekankan keunikan setiap bangsa serta mempertahankan tradisi dan sejarahnya.
+4. **Nasionalisme Liberal**: Menekankan prinsip bahwa setiap bangsa berhak menentukan nasibnya sendiri.
+5. **Nasionalisme Integral**: Menekankan bahwa kepentingan nasional berada di atas kepentingan individu sehingga warga negara harus setia kepada negara.
+
+## B. Sejarah Nasionalisme Dunia
+- **Akhir Abad ke-18 – Awal Abad ke-19**: Nasionalisme muncul sebagai ide baru di Eropa dan Amerika, diikuti integrasi kerajaan-kerajaan serta pembentukan negara nasional (*nation-state*).
+- **Amerika Serikat (1776)**: Didorong semangat kebebasan dan persamaan melawan kekuasaan kolonial, melahirkan negara nasional pertama di dunia.
+- **Prancis**: Erat kaitannya dengan Revolusi Prancis yang mengganti sistem monarki absolut menjadi demokrasi / kedaulatan rakyat.
+- **Jerman**: Berkembang menjadi **chauvinisme** (menganggap bangsanya paling unggul dan merendahkan bangsa lain), yang kelak memicu Perang Dunia II.
+- **Asia (Awal Abad ke-20)**: Tumbuh sebagai reaksi perlawanan terhadap kolonialisme dan imperialisme bangsa Barat.
+
+## C. Nasionalisme di Indonesia
+Tiga tonggak sejarah penting pertumbuhan nasionalisme Indonesia:
+1. **Kebangkitan Nasional (20 Mei 1908)**: Berdirinya organisasi **Budi Utomo** oleh dr. Sutomo dan mahasiswa STOVIA atas gagasan dr. Wahidin Sudirohusodo — titik lahirnya kesadaran nasional modern.
+2. **Sumpah Pemuda (28 Oktober 1928)**: Ikrar satu nusa, satu bangsa, dan satu bahasa persatuan (Bahasa Indonesia).
+3. **Proklamasi Kemerdekaan (17 Agustus 1945)**: Pernyataan lahirnya negara nasional yang merdeka, berdaulat, dan bersatu (NKRI).
+
+### Tantangan Nasionalisme Indonesia dari Masa ke Masa
+- **1908–1945**: Melawan kolonialisme bangsa asing untuk meraih kemerdekaan.
+- **1945–1949**: Mempertahankan kemerdekaan dari ancaman kembalinya kolonialisme (Agresi Militer & Diplomasi).
+- **1950–1965**: Ancaman keutuhan NKRI yang banyak datang dari dalam negeri (pemberontakan/disintegrasi).
+- **1966–1995**: Kesenjangan kesejahteraan rakyat serta tantangan pemerataan pembangunan.
+- **1995–1998**: Krisis multidimensi ekonomi serta maraknya KKN (korupsi, kolusi, nepotisme).
+- **1999–Saat ini**: Bertumbuhnya sikap individualisme, kebebasan berlebihan, hoaks, dan polarisasi sosial.
 
 ### Tips Mengerjakan Soal TWK Nasionalisme
-- Cari opsi yang **mengutamakan kepentingan umum/bangsa**, bukan kepentingan pribadi/kelompok.
-- Bedakan antara **Nasionalisme** (cinta tanah air & persatuan bangsa), **Patriotisme** (rela berkorban), dan **Chauvinisme** (mengagung-agungkan bangsa sendiri dan merendahkan bangsa lain — sikap negatif).`,
+- Cari opsi yang **mengutamakan kepentingan umum/bangsa**, menjaga netralitas ASN, serta menghormati keberagaman.
+- Bedakan antara **Nasionalisme** (cinta tanah air & persatuan bangsa), **Patriotisme** (rela berkorban membela negara), dan **Chauvinisme** (mengagung-agungkan bangsa sendiri secara sempit — sikap negatif).`,
     exampleQuestions: [
       {
         questionText:
@@ -100,23 +120,38 @@ Nasionalisme adalah suatu paham yang menciptakan dan mempertahankan kedaulatan s
     description:
       "Kejujuran, konsistensi antara perkataan dan perbuatan, nilai-nilai antikorupsi KPK, dan kode etik ASN.",
     order: 2,
-    content: `## Pengertian Integritas
-Integritas adalah bertindak konsisten sesuai dengan nilai, kode etik, dan kebijakan organisasi, bahkan ketika tidak ada orang yang mengawasi.
+    content: `## A. Pengertian & Dimensi Integritas
+Integritas adalah kesesuaian antara hati, ucapan, dan tindakan seseorang—memegang teguh prinsip moral dan kode etik bahkan di tengah godaan atau tanpa pengawasan.
+Secara konsep, integritas dibagi menjadi **3 dimensi utama**:
+1. **Dimensi Kejujuran**: Sikap tulus, empati, tidak mudah menuduh orang lain bersalah, dan rendah hati.
+2. **Dimensi Konsistensi**: Keselarasan antara perbuatan, pikiran, dan ucapan.
+3. **Dimensi Keberanian**: Berani menyampaikan kebenaran secara terbuka dengan penuh tanggung jawab.
 
-### 9 Nilai Antikorupsi (KPK)
-Disingkat **JuPeManDiTaKerBeSeA** (atau dikelompokkan dalam 3 inti):
-1. **Inti**: Jujur, Disiplin, Tanggung Jawab.
-2. **Etos Kerja**: Kerja Keras, Mandiri, Sederhana.
-3. **Sikap**: Adil, Berani, Peduli.
+## B. 9 Nilai Antikorupsi (KPK)
+- **Nilai Inti**: Jujur, Disiplin, Tanggung Jawab.
+- **Etos Kerja**: Kerja Keras, Mandiri, Sederhana.
+- **Sikap**: Adil, Berani, Peduli.
+
+## C. Pemberantasan Tindak Pidana Korupsi & KPK
+Landasan hukum utama pemberantasan korupsi di Indonesia:
+- **UU No. 31 Tahun 1999** jo. **UU No. 20 Tahun 2001** tentang Pemberantasan Tindak Pidana Korupsi.
+- **UU No. 28 Tahun 1999** tentang Penyelenggara Negara yang Bersih dan Bebas dari KKN.
+- **UU No. 30 Tahun 2002** (dan perubahannya) tentang Komisi Pemberantasan Tindak Pidana Korupsi (KPK).
+
+### Asas KPK dalam Menjalankan Tugas
+Kepastian hukum, Keterbukaan, Akuntabilitas, Kepentingan umum, dan Proporsionalitas.
 
 ### Gratifikasi vs Suap vs Pemerasan (UU Tipikor)
-- **Gratifikasi**: Pemberian dalam arti luas kepada pegawai negeri/penyelenggara negara yang berhubungan dengan jabatannya. Wajib dilaporkan ke KPK maksimal **30 hari kerja** sejak diterima (Pasal 12C UU No. 20/2001).
+- **Gratifikasi**: Pemberian dalam arti luas kepada pegawai negeri/penyelenggara negara yang berhubungan dengan jabatannya. Wajib ditolak atau dilaporkan ke KPK maksimal **30 hari kerja** sejak diterima (Pasal 12C UU No. 20/2001).
 - **Suap**: Adanya kesepakatan (*meeting of mind*) antara pemberi dan penerima untuk memengaruhi keputusan jabatan.
 - **Pemerasan**: Penyelenggara negara memaksa pihak lain memberikan sesuatu dengan menyalahgunakan kekuasaan.
 
-### Tips Mengerjakan Soal Integritas
-- Jika ada kasus pemberian hadiah/uang terkait jabatan → **tolak secara tegas** atau **laporkan ke KPK/UPG dalam 30 hari kerja**.
-- Jika atasan memerintahkan sesuatu yang melanggar hukum → **tolak dengan santun namun tegas** sesuai peraturan perundang-undangan.`,
+## D. Sistem Integritas Nasional (SIN)
+SIN adalah sistem pemberantasan korupsi terintegrasi yang terdiri atas 3 bagian:
+1. **Bagian Pondasi**: Sistem politik, sosial, ekonomi, dan budaya.
+2. **Bagian Pilar/Tiang Penyangga**: Legislatif, eksekutif, yudikatif, sektor publik, penegak hukum, KPU, Ombudsman, BPK/audit, media massa, masyarakat madani, dan dunia usaha.
+3. **Bagian Atap**: Hasil akhir berupa integritas nasional.
+Tiga dimensi penguatan pilar SIN: **Peran/Kontribusi (Role)**, **Transparansi & Akuntabilitas (Governance)**, dan **Kapasitas (Capacity)**.`,
     exampleQuestions: [
       {
         questionText:
@@ -173,20 +208,27 @@ Disingkat **JuPeManDiTaKerBeSeA** (atau dikelompokkan dalam 3 inti):
     description:
       "Landasan konstitusional bela negara, nilai dasar bela negara, dan peran warga negara serta ASN dalam pertahanan non-militer.",
     order: 3,
-    content: `## Pengertian & Landasan Hukum Bela Negara
+    content: `## A. Pengertian & Landasan Hukum Bela Negara
 Bela negara adalah tekad, sikap, dan perilaku serta tindakan warga negara, baik secara perseorangan maupun kolektif dalam menjaga kedaulatan negara, keutuhan wilayah, dan keselamatan bangsa dan negara.
 
-### Pasal-Pasal Penting dalam UUD 1945
-- **Pasal 27 Ayat (3)**: *"Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara."*
-- **Pasal 30 Ayat (1)**: *"Tiap-tiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan dan keamanan negara."*
-- **Pasal 30 Ayat (2)**: Usaha pertahanan dan keamanan negara dilaksanakan melalui **Sishankamrata** (Sistem Pertahanan dan Keamanan Rakyat Semesta), dengan TNI dan Polri sebagai kekuatan utama dan rakyat sebagai kekuatan pendukung.
+### Dasar-Dasar Hukum Bela Negara
+1. **Pasal 27 Ayat (3) UUD 1945**: *"Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara."*
+2. **Pasal 30 Ayat (1) dan (2) UUD 1945**: Usaha pertahanan dan keamanan negara dilaksanakan melalui **Sishankamrata** (Sistem Pertahanan dan Keamanan Rakyat Semesta), dengan **TNI dan Polri sebagai kekuatan utama** serta **rakyat sebagai kekuatan pendukung**.
+3. **Pasal 68 UU No. 39 Tahun 1999 tentang HAM**: Setiap warga negara wajib ikut serta dalam upaya pembelaan negara sesuai peraturan perundang-undangan.
+4. **Pasal 9 Ayat (1) UU No. 3 Tahun 2002 tentang Pertahanan Negara** & **UU No. 23 Tahun 2019 tentang PSDN**.
 
-### 5 Nilai Dasar Bela Negara (UU No. 23 Tahun 2019 tentang PSDN)
-1. Cinta tanah air.
-2. Sadar berbangsa dan bernegara.
-3. Setia pada Pancasila sebagai ideologi negara.
-4. Rela berkorban untuk bangsa dan negara.
-5. Kemampuan awal bela negara (fisik dan non-fisik, misalnya literasi digital melawan hoaks).`,
+## B. Bentuk Keikutsertaan Warga Negara
+1. Pendidikan kewarganegaraan.
+2. Pelatihan dasar kemiliteran secara wajib (Komponen Cadangan).
+3. Pengabdian sebagai prajurit TNI secara sukarela atau wajib.
+4. Pengabdian sesuai dengan profesi (termasuk tugas ASN melayani publik dan menjaga ketahanan informasi).
+
+## C. 5 Nilai Dasar Bela Negara
+1. **Cinta terhadap tanah air**: Bangga dan cinta terhadap bangsa serta wilayah NKRI.
+2. **Sadar berbangsa dan bernegara**: Hidup dan bertindak dalam koridor kaidah hukum serta naungan NKRI.
+3. **Setia/Yakin kepada Pancasila sebagai ideologi negara**: Menjadikan Pancasila pedoman hidup bermasyarakat dan bernegara.
+4. **Rela berkorban untuk bangsa dan negara**: Mendahulukan kepentingan bangsa di atas kepentingan pribadi/golongan.
+5. **Kemampuan awal bela negara**: Kesiapan fisik maupun non-fisik (seperti literasi digital menangkal hoaks dan menjaga kerukunan).`,
     exampleQuestions: [
       {
         questionText:
