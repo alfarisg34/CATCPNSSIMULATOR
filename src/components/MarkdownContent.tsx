@@ -27,6 +27,7 @@ export function MarkdownContent({ content }: { content: string }) {
   return (
     <div className="space-y-2.5 text-sm text-slate-700 leading-relaxed">
       {lines.map((rawLine, idx) => {
+        const leadingSpaces = rawLine.length - rawLine.trimStart().length;
         const line = rawLine.trim();
         if (!line) return <div key={idx} className="h-1" />;
 
@@ -57,9 +58,19 @@ export function MarkdownContent({ content }: { content: string }) {
         }
 
         if (line.startsWith("- ")) {
+          const padClass =
+            leadingSpaces >= 4
+              ? "pl-10"
+              : leadingSpaces >= 2
+                ? "pl-6"
+                : "pl-2";
           return (
-            <div key={idx} className="flex items-start gap-2.5 pl-2">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-blue-700 shrink-0" />
+            <div key={idx} className={`flex items-start gap-2.5 ${padClass}`}>
+              <span
+                className={`mt-2 h-1.5 w-1.5 rounded-full shrink-0 ${
+                  leadingSpaces >= 2 ? "bg-slate-400" : "bg-blue-700"
+                }`}
+              />
               <span>{formatInline(line.slice(2))}</span>
             </div>
           );
@@ -67,8 +78,9 @@ export function MarkdownContent({ content }: { content: string }) {
 
         const numberedMatch = line.match(/^(\d+)\.\s+(.*)$/);
         if (numberedMatch) {
+          const padClass = leadingSpaces >= 2 ? "pl-8" : "pl-2 pt-1";
           return (
-            <div key={idx} className="flex items-start gap-2.5 pl-2 pt-1">
+            <div key={idx} className={`flex items-start gap-2.5 ${padClass}`}>
               <span className="font-bold text-blue-800 shrink-0">
                 {numberedMatch[1]}.
               </span>
@@ -80,8 +92,8 @@ export function MarkdownContent({ content }: { content: string }) {
         const alphaMatch = line.match(/^([a-g])\.\s+(.*)$/);
         if (alphaMatch) {
           return (
-            <div key={idx} className="flex items-start gap-2 pl-6">
-              <span className="font-semibold text-slate-700 shrink-0">
+            <div key={idx} className="flex items-start gap-2 pl-5 pt-0.5">
+              <span className="font-bold text-slate-800 shrink-0">
                 {alphaMatch[1]}.
               </span>
               <span>{formatInline(alphaMatch[2])}</span>
@@ -89,7 +101,12 @@ export function MarkdownContent({ content }: { content: string }) {
           );
         }
 
-        return <p key={idx}>{formatInline(line)}</p>;
+        const pPadClass = leadingSpaces >= 2 ? "pl-6" : "";
+        return (
+          <p key={idx} className={pPadClass}>
+            {formatInline(line)}
+          </p>
+        );
       })}
     </div>
   );
