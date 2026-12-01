@@ -19,7 +19,7 @@ export default async function SimulasiListPage() {
   const user = await getSessionUser();
   if (!user) redirect("/login");
 
-  const [simulations, inProgressAttempts, allTimeStats, userAttempts] =
+  const [rawSimulations, inProgressAttempts, allTimeStats, userAttempts] =
     await Promise.all([
       prisma.simulation.findMany({
         where: { isPublished: true },
@@ -27,7 +27,7 @@ export default async function SimulasiListPage() {
           _count: { select: { questions: true } },
           questions: { select: { category: true } },
         },
-        orderBy: [{ isOfficialFormat: "desc" }, { createdAt: "asc" }],
+        orderBy: { createdAt: "asc" },
       }),
       prisma.simulationAttempt.findMany({
         where: { userId: user.userId, status: "IN_PROGRESS" },
@@ -47,6 +47,15 @@ export default async function SimulasiListPage() {
         take: 50,
       }),
     ]);
+
+  const getPriority = (sim: (typeof rawSimulations)[number]) => {
+    if (sim.durationMinutes <= 0) return 0; // Latihan Bebas Tanpa Waktu (paling atas)
+    if (!sim.isOfficialFormat) return 1; // Paket Latihan (tengah)
+    return 2; // Standar Resmi BKN (paling bawah)
+  };
+  const simulations = [...rawSimulations].sort(
+    (a, b) => getPriority(a) - getPriority(b)
+  );
 
   const inProgressSet = new Set(inProgressAttempts.map((a) => a.simulationId));
   const statsMap = new Map(
