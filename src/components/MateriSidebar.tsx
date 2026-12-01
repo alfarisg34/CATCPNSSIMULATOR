@@ -16,6 +16,7 @@ export interface SidebarModuleItem {
   slug: string;
   title: string;
   category: SkdCategory;
+  estimatedMinutes: number;
 }
 
 interface MateriSidebarProps {
@@ -144,9 +145,14 @@ export function MateriSidebar({ modules, completedIds }: MateriSidebarProps) {
                         }`}
                       >
                         <span className="leading-snug">{mod.title}</span>
-                        {isDone && (
-                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                        )}
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <span className="text-[10px] text-slate-400 font-normal">
+                            ~{mod.estimatedMinutes}m
+                          </span>
+                          {isDone && (
+                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                          )}
+                        </div>
                       </Link>
                     );
                   })}

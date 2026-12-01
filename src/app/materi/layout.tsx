@@ -3,6 +3,7 @@ import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { AppNavbar } from "@/components/AppNavbar";
 import { MateriSidebar } from "@/components/MateriSidebar";
+import { estimateStudyMinutes } from "@/lib/study-time";
 
 export default async function MateriLayout({
   children,
@@ -12,9 +13,16 @@ export default async function MateriLayout({
   const user = await getSessionUser();
   if (!user) redirect("/login");
 
-  const [modules, progresses] = await Promise.all([
+  const [rawModules, progresses] = await Promise.all([
     prisma.module.findMany({
-      select: { id: true, slug: true, title: true, category: true },
+      select: {
+        id: true,
+        slug: true,
+        title: true,
+        category: true,
+        content: true,
+        _count: { select: { exampleQuestions: true } },
+      },
       orderBy: { order: "asc" },
     }),
     prisma.moduleProgress.findMany({
@@ -22,6 +30,17 @@ export default async function MateriLayout({
       select: { moduleId: true },
     }),
   ]);
+
+  const modules = rawModules.map((m) => ({
+    id: m.id,
+    slug: m.slug,
+    title: m.title,
+    category: m.category,
+    estimatedMinutes: estimateStudyMinutes(
+      m.content,
+      m._count.exampleQuestions
+    ),
+  }));
 
   const completedIds = progresses.map((p) => p.moduleId);
 

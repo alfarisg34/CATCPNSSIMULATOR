@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight, BookOpen, HelpCircle, Lock } from "lucide-react";
+import { ArrowRight, BookOpen, Clock, HelpCircle, Lock } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { estimateStudyMinutes } from "@/lib/study-time";
 import { ModuleProgressToggle } from "@/components/ModuleProgressToggle";
 import { SkdCategory } from "@prisma/client";
 
@@ -114,6 +115,10 @@ export default async function MateriPage({
           {modules.map((mod) => {
             const meta = CATEGORY_META[mod.category];
             const isDone = completedSet.has(mod.id);
+            const estMinutes = estimateStudyMinutes(
+              mod.content,
+              mod._count.exampleQuestions
+            );
             return (
               <div
                 key={mod.id}
@@ -130,8 +135,9 @@ export default async function MateriPage({
                     >
                       {mod.category}
                     </span>
-                    <span className="text-[11px] font-medium text-slate-500">
-                      {meta.pg}
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500">
+                      <Clock className="h-3 w-3 text-slate-400" />
+                      ~{estMinutes} Menit
                     </span>
                   </div>
                   <h2 className="mt-3 text-base font-bold text-slate-900 group-hover:text-blue-800">

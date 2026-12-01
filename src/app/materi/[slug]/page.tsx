@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Clock } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { estimateStudyMinutes } from "@/lib/study-time";
 import { MarkdownContent } from "@/components/MarkdownContent";
 import { ExampleQuizSection } from "@/components/ExampleQuizSection";
 import { ModuleProgressToggle } from "@/components/ModuleProgressToggle";
@@ -66,7 +67,13 @@ export default async function ModuleDetailPage({
               <span className="rounded-lg bg-blue-100 px-2.5 py-1 text-xs font-bold text-blue-800">
                 {mod.category}
               </span>
-              <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
+              <span className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600">
+                <Clock className="h-3.5 w-3.5 text-blue-700" />
+                Estimasi Belajar: ~
+                {estimateStudyMinutes(mod.content, mod.exampleQuestions.length)}{" "}
+                Menit
+              </span>
+              <h1 className="w-full mt-1 text-2xl sm:text-3xl font-bold text-slate-900">
                 {mod.title}
               </h1>
             </div>
