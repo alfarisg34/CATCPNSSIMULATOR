@@ -187,7 +187,7 @@ export function MateriSidebar({ modules, completedIds }: MateriSidebarProps) {
 
       {/* Desktop Sticky Sidebar */}
       <aside className="hidden lg:block w-72 shrink-0">
-        <div className="sticky top-20 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs max-h-[calc(100vh-6rem)] overflow-y-auto">
+        <div className="sticky top-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs max-h-[calc(100vh-3rem)] overflow-y-auto">
           {sidebarContent}
         </div>
       </aside>

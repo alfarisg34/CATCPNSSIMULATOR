@@ -26,7 +26,7 @@ export default async function MateriLayout({
   const completedIds = progresses.map((p) => p.moduleId);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <div className="min-h-screen flex flex-col md:flex-row bg-slate-50">
       <AppNavbar user={user} />
 
       <div className="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
