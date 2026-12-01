@@ -3,7 +3,6 @@ import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { AppNavbar } from "@/components/AppNavbar";
 import { MarkdownContent } from "@/components/MarkdownContent";
 import { ExampleQuizSection } from "@/components/ExampleQuizSection";
 import { ModuleProgressToggle } from "@/components/ModuleProgressToggle";
@@ -52,13 +51,10 @@ export default async function ModuleDetailPage({
       : null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
-      <AppNavbar user={user} />
-
-      <main className="flex-1 mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        <div>
-          <Link
-            href="/materi"
+    <main className="space-y-8">
+      <div>
+        <Link
+          href="/materi"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
@@ -131,7 +127,6 @@ export default async function ModuleDetailPage({
             </Link>
           )}
         </div>
-      </main>
-    </div>
+    </main>
   );
 }

@@ -3,7 +3,6 @@ import { redirect } from "next/navigation";
 import { ArrowRight, BookOpen, HelpCircle, Lock } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { AppNavbar } from "@/components/AppNavbar";
 import { ModuleProgressToggle } from "@/components/ModuleProgressToggle";
 import { SkdCategory } from "@prisma/client";
 
@@ -61,11 +60,8 @@ export default async function MateriPage({
     allModulesCount > 0 ? Math.round((completedCount / allModulesCount) * 100) : 0;
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
-      <AppNavbar user={user} />
-
-      <main className="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+    <main className="space-y-6">
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold text-slate-900">
               Modul Materi SKD CPNS 2026
@@ -195,7 +191,6 @@ export default async function MateriPage({
             </div>
           </div>
         </section>
-      </main>
-    </div>
+    </main>
   );
 }
