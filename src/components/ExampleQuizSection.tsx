@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   CheckCircle2,
   ChevronLeft,
@@ -35,57 +35,70 @@ export function ExampleQuizSection({
   const [selected, setSelected] = useState<Record<string, string | null>>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
   const [page, setPage] = useState(1);
+  const topRef = useRef<HTMLDivElement>(null);
 
   const pageSize = 10;
   const totalPages = Math.max(1, Math.ceil(questions.length / pageSize));
   const startIdx = (page - 1) * pageSize;
   const visibleQuestions = questions.slice(startIdx, startIdx + pageSize);
 
-  return (
-    <div className="space-y-5">
-      {totalPages > 1 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs">
-          <span className="font-semibold text-slate-600">
-            Menampilkan soal {startIdx + 1}–
-            {Math.min(startIdx + pageSize, questions.length)} dari{" "}
-            {questions.length} soal
-          </span>
-          <div className="flex flex-wrap items-center gap-1.5">
+  function goToPage(nextPage: number, scrollTop = false) {
+    setPage(nextPage);
+    if (scrollTop) {
+      topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function renderPagination(scrollTop = false) {
+    if (totalPages <= 1) return null;
+    return (
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs">
+        <span className="font-semibold text-slate-600">
+          Menampilkan soal {startIdx + 1}–
+          {Math.min(startIdx + pageSize, questions.length)} dari{" "}
+          {questions.length} soal
+        </span>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => goToPage(Math.max(1, page - 1), scrollTop)}
+            disabled={page === 1}
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+          >
+            <ChevronLeft className="h-3.5 w-3.5" />
+            Prev
+          </button>
+          {Array.from({ length: totalPages }, (_, i) => i + 1).map((pNum) => (
             <button
+              key={pNum}
               type="button"
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-              disabled={page === 1}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+              onClick={() => goToPage(pNum, scrollTop)}
+              className={`h-7 min-w-7 rounded-lg px-2 font-bold transition-colors cursor-pointer ${
+                pNum === page
+                  ? "bg-blue-800 text-white"
+                  : "border border-slate-200 text-slate-600 hover:bg-slate-50"
+              }`}
             >
-              <ChevronLeft className="h-3.5 w-3.5" />
-              Prev
+              {pNum}
             </button>
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((pNum) => (
-              <button
-                key={pNum}
-                type="button"
-                onClick={() => setPage(pNum)}
-                className={`h-7 min-w-7 rounded-lg px-2 font-bold transition-colors cursor-pointer ${
-                  pNum === page
-                    ? "bg-blue-800 text-white"
-                    : "border border-slate-200 text-slate-600 hover:bg-slate-50"
-                }`}
-              >
-                {pNum}
-              </button>
-            ))}
-            <button
-              type="button"
-              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              disabled={page === totalPages}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
-            >
-              Next
-              <ChevronRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
+          ))}
+          <button
+            type="button"
+            onClick={() => goToPage(Math.min(totalPages, page + 1), scrollTop)}
+            disabled={page === totalPages}
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+          >
+            Next
+            <ChevronRight className="h-3.5 w-3.5" />
+          </button>
         </div>
-      )}
+      </div>
+    );
+  }
+
+  return (
+    <div ref={topRef} className="space-y-5">
+      {renderPagination(false)}
 
       {visibleQuestions.map((q, localIndex) => {
         const index = startIdx + localIndex;
@@ -249,6 +262,8 @@ export function ExampleQuizSection({
           </div>
         );
       })}
+
+      {renderPagination(true)}
     </div>
   );
 }

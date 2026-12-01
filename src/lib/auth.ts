@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { SignJWT, jwtVerify } from "jose";
 import bcrypt from "bcryptjs";
 import { Role } from "@prisma/client";
+import { prisma } from "@/lib/prisma";
 
 export const SESSION_COOKIE_NAME = "cpns_cat_session";
 
@@ -66,5 +67,19 @@ export async function getSessionUser(): Promise<SessionPayload | null> {
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
   if (!token) return null;
-  return verifySessionToken(token);
+  const verified = await verifySessionToken(token);
+  if (!verified) return null;
+
+  const dbUser = await prisma.user.findUnique({
+    where: { id: verified.userId },
+    select: { id: true, username: true, name: true, role: true },
+  });
+  if (!dbUser) return null;
+
+  return {
+    userId: dbUser.id,
+    username: dbUser.username,
+    name: dbUser.name,
+    role: dbUser.role,
+  };
 }
