@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   BookOpen,
   Calculator,
@@ -10,8 +10,11 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
   ShieldCheck,
   UserCheck,
+  UserCog,
   X,
 } from "lucide-react";
 
@@ -28,15 +31,41 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("cpns_sidebar_collapsed");
+      if (saved === "true") setCollapsed(true);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  function toggleCollapsed() {
+    setCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem("cpns_sidebar_collapsed", String(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  }
+
   const navItems = adminOnly
-    ? [{ href: "/admin", label: "Panel Admin", icon: ShieldCheck }]
+    ? [
+        { href: "/admin", label: "Panel Admin", icon: ShieldCheck },
+        { href: "/profil", label: "Profil", icon: UserCog },
+      ]
     : [
         { href: "/", label: "Dashboard", icon: LayoutDashboard },
         { href: "/materi", label: "Materi SKD", icon: BookOpen },
         { href: "/simulasi", label: "Simulasi CAT", icon: ClipboardCheck },
         { href: "/cek-pg", label: "Cek Passing Grade", icon: Calculator },
+        { href: "/profil", label: "Profil", icon: UserCog },
         ...(user.role === "ADMIN"
           ? [{ href: "/admin", label: "Panel Admin", icon: ShieldCheck }]
           : []),
@@ -49,27 +78,32 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
     router.refresh();
   }
 
-  const brandBlock = (
+  const brandBlock = (isCollapsed = false) => (
     <Link
-      href="/"
+      href={adminOnly ? "/admin" : "/"}
       onClick={() => setMobileOpen(false)}
-      className="flex items-center gap-2.5"
+      title="CAT CPNS 2026"
+      className={`flex items-center gap-2.5 ${isCollapsed ? "justify-center" : ""}`}
     >
       <img
         src="/logo.png"
         alt="Logo CAT CPNS 2026"
         className="h-9 w-9 rounded-lg object-cover shadow-xs shrink-0"
       />
-      <div className="leading-tight">
-        <div className="text-sm font-bold text-slate-900">CAT CPNS 2026</div>
-        <div className="text-[11px] font-medium text-slate-500">
-          Simulasi & Materi SKD
+      {!isCollapsed && (
+        <div className="leading-tight min-w-0">
+          <div className="text-sm font-bold text-slate-900 truncate">
+            CAT CPNS 2026
+          </div>
+          <div className="text-[11px] font-medium text-slate-500 truncate">
+            Simulasi & Materi SKD
+          </div>
         </div>
-      </div>
+      )}
     </Link>
   );
 
-  const navLinksBlock = (
+  const navLinksBlock = (isCollapsed = false) => (
     <nav className="space-y-1">
       {navItems.map((item) => {
         const Icon = item.icon;
@@ -81,47 +115,64 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
           <Link
             key={item.href}
             href={item.href}
+            title={item.label}
             onClick={() => setMobileOpen(false)}
-            className={`flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+            className={`flex items-center rounded-xl py-2.5 text-sm font-medium transition-colors ${
+              isCollapsed ? "justify-center px-2" : "gap-2.5 px-3.5"
+            } ${
               active
                 ? "bg-blue-50 text-blue-800 font-semibold"
                 : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
             }`}
           >
             <Icon className="h-4 w-4 shrink-0" />
-            <span>{item.label}</span>
+            {!isCollapsed && <span className="truncate">{item.label}</span>}
           </Link>
         );
       })}
     </nav>
   );
 
-  const userFooterBlock = (
+  const userFooterBlock = (isCollapsed = false) => (
     <div className="space-y-2.5 border-t border-slate-200 pt-4">
-      <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5">
+      <Link
+        href="/profil"
+        title="Pengaturan Profil"
+        onClick={() => setMobileOpen(false)}
+        className={`flex items-center rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 transition-colors ${
+          isCollapsed ? "justify-center p-2.5" : "gap-2.5 px-3 py-2.5"
+        }`}
+      >
         <UserCheck className="h-4 w-4 text-blue-700 shrink-0" />
-        <div className="min-w-0 flex-1">
-          <div className="truncate text-xs font-semibold text-slate-800">
-            {user.name}
-          </div>
-          <div className="truncate text-[10px] text-slate-500">
-            @{user.username}
-          </div>
-        </div>
-        {user.role === "ADMIN" && (
-          <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">
-            ADMIN
-          </span>
+        {!isCollapsed && (
+          <>
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-xs font-semibold text-slate-800">
+                {user.name}
+              </div>
+              <div className="truncate text-[10px] text-slate-500">
+                @{user.username}
+              </div>
+            </div>
+            {user.role === "ADMIN" && (
+              <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">
+                ADMIN
+              </span>
+            )}
+          </>
         )}
-      </div>
+      </Link>
 
       <button
         onClick={handleLogout}
         disabled={loggingOut}
-        className="w-full flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-red-50 hover:text-red-700 hover:border-red-200 transition-colors cursor-pointer disabled:opacity-50"
+        title="Keluar"
+        className={`w-full flex items-center justify-center rounded-xl border border-slate-200 py-2 text-xs font-semibold text-slate-600 hover:bg-red-50 hover:text-red-700 hover:border-red-200 transition-colors cursor-pointer disabled:opacity-50 ${
+          isCollapsed ? "px-2" : "gap-2 px-3"
+        }`}
       >
-        <LogOut className="h-3.5 w-3.5" />
-        Keluar
+        <LogOut className="h-3.5 w-3.5 shrink-0" />
+        {!isCollapsed && <span>Keluar</span>}
       </button>
     </div>
   );
@@ -131,7 +182,7 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
       {/* Mobile Top Bar (< md) */}
       <header className="md:hidden sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="flex h-14 items-center justify-between px-4">
-          {brandBlock}
+          {brandBlock(false)}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="rounded-lg p-2 text-slate-600 hover:bg-slate-100"
@@ -147,19 +198,42 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
 
         {mobileOpen && (
           <div className="border-t border-slate-200 bg-white px-4 py-4 space-y-4">
-            {navLinksBlock}
-            {userFooterBlock}
+            {navLinksBlock(false)}
+            {userFooterBlock(false)}
           </div>
         )}
       </header>
 
-      {/* Desktop Left Sidebar (>= md) */}
-      <aside className="hidden md:flex md:w-64 md:shrink-0 md:sticky md:top-0 md:h-screen md:flex-col md:justify-between border-r border-slate-200 bg-white p-5">
-        <div className="space-y-6">
-          <div className="pb-4 border-b border-slate-100">{brandBlock}</div>
-          {navLinksBlock}
+      {/* Desktop Left Collapsible Sidebar (>= md) */}
+      <aside
+        className={`hidden md:flex md:shrink-0 md:sticky md:top-0 md:h-screen md:flex-col md:justify-between border-r border-slate-200 bg-white transition-all duration-200 ${
+          collapsed ? "md:w-20 p-3" : "md:w-64 p-5"
+        }`}
+      >
+        <div className="space-y-5">
+          <div
+            className={`flex items-center pb-4 border-b border-slate-100 ${
+              collapsed ? "flex-col gap-3" : "justify-between gap-2"
+            }`}
+          >
+            {brandBlock(collapsed)}
+            <button
+              type="button"
+              onClick={toggleCollapsed}
+              title={collapsed ? "Perluas Sidebar" : "Kecilkan Sidebar"}
+              aria-label={collapsed ? "Perluas Sidebar" : "Kecilkan Sidebar"}
+              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors cursor-pointer shrink-0"
+            >
+              {collapsed ? (
+                <PanelLeftOpen className="h-4 w-4" />
+              ) : (
+                <PanelLeftClose className="h-4 w-4" />
+              )}
+            </button>
+          </div>
+          {navLinksBlock(collapsed)}
         </div>
-        {userFooterBlock}
+        {userFooterBlock(collapsed)}
       </aside>
     </>
   );
