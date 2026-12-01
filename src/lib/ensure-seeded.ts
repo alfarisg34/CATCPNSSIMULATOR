@@ -15,7 +15,7 @@ export async function runSeed() {
       data: {
         username: "nenisrahmawulandari",
         name: "Nenis Rahma Wulandari",
-        passwordHash: await hashPassword("nenis 123"),
+        passwordHash: await hashPassword("nenis123"),
         role: "USER",
       },
     });

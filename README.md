@@ -4,7 +4,7 @@ Aplikasi web **Simulasi CAT (Computer Assisted Test) Tes CPNS 2026** menggunakan
 
 ## Fitur Utama
 - **Autentikasi & Role**:
-  - Peserta (`USER`): `nenisrahmawulandari` / `nenis 123`
+  - Peserta (`USER`): `nenisrahmawulandari` / `nenis123`
   - Administrator (`ADMIN`): `admin` / `admin123`
   - Auto-seeding otomatis saat login pertama kali jika tabel user masih kosong.
 - **Modul Materi SKD CPNS 2026 + Contoh Soal**:
