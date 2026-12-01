@@ -4,7 +4,7 @@ import { ArrowRight, BookOpen, Clock, HelpCircle, Lock } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import {
-  estimateStudyMinutes,
+  buildModuleDurationMap,
   formatStudyDuration,
 } from "@/lib/study-time";
 import { ModuleProgressToggle } from "@/components/ModuleProgressToggle";
@@ -60,6 +60,7 @@ export default async function MateriPage({
       select: {
         id: true,
         slug: true,
+        parentId: true,
         category: true,
         content: true,
         _count: { select: { exampleQuestions: true } },
@@ -77,15 +78,21 @@ export default async function MateriPage({
   const progressPct =
     allModulesCount > 0 ? Math.round((completedCount / allModulesCount) * 100) : 0;
 
+  const { ownMap, subtreeMap } = buildModuleDurationMap(
+    allModulesForStats.map((m) => ({
+      id: m.id,
+      slug: m.slug,
+      parentId: m.parentId,
+      category: m.category,
+      content: m.content,
+      questionCount: m._count.exampleQuestions,
+    }))
+  );
+
   let totalMinutes = 0;
   let completedMinutes = 0;
   for (const m of allModulesForStats) {
-    const mins = estimateStudyMinutes(
-      m.content,
-      m._count.exampleQuestions,
-      m.category,
-      m.slug
-    );
+    const mins = ownMap.get(m.id) ?? 0;
     totalMinutes += mins;
     if (completedSet.has(m.id)) {
       completedMinutes += mins;
@@ -170,12 +177,7 @@ export default async function MateriPage({
           {modules.map((mod) => {
             const meta = CATEGORY_META[mod.category];
             const isDone = completedSet.has(mod.id);
-            const estMinutes = estimateStudyMinutes(
-              mod.content,
-              mod._count.exampleQuestions,
-              mod.category,
-              mod.slug
-            );
+            const estMinutes = subtreeMap.get(mod.id) ?? 10;
             return (
               <div
                 key={mod.id}

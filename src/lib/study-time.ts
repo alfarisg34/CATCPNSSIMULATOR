@@ -62,3 +62,50 @@ export function formatStudyDuration(
   }
   return mins > 0 ? `${hours} jam ${mins} menit` : `${hours} jam`;
 }
+
+export type ModuleDurationInput = {
+  id: string;
+  slug: string;
+  parentId: string | null;
+  category: SkdCategory;
+  content: string;
+  questionCount: number;
+};
+
+export function buildModuleDurationMap(modules: ModuleDurationInput[]): {
+  ownMap: Map<string, number>;
+  subtreeMap: Map<string, number>;
+} {
+  const ownMap = new Map<string, number>();
+  const childrenMap = new Map<string, string[]>();
+
+  for (const m of modules) {
+    ownMap.set(
+      m.id,
+      estimateStudyMinutes(m.content, m.questionCount, m.category, m.slug)
+    );
+    if (m.parentId) {
+      const list = childrenMap.get(m.parentId) ?? [];
+      list.push(m.id);
+      childrenMap.set(m.parentId, list);
+    }
+  }
+
+  const subtreeMap = new Map<string, number>();
+  function computeSubtree(id: string): number {
+    const cached = subtreeMap.get(id);
+    if (cached !== undefined) return cached;
+    let total = ownMap.get(id) ?? 0;
+    for (const childId of childrenMap.get(id) ?? []) {
+      total += computeSubtree(childId);
+    }
+    subtreeMap.set(id, total);
+    return total;
+  }
+
+  for (const m of modules) {
+    computeSubtree(m.id);
+  }
+
+  return { ownMap, subtreeMap };
+}

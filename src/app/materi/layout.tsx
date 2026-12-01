@@ -3,7 +3,7 @@ import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { AppNavbar } from "@/components/AppNavbar";
 import { MateriSidebar } from "@/components/MateriSidebar";
-import { estimateStudyMinutes } from "@/lib/study-time";
+import { buildModuleDurationMap } from "@/lib/study-time";
 
 export default async function MateriLayout({
   children,
@@ -33,6 +33,17 @@ export default async function MateriLayout({
     }),
   ]);
 
+  const { subtreeMap } = buildModuleDurationMap(
+    rawModules.map((m) => ({
+      id: m.id,
+      slug: m.slug,
+      parentId: m.parentId,
+      category: m.category,
+      content: m.content,
+      questionCount: m._count.exampleQuestions,
+    }))
+  );
+
   const modules = rawModules.map((m) => ({
     id: m.id,
     slug: m.slug,
@@ -40,12 +51,7 @@ export default async function MateriLayout({
     category: m.category,
     level: m.level,
     parentId: m.parentId,
-    estimatedMinutes: estimateStudyMinutes(
-      m.content,
-      m._count.exampleQuestions,
-      m.category,
-      m.slug
-    ),
+    estimatedMinutes: subtreeMap.get(m.id) ?? 10,
   }));
 
   const completedIds = progresses.map((p) => p.moduleId);

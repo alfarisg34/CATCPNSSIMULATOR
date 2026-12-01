@@ -11,7 +11,7 @@ import {
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import {
-  estimateStudyMinutes,
+  buildModuleDurationMap,
   formatStudyDuration,
 } from "@/lib/study-time";
 import materiPdfsMap from "@/lib/materi-pdfs.json";
@@ -52,7 +52,7 @@ export default async function ModuleDetailPage({
 
   if (!mod) notFound();
 
-  const [progress, allSiblings] = await Promise.all([
+  const [progress, allSiblings, allModulesForDuration] = await Promise.all([
     prisma.moduleProgress.findUnique({
       where: {
         userId_moduleId: {
@@ -66,7 +66,28 @@ export default async function ModuleDetailPage({
       orderBy: { order: "asc" },
       select: { slug: true, title: true },
     }),
+    prisma.module.findMany({
+      select: {
+        id: true,
+        slug: true,
+        parentId: true,
+        category: true,
+        content: true,
+        _count: { select: { exampleQuestions: true } },
+      },
+    }),
   ]);
+
+  const { subtreeMap } = buildModuleDurationMap(
+    allModulesForDuration.map((m) => ({
+      id: m.id,
+      slug: m.slug,
+      parentId: m.parentId,
+      category: m.category,
+      content: m.content,
+      questionCount: m._count.exampleQuestions,
+    }))
+  );
 
   const currentIdx = allSiblings.findIndex((m) => m.slug === mod.slug);
   const prevMod = currentIdx > 0 ? allSiblings[currentIdx - 1] : null;
@@ -75,12 +96,7 @@ export default async function ModuleDetailPage({
       ? allSiblings[currentIdx + 1]
       : null;
 
-  const estMinutes = estimateStudyMinutes(
-    mod.content,
-    mod.exampleQuestions.length,
-    mod.category,
-    mod.slug
-  );
+  const estMinutes = subtreeMap.get(mod.id) ?? 10;
 
   return (
     <main className="space-y-8">
@@ -154,12 +170,7 @@ export default async function ModuleDetailPage({
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {mod.children.map((child, i) => {
-              const childEst = estimateStudyMinutes(
-                child.content,
-                child._count.exampleQuestions,
-                child.category,
-                child.slug
-              );
+              const childEst = subtreeMap.get(child.id) ?? 10;
               return (
                 <Link
                   key={child.id}
