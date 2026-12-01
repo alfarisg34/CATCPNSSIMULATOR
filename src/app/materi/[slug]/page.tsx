@@ -178,14 +178,16 @@ export default async function ModuleDetailPage({
         </section>
       )}
 
-      {/* Full Study Content */}
-      <article className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
-          <BookOpen className="h-4 w-4 text-blue-700" />
-          Ringkasan Materi
-        </div>
-        <MarkdownContent content={mod.content} />
-      </article>
+      {/* Full Study Content (hanya untuk modul leaf tanpa sub-bab / sub-sub-bab) */}
+      {mod.children.length === 0 && (
+        <article className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
+            <BookOpen className="h-4 w-4 text-blue-700" />
+            Ringkasan Materi
+          </div>
+          <MarkdownContent content={mod.content} />
+        </article>
+      )}
 
       {/* Interactive Example Questions */}
       <section className="space-y-4">
