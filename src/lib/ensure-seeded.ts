@@ -53,6 +53,7 @@ export async function runSeed() {
           exampleQuestions: {
             create: mod.exampleQuestions.map((q, idx) => ({
               questionText: q.questionText,
+              imageUrl: q.imageUrl ?? null,
               optionA: q.optionA,
               optionB: q.optionB,
               optionC: q.optionC,
@@ -66,6 +67,29 @@ export async function runSeed() {
           },
         },
       });
+    } else {
+      const existingCount = await prisma.exampleQuestion.count({
+        where: { moduleId: existingMod.id },
+      });
+      if (existingCount < mod.exampleQuestions.length) {
+        const missing = mod.exampleQuestions.slice(existingCount);
+        await prisma.exampleQuestion.createMany({
+          data: missing.map((q, idx) => ({
+            moduleId: existingMod.id,
+            questionText: q.questionText,
+            imageUrl: q.imageUrl ?? null,
+            optionA: q.optionA,
+            optionB: q.optionB,
+            optionC: q.optionC,
+            optionD: q.optionD,
+            optionE: q.optionE,
+            correctOption: q.correctOption ?? null,
+            optionScores: q.optionScores ?? undefined,
+            explanation: q.explanation,
+            order: existingCount + idx + 1,
+          })),
+        });
+      }
     }
   }
 
@@ -91,6 +115,7 @@ export async function runSeed() {
               category: q.category,
               subtopic: q.subtopic,
               questionText: q.questionText,
+              imageUrl: q.imageUrl ?? null,
               optionA: q.optionA,
               optionB: q.optionB,
               optionC: q.optionC,

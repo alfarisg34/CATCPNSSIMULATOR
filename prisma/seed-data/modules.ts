@@ -2,6 +2,7 @@ import { SkdCategory } from "@prisma/client";
 
 export interface SeedExampleQuestion {
   questionText: string;
+  imageUrl?: string;
   optionA: string;
   optionB: string;
   optionC: string;
@@ -572,6 +573,45 @@ Soal figural menguji kemampuan bernalar melalui pengamatan pola bentuk dan ruang
         correctOption: "E",
         explanation:
           "Persegi (4), Segitiga Sama Sisi (3), Belah Ketupat (2), dan Lingkaran (tak terhingga) semuanya memiliki sumbu simetri lipat, sedangkan Jajar Genjang (secara umum) tidak memiliki sumbu simetri lipat (0).",
+      },
+      {
+        questionText:
+          "Pilihlah gambar (A), (B), (C), (D), atau (E) untuk melanjutkan pola deret gambar berikut!",
+        imageUrl: "/soal-images/figural/fig_04.png",
+        optionA: "Gambar A",
+        optionB: "Gambar B",
+        optionC: "Gambar C",
+        optionD: "Gambar D",
+        optionE: "Gambar E",
+        correctOption: "E",
+        explanation:
+          "Segitiga berkurang satu per satu secara berurutan, sedangkan titik hitam bertambah searah jarum jam.",
+      },
+      {
+        questionText:
+          "Pilihlah gambar (A), (B), (C), (D), atau (E) untuk mengisi kotak tanda tanya (?)!",
+        imageUrl: "/soal-images/figural/fig_12.png",
+        optionA: "Gambar A",
+        optionB: "Gambar B",
+        optionC: "Gambar C",
+        optionD: "Gambar D",
+        optionE: "Gambar E",
+        correctOption: "B",
+        explanation:
+          "Simbol keseluruhan berputar 90° searah jarum jam disertai penambahan kotak hitam di sudut secara berurutan.",
+      },
+      {
+        questionText:
+          "Perhatikan gambar bangun ruang di bawah ini dan tentukan volume ruang yang tersisa!",
+        imageUrl: "/soal-images/figural/fig_49.png",
+        optionA: "22 cm³",
+        optionB: "20 cm³",
+        optionC: "18 cm³",
+        optionD: "16 cm³",
+        optionE: "14 cm³",
+        correctOption: "B",
+        explanation:
+          "Volume 3 kubus kosong = 3 × 2³ = 24 cm³. Volume prisma B = (1/2 × 2 × 2) × 2 = 4 cm³. Jadi volume ruang tersisa = 24 - 4 = 20 cm³.",
       },
     ],
   },

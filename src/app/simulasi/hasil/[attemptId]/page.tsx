@@ -261,6 +261,16 @@ export default async function SimulationResultPage({
                     {q.questionText}
                   </p>
 
+                  {q.imageUrl && (
+                    <div className="mt-3">
+                      <img
+                        src={q.imageUrl}
+                        alt={`Gambar Soal No. ${idx + 1}`}
+                        className="max-h-80 w-auto rounded-xl border border-slate-200 bg-white p-2 shadow-xs"
+                      />
+                    </div>
+                  )}
+
                   <div className="mt-4 space-y-1.5">
                     {options.map((opt) => {
                       const isUserChoice = selected === opt.key;

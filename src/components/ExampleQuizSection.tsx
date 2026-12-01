@@ -7,6 +7,7 @@ import { SkdCategory } from "@prisma/client";
 interface ExampleQuestionItem {
   id: string;
   questionText: string;
+  imageUrl?: string | null;
   optionA: string;
   optionB: string;
   optionC: string;
@@ -71,6 +72,16 @@ export function ExampleQuizSection({
             <p className="text-sm font-medium text-slate-900 leading-relaxed">
               {q.questionText}
             </p>
+
+            {q.imageUrl && (
+              <div className="mt-4">
+                <img
+                  src={q.imageUrl}
+                  alt={`Gambar Contoh Soal ${index + 1}`}
+                  className="max-h-80 w-auto rounded-xl border border-slate-200 bg-white p-2 shadow-xs"
+                />
+              </div>
+            )}
 
             <div className="mt-4 space-y-2">
               {options.map((opt) => {

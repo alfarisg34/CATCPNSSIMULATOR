@@ -20,6 +20,7 @@ export interface ExamQuestionItem {
   category: SkdCategory;
   subtopic: string | null;
   questionText: string;
+  imageUrl?: string | null;
   optionA: string;
   optionB: string;
   optionC: string;
@@ -304,6 +305,17 @@ export function CatExamClient({
           <div className="mt-5 text-sm sm:text-base text-slate-900 leading-relaxed whitespace-pre-line">
             {currentQuestion.questionText}
           </div>
+
+          {/* Question Image (Figural / Visual) */}
+          {currentQuestion.imageUrl && (
+            <div className="mt-4">
+              <img
+                src={currentQuestion.imageUrl}
+                alt={`Gambar Soal No. ${currentIndex + 1}`}
+                className="max-h-96 w-auto rounded-xl border border-slate-200 bg-white p-2 shadow-xs"
+              />
+            </div>
+          )}
 
           {/* Radio Button Options */}
           <div className="mt-6 space-y-2.5">

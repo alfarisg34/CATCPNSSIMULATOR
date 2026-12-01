@@ -1,6 +1,7 @@
 import { TWK_QUESTIONS, SeedSimulationQuestion } from "./questions-twk";
 import { TIU_QUESTIONS } from "./questions-tiu";
 import { TKP_QUESTIONS } from "./questions-tkp";
+import { FIGURAL_IMAGE_QUESTIONS } from "./questions-figural-images";
 
 export interface SeedSimulation {
   slug: string;
@@ -160,5 +161,30 @@ export const SEED_SIMULATIONS: SeedSimulation[] = [
       ...TIU_QUESTIONS.slice(15, 25),
       ...TKP_QUESTIONS.slice(15, 25),
     ],
+  },
+  // ==================== PAKET KHUSUS SOAL GAMBAR (FIGURAL) ====================
+  {
+    slug: "simulasi-cat-figural-gambar-25m",
+    title: "Simulasi CAT Khusus Tes Figural & Soal Gambar (21 Soal)",
+    description:
+      "Latihan intensif Tes Kemampuan Figural berbasis gambar asli (Deret Gambar, Perbedaan Gambar, dan Geometri Visual) dalam waktu 25 menit.",
+    durationMinutes: 25,
+    isOfficialFormat: false,
+    passingGradeTwk: 0,
+    passingGradeTiu: 60,
+    passingGradeTkp: 0,
+    questions: [...FIGURAL_IMAGE_QUESTIONS],
+  },
+  {
+    slug: "latihan-bebas-figural-gambar-tanpa-waktu",
+    title: "Latihan Bebas Tes Figural & Soal Gambar — Tanpa Waktu (21 Soal)",
+    description:
+      "Latihan santai tanpa batas waktu khusus soal-soal gambar TIU Figural (Deret Gambar, Perbedaan Pola, dan Geometri Visual) lengkap dengan pembahasan.",
+    durationMinutes: 0,
+    isOfficialFormat: false,
+    passingGradeTwk: 0,
+    passingGradeTiu: 60,
+    passingGradeTkp: 0,
+    questions: [...FIGURAL_IMAGE_QUESTIONS],
   },
 ];

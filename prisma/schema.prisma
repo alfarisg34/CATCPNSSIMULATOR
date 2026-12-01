@@ -50,6 +50,7 @@ model ExampleQuestion {
   moduleId      String
   module        Module   @relation(fields: [moduleId], references: [id], onDelete: Cascade)
   questionText  String   @db.Text
+  imageUrl      String?
   optionA       String   @db.Text
   optionB       String   @db.Text
   optionC       String   @db.Text
@@ -84,6 +85,7 @@ model SimulationQuestion {
   category      SkdCategory
   subtopic      String?
   questionText  String          @db.Text
+  imageUrl      String?
   optionA       String          @db.Text
   optionB       String          @db.Text
   optionC       String          @db.Text

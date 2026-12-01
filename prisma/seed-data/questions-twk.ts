@@ -4,6 +4,7 @@ export interface SeedSimulationQuestion {
   category: SkdCategory;
   subtopic: string;
   questionText: string;
+  imageUrl?: string;
   optionA: string;
   optionB: string;
   optionC: string;

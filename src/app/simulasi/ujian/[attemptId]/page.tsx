@@ -27,6 +27,7 @@ export default async function CatExamPage({
               category: true,
               subtopic: true,
               questionText: true,
+              imageUrl: true,
               optionA: true,
               optionB: true,
               optionC: true,
