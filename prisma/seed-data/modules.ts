@@ -574,11 +574,19 @@ Gunakan hukum logika formal:
     description:
       "Analisis pola transformasi visual, rotasi, pencerminan, deret gambar, dan ketidaksamaan pola dalam soal figural.",
     order: 8,
-    content: `## Strategi Kemampuan Figural TIU
-Soal figural menguji kemampuan bernalar melalui pengamatan pola bentuk dan ruang:
-1. **Analogi Figural**: Amati perubahan dari gambar 1 ke gambar 2 (rotasi 45°/90°/180°, pencerminan, perubahan warna hitam-putih, penambahan/pengurangan elemen).
-2. **Ketidaksamaan (Odd One Out)**: Cari 4 gambar yang memiliki aturan sama (misal: jumlah sisi selalu ganjil, arah panah searah jarum jam, atau simetri lipat) dan temukan 1 gambar yang menyimpang.
-3. **Serial (Deret Gambar)**: Lacak pergerakan tiap elemen secara terpisah (misal: titik hitam bergerak searah jarum jam 1 sudut per langkah, sedangkan garis berotasi 45° berlawanan arah jarum jam).`,
+    content: `## A. Gambar Dua Dimensi (2D)
+1. **Klasifikasi Gambar (Perbedaan Gambar)**: Cari 4 gambar yang memiliki kesamaan aturan (jumlah sisi, rotasi, simetri, titik/arsiran) dan temukan 1 gambar yang menyimpang.
+2. **Seri / Deret Gambar**: Lacak pergerakan tiap elemen secara terpisah (rotasi 45°/90°/180° searah atau berlawanan jarum jam, perubahan warna hitam-putih, penambahan/pengurangan elemen).
+3. **Analogi Gambar**: Temukan pola perubahan dari gambar (1) ke gambar (2), lalu terapkan aturan yang persis sama dari gambar (3) ke gambar (4).
+4. **Irama Gambar**: Pola berulang atau selang-seling antar elemen pada matriks gambar $2\\times 2$ atau $3\\times 3$.
+
+## B. Gambar Tiga Dimensi (3D)
+1. **Jaring-Jaring Kubus**:
+   - Sisi yang saling berhadapan pada jaring-jaring kubus **selalu terpisah oleh tepat 1 kotak** (tidak pernah bersentuhan langsung).
+   - Perhatikan orientasi simbol (segitiga/panah/arsiran) saat sisi dilipat ke dalam membentuk kubus.
+2. **Jaring-Jaring Bangun Ruang & Hitung Bangun**:
+   - Menghitung jumlah kubus/silinder bertumpuk secara lapisan demi lapisan (*layer by layer*).
+   - Menggabungkan potongan bangun ruang (misal: $8 \\times \\frac{1}{8}$ bola di sudut kubus = 1 bola utuh).`,
     exampleQuestions: [
       {
         questionText:

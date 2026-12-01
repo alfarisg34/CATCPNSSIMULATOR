@@ -4,6 +4,7 @@ import { TIU_QUESTIONS } from "./questions-tiu";
 import { TKP_QUESTIONS } from "./questions-tkp";
 import { FIGURAL_IMAGE_QUESTIONS } from "./questions-figural-images";
 import { EXTRA_MODULES } from "./modules-extra";
+import { COMPLETE_PDF_MODULES } from "./modules-complete";
 import { SEED_MODULES } from "./modules";
 
 function toExampleQuestion(q: SeedSimulationQuestion): SeedExampleQuestion {
@@ -45,6 +46,12 @@ const SLUG_SUBTOPIC_HINTS: Record<string, string[]> = {
   "tkp-anti-radikalisme": ["Anti-Radikalisme"],
   "tkp-integritas-prestasi-adaptasi": ["Profesionalisme", "Pelayanan Publik"],
   "tkp-kreativitas-kepemimpinan": ["Jejaring Kerja", "TIK"],
+  "twk-demokrasi-indonesia": ["Pilar Negara", "Nasionalisme"],
+  "twk-negara-konstitusi-ham": ["Pilar Negara"],
+  "twk-geopolitik-wawasan-nusantara": ["Nasionalisme", "Bela Negara"],
+  "twk-sejarah-indonesia-dunia": ["Nasionalisme", "Bela Negara"],
+  "tiu-pemahaman-bacaan": ["Verbal"],
+  "tiu-aljabar-geometri-statistika": ["Numerik", "Geometri"],
 };
 
 export function getTwentyExampleQuestions(
@@ -58,7 +65,11 @@ export function getTwentyExampleQuestions(
   }
 
   const hints = SLUG_SUBTOPIC_HINTS[mod.slug] ?? [];
-  const allModulesInCat = [...SEED_MODULES, ...EXTRA_MODULES]
+  const allModulesInCat = [
+    ...SEED_MODULES,
+    ...EXTRA_MODULES,
+    ...COMPLETE_PDF_MODULES,
+  ]
     .filter((m) => m.category === mod.category && m.slug !== mod.slug)
     .flatMap((m) => m.exampleQuestions);
 

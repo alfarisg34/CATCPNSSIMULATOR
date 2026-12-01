@@ -2,6 +2,7 @@ import { prisma } from "./prisma";
 import { hashPassword } from "./auth";
 import { SEED_MODULES } from "../../prisma/seed-data/modules";
 import { EXTRA_MODULES } from "../../prisma/seed-data/modules-extra";
+import { COMPLETE_PDF_MODULES } from "../../prisma/seed-data/modules-complete";
 import { getTwentyExampleQuestions } from "../../prisma/seed-data/expand-module-examples";
 import { SEED_SIMULATIONS } from "../../prisma/seed-data/simulations";
 
@@ -52,7 +53,7 @@ export async function runSeed() {
   }
 
   // 2. Seed Modules + Example Questions (20 contoh soal per modul)
-  for (const mod of [...SEED_MODULES, ...EXTRA_MODULES]) {
+  for (const mod of [...SEED_MODULES, ...EXTRA_MODULES, ...COMPLETE_PDF_MODULES]) {
     const twentyQuestions = getTwentyExampleQuestions(mod);
     const existingMod = await prisma.module.findUnique({
       where: { slug: mod.slug },
