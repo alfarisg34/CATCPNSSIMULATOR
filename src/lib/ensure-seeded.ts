@@ -1,14 +1,40 @@
+import fs from "node:fs";
+import path from "node:path";
+import { SkdCategory } from "@prisma/client";
 import { prisma } from "./prisma";
 import { hashPassword } from "./auth";
-import { UNIFIED_TWK_MODULES } from "../../prisma/seed-data/modules-unified-twk";
-import { UNIFIED_TIU_TKP_MODULES } from "../../prisma/seed-data/modules-unified-tiu-tkp";
-import { getTwentyExampleQuestions } from "../../prisma/seed-data/expand-module-examples";
 import { SEED_SIMULATIONS } from "../../prisma/seed-data/simulations";
+
+interface CurriculumQuestion {
+  questionText: string;
+  imageUrl?: string | null;
+  optionA: string;
+  optionB: string;
+  optionC: string;
+  optionD: string;
+  optionE: string;
+  correctOption?: string | null;
+  optionScores?: Record<string, number> | null;
+  explanation: string;
+}
+
+interface CurriculumModule {
+  slug: string;
+  title: string;
+  category: SkdCategory;
+  level: number;
+  parentSlug: string | null;
+  sourceRef: string | null;
+  description: string;
+  content: string;
+  order: number;
+  exampleQuestions: CurriculumQuestion[];
+}
 
 let seedPromise: Promise<void> | null = null;
 
 export async function runSeed() {
-  // 1. Seed Users (nenisrahmawulandari & admin)
+  // 1. Seed Users
   const existingUser = await prisma.user.findUnique({
     where: { username: "nenisrahmawulandari" },
   });
@@ -51,78 +77,74 @@ export async function runSeed() {
     });
   }
 
-  // 2. Seed Unified Non-Overlapping Modules + 20 Example Questions each
-  const unifiedModules = [...UNIFIED_TWK_MODULES, ...UNIFIED_TIU_TKP_MODULES];
-  const unifiedSlugs = unifiedModules.map((m) => m.slug);
+  // 2. Seed 3-Level Hierarchical Modules + 3,555 Unique Example Questions
+  const curriculumPath = path.join(
+    process.cwd(),
+    "prisma",
+    "seed-data",
+    "curriculum.json"
+  );
+  const curriculum: CurriculumModule[] = JSON.parse(
+    fs.readFileSync(curriculumPath, "utf-8")
+  );
 
-  // Hapus modul lama yang tumpang tindih agar hanya ada 24 modul terpadu
-  await prisma.module.deleteMany({
-    where: { slug: { notIn: unifiedSlugs } },
-  });
+  const [modCount, eqCount] = await Promise.all([
+    prisma.module.count(),
+    prisma.exampleQuestion.count(),
+  ]);
 
-  for (const mod of unifiedModules) {
-    const twentyQuestions = getTwentyExampleQuestions(mod);
-    const existingMod = await prisma.module.findUnique({
-      where: { slug: mod.slug },
-    });
-    if (!existingMod) {
-      await prisma.module.create({
-        data: {
-          slug: mod.slug,
-          title: mod.title,
-          category: mod.category,
-          description: mod.description,
-          content: mod.content,
-          order: mod.order,
-          exampleQuestions: {
-            create: twentyQuestions.map((q, idx) => ({
-              questionText: q.questionText,
-              imageUrl: q.imageUrl ?? null,
-              optionA: q.optionA,
-              optionB: q.optionB,
-              optionC: q.optionC,
-              optionD: q.optionD,
-              optionE: q.optionE,
-              correctOption: q.correctOption ?? null,
-              optionScores: q.optionScores ?? undefined,
-              explanation: q.explanation,
-              order: idx + 1,
-            })),
+  if (modCount !== curriculum.length || eqCount < 3500) {
+    await prisma.module.deleteMany({});
+
+    const slugToId = new Map<string, string>();
+
+    for (const targetLevel of [1, 2, 3]) {
+      const levelMods = curriculum.filter((m) => m.level === targetLevel);
+      for (const mod of levelMods) {
+        const parentId = mod.parentSlug
+          ? (slugToId.get(mod.parentSlug) ?? null)
+          : null;
+        const created = await prisma.module.create({
+          data: {
+            slug: mod.slug,
+            title: mod.title,
+            category: mod.category,
+            level: mod.level,
+            parentId,
+            sourceRef: mod.sourceRef,
+            description: mod.description,
+            content: mod.content,
+            order: mod.order,
           },
-        },
-      });
-    } else {
-      await prisma.module.update({
-        where: { id: existingMod.id },
-        data: {
-          title: mod.title,
-          description: mod.description,
-          content: mod.content,
-          order: mod.order,
-        },
-      });
-      const existingCount = await prisma.exampleQuestion.count({
-        where: { moduleId: existingMod.id },
-      });
-      if (existingCount < twentyQuestions.length) {
-        const missing = twentyQuestions.slice(existingCount);
-        await prisma.exampleQuestion.createMany({
-          data: missing.map((q, idx) => ({
-            moduleId: existingMod.id,
-            questionText: q.questionText,
-            imageUrl: q.imageUrl ?? null,
-            optionA: q.optionA,
-            optionB: q.optionB,
-            optionC: q.optionC,
-            optionD: q.optionD,
-            optionE: q.optionE,
-            correctOption: q.correctOption ?? null,
-            optionScores: q.optionScores ?? undefined,
-            explanation: q.explanation,
-            order: existingCount + idx + 1,
-          })),
+          select: { id: true },
         });
+        slugToId.set(mod.slug, created.id);
       }
+    }
+
+    const allQuestions = curriculum.flatMap((mod) => {
+      const moduleId = slugToId.get(mod.slug)!;
+      return mod.exampleQuestions.map((q, idx) => ({
+        moduleId,
+        questionText: q.questionText,
+        imageUrl: q.imageUrl ?? null,
+        optionA: q.optionA,
+        optionB: q.optionB,
+        optionC: q.optionC,
+        optionD: q.optionD,
+        optionE: q.optionE,
+        correctOption: q.correctOption ?? null,
+        optionScores: q.optionScores ?? undefined,
+        explanation: q.explanation,
+        order: idx + 1,
+      }));
+    });
+
+    const chunkSize = 500;
+    for (let i = 0; i < allQuestions.length; i += chunkSize) {
+      await prisma.exampleQuestion.createMany({
+        data: allQuestions.slice(i, i + chunkSize),
+      });
     }
   }
 

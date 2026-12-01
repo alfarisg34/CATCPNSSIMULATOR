@@ -7,6 +7,7 @@ import {
   BookOpen,
   CheckCircle2,
   ChevronDown,
+  ChevronRight,
   ListTree,
 } from "lucide-react";
 import { SkdCategory } from "@prisma/client";
@@ -16,6 +17,8 @@ export interface SidebarModuleItem {
   slug: string;
   title: string;
   category: SkdCategory;
+  level: number;
+  parentId: string | null;
   estimatedMinutes: number;
 }
 
@@ -31,17 +34,17 @@ const CATEGORIES: {
 }[] = [
   {
     key: "TWK",
-    label: "TWK (Wawasan Kebangsaan)",
+    label: "Wawasan Kebangsaan",
     badgeClass: "bg-red-50 text-red-700 border-red-200",
   },
   {
     key: "TIU",
-    label: "TIU (Intelegensia Umum)",
+    label: "Intelegensia Umum",
     badgeClass: "bg-blue-50 text-blue-700 border-blue-200",
   },
   {
     key: "TKP",
-    label: "TKP (Karakteristik Pribadi)",
+    label: "Karakteristik Pribadi",
     badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
   },
 ];
@@ -53,8 +56,21 @@ export function MateriSidebar({ modules, completedIds }: MateriSidebarProps) {
   const activeSlug = pathname.startsWith("/materi/")
     ? pathname.replace("/materi/", "").split("/")[0]
     : null;
-  const activeCategory =
-    modules.find((m) => m.slug === activeSlug)?.category ?? "TWK";
+  const activeMod = modules.find((m) => m.slug === activeSlug) ?? null;
+  const activeCategory = activeMod?.category ?? "TWK";
+
+  // Find ancestor IDs of activeMod so its parent dropdowns start expanded
+  const initialExpandedNodes: Record<string, boolean> = {};
+  if (activeMod) {
+    initialExpandedNodes[activeMod.id] = true;
+    if (activeMod.parentId) {
+      initialExpandedNodes[activeMod.parentId] = true;
+      const grandParent = modules.find((m) => m.id === activeMod.parentId);
+      if (grandParent?.parentId) {
+        initialExpandedNodes[grandParent.parentId] = true;
+      }
+    }
+  }
 
   const [openCategories, setOpenCategories] = useState<
     Record<SkdCategory, boolean>
@@ -64,10 +80,25 @@ export function MateriSidebar({ modules, completedIds }: MateriSidebarProps) {
     TKP: activeCategory === "TKP",
   });
 
+  const [openNodes, setOpenNodes] =
+    useState<Record<string, boolean>>(initialExpandedNodes);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   function toggleCategory(cat: SkdCategory) {
     setOpenCategories((prev) => ({ ...prev, [cat]: !prev[cat] }));
+  }
+
+  function toggleNode(id: string) {
+    setOpenNodes((prev) => ({ ...prev, [id]: !prev[id] }));
+  }
+
+  const childrenMap = new Map<string, SidebarModuleItem[]>();
+  for (const m of modules) {
+    if (m.parentId) {
+      const arr = childrenMap.get(m.parentId) ?? [];
+      arr.push(m);
+      childrenMap.set(m.parentId, arr);
+    }
   }
 
   const sidebarContent = (
@@ -79,18 +110,23 @@ export function MateriSidebar({ modules, completedIds }: MateriSidebarProps) {
           className="inline-flex items-center gap-2 text-xs font-bold text-slate-900 hover:text-blue-800"
         >
           <BookOpen className="h-4 w-4 text-blue-700" />
-          Daftar Sub-Bab Materi
+          Daftar Bab & Sub-Bab
         </Link>
         <span className="text-[11px] font-semibold text-slate-400">
-          {modules.length} Modul
+          {modules.length} Materi
         </span>
       </div>
 
       <div className="space-y-2">
         {CATEGORIES.map((cat) => {
-          const items = modules.filter((m) => m.category === cat.key);
+          const babs = modules.filter(
+            (m) => m.category === cat.key && m.level === 1
+          );
+          const allInCat = modules.filter((m) => m.category === cat.key);
           const isOpen = openCategories[cat.key];
-          const doneInCat = items.filter((m) => completedSet.has(m.id)).length;
+          const doneInCat = allInCat.filter((m) =>
+            completedSet.has(m.id)
+          ).length;
 
           return (
             <div
@@ -109,16 +145,12 @@ export function MateriSidebar({ modules, completedIds }: MateriSidebarProps) {
                     {cat.key}
                   </span>
                   <span className="truncate text-xs font-bold text-slate-800">
-                    {cat.key === "TWK"
-                      ? "Wawasan Kebangsaan"
-                      : cat.key === "TIU"
-                        ? "Intelegensia Umum"
-                        : "Karakteristik Pribadi"}
+                    {cat.label}
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   <span className="text-[10px] font-semibold text-slate-500">
-                    {doneInCat}/{items.length}
+                    {doneInCat}/{allInCat.length}
                   </span>
                   <ChevronDown
                     className={`h-4 w-4 text-slate-500 transition-transform duration-200 ${
@@ -129,31 +161,136 @@ export function MateriSidebar({ modules, completedIds }: MateriSidebarProps) {
               </button>
 
               {isOpen && (
-                <div className="border-t border-slate-200/80 bg-white py-1.5 px-1.5 space-y-0.5">
-                  {items.map((mod) => {
-                    const isActive = activeSlug === mod.slug;
-                    const isDone = completedSet.has(mod.id);
+                <div className="border-t border-slate-200/80 bg-white py-1.5 px-1.5 space-y-1">
+                  {babs.map((bab) => {
+                    const subBabs = childrenMap.get(bab.id) ?? [];
+                    const babOpen = Boolean(openNodes[bab.id]);
+                    const babActive = activeSlug === bab.slug;
+                    const babDone = completedSet.has(bab.id);
+
                     return (
-                      <Link
-                        key={mod.id}
-                        href={`/materi/${mod.slug}`}
-                        onClick={() => setMobileOpen(false)}
-                        className={`flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs transition-colors ${
-                          isActive
-                            ? "bg-blue-50 text-blue-800 font-bold"
-                            : "text-slate-700 hover:bg-slate-100 font-medium"
-                        }`}
-                      >
-                        <span className="leading-snug">{mod.title}</span>
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <span className="text-[10px] text-slate-400 font-normal">
-                            ~{mod.estimatedMinutes}m
-                          </span>
-                          {isDone && (
-                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                      <div key={bab.id} className="space-y-0.5">
+                        <div className="flex items-center gap-1">
+                          {subBabs.length > 0 ? (
+                            <button
+                              type="button"
+                              onClick={() => toggleNode(bab.id)}
+                              aria-label={`Toggle ${bab.title}`}
+                              className="p-1 rounded hover:bg-slate-100 text-slate-400 cursor-pointer shrink-0"
+                            >
+                              {babOpen ? (
+                                <ChevronDown className="h-3.5 w-3.5" />
+                              ) : (
+                                <ChevronRight className="h-3.5 w-3.5" />
+                              )}
+                            </button>
+                          ) : (
+                            <span className="w-5 shrink-0" />
                           )}
+                          <Link
+                            href={`/materi/${bab.slug}`}
+                            onClick={() => setMobileOpen(false)}
+                            className={`flex-1 flex items-center justify-between gap-1.5 rounded-lg px-2 py-1.5 text-xs transition-colors ${
+                              babActive
+                                ? "bg-blue-50 text-blue-800 font-bold"
+                                : "text-slate-800 hover:bg-slate-100 font-semibold"
+                            }`}
+                          >
+                            <span className="leading-snug">{bab.title}</span>
+                            <div className="flex items-center gap-1 shrink-0">
+                              <span className="text-[10px] text-slate-400 font-normal">
+                                ~{bab.estimatedMinutes}m
+                              </span>
+                              {babDone && (
+                                <CheckCircle2 className="h-3 w-3 text-emerald-600" />
+                              )}
+                            </div>
+                          </Link>
                         </div>
-                      </Link>
+
+                        {/* Level 2: Sub-Babs */}
+                        {babOpen && subBabs.length > 0 && (
+                          <div className="ml-4 pl-2 border-l border-slate-200 space-y-0.5">
+                            {subBabs.map((sub) => {
+                              const subSubBabs = childrenMap.get(sub.id) ?? [];
+                              const subOpen = Boolean(openNodes[sub.id]);
+                              const subActive = activeSlug === sub.slug;
+                              const subDone = completedSet.has(sub.id);
+
+                              return (
+                                <div key={sub.id} className="space-y-0.5">
+                                  <div className="flex items-center gap-0.5">
+                                    {subSubBabs.length > 0 && (
+                                      <button
+                                        type="button"
+                                        onClick={() => toggleNode(sub.id)}
+                                        aria-label={`Toggle ${sub.title}`}
+                                        className="p-1 rounded hover:bg-slate-100 text-slate-400 cursor-pointer shrink-0"
+                                      >
+                                        {subOpen ? (
+                                          <ChevronDown className="h-3 w-3" />
+                                        ) : (
+                                          <ChevronRight className="h-3 w-3" />
+                                        )}
+                                      </button>
+                                    )}
+                                    <Link
+                                      href={`/materi/${sub.slug}`}
+                                      onClick={() => setMobileOpen(false)}
+                                      className={`flex-1 flex items-center justify-between gap-1.5 rounded-lg px-2 py-1.5 text-[11px] transition-colors ${
+                                        subActive
+                                          ? "bg-blue-50 text-blue-800 font-bold"
+                                          : "text-slate-600 hover:bg-slate-100 font-medium"
+                                      }`}
+                                    >
+                                      <span className="leading-snug">
+                                        {sub.title}
+                                      </span>
+                                      <div className="flex items-center gap-1 shrink-0">
+                                        <span className="text-[10px] text-slate-400 font-normal">
+                                          ~{sub.estimatedMinutes}m
+                                        </span>
+                                        {subDone && (
+                                          <CheckCircle2 className="h-3 w-3 text-emerald-600" />
+                                        )}
+                                      </div>
+                                    </Link>
+                                  </div>
+
+                                  {/* Level 3: Sub-Sub-Babs (e.g. Aspek-Aspek TKP) */}
+                                  {subOpen && subSubBabs.length > 0 && (
+                                    <div className="ml-4 pl-2 border-l border-emerald-200 space-y-0.5">
+                                      {subSubBabs.map((ss) => {
+                                        const ssActive = activeSlug === ss.slug;
+                                        const ssDone = completedSet.has(ss.id);
+                                        return (
+                                          <Link
+                                            key={ss.id}
+                                            href={`/materi/${ss.slug}`}
+                                            onClick={() => setMobileOpen(false)}
+                                            className={`flex items-center justify-between gap-1 rounded-lg px-2 py-1 text-[11px] transition-colors ${
+                                              ssActive
+                                                ? "bg-emerald-50 text-emerald-800 font-bold"
+                                                : "text-slate-500 hover:bg-slate-100 font-normal"
+                                            }`}
+                                          >
+                                            <span className="leading-snug">
+                                              {ss.title}
+                                            </span>
+                                            {ssDone && (
+                                              <CheckCircle2 className="h-3 w-3 text-emerald-600 shrink-0" />
+                                            )}
+                                          </Link>
+                                        );
+                                      })}
+                                    </div>
+                                  )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
                     );
                   })}
                 </div>
@@ -176,7 +313,7 @@ export function MateriSidebar({ modules, completedIds }: MateriSidebarProps) {
         >
           <span className="inline-flex items-center gap-2">
             <ListTree className="h-4 w-4 text-blue-700" />
-            Navigasi Sub-Bab Materi (TWK / TIU / TKP)
+            Navigasi Bab & Sub-Bab Materi (TWK / TIU / TKP)
           </span>
           <ChevronDown
             className={`h-4 w-4 transition-transform ${
@@ -192,7 +329,7 @@ export function MateriSidebar({ modules, completedIds }: MateriSidebarProps) {
       </div>
 
       {/* Desktop Sticky Sidebar */}
-      <aside className="hidden lg:block w-72 shrink-0">
+      <aside className="hidden lg:block w-80 shrink-0">
         <div className="sticky top-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs max-h-[calc(100vh-3rem)] overflow-y-auto">
           {sidebarContent}
         </div>

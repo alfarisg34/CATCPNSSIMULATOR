@@ -1,7 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Eraser, Eye, XCircle } from "lucide-react";
+import {
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Eraser,
+  Eye,
+  XCircle,
+} from "lucide-react";
 import { SkdCategory } from "@prisma/client";
 
 interface ExampleQuestionItem {
@@ -27,10 +34,61 @@ export function ExampleQuizSection({
 }) {
   const [selected, setSelected] = useState<Record<string, string | null>>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+  const [page, setPage] = useState(1);
+
+  const pageSize = 10;
+  const totalPages = Math.max(1, Math.ceil(questions.length / pageSize));
+  const startIdx = (page - 1) * pageSize;
+  const visibleQuestions = questions.slice(startIdx, startIdx + pageSize);
 
   return (
     <div className="space-y-5">
-      {questions.map((q, index) => {
+      {totalPages > 1 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs">
+          <span className="font-semibold text-slate-600">
+            Menampilkan soal {startIdx + 1}–
+            {Math.min(startIdx + pageSize, questions.length)} dari{" "}
+            {questions.length} soal
+          </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              disabled={page === 1}
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" />
+              Prev
+            </button>
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((pNum) => (
+              <button
+                key={pNum}
+                type="button"
+                onClick={() => setPage(pNum)}
+                className={`h-7 min-w-7 rounded-lg px-2 font-bold transition-colors cursor-pointer ${
+                  pNum === page
+                    ? "bg-blue-800 text-white"
+                    : "border border-slate-200 text-slate-600 hover:bg-slate-50"
+                }`}
+              >
+                {pNum}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              disabled={page === totalPages}
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+            >
+              Next
+              <ChevronRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {visibleQuestions.map((q, localIndex) => {
+        const index = startIdx + localIndex;
         const chosen = selected[q.id] ?? null;
         const isRevealed = Boolean(revealed[q.id]);
         const options = [

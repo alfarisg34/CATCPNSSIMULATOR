@@ -39,6 +39,11 @@ model Module {
   slug             String            @unique
   title            String
   category         SkdCategory
+  level            Int               @default(1)
+  parentId         String?
+  parent           Module?           @relation("ModuleHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  children         Module[]          @relation("ModuleHierarchy")
+  sourceRef        String?
   description      String
   content          String            @db.Text
   order            Int               @default(0)

@@ -1,6 +1,13 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, ArrowRight, BookOpen, Clock } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Clock,
+  FileText,
+  Layers,
+} from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { estimateStudyMinutes } from "@/lib/study-time";
@@ -21,6 +28,19 @@ export default async function ModuleDetailPage({
   const mod = await prisma.module.findUnique({
     where: { slug },
     include: {
+      parent: {
+        select: {
+          slug: true,
+          title: true,
+          parent: { select: { slug: true, title: true } },
+        },
+      },
+      children: {
+        orderBy: { order: "asc" },
+        include: {
+          _count: { select: { exampleQuestions: true, children: true } },
+        },
+      },
       exampleQuestions: {
         orderBy: { order: "asc" },
       },
@@ -29,7 +49,7 @@ export default async function ModuleDetailPage({
 
   if (!mod) notFound();
 
-  const [progress, allModules] = await Promise.all([
+  const [progress, allSiblings] = await Promise.all([
     prisma.moduleProgress.findUnique({
       where: {
         userId_moduleId: {
@@ -39,105 +59,186 @@ export default async function ModuleDetailPage({
       },
     }),
     prisma.module.findMany({
+      where: { level: mod.level, category: mod.category },
       orderBy: { order: "asc" },
-      select: { slug: true, title: true, category: true },
+      select: { slug: true, title: true },
     }),
   ]);
 
-  const currentIdx = allModules.findIndex((m) => m.slug === mod.slug);
-  const prevMod = currentIdx > 0 ? allModules[currentIdx - 1] : null;
+  const currentIdx = allSiblings.findIndex((m) => m.slug === mod.slug);
+  const prevMod = currentIdx > 0 ? allSiblings[currentIdx - 1] : null;
   const nextMod =
-    currentIdx >= 0 && currentIdx < allModules.length - 1
-      ? allModules[currentIdx + 1]
+    currentIdx >= 0 && currentIdx < allSiblings.length - 1
+      ? allSiblings[currentIdx + 1]
       : null;
+
+  const estMinutes = estimateStudyMinutes(
+    mod.content,
+    mod.exampleQuestions.length,
+    mod.category
+  );
 
   return (
     <main className="space-y-8">
       <div>
-        <Link
-          href="/materi"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:underline"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Kembali ke Daftar Materi SKD
+        {/* Breadcrumb */}
+        <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-slate-500">
+          <Link href="/materi" className="text-blue-700 hover:underline">
+            Materi SKD
           </Link>
-
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-lg bg-blue-100 px-2.5 py-1 text-xs font-bold text-blue-800">
-                {mod.category}
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600">
-                <Clock className="h-3.5 w-3.5 text-blue-700" />
-                Estimasi Belajar: ~
-                {estimateStudyMinutes(
-                  mod.content,
-                  mod.exampleQuestions.length,
-                  mod.category
-                )}{" "}
-                Menit
-              </span>
-              <h1 className="w-full mt-1 text-2xl sm:text-3xl font-bold text-slate-900">
-                {mod.title}
-              </h1>
-            </div>
-            <ModuleProgressToggle
-              moduleId={mod.id}
-              initialCompleted={Boolean(progress)}
-            />
-          </div>
-          <p className="mt-2 text-sm text-slate-600">{mod.description}</p>
+          {mod.parent?.parent && (
+            <>
+              <span>/</span>
+              <Link
+                href={`/materi/${mod.parent.parent.slug}`}
+                className="text-blue-700 hover:underline"
+              >
+                {mod.parent.parent.title}
+              </Link>
+            </>
+          )}
+          {mod.parent && (
+            <>
+              <span>/</span>
+              <Link
+                href={`/materi/${mod.parent.slug}`}
+                className="text-blue-700 hover:underline"
+              >
+                {mod.parent.title}
+              </Link>
+            </>
+          )}
+          <span>/</span>
+          <span className="text-slate-700">{mod.title}</span>
         </div>
 
-        {/* Study Content */}
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
-            <BookOpen className="h-4 w-4 text-blue-700" />
-            Rangkuman Materi
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-lg bg-blue-100 px-2.5 py-1 text-xs font-bold text-blue-800">
+              {mod.category} ·{" "}
+              {mod.level === 1
+                ? "Bab"
+                : mod.level === 2
+                  ? "Sub-Bab"
+                  : "Sub-Sub-Bab"}
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600">
+              <Clock className="h-3.5 w-3.5 text-blue-700" />
+              Estimasi Belajar: ~{estMinutes} Menit
+            </span>
+            {mod.sourceRef && (
+              <span className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-800">
+                <FileText className="h-3.5 w-3.5" />
+                {mod.sourceRef}
+              </span>
+            )}
+            <h1 className="w-full mt-1 text-2xl sm:text-3xl font-bold text-slate-900">
+              {mod.title}
+            </h1>
           </div>
-          <MarkdownContent content={mod.content} />
-        </article>
-
-        {/* Interactive Example Questions */}
-        <section className="space-y-4">
-          <div>
-            <h2 className="text-xl font-bold text-slate-900">
-              Contoh Soal & Pembahasan ({mod.exampleQuestions.length} Soal)
-            </h2>
-            <p className="text-xs text-slate-500">
-              Coba kerjakan contoh soal berikut untuk menguji pemahaman materi{" "}
-              {mod.title}.
-            </p>
-          </div>
-          <ExampleQuizSection
-            category={mod.category}
-            questions={mod.exampleQuestions}
+          <ModuleProgressToggle
+            moduleId={mod.id}
+            initialCompleted={Boolean(progress)}
           />
-        </section>
-
-        {/* Prev / Next Navigation */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-200">
-          {prevMod ? (
-            <Link
-              href={`/materi/${prevMod.slug}`}
-              className="w-full sm:w-auto inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Sebelumnya: {prevMod.title}
-            </Link>
-          ) : (
-            <div />
-          )}
-          {nextMod && (
-            <Link
-              href={`/materi/${nextMod.slug}`}
-              className="w-full sm:w-auto inline-flex items-center justify-end gap-2 rounded-xl bg-blue-800 px-4 py-2.5 text-xs font-semibold text-white hover:bg-blue-900"
-            >
-              Berikutnya: {nextMod.title}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          )}
         </div>
+        <p className="mt-2 text-sm text-slate-600">{mod.description}</p>
+      </div>
+
+      {/* Sub-Bab / Sub-Sub-Bab Cards if present */}
+      {mod.children.length > 0 && (
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
+          <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
+            <Layers className="h-4 w-4 text-blue-700" />
+            <span>
+              Daftar {mod.level === 1 ? "Sub-Bab" : "Sub-Sub-Bab"} (
+              {mod.children.length})
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {mod.children.map((child, i) => {
+              const childEst = estimateStudyMinutes(
+                child.content,
+                child._count.exampleQuestions,
+                child.category
+              );
+              return (
+                <Link
+                  key={child.id}
+                  href={`/materi/${child.slug}`}
+                  className="group flex items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 hover:border-blue-300 hover:bg-blue-50/40 transition-all"
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold text-slate-900 group-hover:text-blue-800">
+                      {i + 1}. {child.title}
+                    </div>
+                    {child.sourceRef && (
+                      <div className="mt-0.5 text-[11px] text-slate-500 truncate">
+                        {child.sourceRef}
+                      </div>
+                    )}
+                    <div className="mt-1.5 flex items-center gap-2 text-[11px] font-semibold text-blue-700">
+                      <span>{child._count.exampleQuestions} Soal</span>
+                      <span className="text-slate-400">·</span>
+                      <span className="text-slate-500">~{childEst}m</span>
+                    </div>
+                  </div>
+                  <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-blue-700 shrink-0 mt-0.5" />
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* Full Study Content */}
+      <article className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
+          <BookOpen className="h-4 w-4 text-blue-700" />
+          Materi Lengkap dari Buku Referensi PDF
+        </div>
+        <MarkdownContent content={mod.content} />
+      </article>
+
+      {/* Interactive Example Questions */}
+      <section className="space-y-4">
+        <div>
+          <h2 className="text-xl font-bold text-slate-900">
+            Contoh Soal & Pembahasan ({mod.exampleQuestions.length} Soal)
+          </h2>
+          <p className="text-xs text-slate-500">
+            Kerjakan contoh soal berikut untuk menguji pemahaman pada{" "}
+            {mod.title}.
+          </p>
+        </div>
+        <ExampleQuizSection
+          category={mod.category}
+          questions={mod.exampleQuestions}
+        />
+      </section>
+
+      {/* Prev / Next Navigation */}
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-200">
+        {prevMod ? (
+          <Link
+            href={`/materi/${prevMod.slug}`}
+            className="w-full sm:w-auto inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Sebelumnya: {prevMod.title}
+          </Link>
+        ) : (
+          <div />
+        )}
+        {nextMod && (
+          <Link
+            href={`/materi/${nextMod.slug}`}
+            className="w-full sm:w-auto inline-flex items-center justify-end gap-2 rounded-xl bg-blue-800 px-4 py-2.5 text-xs font-semibold text-white hover:bg-blue-900"
+          >
+            Berikutnya: {nextMod.title}
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        )}
+      </div>
     </main>
   );
 }

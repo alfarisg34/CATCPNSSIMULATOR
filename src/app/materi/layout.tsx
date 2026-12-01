@@ -20,6 +20,8 @@ export default async function MateriLayout({
         slug: true,
         title: true,
         category: true,
+        level: true,
+        parentId: true,
         content: true,
         _count: { select: { exampleQuestions: true } },
       },
@@ -36,6 +38,8 @@ export default async function MateriLayout({
     slug: m.slug,
     title: m.title,
     category: m.category,
+    level: m.level,
+    parentId: m.parentId,
     estimatedMinutes: estimateStudyMinutes(
       m.content,
       m._count.exampleQuestions,

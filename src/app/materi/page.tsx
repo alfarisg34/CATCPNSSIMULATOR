@@ -44,8 +44,13 @@ export default async function MateriPage({
 
   const [modules, allModulesForStats, progresses] = await Promise.all([
     prisma.module.findMany({
-      where: activeCat === "ALL" ? undefined : { category: activeCat },
-      include: { _count: { select: { exampleQuestions: true } } },
+      where: {
+        level: 1,
+        ...(activeCat === "ALL" ? {} : { category: activeCat }),
+      },
+      include: {
+        _count: { select: { exampleQuestions: true, children: true } },
+      },
       orderBy: { order: "asc" },
     }),
     prisma.module.findMany({
@@ -189,6 +194,11 @@ export default async function MateriPage({
                   <h2 className="mt-3 text-base font-bold text-slate-900 group-hover:text-blue-800">
                     {mod.title}
                   </h2>
+                  {mod.sourceRef && (
+                    <div className="mt-1 text-[11px] font-medium text-blue-700/90">
+                      {mod.sourceRef}
+                    </div>
+                  )}
                   <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
                     {mod.description}
                   </p>
@@ -205,6 +215,9 @@ export default async function MateriPage({
                     className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline"
                   >
                     <HelpCircle className="h-3.5 w-3.5" />
+                    {mod._count.children > 0
+                      ? `${mod._count.children} Sub-Bab · `
+                      : ""}
                     {mod._count.exampleQuestions} Soal
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
