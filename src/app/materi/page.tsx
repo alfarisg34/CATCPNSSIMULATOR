@@ -42,23 +42,46 @@ export default async function MateriPage({
       ? (kategori as SkdCategory)
       : "ALL";
 
-  const [modules, allModulesCount, progresses] = await Promise.all([
+  const [modules, allModulesForStats, progresses] = await Promise.all([
     prisma.module.findMany({
       where: activeCat === "ALL" ? undefined : { category: activeCat },
       include: { _count: { select: { exampleQuestions: true } } },
       orderBy: { order: "asc" },
     }),
-    prisma.module.count(),
+    prisma.module.findMany({
+      select: {
+        id: true,
+        category: true,
+        content: true,
+        _count: { select: { exampleQuestions: true } },
+      },
+    }),
     prisma.moduleProgress.findMany({
       where: { userId: user.userId },
       select: { moduleId: true },
     }),
   ]);
 
+  const allModulesCount = allModulesForStats.length;
   const completedSet = new Set(progresses.map((p) => p.moduleId));
   const completedCount = completedSet.size;
   const progressPct =
     allModulesCount > 0 ? Math.round((completedCount / allModulesCount) * 100) : 0;
+
+  let totalMinutes = 0;
+  let completedMinutes = 0;
+  for (const m of allModulesForStats) {
+    const mins = estimateStudyMinutes(
+      m.content,
+      m._count.exampleQuestions,
+      m.category
+    );
+    totalMinutes += mins;
+    if (completedSet.has(m.id)) {
+      completedMinutes += mins;
+    }
+  }
+  const remainingMinutes = Math.max(0, totalMinutes - completedMinutes);
 
   return (
     <main className="space-y-6">
@@ -94,7 +117,7 @@ export default async function MateriPage({
         </div>
 
         {/* Progress Belajar */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-bold text-slate-800">
               Progres Belajar Anda: {completedCount} dari {allModulesCount}{" "}
@@ -102,11 +125,33 @@ export default async function MateriPage({
             </span>
             <span className="font-bold text-emerald-700">{progressPct}%</span>
           </div>
-          <div className="mt-2.5 h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">
+          <div className="h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">
             <div
               className="h-full rounded-full bg-emerald-600 transition-all duration-300"
               style={{ width: `${progressPct}%` }}
             />
+          </div>
+          <div className="grid grid-cols-3 gap-2 pt-1 text-xs">
+            <div className="rounded-xl bg-slate-50 px-3 py-2 border border-slate-100">
+              <div className="text-[11px] text-slate-500">Total Waktu</div>
+              <div className="font-bold text-slate-900">
+                {totalMinutes} menit
+              </div>
+            </div>
+            <div className="rounded-xl bg-emerald-50/70 px-3 py-2 border border-emerald-100">
+              <div className="text-[11px] text-emerald-700">
+                Sudah Dipelajari
+              </div>
+              <div className="font-bold text-emerald-800">
+                {completedMinutes} menit
+              </div>
+            </div>
+            <div className="rounded-xl bg-blue-50/70 px-3 py-2 border border-blue-100">
+              <div className="text-[11px] text-blue-700">Sisa Waktu</div>
+              <div className="font-bold text-blue-900">
+                {remainingMinutes} menit
+              </div>
+            </div>
           </div>
         </section>
 
