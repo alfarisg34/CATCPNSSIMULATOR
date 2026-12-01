@@ -304,7 +304,7 @@ export const EXTRA_MODULES: SeedModule[] = [
 
 ## 3. Logika Cerita (Penalaran Analitis)
 - Jenis soal: **Perbandingan nilai/umur**, **urutan antrean/juara**, **jadwal kegiatan**, dan **posisi duduk (lurus atau melingkar)**.
-- Gunakan simbol matematika sederhana (`>`, `<`, `=`, `≠`) untuk mempercepat pemetaan syarat.`,
+- Gunakan simbol matematika sederhana (>, <, =, ≠) untuk mempercepat pemetaan syarat.`,
     exampleQuestions: [
       {
         questionText:
