@@ -117,7 +117,8 @@ export default async function MateriPage({
             const isDone = completedSet.has(mod.id);
             const estMinutes = estimateStudyMinutes(
               mod.content,
-              mod._count.exampleQuestions
+              mod._count.exampleQuestions,
+              mod.category
             );
             return (
               <div

@@ -70,7 +70,11 @@ export default async function ModuleDetailPage({
               <span className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600">
                 <Clock className="h-3.5 w-3.5 text-blue-700" />
                 Estimasi Belajar: ~
-                {estimateStudyMinutes(mod.content, mod.exampleQuestions.length)}{" "}
+                {estimateStudyMinutes(
+                  mod.content,
+                  mod.exampleQuestions.length,
+                  mod.category
+                )}{" "}
                 Menit
               </span>
               <h1 className="w-full mt-1 text-2xl sm:text-3xl font-bold text-slate-900">
