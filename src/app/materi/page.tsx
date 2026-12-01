@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, HelpCircle, Lock } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { AppNavbar } from "@/components/AppNavbar";
+import { ModuleProgressToggle } from "@/components/ModuleProgressToggle";
 import { SkdCategory } from "@prisma/client";
 
 const CATEGORY_META: Record<
@@ -41,11 +42,23 @@ export default async function MateriPage({
       ? (kategori as SkdCategory)
       : "ALL";
 
-  const modules = await prisma.module.findMany({
-    where: activeCat === "ALL" ? undefined : { category: activeCat },
-    include: { _count: { select: { exampleQuestions: true } } },
-    orderBy: { order: "asc" },
-  });
+  const [modules, allModulesCount, progresses] = await Promise.all([
+    prisma.module.findMany({
+      where: activeCat === "ALL" ? undefined : { category: activeCat },
+      include: { _count: { select: { exampleQuestions: true } } },
+      orderBy: { order: "asc" },
+    }),
+    prisma.module.count(),
+    prisma.moduleProgress.findMany({
+      where: { userId: user.userId },
+      select: { moduleId: true },
+    }),
+  ]);
+
+  const completedSet = new Set(progresses.map((p) => p.moduleId));
+  const completedCount = completedSet.size;
+  const progressPct =
+    allModulesCount > 0 ? Math.round((completedCount / allModulesCount) * 100) : 0;
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50">
@@ -83,17 +96,38 @@ export default async function MateriPage({
           </div>
         </div>
 
+        {/* Progress Belajar */}
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-bold text-slate-800">
+              Progres Belajar Anda: {completedCount} dari {allModulesCount}{" "}
+              Modul Sudah Dipelajari
+            </span>
+            <span className="font-bold text-emerald-700">{progressPct}%</span>
+          </div>
+          <div className="mt-2.5 h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">
+            <div
+              className="h-full rounded-full bg-emerald-600 transition-all duration-300"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+        </section>
+
         {/* Module Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {modules.map((mod) => {
             const meta = CATEGORY_META[mod.category];
+            const isDone = completedSet.has(mod.id);
             return (
-              <Link
+              <div
                 key={mod.id}
-                href={`/materi/${mod.slug}`}
-                className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 hover:border-blue-300 hover:shadow-sm transition-all"
+                className={`group flex flex-col justify-between rounded-xl border bg-white p-5 hover:shadow-sm transition-all ${
+                  isDone
+                    ? "border-emerald-300 bg-emerald-50/20"
+                    : "border-slate-200 hover:border-blue-300"
+                }`}
               >
-                <div>
+                <Link href={`/materi/${mod.slug}`} className="block">
                   <div className="flex items-center justify-between gap-2">
                     <span
                       className={`rounded-lg border px-2.5 py-0.5 text-xs font-bold ${meta.badge}`}
@@ -110,18 +144,24 @@ export default async function MateriPage({
                   <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
                     {mod.description}
                   </p>
-                </div>
+                </Link>
 
-                <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
-                  <span className="inline-flex items-center gap-1.5 font-medium text-slate-600">
-                    <HelpCircle className="h-3.5 w-3.5 text-blue-700" />
-                    {mod._count.exampleQuestions} Contoh Soal
-                  </span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-blue-700 group-hover:translate-x-0.5 transition-transform">
-                    Baca Materi <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
+                <div className="mt-5 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <ModuleProgressToggle
+                    moduleId={mod.id}
+                    initialCompleted={isDone}
+                    compact
+                  />
+                  <Link
+                    href={`/materi/${mod.slug}`}
+                    className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline"
+                  >
+                    <HelpCircle className="h-3.5 w-3.5" />
+                    {mod._count.exampleQuestions} Soal
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
-              </Link>
+              </div>
             );
           })}
         </div>

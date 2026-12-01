@@ -24,13 +24,14 @@ enum AttemptStatus {
 }
 
 model User {
-  id           String              @id @default(cuid())
-  username     String              @unique
-  name         String
-  passwordHash String
-  role         Role                @default(USER)
-  createdAt    DateTime            @default(now())
-  attempts     SimulationAttempt[]
+  id               String              @id @default(cuid())
+  username         String              @unique
+  name             String
+  passwordHash     String
+  role             Role                @default(USER)
+  createdAt        DateTime            @default(now())
+  attempts         SimulationAttempt[]
+  moduleProgresses ModuleProgress[]
 }
 
 model Module {
@@ -43,6 +44,18 @@ model Module {
   order            Int               @default(0)
   createdAt        DateTime          @default(now())
   exampleQuestions ExampleQuestion[]
+  progresses       ModuleProgress[]
+}
+
+model ModuleProgress {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  moduleId    String
+  module      Module   @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  completedAt DateTime @default(now())
+
+  @@unique([userId, moduleId])
 }
 
 model ExampleQuestion {

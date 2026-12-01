@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { AppNavbar } from "@/components/AppNavbar";
 import { MarkdownContent } from "@/components/MarkdownContent";
 import { ExampleQuizSection } from "@/components/ExampleQuizSection";
+import { ModuleProgressToggle } from "@/components/ModuleProgressToggle";
 
 export default async function ModuleDetailPage({
   params,
@@ -28,10 +29,20 @@ export default async function ModuleDetailPage({
 
   if (!mod) notFound();
 
-  const allModules = await prisma.module.findMany({
-    orderBy: { order: "asc" },
-    select: { slug: true, title: true, category: true },
-  });
+  const [progress, allModules] = await Promise.all([
+    prisma.moduleProgress.findUnique({
+      where: {
+        userId_moduleId: {
+          userId: user.userId,
+          moduleId: mod.id,
+        },
+      },
+    }),
+    prisma.module.findMany({
+      orderBy: { order: "asc" },
+      select: { slug: true, title: true, category: true },
+    }),
+  ]);
 
   const currentIdx = allModules.findIndex((m) => m.slug === mod.slug);
   const prevMod = currentIdx > 0 ? allModules[currentIdx - 1] : null;
@@ -54,13 +65,19 @@ export default async function ModuleDetailPage({
             Kembali ke Daftar Materi SKD
           </Link>
 
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="rounded-lg bg-blue-100 px-2.5 py-1 text-xs font-bold text-blue-800">
-              {mod.category}
-            </span>
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
-              {mod.title}
-            </h1>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-lg bg-blue-100 px-2.5 py-1 text-xs font-bold text-blue-800">
+                {mod.category}
+              </span>
+              <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
+                {mod.title}
+              </h1>
+            </div>
+            <ModuleProgressToggle
+              moduleId={mod.id}
+              initialCompleted={Boolean(progress)}
+            />
           </div>
           <p className="mt-2 text-sm text-slate-600">{mod.description}</p>
         </div>
