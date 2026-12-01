@@ -15,9 +15,38 @@ import { prisma } from "@/lib/prisma";
 import { AppNavbar } from "@/components/AppNavbar";
 import { StartSimulationButton } from "@/components/StartSimulationButton";
 
-export default async function SimulasiListPage() {
+type SimCategoryTag = "TWK" | "TIU" | "TKP" | "CAMPURAN";
+
+function getSimulationTag(twk: number, tiu: number, tkp: number): SimCategoryTag {
+  if (twk > 0 && tiu === 0 && tkp === 0) return "TWK";
+  if (tiu > 0 && twk === 0 && tkp === 0) return "TIU";
+  if (tkp > 0 && twk === 0 && tiu === 0) return "TKP";
+  return "CAMPURAN";
+}
+
+const SIM_TAG_STYLES: Record<SimCategoryTag, string> = {
+  TWK: "bg-red-50 text-red-700 border-red-200",
+  TIU: "bg-blue-50 text-blue-700 border-blue-200",
+  TKP: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  CAMPURAN: "bg-purple-50 text-purple-700 border-purple-200",
+};
+
+export default async function SimulasiListPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ kategori?: string }>;
+}) {
   const user = await getSessionUser();
   if (!user) redirect("/login");
+
+  const { kategori } = await searchParams;
+  const activeFilter =
+    kategori === "TWK" ||
+    kategori === "TIU" ||
+    kategori === "TKP" ||
+    kategori === "CAMPURAN"
+      ? (kategori as SimCategoryTag)
+      : "ALL";
 
   const [rawSimulations, inProgressAttempts, allTimeStats, userAttempts] =
     await Promise.all([
@@ -53,9 +82,16 @@ export default async function SimulasiListPage() {
     if (!sim.isOfficialFormat) return 1; // Paket Latihan (tengah)
     return 2; // Standar Resmi BKN (paling bawah)
   };
-  const simulations = [...rawSimulations].sort(
+  const allSortedSimulations = [...rawSimulations].sort(
     (a, b) => getPriority(a) - getPriority(b)
   );
+  const simulations = allSortedSimulations.filter((sim) => {
+    if (activeFilter === "ALL") return true;
+    const twk = sim.questions.filter((q) => q.category === "TWK").length;
+    const tiu = sim.questions.filter((q) => q.category === "TIU").length;
+    const tkp = sim.questions.filter((q) => q.category === "TKP").length;
+    return getSimulationTag(twk, tiu, tkp) === activeFilter;
+  });
 
   const inProgressSet = new Set(inProgressAttempts.map((a) => a.simulationId));
   const statsMap = new Map(
@@ -79,14 +115,39 @@ export default async function SimulasiListPage() {
       <AppNavbar user={user} />
 
       <main className="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">
-            Simulasi Tes CAT CPNS 2026
-          </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Pilih paket simulasi CAT di bawah ini. Anda dapat mengulang simulasi
-            terus-menerus dan memantau log riwayat nilai dari waktu ke waktu.
-          </p>
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-bold text-slate-900">
+              Simulasi Tes CAT CPNS 2026
+            </h1>
+            <p className="mt-1 text-sm text-slate-600">
+              Pilih paket simulasi CAT di bawah ini. Anda dapat mengulang simulasi
+              terus-menerus dan memantau log riwayat nilai dari waktu ke waktu.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {(["ALL", "TWK", "TIU", "TKP", "CAMPURAN"] as const).map((cat) => {
+              const isSelected = activeFilter === cat;
+              return (
+                <Link
+                  key={cat}
+                  href={cat === "ALL" ? "/simulasi" : `/simulasi?kategori=${cat}`}
+                  className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors ${
+                    isSelected
+                      ? "bg-blue-800 text-white shadow-xs"
+                      : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
+                  }`}
+                >
+                  {cat === "ALL"
+                    ? "Semua Paket"
+                    : cat === "CAMPURAN"
+                      ? "Campuran"
+                      : cat}
+                </Link>
+              );
+            })}
+          </div>
         </div>
 
         {/* Aturan Singkat */}
@@ -119,6 +180,7 @@ export default async function SimulasiListPage() {
             const pkgStat = statsMap.get(sim.id);
             const hasInProgress = inProgressSet.has(sim.id);
             const hasCompletedBefore = completedSimSet.has(sim.id);
+            const simTag = getSimulationTag(twkCount, tiuCount, tkpCount);
 
             return (
               <div
@@ -127,19 +189,26 @@ export default async function SimulasiListPage() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    {sim.isOfficialFormat ? (
-                      <span className="rounded-full bg-blue-100 px-3 py-1 text-[11px] font-bold text-blue-800">
-                        STANDAR RESMI BKN
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span
+                        className={`rounded-lg border px-2.5 py-0.5 text-[11px] font-bold ${SIM_TAG_STYLES[simTag]}`}
+                      >
+                        {simTag}
                       </span>
-                    ) : sim.durationMinutes <= 0 ? (
-                      <span className="rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-bold text-emerald-800">
-                        LATIHAN BEBAS (TANPA WAKTU)
-                      </span>
-                    ) : (
-                      <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold text-slate-700">
-                        PAKET LATIHAN
-                      </span>
-                    )}
+                      {sim.isOfficialFormat ? (
+                        <span className="rounded-full bg-blue-100 px-3 py-1 text-[11px] font-bold text-blue-800">
+                          STANDAR RESMI BKN
+                        </span>
+                      ) : sim.durationMinutes <= 0 ? (
+                        <span className="rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-bold text-emerald-800">
+                          LATIHAN BEBAS (TANPA WAKTU)
+                        </span>
+                      ) : (
+                        <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold text-slate-700">
+                          PAKET LATIHAN
+                        </span>
+                      )}
+                    </div>
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600">
                       <Clock className="h-4 w-4 text-blue-700" />
                       {sim.durationMinutes > 0
