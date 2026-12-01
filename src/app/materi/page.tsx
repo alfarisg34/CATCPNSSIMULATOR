@@ -145,7 +145,7 @@ export default async function MateriPage({
             <div className="rounded-xl bg-slate-50 px-3 py-2 border border-slate-100">
               <div className="text-[11px] text-slate-500">Total Waktu</div>
               <div className="font-bold text-slate-900">
-                {totalMinutes} menit
+                {formatStudyDuration(totalMinutes)}
               </div>
             </div>
             <div className="rounded-xl bg-emerald-50/70 px-3 py-2 border border-emerald-100">
@@ -153,7 +153,7 @@ export default async function MateriPage({
                 Sudah Dipelajari
               </div>
               <div className="font-bold text-emerald-800">
-                {completedMinutes} menit
+                {formatStudyDuration(completedMinutes)}
               </div>
             </div>
             <div className="rounded-xl bg-blue-50/70 px-3 py-2 border border-blue-100">
