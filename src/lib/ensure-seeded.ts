@@ -1,8 +1,7 @@
 import { prisma } from "./prisma";
 import { hashPassword } from "./auth";
-import { SEED_MODULES } from "../../prisma/seed-data/modules";
-import { EXTRA_MODULES } from "../../prisma/seed-data/modules-extra";
-import { COMPLETE_PDF_MODULES } from "../../prisma/seed-data/modules-complete";
+import { UNIFIED_TWK_MODULES } from "../../prisma/seed-data/modules-unified-twk";
+import { UNIFIED_TIU_TKP_MODULES } from "../../prisma/seed-data/modules-unified-tiu-tkp";
 import { getTwentyExampleQuestions } from "../../prisma/seed-data/expand-module-examples";
 import { SEED_SIMULATIONS } from "../../prisma/seed-data/simulations";
 
@@ -52,8 +51,16 @@ export async function runSeed() {
     });
   }
 
-  // 2. Seed Modules + Example Questions (20 contoh soal per modul)
-  for (const mod of [...SEED_MODULES, ...EXTRA_MODULES, ...COMPLETE_PDF_MODULES]) {
+  // 2. Seed Unified Non-Overlapping Modules + 20 Example Questions each
+  const unifiedModules = [...UNIFIED_TWK_MODULES, ...UNIFIED_TIU_TKP_MODULES];
+  const unifiedSlugs = unifiedModules.map((m) => m.slug);
+
+  // Hapus modul lama yang tumpang tindih agar hanya ada 24 modul terpadu
+  await prisma.module.deleteMany({
+    where: { slug: { notIn: unifiedSlugs } },
+  });
+
+  for (const mod of unifiedModules) {
     const twentyQuestions = getTwentyExampleQuestions(mod);
     const existingMod = await prisma.module.findUnique({
       where: { slug: mod.slug },
@@ -85,18 +92,15 @@ export async function runSeed() {
         },
       });
     } else {
-      if (
-        existingMod.content !== mod.content ||
-        existingMod.description !== mod.description
-      ) {
-        await prisma.module.update({
-          where: { id: existingMod.id },
-          data: {
-            content: mod.content,
-            description: mod.description,
-          },
-        });
-      }
+      await prisma.module.update({
+        where: { id: existingMod.id },
+        data: {
+          title: mod.title,
+          description: mod.description,
+          content: mod.content,
+          order: mod.order,
+        },
+      });
       const existingCount = await prisma.exampleQuestion.count({
         where: { moduleId: existingMod.id },
       });

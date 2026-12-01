@@ -3,9 +3,8 @@ import { TWK_QUESTIONS, SeedSimulationQuestion } from "./questions-twk";
 import { TIU_QUESTIONS } from "./questions-tiu";
 import { TKP_QUESTIONS } from "./questions-tkp";
 import { FIGURAL_IMAGE_QUESTIONS } from "./questions-figural-images";
-import { EXTRA_MODULES } from "./modules-extra";
-import { COMPLETE_PDF_MODULES } from "./modules-complete";
-import { SEED_MODULES } from "./modules";
+import { UNIFIED_TWK_MODULES } from "./modules-unified-twk";
+import { UNIFIED_TIU_TKP_MODULES } from "./modules-unified-tiu-tkp";
 
 function toExampleQuestion(q: SeedSimulationQuestion): SeedExampleQuestion {
   return {
@@ -23,35 +22,30 @@ function toExampleQuestion(q: SeedSimulationQuestion): SeedExampleQuestion {
 }
 
 const SLUG_SUBTOPIC_HINTS: Record<string, string[]> = {
+  "twk-pancasila": ["Pilar Negara"],
+  "twk-uud-1945": ["Pilar Negara"],
+  "twk-bhinneka-tunggal-ika": ["Pilar Negara", "Nasionalisme"],
+  "twk-nkri-pemda-kebijakan": ["Pilar Negara"],
+  "twk-demokrasi-ham": ["Pilar Negara"],
+  "twk-geopolitik-wawasan-nusantara": ["Nasionalisme", "Bela Negara"],
+  "twk-sejarah-indonesia-dunia": ["Nasionalisme", "Bela Negara"],
   "twk-nasionalisme": ["Nasionalisme"],
   "twk-integritas": ["Integritas"],
   "twk-bela-negara": ["Bela Negara"],
-  "twk-pilar-negara": ["Pilar Negara"],
   "twk-bahasa-indonesia": ["Bahasa Indonesia"],
-  "twk-pancasila-mendalam": ["Pilar Negara"],
-  "twk-amandemen-uud-1945": ["Pilar Negara"],
-  "twk-bhinneka-tunggal-ika": ["Pilar Negara", "Nasionalisme"],
-  "twk-nkri-tata-negara-pemda": ["Pilar Negara"],
-  "twk-sejarah-perjuangan-bangsa": ["Nasionalisme", "Bela Negara"],
-  "tiu-kemampuan-verbal": ["Verbal"],
-  "tiu-kemampuan-numerik": ["Numerik"],
+  "tiu-analisa-verbal": ["Verbal - Analogi"],
+  "tiu-pemahaman-bacaan": ["Verbal"],
+  "tiu-hitung-cepat": ["Numerik - Berhitung", "Perbandingan"],
+  "tiu-deret-angka-huruf": ["Numerik - Deret"],
+  "tiu-aljabar-cerita-geometri": ["Soal Cerita", "Perbandingan", "Geometri"],
+  "tiu-logika-analitis": ["Silogisme", "Analitis"],
   "tiu-kemampuan-figural": ["Figural"],
-  "tiu-analisa-verbal-lengkap": ["Verbal"],
-  "tiu-berpikir-logis-analitis": ["Silogisme", "Analitis"],
   "tkp-pelayanan-publik": ["Pelayanan Publik"],
   "tkp-jejaring-kerja": ["Jejaring Kerja"],
   "tkp-sosial-budaya": ["Sosial Budaya"],
-  "tkp-tik": ["TIK"],
+  "tkp-tik-inovasi": ["TIK"],
   "tkp-profesionalisme": ["Profesionalisme"],
   "tkp-anti-radikalisme": ["Anti-Radikalisme"],
-  "tkp-integritas-prestasi-adaptasi": ["Profesionalisme", "Pelayanan Publik"],
-  "tkp-kreativitas-kepemimpinan": ["Jejaring Kerja", "TIK"],
-  "twk-demokrasi-indonesia": ["Pilar Negara", "Nasionalisme"],
-  "twk-negara-konstitusi-ham": ["Pilar Negara"],
-  "twk-geopolitik-wawasan-nusantara": ["Nasionalisme", "Bela Negara"],
-  "twk-sejarah-indonesia-dunia": ["Nasionalisme", "Bela Negara"],
-  "tiu-pemahaman-bacaan": ["Verbal"],
-  "tiu-aljabar-geometri-statistika": ["Numerik", "Geometri"],
 };
 
 export function getTwentyExampleQuestions(
@@ -66,9 +60,8 @@ export function getTwentyExampleQuestions(
 
   const hints = SLUG_SUBTOPIC_HINTS[mod.slug] ?? [];
   const allModulesInCat = [
-    ...SEED_MODULES,
-    ...EXTRA_MODULES,
-    ...COMPLETE_PDF_MODULES,
+    ...UNIFIED_TWK_MODULES,
+    ...UNIFIED_TIU_TKP_MODULES,
   ]
     .filter((m) => m.category === mod.category && m.slug !== mod.slug)
     .flatMap((m) => m.exampleQuestions);
