@@ -1,7 +1,9 @@
+import json
 import os
 import pymupdf
 
 OUT_DIR = os.path.join("public", "materi-pdfs")
+MANIFEST_PATH = os.path.join("src", "lib", "materi-pdfs.json")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 # Verified book_page -> PDF 0-based index: idx = book_page + offset - 1
@@ -123,20 +125,50 @@ SUBBAB_PDF_RANGES: dict[str, list[tuple[str, int, int]]] = {
 }
 
 total_bytes = 0
+total_files = 0
+manifest: dict[str, list[str]] = {}
+
 for slug, ranges in SUBBAB_PDF_RANGES.items():
-    out_doc = pymupdf.open()
-    for book_key, start_bp, end_bp in ranges:
+    urls: list[str] = []
+    if len(ranges) == 1:
+        book_key, start_bp, end_bp = ranges[0]
+        out_doc = pymupdf.open()
         src_doc, offset = BOOKS[book_key]
         from_idx = start_bp + offset - 1
         to_idx = end_bp + offset - 1
         if 0 <= from_idx <= to_idx < len(src_doc):
             out_doc.insert_pdf(src_doc, from_page=from_idx, to_page=to_idx)
-    out_path = os.path.join(OUT_DIR, f"{slug}.pdf")
-    out_doc.save(out_path, deflate=True, garbage=4)
-    out_doc.close()
-    total_bytes += os.path.getsize(out_path)
+        out_name = f"{slug}.pdf"
+        out_path = os.path.join(OUT_DIR, out_name)
+        out_doc.save(out_path, deflate=True, garbage=4)
+        out_doc.close()
+        total_bytes += os.path.getsize(out_path)
+        total_files += 1
+        urls.append(f"/materi-pdfs/{out_name}")
+    else:
+        stale_path = os.path.join(OUT_DIR, f"{slug}.pdf")
+        if os.path.exists(stale_path):
+            os.remove(stale_path)
+        for idx, (book_key, start_bp, end_bp) in enumerate(ranges, start=1):
+            out_doc = pymupdf.open()
+            src_doc, offset = BOOKS[book_key]
+            from_idx = start_bp + offset - 1
+            to_idx = end_bp + offset - 1
+            if 0 <= from_idx <= to_idx < len(src_doc):
+                out_doc.insert_pdf(src_doc, from_page=from_idx, to_page=to_idx)
+            out_name = f"{slug}-sumber-{idx}.pdf"
+            out_path = os.path.join(OUT_DIR, out_name)
+            out_doc.save(out_path, deflate=True, garbage=4)
+            out_doc.close()
+            total_bytes += os.path.getsize(out_path)
+            total_files += 1
+            urls.append(f"/materi-pdfs/{out_name}")
+    manifest[slug] = urls
+
+with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
+    json.dump(manifest, f, indent=2)
 
 print(
-    f"Split {len(SUBBAB_PDF_RANGES)} PDFs into {OUT_DIR} "
+    f"Split {total_files} PDFs for {len(SUBBAB_PDF_RANGES)} modules into {OUT_DIR} "
     f"(total {total_bytes / (1024 * 1024):.2f} MB)"
 )
