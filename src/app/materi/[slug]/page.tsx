@@ -5,7 +5,6 @@ import {
   ArrowRight,
   BookOpen,
   Clock,
-  FileText,
   Layers,
 } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
@@ -126,12 +125,6 @@ export default async function ModuleDetailPage({
               <Clock className="h-3.5 w-3.5 text-blue-700" />
               Estimasi Belajar: ~{estMinutes} Menit
             </span>
-            {mod.sourceRef && (
-              <span className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-800">
-                <FileText className="h-3.5 w-3.5" />
-                {mod.sourceRef}
-              </span>
-            )}
             <h1 className="w-full mt-1 text-2xl sm:text-3xl font-bold text-slate-900">
               {mod.title}
             </h1>
@@ -171,11 +164,6 @@ export default async function ModuleDetailPage({
                     <div className="text-xs font-bold text-slate-900 group-hover:text-blue-800">
                       {i + 1}. {child.title}
                     </div>
-                    {child.sourceRef && (
-                      <div className="mt-0.5 text-[11px] text-slate-500 truncate">
-                        {child.sourceRef}
-                      </div>
-                    )}
                     <div className="mt-1.5 flex items-center gap-2 text-[11px] font-semibold text-blue-700">
                       <span>{child._count.exampleQuestions} Soal</span>
                       <span className="text-slate-400">·</span>
@@ -194,7 +182,7 @@ export default async function ModuleDetailPage({
       <article className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
           <BookOpen className="h-4 w-4 text-blue-700" />
-          Materi Lengkap dari Buku Referensi PDF
+          Ringkasan Materi
         </div>
         <MarkdownContent content={mod.content} />
       </article>

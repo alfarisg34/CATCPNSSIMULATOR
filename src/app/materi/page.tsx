@@ -194,11 +194,6 @@ export default async function MateriPage({
                   <h2 className="mt-3 text-base font-bold text-slate-900 group-hover:text-blue-800">
                     {mod.title}
                   </h2>
-                  {mod.sourceRef && (
-                    <div className="mt-1 text-[11px] font-medium text-blue-700/90">
-                      {mod.sourceRef}
-                    </div>
-                  )}
                   <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
                     {mod.description}
                   </p>
