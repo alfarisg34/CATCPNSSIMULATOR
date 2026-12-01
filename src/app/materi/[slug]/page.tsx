@@ -5,12 +5,12 @@ import {
   ArrowRight,
   BookOpen,
   Clock,
+  ExternalLink,
   Layers,
 } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { estimateStudyMinutes } from "@/lib/study-time";
-import { MarkdownContent } from "@/components/MarkdownContent";
 import { ExampleQuizSection } from "@/components/ExampleQuizSection";
 import { ModuleProgressToggle } from "@/components/ModuleProgressToggle";
 
@@ -178,16 +178,51 @@ export default async function ModuleDetailPage({
         </section>
       )}
 
-      {/* Full Study Content (hanya untuk modul leaf tanpa sub-bab / sub-sub-bab) */}
-      {mod.children.length === 0 && (
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
-            <BookOpen className="h-4 w-4 text-blue-700" />
-            Ringkasan Materi
-          </div>
-          <MarkdownContent content={mod.content} />
-        </article>
-      )}
+      {/* PDF Materi Viewer (hanya untuk modul leaf tanpa sub-bab / sub-sub-bab) */}
+      {mod.children.length === 0 && (() => {
+        const pdfUrl =
+          mod.level === 3
+            ? "/materi-pdfs/tkp-aspek-shared.pdf"
+            : `/materi-pdfs/${mod.slug}.pdf`;
+        return (
+          <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                <BookOpen className="h-4 w-4 text-blue-700" />
+                Materi Belajar
+              </div>
+              <a
+                href={pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 transition"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                Buka di Tab Baru
+              </a>
+            </div>
+            <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+              <iframe
+                src={`${pdfUrl}#toolbar=1&navpanes=0&view=FitH`}
+                title={`Materi ${mod.title}`}
+                className="w-full h-[540px] sm:h-[720px] bg-white"
+              />
+            </div>
+            <p className="mt-2.5 text-xs text-slate-500">
+              Jika tampilan PDF tidak muncul di browser seluler, silakan klik tombol{" "}
+              <a
+                href={pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-blue-700 hover:underline"
+              >
+                Buka di Tab Baru
+              </a>
+              .
+            </p>
+          </section>
+        );
+      })()}
 
       {/* Interactive Example Questions */}
       <section className="space-y-4">

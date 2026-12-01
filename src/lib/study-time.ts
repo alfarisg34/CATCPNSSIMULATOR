@@ -12,8 +12,16 @@ export function estimateStudyMinutes(
   const perQuestion =
     category === "TIU" ? 0.9 : category === "TKP" ? 0.7 : 0.6;
 
-  const readingMinutes = Math.max(3, words / wpm) + sections * 0.6;
+  const readingMinutes =
+    words > 0
+      ? Math.max(3, words / wpm) + sections * 0.6
+      : questionCount >= 100
+      ? 0
+      : questionCount <= 5
+      ? 4
+      : 8;
   const practiceMinutes = questionCount * perQuestion;
 
-  return Math.max(10, Math.round(readingMinutes + practiceMinutes));
+  const minMinutes = questionCount <= 5 ? 5 : 10;
+  return Math.max(minMinutes, Math.round(readingMinutes + practiceMinutes));
 }
