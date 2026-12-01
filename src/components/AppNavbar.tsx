@@ -21,23 +21,26 @@ interface AppNavbarProps {
     username: string;
     role: "USER" | "ADMIN";
   };
+  adminOnly?: boolean;
 }
 
-export function AppNavbar({ user }: AppNavbarProps) {
+export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
-  const navItems = [
-    { href: "/", label: "Dashboard", icon: LayoutDashboard },
-    { href: "/materi", label: "Materi SKD", icon: BookOpen },
-    { href: "/simulasi", label: "Simulasi CAT", icon: ClipboardCheck },
-    { href: "/cek-pg", label: "Cek Passing Grade", icon: Calculator },
-    ...(user.role === "ADMIN"
-      ? [{ href: "/admin", label: "Panel Admin", icon: ShieldCheck }]
-      : []),
-  ];
+  const navItems = adminOnly
+    ? [{ href: "/admin", label: "Panel Admin", icon: ShieldCheck }]
+    : [
+        { href: "/", label: "Dashboard", icon: LayoutDashboard },
+        { href: "/materi", label: "Materi SKD", icon: BookOpen },
+        { href: "/simulasi", label: "Simulasi CAT", icon: ClipboardCheck },
+        { href: "/cek-pg", label: "Cek Passing Grade", icon: Calculator },
+        ...(user.role === "ADMIN"
+          ? [{ href: "/admin", label: "Panel Admin", icon: ShieldCheck }]
+          : []),
+      ];
 
   async function handleLogout() {
     setLoggingOut(true);

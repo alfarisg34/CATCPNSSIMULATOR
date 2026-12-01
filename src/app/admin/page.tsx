@@ -10,9 +10,18 @@ export default async function AdminPage() {
   if (!user) redirect("/login");
   if (user.role !== "ADMIN") redirect("/");
 
-  const [userCount, moduleCount, simulations, recentAttempts] =
+  const [usersList, moduleCount, simulations, recentAttempts] =
     await Promise.all([
-      prisma.user.count(),
+      prisma.user.findMany({
+        select: {
+          id: true,
+          username: true,
+          name: true,
+          role: true,
+          createdAt: true,
+        },
+        orderBy: { createdAt: "desc" },
+      }),
       prisma.module.count(),
       prisma.simulation.findMany({
         include: { _count: { select: { questions: true } } },
@@ -29,9 +38,11 @@ export default async function AdminPage() {
       }),
     ]);
 
+  const userCount = usersList.length;
+
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-slate-50">
-      <AppNavbar user={user} />
+      <AppNavbar user={user} adminOnly />
 
       <main className="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         <div className="flex items-center gap-3">
@@ -80,6 +91,56 @@ export default async function AdminPage() {
 
         {/* Management Forms */}
         <AdminDashboardClient simulations={simulations} />
+
+        {/* Daftar Akun Terdaftar */}
+        <section className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs">
+          <div className="border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+            <h2 className="text-base font-bold text-slate-900">
+              Daftar Akun Terdaftar ({usersList.length})
+            </h2>
+            <span className="text-xs text-slate-500">
+              Password default akun baru: <code>catcpnssimulator</code>
+            </span>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-slate-50 text-slate-600 uppercase">
+                <tr>
+                  <th className="px-5 py-3 font-semibold">Username</th>
+                  <th className="px-4 py-3 font-semibold">Nama</th>
+                  <th className="px-4 py-3 font-semibold">Role</th>
+                  <th className="px-5 py-3 font-semibold">Dibuat</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {usersList.map((u) => (
+                  <tr key={u.id}>
+                    <td className="px-5 py-3 font-semibold text-slate-900">
+                      {u.username}
+                    </td>
+                    <td className="px-4 py-3 text-slate-700">{u.name}</td>
+                    <td className="px-4 py-3">
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                          u.role === "ADMIN"
+                            ? "bg-amber-100 text-amber-800"
+                            : "bg-blue-50 text-blue-700"
+                        }`}
+                      >
+                        {u.role}
+                      </span>
+                    </td>
+                    <td className="px-5 py-3 text-slate-500">
+                      {new Intl.DateTimeFormat("id-ID", {
+                        dateStyle: "medium",
+                      }).format(u.createdAt)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
         {/* Monitoring Hasil Peserta */}
         <section className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs">

@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
-import { PlusCircle } from "lucide-react";
+import { PlusCircle, UserPlus } from "lucide-react";
 
 interface SimulationOption {
   id: string;
@@ -41,6 +41,42 @@ export function AdminDashboardClient({
   const [explanation, setExplanation] = useState("");
   const [addingQ, setAddingQ] = useState(false);
   const [feedback, setFeedback] = useState("");
+  const [errorMsg, setErrorMsg] = useState("");
+
+  // Add User Form
+  const [newUsername, setNewUsername] = useState("");
+  const [newName, setNewName] = useState("");
+  const [addingUser, setAddingUser] = useState(false);
+
+  async function handleAddUser(e: FormEvent) {
+    e.preventDefault();
+    setAddingUser(true);
+    setFeedback("");
+    setErrorMsg("");
+    try {
+      const res = await fetch("/api/admin/users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: newUsername,
+          name: newName,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setNewUsername("");
+        setNewName("");
+        setFeedback(
+          `Akun "${data.user.username}" berhasil ditambahkan (password default: catcpnssimulator).`
+        );
+        router.refresh();
+      } else {
+        setErrorMsg(data.error || "Gagal menambahkan akun.");
+      }
+    } finally {
+      setAddingUser(false);
+    }
+  }
 
   async function handleCreateSimulation(e: FormEvent) {
     e.preventDefault();
@@ -123,6 +159,66 @@ export function AdminDashboardClient({
           {feedback}
         </div>
       )}
+      {errorMsg && (
+        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-semibold text-red-700">
+          {errorMsg}
+        </div>
+      )}
+
+      {/* Form Tambah Akun Peserta */}
+      <form
+        onSubmit={handleAddUser}
+        className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <UserPlus className="h-5 w-5 text-blue-700" />
+            <h2 className="text-base font-bold text-slate-900">
+              Tambah Akun Peserta Baru
+            </h2>
+          </div>
+          <span className="rounded-full bg-blue-50 px-3 py-1 text-[11px] font-semibold text-blue-800">
+            Password Default: <code>catcpnssimulator</code>
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 mb-1">
+              Username <span className="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              required
+              value={newUsername}
+              onChange={(e) => setNewUsername(e.target.value)}
+              placeholder="Contoh: budisantoso"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 mb-1">
+              Nama Lengkap (Opsional)
+            </label>
+            <input
+              type="text"
+              value={newName}
+              onChange={(e) => setNewName(e.target.value)}
+              placeholder="Jika kosong, mengikuti username"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+            />
+          </div>
+          <div>
+            <button
+              type="submit"
+              disabled={addingUser}
+              className="w-full sm:w-auto rounded-xl bg-blue-800 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-900 cursor-pointer disabled:opacity-60"
+            >
+              {addingUser ? "Menyimpan..." : "Tambah Akun"}
+            </button>
+          </div>
+        </div>
+      </form>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Form Buat Simulasi Baru */}
