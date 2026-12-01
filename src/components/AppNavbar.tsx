@@ -51,9 +51,11 @@ export function AppNavbar({ user }: AppNavbarProps) {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-800 text-white font-bold text-sm shadow-sm">
-              CAT
-            </div>
+            <img
+              src="/logo.png"
+              alt="Logo CAT CPNS 2026"
+              className="h-9 w-9 rounded-lg object-cover shadow-xs"
+            />
             <div className="leading-tight">
               <div className="text-sm font-bold text-slate-900">
                 CAT CPNS 2026

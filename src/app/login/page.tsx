@@ -105,9 +105,11 @@ export default function LoginPage() {
       <div className="lg:w-1/2 flex items-center justify-center p-6 sm:p-12">
         <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
           <div className="text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-blue-800 text-white font-bold text-lg shadow-sm">
-              CAT
-            </div>
+            <img
+              src="/logo.png"
+              alt="Logo CAT CPNS 2026"
+              className="mx-auto h-12 w-12 rounded-xl object-cover shadow-sm"
+            />
             <h2 className="mt-4 text-2xl font-bold text-slate-900">
               Masuk ke Akun Peserta
             </h2>
