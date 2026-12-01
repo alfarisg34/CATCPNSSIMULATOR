@@ -2,6 +2,7 @@ import { prisma } from "./prisma";
 import { hashPassword } from "./auth";
 import { SEED_MODULES } from "../../prisma/seed-data/modules";
 import { EXTRA_MODULES } from "../../prisma/seed-data/modules-extra";
+import { getTwentyExampleQuestions } from "../../prisma/seed-data/expand-module-examples";
 import { SEED_SIMULATIONS } from "../../prisma/seed-data/simulations";
 
 let seedPromise: Promise<void> | null = null;
@@ -50,8 +51,9 @@ export async function runSeed() {
     });
   }
 
-  // 2. Seed Modules + Example Questions
+  // 2. Seed Modules + Example Questions (20 contoh soal per modul)
   for (const mod of [...SEED_MODULES, ...EXTRA_MODULES]) {
+    const twentyQuestions = getTwentyExampleQuestions(mod);
     const existingMod = await prisma.module.findUnique({
       where: { slug: mod.slug },
     });
@@ -65,7 +67,7 @@ export async function runSeed() {
           content: mod.content,
           order: mod.order,
           exampleQuestions: {
-            create: mod.exampleQuestions.map((q, idx) => ({
+            create: twentyQuestions.map((q, idx) => ({
               questionText: q.questionText,
               imageUrl: q.imageUrl ?? null,
               optionA: q.optionA,
@@ -97,8 +99,8 @@ export async function runSeed() {
       const existingCount = await prisma.exampleQuestion.count({
         where: { moduleId: existingMod.id },
       });
-      if (existingCount < mod.exampleQuestions.length) {
-        const missing = mod.exampleQuestions.slice(existingCount);
+      if (existingCount < twentyQuestions.length) {
+        const missing = twentyQuestions.slice(existingCount);
         await prisma.exampleQuestion.createMany({
           data: missing.map((q, idx) => ({
             moduleId: existingMod.id,
