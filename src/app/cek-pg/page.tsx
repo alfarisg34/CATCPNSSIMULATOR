@@ -12,17 +12,7 @@ export default async function CekPassingGradePage() {
     <div className="min-h-screen flex flex-col bg-slate-50">
       <AppNavbar user={user} />
 
-      <main className="flex-1 mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">
-            Aturan Skoring & Cek Passing Grade SKD CPNS 2026
-          </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Mengacu pada standar resmi KepmenPANRB tentang Nilai Ambang Batas
-            Seleksi Kompetensi Dasar Pengadaan PNS.
-          </p>
-        </div>
-
+      <main className="flex-1 mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 py-10 space-y-10">
         <PassingGradeChecker />
 
         {/* Aturan Pembobotan Soal */}
