@@ -30,6 +30,10 @@ export function MarkdownContent({ content }: { content: string }) {
         const line = rawLine.trim();
         if (!line) return <div key={idx} className="h-1" />;
 
+        if (line === "---") {
+          return <hr key={idx} className="my-5 border-slate-200" />;
+        }
+
         if (line.startsWith("### ")) {
           return (
             <h3
@@ -64,11 +68,23 @@ export function MarkdownContent({ content }: { content: string }) {
         const numberedMatch = line.match(/^(\d+)\.\s+(.*)$/);
         if (numberedMatch) {
           return (
-            <div key={idx} className="flex items-start gap-2.5 pl-2">
+            <div key={idx} className="flex items-start gap-2.5 pl-2 pt-1">
               <span className="font-bold text-blue-800 shrink-0">
                 {numberedMatch[1]}.
               </span>
               <span>{formatInline(numberedMatch[2])}</span>
+            </div>
+          );
+        }
+
+        const alphaMatch = line.match(/^([a-g])\.\s+(.*)$/);
+        if (alphaMatch) {
+          return (
+            <div key={idx} className="flex items-start gap-2 pl-6">
+              <span className="font-semibold text-slate-700 shrink-0">
+                {alphaMatch[1]}.
+              </span>
+              <span>{formatInline(alphaMatch[2])}</span>
             </div>
           );
         }
