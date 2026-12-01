@@ -1,0 +1,74 @@
+import { notFound, redirect } from "next/navigation";
+import { getSessionUser } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { finalizeAttempt } from "@/lib/grade-attempt";
+import { CatExamClient } from "@/components/CatExamClient";
+
+export default async function CatExamPage({
+  params,
+}: {
+  params: Promise<{ attemptId: string }>;
+}) {
+  const user = await getSessionUser();
+  if (!user) redirect("/login");
+
+  const { attemptId } = await params;
+
+  const attempt = await prisma.simulationAttempt.findUnique({
+    where: { id: attemptId },
+    include: {
+      simulation: {
+        include: {
+          questions: {
+            orderBy: { order: "asc" },
+            select: {
+              id: true,
+              order: true,
+              category: true,
+              subtopic: true,
+              questionText: true,
+              optionA: true,
+              optionB: true,
+              optionC: true,
+              optionD: true,
+              optionE: true,
+            },
+          },
+        },
+      },
+      answers: {
+        select: {
+          questionId: true,
+          selectedOption: true,
+          isFlagged: true,
+        },
+      },
+    },
+  });
+
+  if (!attempt || attempt.userId !== user.userId) {
+    notFound();
+  }
+
+  if (attempt.status === "COMPLETED") {
+    redirect(`/simulasi/hasil/${attempt.id}`);
+  }
+
+  const expiresAtMs =
+    attempt.startedAt.getTime() + attempt.simulation.durationMinutes * 60 * 1000;
+
+  if (Date.now() >= expiresAtMs) {
+    await finalizeAttempt(attempt.id);
+    redirect(`/simulasi/hasil/${attempt.id}`);
+  }
+
+  return (
+    <CatExamClient
+      attemptId={attempt.id}
+      simulationTitle={attempt.simulation.title}
+      expiresAtMs={expiresAtMs}
+      questions={attempt.simulation.questions}
+      initialAnswers={attempt.answers}
+    />
+  );
+}

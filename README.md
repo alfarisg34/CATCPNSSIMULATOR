@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Simulasi CAT Tes CPNS 2026
 
-## Getting Started
+Aplikasi web **Simulasi CAT (Computer Assisted Test) Tes CPNS 2026** menggunakan **Next.js 16**, **Tailwind CSS**, **Prisma ORM**, dan **Neon PostgreSQL** (siap deploy di **Vercel**).
 
-First, run the development server:
+## Fitur Utama
+- **Autentikasi & Role**:
+  - Peserta (`USER`): `nenisrahmawulandari` / `nenis 123`
+  - Administrator (`ADMIN`): `admin` / `admin123`
+  - Auto-seeding otomatis saat login pertama kali jika tabel user masih kosong.
+- **Modul Materi SKD CPNS 2026 + Contoh Soal**:
+  - **TWK** (Nasionalisme, Integritas, Bela Negara, Pilar Negara, Bahasa Indonesia)
+  - **TIU** (Kemampuan Verbal, Kemampuan Numerik, Kemampuan Figural & Pola)
+  - **TKP** (Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme, Anti-Radikalisme)
+  - **SKB**: Ditandai *Coming Soon*.
+  - Setiap modul dilengkapi contoh soal interaktif, tombol **Hapus Pilihan**, dan pembahasan.
+- **Simulasi Tes CAT**:
+  - 6 Paket Simulasi (termasuk Simulasi Resmi BKN 110 soal / 100 menit, Tryout Fokus TWK/TIU/TKP, HOTS Campuran, dan Evaluasi Kilat).
+  - Timer hitung mundur real-time (auto-submit saat waktu habis).
+  - Navigasi antar nomor soal (tombol Sebelumnya/Selanjutnya & grid nomor soal).
+  - Pilihan radio button, tombol **Hapus Pilihan**, dan tombol **Tandai Soal (Ragu-ragu)**.
+- **Skoring & Cek Passing Grade**:
+  - TWK & TIU: Benar `+5`, Salah `0`, Kosong `0`.
+  - TKP: Skala bobot `1–5`, Kosong `0`.
+  - Kalkulator & tabel referensi Passing Grade (Umum, Cumlaude/Diaspora, Disabilitas, Putra/Putri Papua & Daerah Tertinggal).
+- **Panel Admin (`/admin`)**:
+  - Membuat paket simulasi baru, menambahkan soal baru, dan memantau hasil tryout peserta.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Setup Database Neon & Deploy ke Vercel
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Buat database PostgreSQL di [Neon](https://neon.tech) dan salin **Pooled connection string** (`DATABASE_URL`) serta **Direct connection string** (`DIRECT_URL`).
+2. Salin `.env.example` menjadi `.env` untuk pengujian lokal:
+   ```bash
+   cp .env.example .env
+   ```
+3. Push skema Prisma ke Neon:
+   ```bash
+   npx prisma db push
+   npm run db:seed
+   ```
+4. Deploy ke **Vercel** dan tambahkan Environment Variables di Project Settings Vercel:
+   - `DATABASE_URL`
+   - `DIRECT_URL`
+   - `JWT_SECRET`
