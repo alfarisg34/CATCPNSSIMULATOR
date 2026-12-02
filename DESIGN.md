@@ -1,0 +1,50 @@
+# Design System — CAT CPNS 2026
+
+## 1. Filosofi Visual
+Antarmuka **CAT CPNS 2026** mengusung gaya **Clean Academic & Professional Government Portal** dengan palet terang (*light mode*), kontras tinggi untuk kenyamanan membaca soal dalam waktu lama, serta hierarki visual yang jelas antara navigasi, konten belajar, dan kontrol ujian.
+
+---
+
+## 2. Palet Warna (Tailwind CSS v4)
+- **Latar Utama:** `bg-slate-50` (`#f8fafc`)
+- **Permukaan Kartu:** `bg-white` dengan border `border-slate-200` dan `shadow-xs`
+- **Warna Primer (Aksi & Brand):** `blue-800` (`#1e40af`) / `blue-900` (`#1e3a8a`) dengan aksen gradien `from-blue-900 via-blue-800 to-indigo-900` pada hero/CTA banner
+- **Warna Semantik:**
+  - **Sukses / Lulus / Selesai / UI-UX:** `emerald-600` / `emerald-700` (`bg-emerald-50`, `border-emerald-200`)
+  - **Peringatan / Admin / Keamanan:** `amber-700` / `amber-800` (`bg-amber-50` / `bg-amber-100`)
+  - **Error / Hapus / Tidak Lulus:** `red-600` / `rose-700` (`bg-red-50`, `border-red-200`)
+  - **Info / Materi:** `sky-700` / `indigo-700`
+- **Warna Kategori SKD:**
+  - **TWK:** `bg-red-50 text-red-700 border-red-200`
+  - **TIU:** `bg-blue-50 text-blue-700 border-blue-200`
+  - **TKP:** `bg-emerald-50 text-emerald-700 border-emerald-200`
+- **Teks:**
+  - Heading & teks utama: `text-slate-900`
+  - Teks sekunder / deskripsi: `text-slate-600`
+  - Metadata / label kecil: `text-slate-400` / `text-slate-500`
+
+---
+
+## 3. Tipografi & Ikonografi
+- **Ikon:** `lucide-react` berukuran konsisten (`h-3.5 w-3.5` untuk badge/tombol kecil, `h-4 w-4` untuk navigasi/toolbar, `h-5 w-5` untuk header halaman).
+- **Hierarki Judul:**
+  - Judul halaman: `text-2xl font-bold text-slate-900` (atau `text-3xl sm:text-4xl font-extrabold` pada header Changelog).
+  - Judul section/kartu: `text-base font-bold text-slate-900` atau `text-sm font-bold`.
+  - Label tabel & form: `text-xs font-semibold text-slate-700`.
+
+---
+
+## 4. Layout & Komponen Utama
+1. **Sidebar Navigasi Kiri (`AppNavbar.tsx`):**
+   - Responsif: drawer pada mobile (`md:hidden`) dan sidebar tetap di desktop (`md:w-64`, dapat diciutkan menjadi `md:w-20` dengan state tersimpan di `localStorage`).
+   - Memisahkan tampilan menu **Peserta** (`Dashboard`, `Materi SKD`, `Simulasi CAT`, `Cek Passing Grade`, `Profil`) dan **Admin** (`Akun`, `Modul`, `Paket Soal`, `Soal`, `Changelog`, `Profil`).
+2. **Sidebar Kurikulum Materi (`MateriSidebar.tsx`):**
+   - Pohon navigasi 3 tingkat dengan toggle expand/collapse per kategori (`TWK`, `TIU`, `TKP`), Bab, dan `Aspek-Aspek TKP`.
+   - Menampilkan estimasi durasi belajar ringkas (`~21m`, `~1j 20m`) dan indikator selesai.
+3. **PDF Materi Viewer (`src/components/PdfViewerFrame.tsx` & `src/app/materi/[slug]/page.tsx`):**
+   - Menggunakan komponen client `PdfViewerFrame` berisi `<iframe>` (`h-[540px] sm:h-[720px]`) di dalam kartu bersih beserta tombol **Buka di Tab Baru** untuk kompatibilitas browser seluler.
+   - Multi-sumber ditumpuk vertikal (`space-y-6`) dengan label netral (`Materi Belajar — Sumber 1`, `Sumber 2`).
+4. **Latihan Soal (`ExampleQuizSection.tsx`):**
+   - 1 soal per halaman dengan navigasi `<< First`, `< Prev`, nomor halaman, `Next >`, `Last >>` di **atas** dan **bawah** soal, opsi radio interaktif, tombol cek pembahasan, dan penanda benar/salah atau skor TKP `1–5`.
+5. **Changelog Timeline (`ChangelogTimelineClient.tsx`):**
+   - Garis waktu vertikal dengan pill versi di sisi kiri, header rilis (`Version X.Y.Z`, tanggal, badge `MAJOR`/`MINOR`/`PATCH`), kartu perubahan berkategori (`FEAT`, `UI / UX`, `SECURITY`, `FIX`, `INFRA`, `MATERI`), serta tombol ekspansi versi lama.

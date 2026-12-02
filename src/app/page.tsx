@@ -22,6 +22,9 @@ export default async function DashboardPage() {
   if (!user) {
     redirect("/login");
   }
+  if (user.role === "ADMIN") {
+    redirect("/admin/akun");
+  }
 
   await ensureSeeded();
 

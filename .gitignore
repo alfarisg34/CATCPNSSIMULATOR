@@ -42,3 +42,7 @@ next-env.d.ts
 
 # Local PDF bank soal
 soal/
+
+# Python cache
+__pycache__/
+*.pyc

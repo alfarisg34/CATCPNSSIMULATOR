@@ -23,7 +23,7 @@ export default async function ProfilPage() {
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Pengaturan Profil</h1>
           <p className="mt-1 text-sm text-slate-600">
-            Kelola username, nama tampilan, dan ubah password akun Anda.
+            Kelola nama tampilan dan ubah password akun Anda.
           </p>
         </div>
 

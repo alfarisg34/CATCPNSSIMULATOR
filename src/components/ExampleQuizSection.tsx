@@ -5,6 +5,8 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
   Eraser,
   Eye,
   XCircle,
@@ -37,7 +39,7 @@ export function ExampleQuizSection({
   const [page, setPage] = useState(1);
   const topRef = useRef<HTMLDivElement>(null);
 
-  const pageSize = 10;
+  const pageSize = 1;
   const totalPages = Math.max(1, Math.ceil(questions.length / pageSize));
   const startIdx = (page - 1) * pageSize;
   const visibleQuestions = questions.slice(startIdx, startIdx + pageSize);
@@ -49,16 +51,42 @@ export function ExampleQuizSection({
     }
   }
 
+  function getPageTokens(current: number, total: number): Array<number | "ellipsis-left" | "ellipsis-right"> {
+    if (total <= 6) {
+      return Array.from({ length: total }, (_, i) => i + 1);
+    }
+    if (current <= 2) {
+      return current === 1
+        ? [1, 2, "ellipsis-right", total - 1, total]
+        : [1, 2, 3, "ellipsis-right", total - 1, total];
+    }
+    if (current >= total - 1) {
+      return current === total
+        ? [1, 2, "ellipsis-left", total - 1, total]
+        : [1, 2, "ellipsis-left", total - 2, total - 1, total];
+    }
+    return [1, "ellipsis-left", current - 1, current, current + 1, "ellipsis-right", total];
+  }
+
   function renderPagination(scrollTop = false) {
     if (totalPages <= 1) return null;
+    const tokens = getPageTokens(page, totalPages);
+
     return (
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs">
         <span className="font-semibold text-slate-600">
-          Menampilkan soal {startIdx + 1}–
-          {Math.min(startIdx + pageSize, questions.length)} dari{" "}
-          {questions.length} soal
+          Menampilkan soal {page} dari {questions.length} soal
         </span>
         <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => goToPage(1, scrollTop)}
+            disabled={page === 1}
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+          >
+            <ChevronsLeft className="h-3.5 w-3.5" />
+            First
+          </button>
           <button
             type="button"
             onClick={() => goToPage(Math.max(1, page - 1), scrollTop)}
@@ -68,20 +96,29 @@ export function ExampleQuizSection({
             <ChevronLeft className="h-3.5 w-3.5" />
             Prev
           </button>
-          {Array.from({ length: totalPages }, (_, i) => i + 1).map((pNum) => (
-            <button
-              key={pNum}
-              type="button"
-              onClick={() => goToPage(pNum, scrollTop)}
-              className={`h-7 min-w-7 rounded-lg px-2 font-bold transition-colors cursor-pointer ${
-                pNum === page
-                  ? "bg-blue-800 text-white"
-                  : "border border-slate-200 text-slate-600 hover:bg-slate-50"
-              }`}
-            >
-              {pNum}
-            </button>
-          ))}
+          {tokens.map((token) =>
+            typeof token === "string" ? (
+              <span
+                key={token}
+                className="inline-flex h-7 min-w-6 items-center justify-center px-1 font-bold text-slate-400 select-none"
+              >
+                ...
+              </span>
+            ) : (
+              <button
+                key={token}
+                type="button"
+                onClick={() => goToPage(token, scrollTop)}
+                className={`h-7 min-w-7 rounded-lg px-2 font-bold transition-colors cursor-pointer ${
+                  token === page
+                    ? "bg-blue-800 text-white"
+                    : "border border-slate-200 text-slate-600 hover:bg-slate-50"
+                }`}
+              >
+                {token}
+              </button>
+            )
+          )}
           <button
             type="button"
             onClick={() => goToPage(Math.min(totalPages, page + 1), scrollTop)}
@@ -90,6 +127,15 @@ export function ExampleQuizSection({
           >
             Next
             <ChevronRight className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => goToPage(totalPages, scrollTop)}
+            disabled={page === totalPages}
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+          >
+            Last
+            <ChevronsRight className="h-3.5 w-3.5" />
           </button>
         </div>
       </div>

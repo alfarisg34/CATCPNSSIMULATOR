@@ -1,18 +1,101 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useEffect, useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Award, BookOpen, CheckCircle2, Lock, User } from "lucide-react";
+import {
+  Award,
+  BookOpen,
+  CheckCircle2,
+  Lock,
+  ShieldAlert,
+  User,
+} from "lucide-react";
+
+function formatCountdown(totalSeconds: number): string {
+  const safe = Math.max(0, totalSeconds);
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
 
 export default function LoginPage() {
   const router = useRouter();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [sessionNotice, setSessionNotice] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const [remainingAttempts, setRemainingAttempts] = useState<number | null>(
+    null
+  );
+  const [maxAttempts, setMaxAttempts] = useState(5);
+  const [lockedUntilMs, setLockedUntilMs] = useState<number | null>(null);
+  const [countdownSec, setCountdownSec] = useState(0);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("reason") === "session_replaced") {
+      setSessionNotice(
+        "Sesi Anda berakhir karena akun ini baru saja login di perangkat atau browser lain. Satu akun hanya dapat digunakan oleh 1 sesi aktif."
+      );
+    }
+
+    // Cek status kunci brute-force saat halaman dibuka/di-refresh
+    fetch("/api/auth/login", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data) return;
+        if (typeof data.maxAttempts === "number") {
+          setMaxAttempts(data.maxAttempts);
+        }
+        if (data.isLocked && typeof data.lockedUntilMs === "number") {
+          setLockedUntilMs(data.lockedUntilMs);
+          setRemainingAttempts(0);
+          setError(
+            `Terlalu banyak percobaan login gagal (${data.maxAttempts ?? 5}/${data.maxAttempts ?? 5}). Akses login dikunci sementara.`
+          );
+        } else if (
+          typeof data.remainingAttempts === "number" &&
+          data.remainingAttempts < (data.maxAttempts ?? 5)
+        ) {
+          setRemainingAttempts(data.remainingAttempts);
+        }
+      })
+      .catch(() => {
+        // ignore network hiccup on initial check
+      });
+  }, []);
+
+  useEffect(() => {
+    if (!lockedUntilMs) {
+      setCountdownSec(0);
+      return;
+    }
+
+    function updateCountdown() {
+      const diff = Math.ceil((lockedUntilMs! - Date.now()) / 1000);
+      if (diff <= 0) {
+        setLockedUntilMs(null);
+        setCountdownSec(0);
+        setRemainingAttempts(maxAttempts);
+        setError("");
+      } else {
+        setCountdownSec(diff);
+      }
+    }
+
+    updateCountdown();
+    const timer = window.setInterval(updateCountdown, 1000);
+    return () => window.clearInterval(timer);
+  }, [lockedUntilMs, maxAttempts]);
+
+  const isLocked = lockedUntilMs !== null && countdownSec > 0;
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    if (isLocked) return;
+
     setError("");
     setLoading(true);
     try {
@@ -24,6 +107,16 @@ export default function LoginPage() {
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || "Login gagal. Periksa username dan password.");
+        if (typeof data.maxAttempts === "number") {
+          setMaxAttempts(data.maxAttempts);
+        }
+        if (typeof data.remainingAttempts === "number") {
+          setRemainingAttempts(data.remainingAttempts);
+        }
+        if (res.status === 429 && typeof data.lockedUntilMs === "number") {
+          setLockedUntilMs(data.lockedUntilMs);
+          setRemainingAttempts(0);
+        }
         setLoading(false);
         return;
       }
@@ -119,10 +212,40 @@ export default function LoginPage() {
           </div>
 
           <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-            {error && (
-              <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-                {error}
+            {sessionNotice && !error && !isLocked && (
+              <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-medium text-amber-800">
+                {sessionNotice}
               </div>
+            )}
+
+            {isLocked ? (
+              <div className="rounded-xl border border-red-300 bg-red-50 p-4 text-red-800 space-y-1.5">
+                <div className="flex items-center gap-2 text-sm font-bold">
+                  <ShieldAlert className="h-4 w-4 shrink-0 text-red-600" />
+                  Akses Login Dikunci Sementara
+                </div>
+                <p className="text-xs leading-relaxed">
+                  Terlalu banyak percobaan login gagal ({maxAttempts}/{maxAttempts}). Demi keamanan akun dari serangan brute force, silakan tunggu{" "}
+                  <span className="font-mono font-bold text-red-900">
+                    {formatCountdown(countdownSec)}
+                  </span>{" "}
+                  sebelum mencoba kembali.
+                </p>
+              </div>
+            ) : (
+              error && (
+                <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 space-y-1">
+                  <p className="font-medium">{error}</p>
+                  {remainingAttempts !== null &&
+                    remainingAttempts > 0 &&
+                    remainingAttempts < maxAttempts && (
+                      <p className="text-xs font-semibold text-red-600">
+                        Batas percobaan tersisa: {remainingAttempts} dari{" "}
+                        {maxAttempts} kali sebelum akun dikunci 15 menit.
+                      </p>
+                    )}
+                </div>
+              )
             )}
 
             <div>
@@ -138,11 +261,12 @@ export default function LoginPage() {
                   id="username"
                   type="text"
                   required
+                  disabled={isLocked}
                   autoComplete="username"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="Masukkan username"
-                  className="w-full rounded-xl border border-slate-300 pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                  className="w-full rounded-xl border border-slate-300 pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 disabled:bg-slate-100 disabled:text-slate-500"
                 />
               </div>
             </div>
@@ -160,21 +284,26 @@ export default function LoginPage() {
                   id="password"
                   type="password"
                   required
+                  disabled={isLocked}
                   autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Masukkan password"
-                  className="w-full rounded-xl border border-slate-300 pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                  className="w-full rounded-xl border border-slate-300 pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 disabled:bg-slate-100 disabled:text-slate-500"
                 />
               </div>
             </div>
 
             <button
               type="submit"
-              disabled={loading}
-              className="w-full rounded-xl bg-blue-800 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 transition-colors disabled:opacity-60 cursor-pointer"
+              disabled={loading || isLocked}
+              className="w-full rounded-xl bg-blue-800 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
             >
-              {loading ? "Memverifikasi..." : "Masuk Sekarang"}
+              {isLocked
+                ? `Terkunci (${formatCountdown(countdownSec)})`
+                : loading
+                  ? "Memverifikasi..."
+                  : "Masuk Sekarang"}
             </button>
           </form>
         </div>

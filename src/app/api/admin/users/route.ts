@@ -30,8 +30,8 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const existing = await prisma.user.findUnique({
-    where: { username },
+  const existing = await prisma.user.findFirst({
+    where: { username: { equals: username, mode: "insensitive" } },
   });
 
   if (existing) {
@@ -41,12 +41,18 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const role = body?.role === "ADMIN" ? "ADMIN" : "USER";
+  const rawPassword =
+    typeof body?.password === "string" && body.password.trim()
+      ? body.password.trim()
+      : "catcpnssimulator";
+
   const created = await prisma.user.create({
     data: {
       username,
       name,
-      passwordHash: await hashPassword("catcpnssimulator"),
-      role: "USER",
+      passwordHash: await hashPassword(rawPassword),
+      role,
     },
     select: {
       id: true,

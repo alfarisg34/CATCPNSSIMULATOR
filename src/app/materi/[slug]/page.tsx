@@ -17,6 +17,7 @@ import {
 import materiPdfsMap from "@/lib/materi-pdfs.json";
 import { ExampleQuizSection } from "@/components/ExampleQuizSection";
 import { ModuleProgressToggle } from "@/components/ModuleProgressToggle";
+import { PdfViewerFrame } from "@/components/PdfViewerFrame";
 
 export default async function ModuleDetailPage({
   params,
@@ -197,20 +198,31 @@ export default async function ModuleDetailPage({
         </section>
       )}
 
-      {/* PDF Materi Viewer (hanya untuk modul leaf tanpa sub-bab / sub-sub-bab) */}
-      {mod.children.length === 0 && (() => {
+      {/* PDF Materi Viewer (untuk modul leaf atau modul yang memiliki materialPdfUrls kustom) */}
+      {(() => {
+        const customUrls = Array.isArray(mod.materialPdfUrls)
+          ? (mod.materialPdfUrls as unknown[]).filter(
+              (u): u is string => typeof u === "string" && u.trim().length > 0
+            )
+          : null;
+        if (mod.children.length > 0 && (!customUrls || customUrls.length === 0)) {
+          return null;
+        }
         const pdfKey = mod.level === 3 ? "tkp-aspek-shared" : mod.slug;
         const pdfUrls =
-          (materiPdfsMap as Record<string, string[]>)[pdfKey] ?? [
-            `/materi-pdfs/${pdfKey}.pdf`,
-          ];
+          customUrls !== null
+            ? customUrls
+            : (materiPdfsMap as Record<string, string[]>)[pdfKey] ?? [
+                `/materi-pdfs/${pdfKey}.pdf`,
+              ];
+        if (pdfUrls.length === 0) return null;
         const hasMultipleSources = pdfUrls.length > 1;
 
         return (
           <div className="space-y-6">
             {pdfUrls.map((pdfUrl, index) => (
               <section
-                key={pdfUrl}
+                key={`${pdfUrl}-${index}`}
                 className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-xs"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -231,7 +243,7 @@ export default async function ModuleDetailPage({
                   </a>
                 </div>
                 <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
-                  <iframe
+                  <PdfViewerFrame
                     src={`${pdfUrl}#toolbar=1&navpanes=0&view=FitH`}
                     title={
                       hasMultipleSources

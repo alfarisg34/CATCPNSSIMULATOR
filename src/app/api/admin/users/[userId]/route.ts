@@ -1,0 +1,115 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getSessionUser, hashPassword } from "@/lib/auth";
+import { clearLoginRateLimit } from "@/lib/login-rate-limit";
+import { prisma } from "@/lib/prisma";
+
+export async function PATCH(
+  req: NextRequest,
+  context: { params: Promise<{ userId: string }> }
+) {
+  const session = await getSessionUser();
+  if (!session || session.role !== "ADMIN") {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+
+  const { userId } = await context.params;
+  const body = await req.json().catch(() => null);
+  if (!body) {
+    return NextResponse.json({ error: "Payload tidak valid." }, { status: 400 });
+  }
+
+  const existing = await prisma.user.findUnique({ where: { id: userId } });
+  if (!existing) {
+    return NextResponse.json({ error: "Akun tidak ditemukan." }, { status: 404 });
+  }
+
+  if (body.action === "reset_password") {
+    const updated = await prisma.user.update({
+      where: { id: userId },
+      data: { passwordHash: await hashPassword("catcpnssimulator") },
+      select: {
+        id: true,
+        username: true,
+        name: true,
+        role: true,
+        createdAt: true,
+      },
+    });
+    await clearLoginRateLimit([`user:${updated.username.toLowerCase()}`]);
+    return NextResponse.json({ user: updated });
+  }
+
+  const username =
+    typeof body.username === "string" ? body.username.trim() : existing.username;
+  const name =
+    typeof body.name === "string" && body.name.trim()
+      ? body.name.trim()
+      : existing.name;
+  const role =
+    body.role === "ADMIN" || body.role === "USER" ? body.role : existing.role;
+
+  if (!username || /\s/.test(username)) {
+    return NextResponse.json(
+      { error: "Username wajib diisi dan tidak boleh mengandung spasi." },
+      { status: 400 }
+    );
+  }
+
+  if (username.toLowerCase() !== existing.username.toLowerCase()) {
+    const taken = await prisma.user.findFirst({
+      where: {
+        username: { equals: username, mode: "insensitive" },
+        NOT: { id: userId },
+      },
+    });
+    if (taken) {
+      return NextResponse.json(
+        { error: `Username "${username}" sudah digunakan akun lain.` },
+        { status: 409 }
+      );
+    }
+  }
+
+  const passwordRaw =
+    typeof body.password === "string" ? body.password.trim() : "";
+
+  const updated = await prisma.user.update({
+    where: { id: userId },
+    data: {
+      username,
+      name,
+      role,
+      ...(passwordRaw ? { passwordHash: await hashPassword(passwordRaw) } : {}),
+    },
+    select: {
+      id: true,
+      username: true,
+      name: true,
+      role: true,
+      createdAt: true,
+    },
+  });
+
+  return NextResponse.json({ user: updated });
+}
+
+export async function DELETE(
+  _req: NextRequest,
+  context: { params: Promise<{ userId: string }> }
+) {
+  const session = await getSessionUser();
+  if (!session || session.role !== "ADMIN") {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+
+  const { userId } = await context.params;
+  if (userId === session.userId) {
+    return NextResponse.json(
+      { error: "Tidak dapat menghapus akun Anda sendiri yang sedang aktif." },
+      { status: 400 }
+    );
+  }
+
+  await prisma.user.delete({ where: { id: userId } });
+  return NextResponse.json({ ok: true });
+}

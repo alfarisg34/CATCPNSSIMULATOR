@@ -412,7 +412,7 @@ export function CatExamClient({
           </div>
 
           {/* Grid Numbers */}
-          <div className="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-[380px] overflow-y-auto pr-1">
+          <div className="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-[380px] overflow-y-auto p-1.5">
             {questions.map((q, idx) => {
               const a = answers[q.id];
               const isCurrent = idx === currentIndex;

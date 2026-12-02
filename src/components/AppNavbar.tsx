@@ -7,14 +7,16 @@ import {
   BookOpen,
   Calculator,
   ClipboardCheck,
+  Database,
+  History,
   LayoutDashboard,
   LogOut,
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
-  ShieldCheck,
   UserCheck,
   UserCog,
+  Users,
   X,
 } from "lucide-react";
 
@@ -43,6 +45,32 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
     }
   }, []);
 
+  useEffect(() => {
+    let cancelled = false;
+    async function verifyActiveSession() {
+      try {
+        const res = await fetch("/api/auth/me", { cache: "no-store" });
+        if (!cancelled && res.status === 401) {
+          router.replace("/login?reason=session_replaced");
+        }
+      } catch {
+        // ignore network hiccup
+      }
+    }
+
+    const onFocus = () => {
+      verifyActiveSession();
+    };
+    window.addEventListener("focus", onFocus);
+    const intervalId = window.setInterval(verifyActiveSession, 15000);
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("focus", onFocus);
+      window.clearInterval(intervalId);
+    };
+  }, [router]);
+
   function toggleCollapsed() {
     setCollapsed((prev) => {
       const next = !prev;
@@ -55,9 +83,15 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
     });
   }
 
-  const navItems = adminOnly
+  const isAdminView = adminOnly || user.role === "ADMIN";
+
+  const navItems = isAdminView
     ? [
-        { href: "/admin", label: "Panel Admin", icon: ShieldCheck },
+        { href: "/admin/akun", label: "Akun", icon: Users },
+        { href: "/admin/modul", label: "Modul", icon: BookOpen },
+        { href: "/admin/paket-soal", label: "Paket Soal", icon: ClipboardCheck },
+        { href: "/admin/soal", label: "Soal", icon: Database },
+        { href: "/changelog", label: "Changelog", icon: History },
         { href: "/profil", label: "Profil", icon: UserCog },
       ]
     : [
@@ -66,9 +100,6 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
         { href: "/simulasi", label: "Simulasi CAT", icon: ClipboardCheck },
         { href: "/cek-pg", label: "Cek Passing Grade", icon: Calculator },
         { href: "/profil", label: "Profil", icon: UserCog },
-        ...(user.role === "ADMIN"
-          ? [{ href: "/admin", label: "Panel Admin", icon: ShieldCheck }]
-          : []),
       ];
 
   async function handleLogout() {
@@ -80,7 +111,7 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
 
   const brandBlock = (isCollapsed = false) => (
     <Link
-      href={adminOnly ? "/admin" : "/"}
+      href={isAdminView ? "/admin/akun" : "/"}
       onClick={() => setMobileOpen(false)}
       title="CAT CPNS 2026"
       className={`flex items-center gap-2.5 ${isCollapsed ? "justify-center" : ""}`}

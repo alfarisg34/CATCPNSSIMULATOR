@@ -1,0 +1,81 @@
+# System Architecture — CAT CPNS 2026
+
+## 1. Tech Stack
+- **Framework:** Next.js `16.4.6` (App Router + Turbopack)
+- **Language:** TypeScript `^5`, React `19.3.0`
+- **Styling:** Tailwind CSS `4.3.3` + `lucide-react` icons
+- **Database & ORM:** PostgreSQL (Neon) + Prisma ORM `^6.19.3`
+- **Authentication:** Stateless JWT (`jose` HS256) di HTTP-only cookie (`cpns_cat_session`) + validasi state sesi aktif di PostgreSQL (`User.activeSessionId`)
+- **Password Hashing:** `bcryptjs` (`^3.0.3`)
+- **PDF Processing (Offline Script):** Python `pymupdf` (`scripts/split_materi_pdfs.py`)
+
+---
+
+## 2. Struktur Direktori Utama
+```text
+├── prisma/
+│   ├── schema.prisma              # Skema database PostgreSQL
+│   ├── seed.ts                    # Seeder utama (users, modules, simulations)
+│   └── seed-data/curriculum.json  # Data kurikulum & bank soal latihan
+├── public/
+│   ├── logo.png                   # Logo aplikasi
+│   └── materi-pdfs/               # 101 file PDF materi terpotong per sub-bab & sumber
+├── scripts/
+│   ├── split_materi_pdfs.py       # Pemotong PDF + generator manifest & statistik halaman
+│   └── check-changelog-before-push.mjs # Validator changelog sebelum git push
+├── src/
+│   ├── app/
+│   │   ├── page.tsx               # Dashboard Peserta (Admin redirect ke /admin/akun)
+│   │   ├── login/page.tsx         # Halaman Login + notifikasi session_replaced
+│   │   ├── materi/                # Daftar Bab, layout sidebar materi, detail /materi/[slug]
+│   │   ├── simulasi/              # Daftar simulasi, ujian CAT, dan hasil evaluasi
+│   │   ├── cek-pg/                # Kalkulator Passing Grade
+│   │   ├── profil/                # Pengaturan profil & ubah password
+│   │   ├── changelog/             # Halaman Release Notes & Log Versi
+│   │   ├── admin/                 # Root redirect + /akun, /modul, /paket-soal, /soal
+│   │   └── api/                   # Route Handlers (auth, profile, attempts, modules, admin)
+│   ├── components/                # Client & shared UI components
+│   └── lib/
+│       ├── auth.ts                # JWT sign/verify, bcrypt, getSessionUser()
+│       ├── login-rate-limit.ts    # Proteksi brute-force login (maks. 5 attempt / 15 menit)
+│       ├── prisma.ts              # Singleton PrismaClient
+│       ├── study-time.ts          # Kalkulasi & format durasi belajar
+│       ├── changelog.ts           # Sumber data rilis SemVer X.Y.Z
+│       ├── pdf-question-bank.ts   # Pencocokan Bank Soal PDF vs Modul & Paket Soal DB
+│       ├── pdf-question-bank.json # Inventaris 3.221 soal SKD hasil ekstraksi 3 PDF
+│       ├── materi-pdfs.json       # Mapping slug -> array URL PDF
+│       └── materi-pdf-stats.json  # Mapping slug -> { sources, pages }
+```
+
+---
+
+## 3. Alur Autentikasi, Single Active Session & Brute-Force Guard
+1. **`POST /api/auth/login`:**
+   - Memeriksa status `LoginAttemptGuard` (`src/lib/login-rate-limit.ts`) berdasarkan IP dan username; menolak dengan HTTP `429` apabila sudah terkunci (5x gagal dalam 15 menit).
+   - Memverifikasi username & password (`bcryptjs`). Kegagalan mencatat attempt (mengembalikan sisa percobaan hingga kunci 15 menit); keberhasilan mereset counter.
+   - Menghasilkan `sessionId = randomUUID()` dan menyimpannya ke `User.activeSessionId` di Neon PostgreSQL.
+   - Menandatangani JWT (`{ userId, username, name, role, sessionId }`) dan menyimpannya ke cookie `cpns_cat_session` (`httpOnly`, `sameSite: "lax"`).
+2. **Validasi Server (`getSessionUser` di `src/lib/auth.ts`):**
+   - Memverifikasi signature JWT.
+   - Mengambil `username`, `name`, `role`, dan `activeSessionId` terbaru langsung dari database.
+   - Mengembalikan `null` jika `dbUser.activeSessionId !== verified.sessionId`.
+3. **Deteksi Client (`AppNavbar.tsx`):**
+   - Memeriksa `/api/auth/me` saat tab difokuskan dan setiap 15 detik; jika `401`, mengarahkan ke `/login?reason=session_replaced`.
+4. **`POST /api/auth/logout`:**
+   - Menghapus `activeSessionId` di database hanya jika cocok dengan `sessionId` sesi yang sedang logout, lalu menghapus cookie.
+
+---
+
+## 4. Pipeline Materi PDF & Estimasi Waktu
+1. `scripts/split_materi_pdfs.py` memotong 3 PDF sumber di folder `soal/` berdasarkan rentang halaman buku aktual (memperhitungkan offset halaman buku vs PDF reader dan halaman irisan antar sub-bab).
+2. Jika suatu sub-bab memiliki lebih dari 1 sumber, setiap sumber disimpan terpisah (`*-sumber-1.pdf`, `*-sumber-2.pdf`) dan dirender bertumpuk vertikal di `src/app/materi/[slug]/page.tsx`.
+3. Script menghasilkan:
+   - `src/lib/materi-pdfs.json` (daftar URL PDF per modul)
+   - `src/lib/materi-pdf-stats.json` (jumlah sumber & total halaman PDF per modul)
+4. `src/lib/study-time.ts` menghitung estimasi waktu belajar dari jumlah halaman PDF, jumlah sumber, dan jumlah soal, serta mengagregasi waktu sub-bab ke level Bab (`buildModuleDurationMap`).
+
+---
+
+## 5. Penegakan Aturan Changelog (`pre-push`)
+- `.git/hooks/pre-push` menjalankan `scripts/check-changelog-before-push.mjs`.
+- Push diblokir jika ada perubahan di `src/` atau `prisma/` yang belum disertai pembaruan valid (SemVer `X.Y.Z`, tanggal `YYYY-MM-DD`, urutan menurun) pada `src/lib/changelog.ts`.

@@ -1,0 +1,182 @@
+export type ReleaseType = "MAJOR" | "MINOR" | "PATCH";
+
+export type ChangeTag =
+  | "FEAT"
+  | "UX"
+  | "SECURITY"
+  | "FIX"
+  | "INFRA"
+  | "CONTENT";
+
+export interface ChangelogItem {
+  tag: ChangeTag;
+  title: string;
+  description: string;
+}
+
+export interface ChangelogRelease {
+  version: string; // SemVer X.Y.Z
+  date: string; // YYYY-MM-DD
+  type: ReleaseType;
+  title: string;
+  items: ChangelogItem[];
+}
+
+export const CHANGELOG_RELEASES: ChangelogRelease[] = [
+  {
+    version: "1.5.0",
+    date: "2026-12-02",
+    type: "MINOR",
+    title: "Bank Soal PDF (/admin/soal), Paket Soal (/admin/paket-soal), 4 Paket 110 Soal & Proteksi Brute-Force Login",
+    items: [
+      {
+        tag: "FEAT",
+        title: "Menu Paket Soal (/admin/paket-soal) & Inventaris Bank Soal PDF (/admin/soal)",
+        description:
+          "Memindahkan manajemen paket simulasi CAT ke /admin/paket-soal dan menyulap /admin/soal menjadi eksplorer 3.221 soal dari 3 buku referensi PDF lengkap dengan status Sudah/Belum Digunakan, tautan Modul/Paket Soal terkait, tag TWK/TIU/TKP, pilihan ganda, kunci/skor, dan pembahasan.",
+      },
+      {
+        tag: "SECURITY",
+        title: "Proteksi Brute-Force Login (Maks. 5 Percobaan)",
+        description:
+          "Menambahkan model LoginAttemptGuard di PostgreSQL untuk membatasi maksimal 5 percobaan login gagal dalam 15 menit (penguncian sementara HTTP 429 dengan hitung mundur langsung pada halaman /login), serta reset otomatis saat berhasil masuk atau reset password admin.",
+      },
+      {
+        tag: "CONTENT",
+        title: "Pelengkapan 45 Soal TKP & Penambahan 4 Paket Lengkap 110 Soal",
+        description:
+          "Melengkapi seluruh paket TKP 45 soal dari 44 menjadi tepat 45 soal, serta menambahkan Paket 2 dan Paket 3 untuk Simulasi Resmi Standar BKN (110 soal, 100 menit) dan Latihan Bebas SKD Lengkap (110 soal, tanpa batas waktu) dari soal PDF yang belum terpakai.",
+      },
+      {
+        tag: "UX",
+        title: "Keamanan Akun, Paginasi 1 Soal/Halaman, Akses Changelog Admin & Perbaikan Hydration",
+        description:
+          "Menghapus field password opsional saat tambah akun, mengunci username di /profil, menambah modal konfirmasi ketik untuk reset password dan hapus akun, mengubah paginasi latihan materi menjadi 1 soal per halaman dengan navigasi First/Prev/Next/Last, merapikan grid CAT dan filter simulasi, membatasi /changelog khusus ADMIN, serta memperbaiki hydration mismatch iframe PDF via PdfViewerFrame.",
+      },
+    ],
+  },
+  {
+    version: "1.4.0",
+    date: "2026-12-02",
+    type: "MINOR",
+    title: "Peleburan Panel Admin (Akun, Modul, Soal), Single Active Session & Changelog",
+    items: [
+      {
+        tag: "FEAT",
+        title: "Menu Admin Terpisah: Akun, Modul, dan Soal",
+        description:
+          "Melebur menu Panel Admin menjadi 3 menu CRUD khusus: Kelola Akun (/admin/akun), Kelola Modul (/admin/modul), dan Kelola Paket Soal (/admin/soal) beserta manajemen butir soal di dalamnya.",
+      },
+      {
+        tag: "SECURITY",
+        title: "Single Active Session (Anti Multi-Login)",
+        description:
+          "Menambahkan validasi activeSessionId pada setiap sesi login sehingga satu akun hanya dapat digunakan oleh 1 perangkat/browser dalam satu waktu, dengan deteksi otomatis dan pengalihan ke halaman login.",
+      },
+      {
+        tag: "FEAT",
+        title: "Halaman Release Notes & Log Versi (Changelog)",
+        description:
+          "Menambahkan halaman /changelog bertema CAT CPNS 2026 lengkap dengan timeline versi SemVer (X.Y.Z), kategori perubahan, serta aturan wajib update changelog sebelum git push.",
+      },
+      {
+        tag: "UX",
+        title: "Paginasi Soal Atas & Bawah serta Sinkronisasi Nama Profil",
+        description:
+          "Menambahkan kontrol paginasi soal di bagian atas dan bawah daftar soal latihan serta menyinkronkan pembaruan nama tampilan langsung dari database pada sidebar.",
+      },
+    ],
+  },
+  {
+    version: "1.3.0",
+    date: "2026-12-01",
+    type: "MINOR",
+    title: "PDF Materi Viewer Per Sub-Bab, Halaman Irisan & Estimasi Waktu Belajar Dinamis",
+    items: [
+      {
+        tag: "FEAT",
+        title: "PDF Materi Viewer Menggantikan Narasi Teks",
+        description:
+          "Menampilkan halaman PDF asli yang sudah dipotong tepat sesuai halaman buku aktual per Sub-Bab dan Sub-Sub-Bab, serta menumpuk viewer secara vertikal jika materi memiliki lebih dari 1 sumber.",
+      },
+      {
+        tag: "CONTENT",
+        title: "Validasi 64 Titik Batas & Penambahan 31 Halaman Irisan",
+        description:
+          "Memvalidasi seluruh batas antar sub-bab pada 3 buku referensi (Bintang Wahyu, Grasindo, Garuda Eduka) dan menyertakan 31 halaman irisan ke kedua sub-bab terkait.",
+      },
+      {
+        tag: "UX",
+        title: "Estimasi Waktu Belajar Berbasis Halaman, Sumber & Format Jam/Menit",
+        description:
+          "Menghitung estimasi waktu belajar dari jumlah halaman PDF, jumlah sumber, dan jumlah latihan soal, menjumlahkan durasi sub-bab ke level Bab, serta memformat durasi >= 60 menit menjadi jam dan menit.",
+      },
+    ],
+  },
+  {
+    version: "1.2.0",
+    date: "2026-12-01",
+    type: "MINOR",
+    title: "Hierarki Materi 3 Tingkat, Bank Soal Lengkap & Peningkatan Simulasi CAT",
+    items: [
+      {
+        tag: "FEAT",
+        title: "Struktur Kurikulum 3 Tingkat & Sidebar Materi Collapsible",
+        description:
+          "Mengelompokkan seluruh materi TWK, TIU, dan TKP ke dalam Bab, Sub-Bab, dan Sub-Sub-Bab (15 Aspek TKP) dengan sidebar navigasi dropdown bertingkat yang dapat diperluas atau diciutkan.",
+      },
+      {
+        tag: "CONTENT",
+        title: "Bank Soal Latihan Bertingkat (100 / 20 / 5 Soal)",
+        description:
+          "Menyediakan 100 soal gabungan di level Bab dan Aspek TKP, 20 soal di tiap Sub-Bab, serta 5 soal di tiap Sub-Sub-Bab lengkap dengan paginasi 10 soal per halaman.",
+      },
+      {
+        tag: "FEAT",
+        title: "Simulasi CAT Tanpa Batas Waktu, Skor Min/Maks & Log Riwayat",
+        description:
+          "Menambahkan mode ujian bebas waktu, statistik skor terendah/tertinggi sepanjang masa, serta log riwayat pengerjaan simulasi.",
+      },
+    ],
+  },
+  {
+    version: "1.1.0",
+    date: "2026-11-30",
+    type: "MINOR",
+    title: "Pengaturan Profil, Cek Passing Grade & Branding CAT CPNS 2026",
+    items: [
+      {
+        tag: "FEAT",
+        title: "Halaman Profil Pengguna & Admin",
+        description:
+          "Menambahkan menu Profil (/profil) untuk mengubah username, nama tampilan, dan mengganti password akun.",
+      },
+      {
+        tag: "UX",
+        title: "Sidebar Navigasi Kiri, Logo Resmi & Tombol Kembali ke Atas",
+        description:
+          "Memindahkan navigasi utama ke sidebar kiri yang dapat diciutkan, menambahkan logo aplikasi, serta tombol gulir cepat ke atas halaman.",
+      },
+    ],
+  },
+  {
+    version: "1.0.0",
+    date: "2026-11-29",
+    type: "MAJOR",
+    title: "Peluncuran Awal Portal Simulasi CAT & Materi SKD CPNS 2026",
+    items: [
+      {
+        tag: "FEAT",
+        title: "Sistem Ujian CAT SKD Standar BKN",
+        description:
+          "Menghadirkan simulasi ujian Computer Assisted Test (CAT) untuk TWK, TIU, dan TKP lengkap dengan timer hitung mundur, navigasi nomor soal, dan evaluasi Passing Grade KepmenPANRB.",
+      },
+      {
+        tag: "INFRA",
+        title: "Autentikasi JWT & Database PostgreSQL (Neon)",
+        description:
+          "Membangun sistem autentikasi berbasis cookie JWT yang aman, manajemen peran USER/ADMIN, serta integrasi Prisma ORM dengan Neon PostgreSQL.",
+      },
+    ],
+  },
+];

@@ -33,42 +33,19 @@ export async function PATCH(req: NextRequest) {
   const mode = body.mode as "profile" | "password";
 
   if (mode === "profile") {
-    const newUsername =
-      typeof body.username === "string" ? body.username.trim() : "";
     const newName =
-      typeof body.name === "string" && body.name.trim()
-        ? body.name.trim()
-        : newUsername;
+      typeof body.name === "string" ? body.name.trim() : "";
 
-    if (!newUsername) {
+    if (!newName) {
       return NextResponse.json(
-        { error: "Username tidak boleh kosong." },
+        { error: "Nama tampilan tidak boleh kosong." },
         { status: 400 }
       );
-    }
-    if (/\s/.test(newUsername)) {
-      return NextResponse.json(
-        { error: "Username tidak boleh mengandung spasi." },
-        { status: 400 }
-      );
-    }
-
-    if (newUsername !== dbUser.username) {
-      const taken = await prisma.user.findUnique({
-        where: { username: newUsername },
-      });
-      if (taken) {
-        return NextResponse.json(
-          { error: `Username "${newUsername}" sudah digunakan akun lain.` },
-          { status: 409 }
-        );
-      }
     }
 
     const updated = await prisma.user.update({
       where: { id: dbUser.id },
       data: {
-        username: newUsername,
         name: newName,
       },
     });
@@ -78,6 +55,7 @@ export async function PATCH(req: NextRequest) {
       username: updated.username,
       name: updated.name,
       role: updated.role,
+      sessionId: session.sessionId,
     });
 
     const response = NextResponse.json({

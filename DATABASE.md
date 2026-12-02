@@ -1,0 +1,108 @@
+# Database Schema & Operations — CAT CPNS 2026
+
+## 1. Engine & Konfigurasi
+- **Database:** PostgreSQL (Neon Serverless)
+- **ORM:** Prisma (`prisma/schema.prisma`)
+- **Connection String:** `DATABASE_URL` pada `.env` (dan Environment Variables di Vercel)
+
+---
+
+## 2. Enum
+- **`Role`**: `USER`, `ADMIN`
+- **`SkdCategory`**: `TWK`, `TIU`, `TKP`
+- **`AttemptStatus`**: `IN_PROGRESS`, `COMPLETED`
+
+---
+
+## 3. Daftar Model & Relasi
+
+### 3.1 `User`
+Menyimpan akun peserta dan administrator.
+- `id` (`String`, PK, `cuid()`)
+- `username` (`String`, unique)
+- `name` (`String`)
+- `passwordHash` (`String`)
+- `role` (`Role`, default `USER`)
+- `activeSessionId` (`String?`) — menyimpan ID sesi aktif tunggal untuk mencegah multi-login bersamaan
+- `createdAt` (`DateTime`)
+- Relasi: `attempts` (`SimulationAttempt[]`), `moduleProgresses` (`ModuleProgress[]`)
+
+### 3.1b `LoginAttemptGuard`
+Menyimpan penghitung percobaan login gagal dan status penguncian (*brute-force protection*) berdasarkan IP (`ip:...`) dan username (`user:...`).
+- `key` (`String`, PK)
+- `attempts` (`Int`, default `0`, maksimal `5` percobaan dalam jendela 15 menit)
+- `windowStart` (`DateTime`)
+- `lockedUntil` (`DateTime?`, penguncian otomatis 15 menit setelah 5 kali gagal)
+- `updatedAt` (`DateTime`)
+
+### 3.2 `Module`
+Menyimpan struktur kurikulum materi 3 tingkat (Bab → Sub-Bab → Sub-Sub-Bab).
+- `id` (`String`, PK, `cuid()`)
+- `slug` (`String`, unique)
+- `title` (`String`)
+- `category` (`SkdCategory`)
+- `level` (`Int`, default `1`: `1=Bab`, `2=Sub-Bab`, `3=Sub-Sub-Bab`)
+- `parentId` (`String?`, self-relation `ModuleHierarchy`, `onDelete: Cascade`)
+- `sourceRef` (`String?`)
+- `materialPdfUrls` (`Json?`) — daftar URL PDF materi per modul (dapat merujuk `/materi-pdfs/...` maupun `/api/materi-files/[fileId]`)
+- `description` (`String`)
+- `content` (`String`, `@db.Text`)
+- `order` (`Int`, default `0`)
+- `createdAt` (`DateTime`)
+- Relasi: `parent`, `children`, `exampleQuestions` (`ExampleQuestion[]`), `progresses` (`ModuleProgress[]`)
+
+### 3.3 `ModuleProgress`
+Mencatat status penyelesaian modul per pengguna.
+- `id` (`String`, PK)
+- `userId` (`String`, FK → `User`, `onDelete: Cascade`)
+- `moduleId` (`String`, FK → `Module`, `onDelete: Cascade`)
+- `completedAt` (`DateTime`)
+- Unique constraint: `@@unique([userId, moduleId])`
+
+### 3.4 `ExampleQuestion`
+Bank soal latihan per modul (100 soal di Bab/`Aspek-Aspek TKP`, 20 di Sub-Bab, 5 di Sub-Sub-Bab).
+- `id` (`String`, PK)
+- `moduleId` (`String`, FK → `Module`, `onDelete: Cascade`)
+- `questionText`, `optionA`..`optionE`, `explanation` (`@db.Text`)
+- `imageUrl` (`String?`)
+- `correctOption` (`String?`, `null` untuk TKP)
+- `optionScores` (`Json?`, bobot `1–5` untuk TKP)
+- `order` (`Int`)
+
+### 3.5 `Simulation`
+Paket ujian simulasi CAT.
+- `id` (`String`, PK)
+- `slug` (`String`, unique)
+- `title`, `description`
+- `durationMinutes` (`Int`, default `100`)
+- `isPublished` (`Boolean`, default `true`)
+- `isOfficialFormat` (`Boolean`, default `false`)
+- `passingGradeTwk` (`Int`, default `65`), `passingGradeTiu` (`Int`, default `80`), `passingGradeTkp` (`Int`, default `166`)
+- `createdAt` (`DateTime`)
+- Relasi: `questions` (`SimulationQuestion[]`), `attempts` (`SimulationAttempt[]`)
+
+### 3.6 `SimulationQuestion`
+Butir soal di dalam sebuah paket `Simulation`.
+- `id` (`String`, PK)
+- `simulationId` (`String`, FK → `Simulation`, `onDelete: Cascade`)
+- `category` (`SkdCategory`), `subtopic` (`String?`)
+- `questionText`, `imageUrl?`, `optionA`..`optionE`, `correctOption?`, `optionScores?`, `explanation`, `order`
+- Relasi: `answers` (`AttemptAnswer[]`)
+
+### 3.7 `SimulationAttempt` & `AttemptAnswer`
+Mencatat sesi pengerjaan simulasi oleh peserta dan jawaban per butir soal.
+- `SimulationAttempt`: `userId`, `simulationId`, `status`, `startedAt`, `completedAt?`, `twkScore?`, `tiuScore?`, `tkpScore?`, `totalScore?`, `passed?`.
+- `AttemptAnswer`: `attemptId`, `questionId`, `selectedOption?`, `isCorrect?`, `scoreEarned` (unique `[attemptId, questionId]`).
+
+### 3.8 `UploadedPdf`
+Menyimpan file PDF materi belajar yang diunggah langsung melalui Admin Panel.
+- `id` (`String`, PK, `cuid()`)
+- `filename` (`String`), `mimeType` (`String`, default `"application/pdf"`), `data` (`Bytes`), `sizeBytes` (`Int`), `createdAt` (`DateTime`)
+- Disajikan melalui `GET /api/materi-files/[fileId]`.
+
+---
+
+## 4. Perintah Database
+- Sinkronisasi skema ke Neon: `npx prisma db push`
+- Generate Prisma Client: `npx prisma generate`
+- Menjalankan seeder: `npm run db:seed` (`tsx prisma/seed.ts`)

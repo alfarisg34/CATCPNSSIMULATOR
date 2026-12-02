@@ -18,6 +18,7 @@ export interface SessionPayload {
   username: string;
   name: string;
   role: Role;
+  sessionId: string;
 }
 
 export async function hashPassword(password: string): Promise<string> {
@@ -48,6 +49,7 @@ export async function verifySessionToken(
       typeof payload.userId === "string" &&
       typeof payload.username === "string" &&
       typeof payload.name === "string" &&
+      typeof payload.sessionId === "string" &&
       (payload.role === "USER" || payload.role === "ADMIN")
     ) {
       return {
@@ -55,6 +57,7 @@ export async function verifySessionToken(
         username: payload.username,
         name: payload.name,
         role: payload.role,
+        sessionId: payload.sessionId,
       };
     }
     return null;
@@ -72,14 +75,23 @@ export async function getSessionUser(): Promise<SessionPayload | null> {
 
   const dbUser = await prisma.user.findUnique({
     where: { id: verified.userId },
-    select: { id: true, username: true, name: true, role: true },
+    select: {
+      id: true,
+      username: true,
+      name: true,
+      role: true,
+      activeSessionId: true,
+    },
   });
-  if (!dbUser) return null;
+  if (!dbUser || !dbUser.activeSessionId || dbUser.activeSessionId !== verified.sessionId) {
+    return null;
+  }
 
   return {
     userId: dbUser.id,
     username: dbUser.username,
     name: dbUser.name,
     role: dbUser.role,
+    sessionId: verified.sessionId,
   };
 }

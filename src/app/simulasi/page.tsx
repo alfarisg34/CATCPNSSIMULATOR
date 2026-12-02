@@ -85,6 +85,21 @@ export default async function SimulasiListPage({
   const allSortedSimulations = [...rawSimulations].sort(
     (a, b) => getPriority(a) - getPriority(b)
   );
+
+  const catCounts: Record<"ALL" | SimCategoryTag, number> = {
+    ALL: allSortedSimulations.length,
+    TWK: 0,
+    TIU: 0,
+    TKP: 0,
+    CAMPURAN: 0,
+  };
+  for (const sim of allSortedSimulations) {
+    const twk = sim.questions.filter((q) => q.category === "TWK").length;
+    const tiu = sim.questions.filter((q) => q.category === "TIU").length;
+    const tkp = sim.questions.filter((q) => q.category === "TKP").length;
+    catCounts[getSimulationTag(twk, tiu, tkp)]++;
+  }
+
   const simulations = allSortedSimulations.filter((sim) => {
     if (activeFilter === "ALL") return true;
     const twk = sim.questions.filter((q) => q.category === "TWK").length;
@@ -114,36 +129,82 @@ export default async function SimulasiListPage({
     <div className="min-h-screen flex flex-col md:flex-row bg-slate-50">
       <AppNavbar user={user} />
 
-      <main className="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+      <main className="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+        <div className="space-y-4">
           <div>
             <h1 className="text-2xl font-bold text-slate-900">
               Simulasi Tes CAT CPNS 2026
             </h1>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-slate-600 max-w-2xl">
               Pilih paket simulasi CAT di bawah ini. Anda dapat mengulang simulasi
               terus-menerus dan memantau log riwayat nilai dari waktu ke waktu.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            {(["ALL", "TWK", "TIU", "TKP", "CAMPURAN"] as const).map((cat) => {
-              const isSelected = activeFilter === cat;
+          {/* Filter Kategori Paket (Segmented Control) */}
+          <div className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xs">
+            {(
+              [
+                {
+                  key: "ALL",
+                  label: "Semua Paket",
+                  active: "bg-blue-800 text-white shadow-xs",
+                  dot: "bg-slate-400",
+                },
+                {
+                  key: "TWK",
+                  label: "TWK",
+                  active: "bg-red-600 text-white shadow-xs",
+                  dot: "bg-red-500",
+                },
+                {
+                  key: "TIU",
+                  label: "TIU",
+                  active: "bg-blue-700 text-white shadow-xs",
+                  dot: "bg-blue-500",
+                },
+                {
+                  key: "TKP",
+                  label: "TKP",
+                  active: "bg-emerald-600 text-white shadow-xs",
+                  dot: "bg-emerald-500",
+                },
+                {
+                  key: "CAMPURAN",
+                  label: "Campuran",
+                  active: "bg-purple-700 text-white shadow-xs",
+                  dot: "bg-purple-500",
+                },
+              ] as const
+            ).map((item) => {
+              const isSelected = activeFilter === item.key;
               return (
                 <Link
-                  key={cat}
-                  href={cat === "ALL" ? "/simulasi" : `/simulasi?kategori=${cat}`}
-                  className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors ${
+                  key={item.key}
+                  href={
+                    item.key === "ALL"
+                      ? "/simulasi"
+                      : `/simulasi?kategori=${item.key}`
+                  }
+                  className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-all ${
                     isSelected
-                      ? "bg-blue-800 text-white shadow-xs"
-                      : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
+                      ? item.active
+                      : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                   }`}
                 >
-                  {cat === "ALL"
-                    ? "Semua Paket"
-                    : cat === "CAMPURAN"
-                      ? "Campuran"
-                      : cat}
+                  {!isSelected && (
+                    <span className={`h-2 w-2 rounded-full ${item.dot}`} />
+                  )}
+                  <span>{item.label}</span>
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none ${
+                      isSelected
+                        ? "bg-white/20 text-white"
+                        : "bg-slate-100 text-slate-600"
+                    }`}
+                  >
+                    {catCounts[item.key]}
+                  </span>
                 </Link>
               );
             })}

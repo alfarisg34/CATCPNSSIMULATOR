@@ -29,9 +29,18 @@ model User {
   name             String
   passwordHash     String
   role             Role                @default(USER)
+  activeSessionId  String?
   createdAt        DateTime            @default(now())
   attempts         SimulationAttempt[]
   moduleProgresses ModuleProgress[]
+}
+
+model LoginAttemptGuard {
+  key         String    @id
+  attempts    Int       @default(0)
+  windowStart DateTime  @default(now())
+  lockedUntil DateTime?
+  updatedAt   DateTime  @updatedAt
 }
 
 model Module {
@@ -44,12 +53,22 @@ model Module {
   parent           Module?           @relation("ModuleHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
   children         Module[]          @relation("ModuleHierarchy")
   sourceRef        String?
+  materialPdfUrls  Json?
   description      String
   content          String            @db.Text
   order            Int               @default(0)
   createdAt        DateTime          @default(now())
   exampleQuestions ExampleQuestion[]
   progresses       ModuleProgress[]
+}
+
+model UploadedPdf {
+  id        String   @id @default(cuid())
+  filename  String
+  mimeType  String   @default("application/pdf")
+  data      Bytes
+  sizeBytes Int
+  createdAt DateTime @default(now())
 }
 
 model ModuleProgress {

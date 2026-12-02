@@ -15,7 +15,6 @@ export function ProfileFormClient({
 }: ProfileFormClientProps) {
   const router = useRouter();
 
-  const [username, setUsername] = useState(initialUsername);
   const [name, setName] = useState(initialName);
   const [savingProfile, setSavingProfile] = useState(false);
   const [profileMsg, setProfileMsg] = useState<{
@@ -40,7 +39,7 @@ export function ProfileFormClient({
       const res = await fetch("/api/profile", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ mode: "profile", username, name }),
+        body: JSON.stringify({ mode: "profile", name }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -51,7 +50,7 @@ export function ProfileFormClient({
       } else {
         setProfileMsg({
           type: "ok",
-          text: "Username dan nama berhasil diperbarui.",
+          text: "Nama tampilan berhasil diperbarui.",
         });
         router.refresh();
       }
@@ -112,7 +111,7 @@ export function ProfileFormClient({
         <div className="flex items-center gap-2">
           <User className="h-5 w-5 text-blue-700" />
           <h2 className="text-base font-bold text-slate-900">
-            Edit Username & Nama
+            Informasi Profil &amp; Nama
           </h2>
         </div>
 
@@ -135,13 +134,13 @@ export function ProfileFormClient({
           </label>
           <input
             type="text"
-            required
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+            value={initialUsername}
+            disabled
+            readOnly
+            className="w-full rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-sm text-slate-500 cursor-not-allowed"
           />
           <p className="mt-1 text-[11px] text-slate-400">
-            Tanpa spasi. Digunakan untuk login.
+            Digunakan untuk login dan tidak dapat diubah dari halaman profil.
           </p>
         </div>
 
