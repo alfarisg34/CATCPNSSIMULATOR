@@ -41,7 +41,7 @@ yarn-error.log*
 next-env.d.ts
 
 # Local PDF bank soal
-soal/
+/soal/
 
 # Python cache
 __pycache__/

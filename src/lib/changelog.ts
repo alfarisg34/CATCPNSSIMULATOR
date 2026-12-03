@@ -24,6 +24,20 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.5.1",
+    date: "2026-12-03",
+    type: "PATCH",
+    title: "Perbaikan Deployment Rute /admin/soal pada Vercel",
+    items: [
+      {
+        tag: "FIX",
+        title: "Sertakan src/app/admin/soal dalam Git & Bundling Vercel",
+        description:
+          "Memperbaiki aturan .gitignore (soal/ menjadi /soal/) agar direktori rute src/app/admin/soal ikut ter-commit ke repositori serta mengimpor pdf-question-bank.json secara statis agar selalu terpaket di build serverless Vercel.",
+      },
+    ],
+  },
+  {
     version: "1.5.0",
     date: "2026-12-02",
     type: "MINOR",
