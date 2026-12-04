@@ -9,7 +9,11 @@ import {
 } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { scoreQuestion } from "@/lib/scoring";
+import {
+  evaluateAllFixedFormasi,
+  REGULATION_REF,
+  scoreQuestion,
+} from "@/lib/scoring";
 import { AppNavbar } from "@/components/AppNavbar";
 import { StartSimulationButton } from "@/components/StartSimulationButton";
 
@@ -56,6 +60,23 @@ export default async function SimulationResultPage({
   const tkpQuestions = attempt.simulation.questions.filter(
     (q) => q.category === "TKP"
   );
+
+  const isFullSkdPackage =
+    twkQuestions.length > 0 &&
+    tiuQuestions.length > 0 &&
+    tkpQuestions.length > 0;
+
+  const pathwayResults = isFullSkdPackage
+    ? evaluateAllFixedFormasi(
+        attempt.twkScore ?? 0,
+        attempt.tiuScore ?? 0,
+        attempt.tkpScore ?? 0
+      )
+    : [];
+
+  const specialPassedCount = pathwayResults.filter(
+    (r) => r.rule.id !== "umum" && r.passed
+  ).length;
 
   const subtests = [
     {
@@ -118,7 +139,12 @@ export default async function SimulationResultPage({
                 {attempt.passed ? (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3.5 py-1.5 text-xs font-bold text-emerald-800">
                     <CheckCircle2 className="h-4 w-4" />
-                    MEMENUHI AMBANG BATAS (LULUS PASSING GRADE)
+                    MEMENUHI AMBANG BATAS UMUM (LULUS PASSING GRADE)
+                  </span>
+                ) : specialPassedCount > 0 ? (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3.5 py-1.5 text-xs font-bold text-amber-900">
+                    <CheckCircle2 className="h-4 w-4 text-amber-700" />
+                    BELUM LOLOS UMUM · LOLOS JALUR KHUSUS ({specialPassedCount} JALUR)
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-red-100 px-3.5 py-1.5 text-xs font-bold text-red-700">
@@ -188,6 +214,52 @@ export default async function SimulationResultPage({
               );
             })}
           </div>
+
+          {/* Pathway Breakdown per KepmenPANRB 674/2026 */}
+          {pathwayResults.length > 0 && (
+            <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                  Evaluasi Kelulusan per Jalur Kebutuhan ({REGULATION_REF.number})
+                </h2>
+                <span className="text-[11px] text-slate-500">
+                  Total Skor: <strong>{attempt.totalScore ?? 0}</strong> / 550
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                {pathwayResults.map((res) => (
+                  <div
+                    key={res.rule.id}
+                    className={`rounded-xl border p-3 text-xs ${
+                      res.passed
+                        ? "border-emerald-200 bg-emerald-50/70"
+                        : "border-slate-200 bg-white"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="font-bold text-slate-900 leading-snug">
+                        {res.rule.label}
+                      </span>
+                      <span
+                        className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
+                          res.passed
+                            ? "bg-emerald-700 text-white"
+                            : "bg-slate-200 text-slate-600"
+                        }`}
+                      >
+                        {res.passed ? "LOLOS" : "BELUM"}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-[11px] text-slate-600">
+                      {res.rule.pgTwk !== null
+                        ? `TWK ≥ ${res.rule.pgTwk}, TIU ≥ ${res.rule.pgTiu}, TKP ≥ ${res.rule.pgTkp}`
+                        : `Kumulatif ≥ ${res.rule.pgCumulative}, TIU ≥ ${res.rule.pgTiu}`}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
 
         {/* Detailed Question Review */}

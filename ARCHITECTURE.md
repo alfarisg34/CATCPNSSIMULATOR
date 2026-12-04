@@ -16,7 +16,9 @@
 ├── prisma/
 │   ├── schema.prisma              # Skema database PostgreSQL
 │   ├── seed.ts                    # Seeder utama (users, modules, simulations)
-│   └── seed-data/curriculum.json  # Data kurikulum & bank soal latihan
+│   └── seed-data/
+│       ├── curriculum.json        # Data kurikulum & bank soal latihan
+│       └── kepmenpanrb-2026-modules.ts # 4 modul kisi-kisi resmi 2026 + 65 soal latihan SVG/TKP
 ├── public/
 │   ├── logo.png                   # Logo aplikasi
 │   └── materi-pdfs/               # 101 file PDF materi terpotong per sub-bab & sumber
@@ -84,9 +86,10 @@
    - `getSessionUser()` dibungkus `React.cache()` agar validasi sesi di `layout` dan `page` pada request yang sama hanya mengeksekusi 1 query PostgreSQL.
    - `getCachedModuleCatalog()` menggunakan `unstable_cache` (tag `modules-catalog`) dan otomatis diinvalidasi (`revalidateTag` / `invalidateModuleCatalogCache()`) setiap kali admin mengubah modul atau soal di `/api/admin/modules*`.
    - `ensureDatabaseSeeded()` menggunakan penanda in-memory (`globalThis.__cpnsSeededVerified`) serta dynamic import data seed agar tidak menjalankan query pengecekan penuh berulang kali.
-2. **Bank Soal Server-Side & Reviu (`/admin/soal`):**
-   - `src/lib/bank-soal-server.ts` mem-build indeks 3.221 soal PDF + status pemakaian DB + `PdfQuestionReview` sekali di memori dan menyajikannya terpaginasi via `GET /api/admin/bank-soal`.
+2. **Bank Soal Server-Side, Reviu & Edit (`/admin/soal`):**
+   - `src/lib/bank-soal-server.ts` mem-build indeks 3.221 soal PDF + status pemakaian DB + `PdfQuestionReview` + `PdfQuestionOverride` sekali di memori dan menyajikannya terpaginasi via `GET /api/admin/bank-soal`.
    - Pembaruan reviu melalui `PATCH /api/admin/bank-soal/review` menyimpan ke PostgreSQL dan langsung memperbarui indeks cache melalui `applyReviewToBankCache()`.
+   - Penyuntingan butir soal melalui `PATCH /api/admin/bank-soal/edit` menyimpan ke `PdfQuestionOverride`, otomatis menyinkronkan butir `SimulationQuestion` (Paket Soal) & `ExampleQuestion` (Modul) yang terhubung, serta memperbarui cache melalui `applyEditToBankCache()`.
 
 ---
 

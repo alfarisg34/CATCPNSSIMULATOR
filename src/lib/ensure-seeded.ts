@@ -147,6 +147,52 @@ export async function runSeed() {
     }
   }
 
+  // 2b. Ensure KepmenPANRB No. 674 Tahun 2026 modules exist
+  const { KEPMENPANRB_2026_MODULES } = await import(
+    "../../prisma/seed-data/kepmenpanrb-2026-modules"
+  );
+  for (const mod26 of KEPMENPANRB_2026_MODULES) {
+    const existing = await prisma.module.findUnique({
+      where: { slug: mod26.slug },
+      select: { id: true },
+    });
+    if (!existing) {
+      const parent = await prisma.module.findUnique({
+        where: { slug: mod26.parentSlug },
+        select: { id: true },
+      });
+      await prisma.module.create({
+        data: {
+          slug: mod26.slug,
+          title: mod26.title,
+          category: mod26.category,
+          level: mod26.level,
+          parentId: parent?.id ?? null,
+          sourceRef: mod26.sourceRef,
+          description: mod26.description,
+          content: mod26.content,
+          order: mod26.order,
+          materialPdfUrls: mod26.materialPdfUrls,
+          exampleQuestions: {
+            create: mod26.exampleQuestions.map((q, idx) => ({
+              questionText: q.questionText,
+              imageUrl: q.imageUrl ?? null,
+              optionA: q.optionA,
+              optionB: q.optionB,
+              optionC: q.optionC,
+              optionD: q.optionD,
+              optionE: q.optionE,
+              correctOption: q.correctOption ?? null,
+              optionScores: q.optionScores ?? undefined,
+              explanation: q.explanation,
+              order: idx + 1,
+            })),
+          },
+        },
+      });
+    }
+  }
+
   // 3. Seed CAT Simulations + Questions
   const { SEED_SIMULATIONS } = await import(
     "../../prisma/seed-data/simulations"

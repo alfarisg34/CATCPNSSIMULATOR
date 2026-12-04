@@ -179,6 +179,57 @@ export function applyReviewToBankCache(
   return cache.summary;
 }
 
+export interface BankQuestionEditPatch {
+  category: BankCategory;
+  questionText: string;
+  optionA: string;
+  optionB: string;
+  optionC: string;
+  optionD: string;
+  optionE: string;
+  correctOption: "A" | "B" | "C" | "D" | "E" | null;
+  optionScores: Record<"A" | "B" | "C" | "D" | "E", number> | null;
+  explanation: string;
+  editedBy: string | null;
+  editedAt: string;
+}
+
+export function applyEditToBankCache(
+  questionId: string,
+  patch: BankQuestionEditPatch,
+  review?: PdfQuestionReviewData | null
+): { question: PdfBankQuestionWithUsage | null; summary: BankSoalSummary } | null {
+  const cache = g.__cpnsMatchedBankCache;
+  if (!cache) return null;
+
+  const idx = cache.questions.findIndex((q) => q.id === questionId);
+  if (idx >= 0) {
+    const prev = cache.questions[idx];
+    const nextItem: PdfBankQuestionWithUsage = {
+      ...prev,
+      category: patch.category,
+      questionText: patch.questionText,
+      optionA: patch.optionA,
+      optionB: patch.optionB,
+      optionC: patch.optionC,
+      optionD: patch.optionD,
+      optionE: patch.optionE,
+      correctOption: patch.correctOption,
+      optionScores: patch.optionScores,
+      explanation: patch.explanation,
+      isEdited: true,
+      editedBy: patch.editedBy,
+      editedAt: patch.editedAt,
+      review: review !== undefined ? review : prev.review,
+    };
+    cache.questions[idx] = nextItem;
+    cache.searchIndex[idx] = buildSearchRow(nextItem);
+    cache.summary = buildSummary(cache.questions);
+    return { question: nextItem, summary: cache.summary };
+  }
+  return { question: null, summary: cache.summary };
+}
+
 async function getMatchedBank(): Promise<MatchedCacheEntry> {
   const now = Date.now();
   if (g.__cpnsMatchedBankCache && g.__cpnsMatchedBankCache.expiresAt > now) {
@@ -189,7 +240,7 @@ async function getMatchedBank(): Promise<MatchedCacheEntry> {
     ? (pdfQuestionBankRaw as PdfBankQuestion[])
     : [];
 
-  const [moduleQuestions, simulationQuestions, counts, reviews] =
+  const [moduleQuestions, simulationQuestions, counts, reviews, overrides] =
     await Promise.all([
       prisma.exampleQuestion.findMany({
         select: {
@@ -219,6 +270,7 @@ async function getMatchedBank(): Promise<MatchedCacheEntry> {
       }),
       Promise.all([prisma.module.count(), prisma.simulation.count()]),
       prisma.pdfQuestionReview.findMany(),
+      prisma.pdfQuestionOverride.findMany(),
     ]);
 
   const reviewMap = new Map<string, PdfQuestionReviewData>(
@@ -234,8 +286,41 @@ async function getMatchedBank(): Promise<MatchedCacheEntry> {
     ])
   );
 
+  const overrideMap = new Map(overrides.map((o) => [o.questionId, o]));
+
+  const effectivePdfQuestions: PdfBankQuestion[] = pdfQuestions.map((pq) => {
+    const ov = overrideMap.get(pq.id);
+    if (!ov) return pq;
+    const validCorrect =
+      ov.correctOption === "A" ||
+      ov.correctOption === "B" ||
+      ov.correctOption === "C" ||
+      ov.correctOption === "D" ||
+      ov.correctOption === "E"
+        ? ov.correctOption
+        : null;
+    const scores =
+      ov.optionScores && typeof ov.optionScores === "object"
+        ? (ov.optionScores as Record<"A" | "B" | "C" | "D" | "E", number>)
+        : null;
+
+    return {
+      ...pq,
+      category: ov.category,
+      questionText: ov.questionText,
+      optionA: ov.optionA,
+      optionB: ov.optionB,
+      optionC: ov.optionC,
+      optionD: ov.optionD,
+      optionE: ov.optionE,
+      correctOption: ov.category === "TKP" ? null : validCorrect,
+      optionScores: ov.category === "TKP" ? scores : null,
+      explanation: ov.explanation,
+    };
+  });
+
   const matched = matchPdfQuestionsWithDb(
-    pdfQuestions,
+    effectivePdfQuestions,
     moduleQuestions.map((q) => ({
       id: q.id,
       category: q.module.category,
@@ -250,10 +335,16 @@ async function getMatchedBank(): Promise<MatchedCacheEntry> {
       simulationId: q.simulation.id,
       simulationTitle: q.simulation.title,
     }))
-  ).map((item) => ({
-    ...item,
-    review: reviewMap.get(item.id) ?? null,
-  }));
+  ).map((item) => {
+    const ov = overrideMap.get(item.id);
+    return {
+      ...item,
+      review: reviewMap.get(item.id) ?? null,
+      isEdited: Boolean(ov),
+      editedBy: ov?.updatedBy ?? null,
+      editedAt: ov ? ov.updatedAt.toISOString() : null,
+    };
+  });
 
   const searchIndex = matched.map(buildSearchRow);
 

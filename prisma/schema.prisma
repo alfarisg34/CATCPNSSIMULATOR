@@ -179,3 +179,19 @@ model PdfQuestionReview {
   updatedBy  String?
   updatedAt  DateTime     @updatedAt
 }
+
+model PdfQuestionOverride {
+  questionId    String      @id
+  category      SkdCategory
+  questionText  String      @db.Text
+  optionA       String      @db.Text
+  optionB       String      @db.Text
+  optionC       String      @db.Text
+  optionD       String      @db.Text
+  optionE       String      @db.Text
+  correctOption String?
+  optionScores  Json?
+  explanation   String      @db.Text
+  updatedBy     String?
+  updatedAt     DateTime    @updatedAt
+}

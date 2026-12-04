@@ -25,6 +25,7 @@ export interface PdfQuestionUsage {
   targetId: string;
   title: string;
   href: string;
+  questionIds?: string[];
 }
 
 const gBank = globalThis as typeof globalThis & {
@@ -48,6 +49,9 @@ export interface PdfQuestionReviewData {
 export interface PdfBankQuestionWithUsage extends PdfBankQuestion {
   usages: PdfQuestionUsage[];
   review: PdfQuestionReviewData | null;
+  isEdited?: boolean;
+  editedBy?: string | null;
+  editedAt?: string | null;
 }
 
 export interface DbModuleQuestionRef {
@@ -166,6 +170,7 @@ export function matchPdfQuestionsWithDb(
   simulationQuestions: DbSimulationQuestionRef[]
 ): PdfBankQuestionWithUsage[] {
   type IndexedDbRef = {
+    questionId: string;
     category: string;
     norm: string;
     tokens: string[];
@@ -178,6 +183,7 @@ export function matchPdfQuestionsWithDb(
       const norm = normalizeQuestionText(q.questionText);
       const tokens = getContentTokens(norm);
       return {
+        questionId: q.id,
         category: q.category,
         norm,
         tokens,
@@ -194,6 +200,7 @@ export function matchPdfQuestionsWithDb(
       const norm = normalizeQuestionText(q.questionText);
       const tokens = getContentTokens(norm);
       return {
+        questionId: q.id,
         category: q.category,
         norm,
         tokens,
@@ -229,19 +236,28 @@ export function matchPdfQuestionsWithDb(
     const norm = normalizeQuestionText(pq.questionText);
     const tokens = getContentTokens(norm);
     const usages: PdfQuestionUsage[] = [];
-    const seenUsageKeys = new Set<string>();
+    const usageByKey = new Map<string, PdfQuestionUsage>();
 
-    const addUsage = (u: PdfQuestionUsage) => {
+    const addUsage = (u: PdfQuestionUsage, matchedQuestionId: string) => {
       const key = `${u.kind}:${u.targetId}`;
-      if (!seenUsageKeys.has(key)) {
-        seenUsageKeys.add(key);
-        usages.push(u);
+      const existing = usageByKey.get(key);
+      if (existing) {
+        if (existing.questionIds && !existing.questionIds.includes(matchedQuestionId)) {
+          existing.questionIds.push(matchedQuestionId);
+        }
+        return;
       }
+      const nextUsage: PdfQuestionUsage = {
+        ...u,
+        questionIds: [matchedQuestionId],
+      };
+      usageByKey.set(key, nextUsage);
+      usages.push(nextUsage);
     };
 
     const exactMatches = exactMap.get(norm);
     if (exactMatches) {
-      for (const m of exactMatches) addUsage(m.usage);
+      for (const m of exactMatches) addUsage(m.usage, m.questionId);
     }
 
     // Score only candidate DB items sharing at least 3 tokens
@@ -260,7 +276,7 @@ export function matchPdfQuestionsWithDb(
         const ref = indexedRefs[rIdx];
         if (ref.category !== pq.category) continue;
         if (computeSimilarity(norm, tokens, ref.norm, ref.tokens)) {
-          addUsage(ref.usage);
+          addUsage(ref.usage, ref.questionId);
         }
       }
     }

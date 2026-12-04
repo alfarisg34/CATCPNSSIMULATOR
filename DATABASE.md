@@ -110,6 +110,13 @@ Menyimpan status penandaan (*flag*) dan keterangan teks reviu admin terhadap but
 - `updatedBy` (`String?`) — username admin terakhir yang memperbarui reviu
 - `updatedAt` (`DateTime`, `@updatedAt`)
 
+### 3.10 `PdfQuestionOverride`
+Menyimpan hasil penyuntingan langsung butir soal Bank Soal PDF dari `/admin/soal` agar persisten di PostgreSQL (termasuk pada deployment *serverless* Vercel).
+- `questionId` (`String`, PK)
+- `category` (`SkdCategory`), `questionText` (`@db.Text`), `optionA`..`optionE` (`@db.Text`)
+- `correctOption` (`String?`), `optionScores` (`Json?`), `explanation` (`@db.Text`)
+- `updatedBy` (`String?`), `updatedAt` (`DateTime`, `@updatedAt`)
+
 ---
 
 ## 4. Perintah Database

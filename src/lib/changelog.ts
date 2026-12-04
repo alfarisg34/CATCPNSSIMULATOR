@@ -24,6 +24,32 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.7.0",
+    date: "2026-12-04",
+    type: "MINOR",
+    title: "Edit Soal Langsung (/admin/soal) & Penyesuaian KepmenPANRB Nomor 674 Tahun 2026",
+    items: [
+      {
+        tag: "FEAT",
+        title: "Edit Soal Langsung di /admin/soal & Sinkronisasi Otomatis",
+        description:
+          "Menambahkan model PdfQuestionOverride dan endpoint PATCH /api/admin/bank-soal/edit beserta tombol & modal Edit Soal pada /admin/soal agar admin dapat menyunting kategori, pertanyaan, pilihan A–E, kunci jawaban/skor TKP, dan pembahasan, sekaligus menyinkronkan perubahan secara otomatis ke butir soal Paket Simulasi dan Modul yang terhubung.",
+      },
+      {
+        tag: "FEAT",
+        title: "Pembaruan Aturan Passing Grade & Evaluasi Lintas Jalur (KepmenPANRB 674/2026)",
+        description:
+          "Memperbarui 5 jalur resmi pada /cek-pg dan src/lib/scoring.ts (Kebutuhan Umum, Cum Laude & Diaspora, Penyandang Disabilitas, Putra/Putri Papua, serta Olahragawan Berprestasi), menambahkan indikator skor kumulatif minimal di PassingGradeChecker, serta menampilkan panel Evaluasi Kelulusan per Jalur Kebutuhan pada halaman hasil simulasi.",
+      },
+      {
+        tag: "CONTENT",
+        title: "4 Modul Baru & 65 Soal Latihan Resmi KepmenPANRB 674/2026",
+        description:
+          "Menambahkan modul Penalaran Induktif (20 soal), Perbandingan Kuantitatif (20 soal), Penalaran Matriks (20 soal dengan diagram SVG 3×3), dan Anti Radikalisme TKP (5 soal), lengkap dengan kartu ringkasan materi resmi dan badge klasifikasi TWK (Empat Konsensus, Kisi-Kisi Inti 2026, Pengayaan) pada /materi.",
+      },
+    ],
+  },
+  {
     version: "1.6.0",
     date: "2026-12-04",
     type: "MINOR",

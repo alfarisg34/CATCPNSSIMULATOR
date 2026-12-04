@@ -17,12 +17,14 @@ export function PassingGradeChecker() {
   const { rule, passed, total } = result;
 
   const twkThreshold = rule.pgTwk ?? 0;
-  const tiuThreshold = rule.pgTiu;
+  const tiuThreshold = rule.pgTiu ?? 0;
   const tkpThreshold = rule.pgTkp ?? 0;
+  const cumThreshold = rule.pgCumulative ?? 0;
 
   const twkPassed = rule.pgTwk === null || twk >= rule.pgTwk;
-  const tiuPassed = tiu >= rule.pgTiu;
+  const tiuPassed = rule.pgTiu === null || tiu >= rule.pgTiu;
   const tkpPassed = rule.pgTkp === null || tkp >= rule.pgTkp;
+  const cumPassed = rule.pgCumulative === null || total >= rule.pgCumulative;
 
   const subtests = [
     {
@@ -39,7 +41,7 @@ export function PassingGradeChecker() {
       score: tiu,
       max: 175,
       threshold: tiuThreshold,
-      hasThreshold: true,
+      hasThreshold: rule.pgTiu !== null,
       passed: tiuPassed,
       barColor: "bg-blue-600",
     },
@@ -135,7 +137,10 @@ export function PassingGradeChecker() {
               <div className="flex items-center justify-between text-xs">
                 <span className="font-bold text-slate-800">TIU</span>
                 <span className="text-slate-400 font-medium">
-                  maks 175 · ambang {rule.pgTiu}
+                  maks 175 ·{" "}
+                  {rule.pgTiu !== null
+                    ? `ambang ${rule.pgTiu}`
+                    : "mengikuti nilai terendah pelamar"}
                 </span>
               </div>
               <div className="flex items-center gap-4">
@@ -214,7 +219,12 @@ export function PassingGradeChecker() {
               </div>
 
               <div className="mt-3">
-                {passed ? (
+                {rule.isDynamicThreshold ? (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3.5 py-1.5 text-xs font-bold text-amber-800">
+                    <Calculator className="h-4 w-4 text-amber-700" />
+                    Ambang batas dinamis (nilai terendah pelamar)
+                  </span>
+                ) : passed ? (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3.5 py-1.5 text-xs font-bold text-emerald-800">
                     <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                     Lolos passing grade
@@ -228,7 +238,7 @@ export function PassingGradeChecker() {
               </div>
             </div>
 
-            {/* 3 Subtest Bars with Threshold Tick */}
+            {/* 3 Subtest Bars + Cumulative Bar */}
             <div className="space-y-3">
               {subtests.map((sub) => {
                 const fillPct = Math.min(100, (sub.score / sub.max) * 100);
@@ -242,7 +252,7 @@ export function PassingGradeChecker() {
                     key={sub.label}
                     className="flex items-center gap-4 rounded-2xl border border-slate-100 bg-slate-50/70 px-4 py-3"
                   >
-                    <span className="w-10 text-xs font-bold text-slate-800">
+                    <span className="w-16 text-xs font-bold text-slate-800">
                       {sub.label}
                     </span>
 
@@ -261,21 +271,70 @@ export function PassingGradeChecker() {
                     </div>
 
                     <span
-                      className={`w-14 text-right text-[11px] font-extrabold tracking-wide ${
-                        sub.passed ? "text-emerald-600" : "text-red-600"
+                      className={`w-24 text-right text-[11px] font-extrabold tracking-wide ${
+                        !sub.hasThreshold
+                          ? "text-slate-400"
+                          : sub.passed
+                            ? "text-emerald-600"
+                            : "text-red-600"
                       }`}
                     >
-                      {sub.passed ? "LOLOS" : "BELUM"}
+                      {!sub.hasThreshold
+                        ? "TANPA AMBANG"
+                        : sub.passed
+                          ? "LOLOS"
+                          : "BELUM"}
                     </span>
                   </div>
                 );
               })}
+
+              {/* Cumulative Total Indicator */}
+              {rule.pgCumulative !== null && (
+                <div className="flex items-center gap-4 rounded-2xl border border-blue-100 bg-blue-50/60 px-4 py-3">
+                  <span className="w-16 text-xs font-bold text-blue-900">
+                    TOTAL
+                  </span>
+
+                  <div className="relative flex-1 h-2.5 rounded-full bg-blue-200/70 overflow-visible">
+                    <div
+                      className="h-full rounded-full transition-all duration-200 bg-blue-700"
+                      style={{
+                        width: `${Math.min(100, (total / 550) * 100)}%`,
+                      }}
+                    />
+                    <div
+                      title={`Kumulatif minimal: ${cumThreshold}`}
+                      className="absolute -top-1 bottom-[-4px] w-0.5 bg-amber-500 rounded-full"
+                      style={{
+                        left: `${Math.min(100, (cumThreshold / 550) * 100)}%`,
+                      }}
+                    />
+                  </div>
+
+                  <span
+                    className={`w-24 text-right text-[11px] font-extrabold tracking-wide ${
+                      cumPassed ? "text-emerald-700" : "text-red-600"
+                    }`}
+                  >
+                    {cumPassed
+                      ? `LOLOS (≥${cumThreshold})`
+                      : `BELUM (<${cumThreshold})`}
+                  </span>
+                </div>
+              )}
             </div>
 
             <p className="text-xs text-slate-500 leading-relaxed">
-              {passed
-                ? `Ketiga subtes sudah di atas ambang batas (${rule.label}). Terus naikkan total skormu agar bisa bersaing di peringkat formasi pilihan.`
-                : `Skor belum memenuhi seluruh syarat ambang batas untuk jalur ${rule.label} (Kumulatif min. ${rule.pgCumulative}). Tingkatkan subtes yang masih berstatus BELUM.`}
+              {rule.isDynamicThreshold
+                ? "Khusus kebutuhan Olahragawan Berprestasi (Kemenpora), Nilai Ambang Batas SKD mengikuti nilai terendah dari seluruh pelamar pada jalur tersebut."
+                : passed
+                  ? rule.pgTwk !== null
+                    ? `Ketiga subtes sudah memenuhi ambang batas (${rule.label}). Terus tingkatkan total skor agar unggul pada pemeringkatan SKB.`
+                    : `Nilai TIU (≥ ${rule.pgTiu}) dan skor kumulatif SKD (≥ ${rule.pgCumulative}) sudah memenuhi syarat jalur ${rule.label}.`
+                  : rule.pgTwk !== null
+                    ? `Skor belum memenuhi seluruh syarat ambang batas ${rule.label} (TWK ≥ ${rule.pgTwk}, TIU ≥ ${rule.pgTiu}, TKP ≥ ${rule.pgTkp}).`
+                    : `Skor belum memenuhi syarat jalur ${rule.label}: wajib TIU ≥ ${rule.pgTiu} dan total kumulatif ≥ ${rule.pgCumulative}.`}
             </p>
           </div>
         </div>

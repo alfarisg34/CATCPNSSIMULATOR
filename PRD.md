@@ -47,6 +47,9 @@
   - Dihitung dari jumlah halaman PDF, jumlah sumber, dan jumlah latihan soal.
   - Level Bab menjumlahkan estimasi waktu seluruh sub-bab di bawahnya + latihan soal Bab.
   - Durasi `>= 60` menit ditampilkan dalam format jam dan menit (`X jam Y menit` / `Xj Ym`).
+- **Materi & Ringkasan Resmi 2026:**
+  - Dilengkapi 4 modul kisi-kisi resmi **KepmenPANRB Nomor 674 Tahun 2026** beserta 65 soal latihan tambahan: *Penalaran Induktif* (20 soal), *Perbandingan Kuantitatif* (20 soal), *Penalaran Matriks* (20 soal dengan diagram matriks SVG 3×3), dan *Anti Radikalisme* (5 soal TKP).
+  - Katalog modul TWK menampilkan penanda klasifikasi (**Empat Konsensus**, **Kisi-Kisi Inti 2026**, dan **Pengayaan**).
 - **Paginasi Latihan Soal:**
   - 1 soal per halaman dengan navigasi `<< First`, `< Prev`, nomor halaman, `Next >`, `Last >>` di **atas** dan **bawah** soal.
 
@@ -55,16 +58,16 @@
 - Evaluasi skor otomatis berdasarkan bobot resmi:
   - TWK & TIU: Benar `+5`, Salah/Kosong `0`.
   - TKP: Skala `1–5` per opsi, Kosong `0`.
-- Menampilkan riwayat pengerjaan, skor terendah/tertinggi sepanjang masa, serta rincian pembahasan per soal.
+- Menampilkan riwayat pengerjaan, skor terendah/tertinggi sepanjang masa, rincian pembahasan per soal, serta panel **Evaluasi Kelulusan per Jalur Kebutuhan (KepmenPANRB No. 674 Tahun 2026)** pada hasil paket SKD lengkap.
 
 ### 3.4 Cek Passing Grade (`/cek-pg`)
-- Kalkulator interaktif untuk mengecek apakah kombinasi skor TWK, TIU, dan TKP memenuhi ambang batas resmi SKD (TWK `>= 65`, TIU `>= 80`, TKP `>= 166`).
+- Kalkulator interaktif sesuai **KepmenPANRB Nomor 674 Tahun 2026** (20 November 2026) untuk 5 jalur kebutuhan: **Kebutuhan Umum** (`TWK ≥ 65`, `TIU ≥ 80`, `TKP ≥ 166`), **Cum Laude & Diaspora** (`Kumulatif ≥ 311`, `TIU ≥ 85`), **Penyandang Disabilitas** (`Kumulatif ≥ 286`, `TIU ≥ 60`), **Putra/Putri Papua** (`Kumulatif ≥ 286`, `TIU ≥ 60`), dan **Olahragawan Berprestasi (Kemenpora)** (ambang batas dinamis nilai terendah pelamar), lengkap dengan indikator skor kumulatif minimal.
 
 ### 3.5 Panel Admin Terpadu
 - **Akun (`/admin/akun`):** CRUD akun (`USER`/`ADMIN`), filter peran, validasi username unik *case-insensitive*, pembuatan akun dengan password default, reset password dan hapus akun dengan modal konfirmasi ketik ulang (`username` / `"HAPUS"`).
 - **Modul (`/admin/modul`):** CRUD modul (Bab/Sub-Bab/Sub-Sub-Bab), editor PDF materi belajar dengan unggahan file ke PostgreSQL, dukungan tampilan PDF sub-modul pada Bab induk, serta CRUD butir latihan.
 - **Paket Soal (`/admin/paket-soal`):** CRUD paket simulasi (judul, deskripsi, durasi, passing grade, status Terbit/Draft) serta CRUD butir soal TWK/TIU/TKP di dalam paket. Total 17 paket simulasi tersedia, termasuk 3 paket Standar Resmi BKN (110 soal, 100 menit) dan 3 paket Latihan Bebas SKD Lengkap (110 soal, tanpa batas waktu).
-- **Soal / Bank Soal PDF (`/admin/soal`):** Inventaris 3.221 soal dari buku referensi PDF (`Bintang Wahyu`, `Grasindo`, `Garuda Eduka`) lengkap dengan tag TWK/TIU/TKP, status Sudah/Belum Digunakan beserta tautan ke Modul atau Paket Soal terkait, pertanyaan, pilihan ganda, kunci jawaban, pembahasan, serta fitur **Penandaan & Keterangan Reviu Soal** (tombol *flag* 1-klik **Tandai/Ditandai**, status reviu `Belum Direviu` / `Perlu Perbaikan` / `Sudah Oke`, kotak catatan keterangan teks dengan pintasan `Ctrl+Enter`, ringkasan penghitung, serta filter dan pencarian isi keterangan).
+- **Soal / Bank Soal PDF (`/admin/soal`):** Inventaris 3.221 soal dari buku referensi PDF (`Bintang Wahyu`, `Grasindo`, `Garuda Eduka`) lengkap dengan tag TWK/TIU/TKP, status Sudah/Belum Digunakan beserta tautan ke Modul atau Paket Soal terkait, pertanyaan, pilihan ganda, kunci jawaban, pembahasan, fitur **Penandaan & Keterangan Reviu Soal** (tombol *flag* 1-klik **Tandai/Ditandai**, status reviu `Belum Direviu` / `Perlu Perbaikan` / `Sudah Oke`, kotak catatan keterangan teks dengan pintasan `Ctrl+Enter`, ringkasan penghitung, serta filter dan pencarian isi keterangan), serta fitur **Edit Soal Langsung** (modal penyuntingan kategori, pertanyaan, opsi A–E, kunci/skor TKP, dan pembahasan yang otomatis tersinkronisasi ke `SimulationQuestion` & `ExampleQuestion` terkait).
 
 ### 3.6 Changelog (`/changelog`)
 - Halaman khusus `ADMIN` (peserta biasa diarahkan kembali ke `/`) untuk memantau *Release Notes & Log Versi* dengan Semantic Versioning (`X.Y.Z`), lengkap dengan aturan wajib pembaruan sebelum `git push`.

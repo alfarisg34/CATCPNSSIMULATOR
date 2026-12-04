@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import {
   AlertTriangle,
   BookOpen,
@@ -18,13 +18,16 @@ import {
   Flag,
   Loader2,
   MessageSquareText,
+  Pencil,
   Save,
   Search,
   Sparkles,
+  X,
 } from "lucide-react";
 import type {
   BankCategory,
   BankSourceBook,
+  PdfBankQuestionWithUsage,
   PdfQuestionReviewData,
   ReviewStatusType,
 } from "@/lib/pdf-question-bank";
@@ -108,6 +111,36 @@ export function AdminBankSoalClient({ initialData }: AdminBankSoalClientProps) {
     {}
   );
   const [reviewError, setReviewError] = useState<Record<string, string>>({});
+
+  // Edit Soal Modal
+  const [editingItem, setEditingItem] =
+    useState<PdfBankQuestionWithUsage | null>(null);
+  const [editCategory, setEditCategory] = useState<BankCategory>("TWK");
+  const [editText, setEditText] = useState("");
+  const [editA, setEditA] = useState("");
+  const [editB, setEditB] = useState("");
+  const [editC, setEditC] = useState("");
+  const [editD, setEditD] = useState("");
+  const [editE, setEditE] = useState("");
+  const [editCorrect, setEditCorrect] = useState<"A" | "B" | "C" | "D" | "E">(
+    "A"
+  );
+  const [editScores, setEditScores] = useState<
+    Record<"A" | "B" | "C" | "D" | "E", number>
+  >({
+    A: 5,
+    B: 4,
+    C: 3,
+    D: 2,
+    E: 1,
+  });
+  const [editExplanation, setEditExplanation] = useState("");
+  const [editMarkOk, setEditMarkOk] = useState(false);
+  const [savingEdit, setSavingEdit] = useState(false);
+  const [editError, setEditError] = useState("");
+  const [editSuccessMap, setEditSuccessMap] = useState<Record<string, string>>(
+    {}
+  );
 
   const isFirstRender = useRef(true);
   const abortRef = useRef<AbortController | null>(null);
@@ -228,6 +261,110 @@ export function AdminBankSoalClient({ initialData }: AdminBankSoalClientProps) {
       }));
     } finally {
       setSavingMap((prev) => ({ ...prev, [questionId]: false }));
+    }
+  }
+
+  function openEditModal(q: PdfBankQuestionWithUsage) {
+    setEditingItem(q);
+    setEditCategory(q.category);
+    setEditText(q.questionText);
+    setEditA(q.optionA);
+    setEditB(q.optionB);
+    setEditC(q.optionC);
+    setEditD(q.optionD);
+    setEditE(q.optionE);
+    setEditCorrect(q.correctOption ?? "A");
+    setEditScores(
+      q.optionScores ?? {
+        A: 5,
+        B: 4,
+        C: 3,
+        D: 2,
+        E: 1,
+      }
+    );
+    setEditExplanation(q.explanation);
+    setEditMarkOk(
+      Boolean(q.review?.isFlagged || q.review?.status === "NEEDS_FIX")
+    );
+    setEditError("");
+  }
+
+  async function handleSaveEdit(e: FormEvent) {
+    e.preventDefault();
+    if (!editingItem) return;
+
+    const targetId = editingItem.id;
+    setSavingEdit(true);
+    setEditError("");
+
+    try {
+      const res = await fetch("/api/admin/bank-soal/edit", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          questionId: targetId,
+          category: editCategory,
+          questionText: editText,
+          optionA: editA,
+          optionB: editB,
+          optionC: editC,
+          optionD: editD,
+          optionE: editE,
+          correctOption: editCategory === "TKP" ? null : editCorrect,
+          optionScores: editCategory === "TKP" ? editScores : null,
+          explanation: editExplanation,
+          markReviewedOk: editMarkOk,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setEditError(json?.error || "Gagal menyimpan perubahan soal.");
+        return;
+      }
+
+      const updatedQ = json.question as PdfBankQuestionWithUsage | null;
+      const nextSummary = json.summary as BankSoalSummary | undefined;
+      const counts = (json.updatedCounts ?? {
+        simulationQuestions: 0,
+        exampleQuestions: 0,
+      }) as { simulationQuestions: number; exampleQuestions: number };
+
+      if (updatedQ) {
+        setData((prev) => ({
+          ...prev,
+          summary: nextSummary ?? prev.summary,
+          items: prev.items.map((item) =>
+            item.id === targetId ? updatedQ : item
+          ),
+        }));
+      }
+
+      const syncParts: string[] = [];
+      if (counts.simulationQuestions > 0) {
+        syncParts.push(`${counts.simulationQuestions} soal Paket Simulasi`);
+      }
+      if (counts.exampleQuestions > 0) {
+        syncParts.push(`${counts.exampleQuestions} soal Modul`);
+      }
+      const notice =
+        syncParts.length > 0
+          ? `Perubahan soal tersimpan & otomatis disinkronkan ke ${syncParts.join(" dan ")}.`
+          : "Perubahan soal berhasil disimpan.";
+
+      setEditingItem(null);
+      setEditSuccessMap((prev) => ({ ...prev, [targetId]: notice }));
+      window.setTimeout(() => {
+        setEditSuccessMap((prev) => {
+          const copy = { ...prev };
+          delete copy[targetId];
+          return copy;
+        });
+      }, 4500);
+    } catch {
+      setEditError("Terjadi kesalahan jaringan saat menyimpan perubahan soal.");
+    } finally {
+      setSavingEdit(false);
     }
   }
 
@@ -749,6 +886,19 @@ export function AdminBankSoalClient({ initialData }: AdminBankSoalClientProps) {
                     >
                       {q.sourceBook}
                     </span>
+                    {q.isEdited && (
+                      <span
+                        title={
+                          q.editedBy
+                            ? `Terakhir diedit oleh @${q.editedBy}`
+                            : "Soal telah diedit"
+                        }
+                        className="inline-flex items-center gap-1 rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-blue-700"
+                      >
+                        <Pencil className="h-3 w-3" />
+                        Diedit
+                      </span>
+                    )}
                     <span className="text-xs font-medium text-slate-500">
                       {q.sectionTitle} · No. {q.questionNumber} (Hal.{" "}
                       {q.sourcePage}
@@ -756,7 +906,7 @@ export function AdminBankSoalClient({ initialData }: AdminBankSoalClientProps) {
                     </span>
                   </div>
 
-                  {/* Usage Badges + Flag Button */}
+                  {/* Usage Badges + Edit + Flag Button */}
                   <div className="flex flex-wrap items-center gap-1.5">
                     {q.usages.length === 0 ? (
                       <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
@@ -784,6 +934,16 @@ export function AdminBankSoalClient({ initialData }: AdminBankSoalClientProps) {
                         </Link>
                       ))
                     )}
+
+                    <button
+                      type="button"
+                      onClick={() => openEditModal(q)}
+                      title="Edit teks pertanyaan, opsi jawaban, kunci, dan pembahasan"
+                      className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-white px-2.5 py-0.5 text-[11px] font-bold text-blue-700 hover:border-blue-400 hover:bg-blue-50 transition cursor-pointer"
+                    >
+                      <Pencil className="h-3 w-3" />
+                      Edit Soal
+                    </button>
 
                     <button
                       type="button"
@@ -1003,6 +1163,12 @@ export function AdminBankSoalClient({ initialData }: AdminBankSoalClientProps) {
                       {errMsg}
                     </p>
                   )}
+                  {editSuccessMap[q.id] && (
+                    <p className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-800">
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      {editSuccessMap[q.id]}
+                    </p>
+                  )}
                 </div>
               </article>
             );
@@ -1012,6 +1178,212 @@ export function AdminBankSoalClient({ initialData }: AdminBankSoalClientProps) {
 
       {/* Bottom Pagination */}
       {renderPagination()}
+
+      {/* Edit Soal Modal */}
+      {editingItem && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-[1px]"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Edit Butir Soal"
+        >
+          <div className="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-xl">
+            <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-6 py-4">
+              <div className="min-w-0">
+                <h2 className="text-base font-bold text-slate-900 truncate">
+                  Edit Soal Bank PDF
+                </h2>
+                <p className="text-xs text-slate-500 truncate">
+                  {editingItem.sourceBook} · {editingItem.sectionTitle} ·{" "}
+                  <span className="font-mono">{editingItem.id}</span>
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => !savingEdit && setEditingItem(null)}
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+                aria-label="Tutup modal edit soal"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveEdit} className="p-6 space-y-4">
+              {editingItem.usages.length > 0 && (
+                <div className="rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2.5 text-xs text-blue-900">
+                  <strong>Sinkronisasi Otomatis:</strong> Perubahan soal ini
+                  juga akan langsung memperbarui butir soal terkait di{" "}
+                  <strong>
+                    {editingItem.usages.map((u) => u.title).join(", ")}
+                  </strong>
+                  .
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Kategori SKD
+                  </label>
+                  <select
+                    value={editCategory}
+                    onChange={(e) =>
+                      setEditCategory(e.target.value as BankCategory)
+                    }
+                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-800 focus:border-blue-500 focus:outline-none"
+                  >
+                    <option value="TWK">TWK</option>
+                    <option value="TIU">TIU</option>
+                    <option value="TKP">TKP</option>
+                  </select>
+                </div>
+
+                {editCategory !== "TKP" && (
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      Kunci Jawaban
+                    </label>
+                    <select
+                      value={editCorrect}
+                      onChange={(e) =>
+                        setEditCorrect(
+                          e.target.value as "A" | "B" | "C" | "D" | "E"
+                        )
+                      }
+                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-800 focus:border-blue-500 focus:outline-none"
+                    >
+                      {(["A", "B", "C", "D", "E"] as const).map((opt) => (
+                        <option key={opt} value={opt}>
+                          Opsi {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Teks Pertanyaan
+                </label>
+                <textarea
+                  rows={4}
+                  required
+                  value={editText}
+                  onChange={(e) => setEditText(e.target.value)}
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"
+                />
+              </div>
+
+              <div className="space-y-2.5">
+                <p className="text-xs font-semibold text-slate-700">
+                  Pilihan Jawaban (A–E)
+                </p>
+                {(
+                  [
+                    ["A", editA, setEditA],
+                    ["B", editB, setEditB],
+                    ["C", editC, setEditC],
+                    ["D", editD, setEditD],
+                    ["E", editE, setEditE],
+                  ] as const
+                ).map(([opt, val, setter]) => (
+                  <div key={opt} className="flex items-start gap-2">
+                    <span className="mt-2 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-200 text-xs font-bold text-slate-700">
+                      {opt}
+                    </span>
+                    <textarea
+                      rows={2}
+                      required
+                      value={val}
+                      onChange={(e) => setter(e.target.value)}
+                      className="flex-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"
+                    />
+                    {editCategory === "TKP" && (
+                      <div className="shrink-0 w-20">
+                        <label className="block text-[10px] font-semibold text-slate-500 mb-0.5">
+                          Skor
+                        </label>
+                        <input
+                          type="number"
+                          min={1}
+                          max={5}
+                          required
+                          value={editScores[opt]}
+                          onChange={(e) =>
+                            setEditScores((prev) => ({
+                              ...prev,
+                              [opt]: Number(e.target.value),
+                            }))
+                          }
+                          className="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-800 focus:border-blue-500 focus:outline-none"
+                        />
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Pembahasan
+                </label>
+                <textarea
+                  rows={4}
+                  value={editExplanation}
+                  onChange={(e) => setEditExplanation(e.target.value)}
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"
+                />
+              </div>
+
+              <label className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-xs font-semibold text-emerald-900 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={editMarkOk}
+                  onChange={(e) => setEditMarkOk(e.target.checked)}
+                  className="h-4 w-4 rounded border-emerald-400 text-emerald-700 focus:ring-emerald-600"
+                />
+                Sekaligus tandai status reviu menjadi &quot;Sudah Oke&quot; &amp;
+                hapus penandaan (flag)
+              </label>
+
+              {editError && (
+                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700">
+                  {editError}
+                </div>
+              )}
+
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+                <button
+                  type="button"
+                  disabled={savingEdit}
+                  onClick={() => setEditingItem(null)}
+                  className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  disabled={savingEdit}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-blue-800 px-5 py-2 text-xs font-bold text-white hover:bg-blue-900 disabled:opacity-60 cursor-pointer"
+                >
+                  {savingEdit ? (
+                    <>
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      Menyimpan...
+                    </>
+                  ) : (
+                    <>
+                      <Save className="h-3.5 w-3.5" />
+                      Simpan Perubahan Soal
+                    </>
+                  )}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

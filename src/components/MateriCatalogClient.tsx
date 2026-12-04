@@ -39,6 +39,57 @@ const CATEGORY_META: Record<
   },
 };
 
+const TWK_OUTLINE_BADGE: Record<string, { label: string; style: string }> = {
+  "twk-pancasila": {
+    label: "Empat Konsensus",
+    style: "bg-amber-50 text-amber-800 border-amber-200",
+  },
+  "twk-uud-1945": {
+    label: "Empat Konsensus",
+    style: "bg-amber-50 text-amber-800 border-amber-200",
+  },
+  "twk-nkri": {
+    label: "Empat Konsensus",
+    style: "bg-amber-50 text-amber-800 border-amber-200",
+  },
+  "twk-bhinneka-tunggal-ika": {
+    label: "Empat Konsensus",
+    style: "bg-amber-50 text-amber-800 border-amber-200",
+  },
+  "twk-nasionalisme": {
+    label: "Kisi-Kisi Inti 2026",
+    style: "bg-blue-50 text-blue-700 border-blue-200",
+  },
+  "twk-integritas-nasional": {
+    label: "Kisi-Kisi Inti 2026",
+    style: "bg-blue-50 text-blue-700 border-blue-200",
+  },
+  "twk-bela-negara": {
+    label: "Kisi-Kisi Inti 2026",
+    style: "bg-blue-50 text-blue-700 border-blue-200",
+  },
+  "twk-bahasa-indonesia": {
+    label: "Kisi-Kisi Inti 2026",
+    style: "bg-blue-50 text-blue-700 border-blue-200",
+  },
+  "twk-demokrasi-indonesia": {
+    label: "Pengayaan",
+    style: "bg-slate-100 text-slate-600 border-slate-200",
+  },
+  "twk-ham": {
+    label: "Pengayaan",
+    style: "bg-slate-100 text-slate-600 border-slate-200",
+  },
+  "twk-geopolitik-indonesia": {
+    label: "Pengayaan",
+    style: "bg-slate-100 text-slate-600 border-slate-200",
+  },
+  "twk-peristiwa-sejarah": {
+    label: "Pengayaan",
+    style: "bg-slate-100 text-slate-600 border-slate-200",
+  },
+};
+
 export function MateriCatalogClient({
   levelOneModules,
   initialCategory,
@@ -166,11 +217,20 @@ export function MateriCatalogClient({
             >
               <Link href={`/materi/${mod.slug}`} className="block">
                 <div className="flex items-center justify-between gap-2">
-                  <span
-                    className={`rounded-lg border px-2.5 py-0.5 text-xs font-bold ${meta.badge}`}
-                  >
-                    {mod.category}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span
+                      className={`rounded-lg border px-2.5 py-0.5 text-xs font-bold ${meta.badge}`}
+                    >
+                      {mod.category}
+                    </span>
+                    {TWK_OUTLINE_BADGE[mod.slug] && (
+                      <span
+                        className={`rounded-lg border px-2 py-0.5 text-[10px] font-bold ${TWK_OUTLINE_BADGE[mod.slug].style}`}
+                      >
+                        {TWK_OUTLINE_BADGE[mod.slug].label}
+                      </span>
+                    )}
+                  </div>
                   <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500">
                     <Clock className="h-3 w-3 text-slate-400" />
                     ~{formatStudyDuration(mod.subtreeMinutes)}

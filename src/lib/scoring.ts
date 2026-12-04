@@ -36,22 +36,30 @@ export const OFFICIAL_SKD_RULES = {
   MIN_PASSING_CUMULATIVE_UMUM: 311,
 } as const;
 
+export const REGULATION_REF = {
+  number: "KepmenPANRB Nomor 674 Tahun 2026",
+  date: "20 November 2026",
+  title:
+    "Mekanisme Seleksi Pengadaan Pegawai Negeri Sipil dan Nilai Ambang Batas Seleksi Kompetensi Dasar Tahun Anggaran 2026",
+} as const;
+
 export interface FormasiRule {
   id: string;
   label: string;
   description: string;
   pgTwk: number | null;
-  pgTiu: number;
+  pgTiu: number | null;
   pgTkp: number | null;
-  pgCumulative: number;
+  pgCumulative: number | null;
+  isDynamicThreshold?: boolean;
 }
 
 export const FORMASI_PASSING_GRADES: FormasiRule[] = [
   {
     id: "umum",
-    label: "Kebutuhan Umum / Putra-Putri Kalimantan",
+    label: "Kebutuhan Umum",
     description:
-      "Wajib memenuhi nilai ambang batas pada ketiga subtes (TWK ≥ 65, TIU ≥ 80, TKP ≥ 166).",
+      "Wajib memenuhi nilai ambang batas pada ketiga subtes: TWK ≥ 65, TIU ≥ 80, dan TKP ≥ 166.",
     pgTwk: 65,
     pgTiu: 80,
     pgTkp: 166,
@@ -59,9 +67,9 @@ export const FORMASI_PASSING_GRADES: FormasiRule[] = [
   },
   {
     id: "cumlaude",
-    label: "Cumlaude (Lulusan Terbaik) & Diaspora",
+    label: "Putra/Putri Lulusan Terbaik (Cum Laude) & Diaspora",
     description:
-      "Nilai kumulatif SKD paling rendah 311 dan nilai TIU paling rendah 85.",
+      "Nilai kumulatif SKD paling rendah 311 dan nilai TIU paling rendah 85 (TWK & TKP tanpa ambang tersendiri).",
     pgTwk: null,
     pgTiu: 85,
     pgTkp: null,
@@ -71,21 +79,32 @@ export const FORMASI_PASSING_GRADES: FormasiRule[] = [
     id: "disabilitas",
     label: "Penyandang Disabilitas",
     description:
-      "Nilai kumulatif SKD paling rendah 286 dan nilai TIU paling rendah 60.",
+      "Nilai kumulatif SKD paling rendah 286 dan nilai TIU paling rendah 60 (TWK & TKP tanpa ambang tersendiri).",
     pgTwk: null,
     pgTiu: 60,
     pgTkp: null,
     pgCumulative: 286,
   },
   {
-    id: "daerah-tertinggal",
-    label: "Putra/Putri Papua & Daerah Tertinggal",
+    id: "papua",
+    label: "Putra/Putri Papua",
     description:
-      "Nilai kumulatif SKD paling rendah 286 dan nilai TIU paling rendah 60.",
+      "Khusus Instansi Pusat: nilai kumulatif SKD paling rendah 286 dan nilai TIU paling rendah 60 (TWK & TKP tanpa ambang tersendiri).",
     pgTwk: null,
     pgTiu: 60,
     pgTkp: null,
     pgCumulative: 286,
+  },
+  {
+    id: "olahragawan",
+    label: "Olahragawan Berprestasi (Kemenpora)",
+    description:
+      "Nilai ambang batas diberlakukan berdasarkan nilai terendah dari pelamar pada kebutuhan khusus olahragawan berprestasi.",
+    pgTwk: null,
+    pgTiu: null,
+    pgTkp: null,
+    pgCumulative: null,
+    isDynamicThreshold: true,
   },
 ];
 
@@ -116,20 +135,30 @@ export function evaluateFormasiPassingGrade(
   twk: number,
   tiu: number,
   tkp: number
-): { passed: boolean; total: number; rule: FormasiRule } {
+): { passed: boolean | null; total: number; rule: FormasiRule } {
   const rule =
     FORMASI_PASSING_GRADES.find((f) => f.id === formasiId) ??
     FORMASI_PASSING_GRADES[0];
   const total = twk + tiu + tkp;
 
+  if (rule.isDynamicThreshold) {
+    return { passed: null, total, rule };
+  }
+
   const twkOk = rule.pgTwk === null || twk >= rule.pgTwk;
-  const tiuOk = tiu >= rule.pgTiu;
+  const tiuOk = rule.pgTiu === null || tiu >= rule.pgTiu;
   const tkpOk = rule.pgTkp === null || tkp >= rule.pgTkp;
-  const cumOk = total >= rule.pgCumulative;
+  const cumOk = rule.pgCumulative === null || total >= rule.pgCumulative;
 
   return {
     passed: twkOk && tiuOk && tkpOk && cumOk,
     total,
     rule,
   };
+}
+
+export function evaluateAllFixedFormasi(twk: number, tiu: number, tkp: number) {
+  return FORMASI_PASSING_GRADES.filter((f) => !f.isDynamicThreshold).map((f) =>
+    evaluateFormasiPassingGrade(f.id, twk, tiu, tkp)
+  );
 }

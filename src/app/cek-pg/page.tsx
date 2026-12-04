@@ -1,6 +1,10 @@
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth";
-import { FORMASI_PASSING_GRADES, OFFICIAL_SKD_RULES } from "@/lib/scoring";
+import {
+  FORMASI_PASSING_GRADES,
+  OFFICIAL_SKD_RULES,
+  REGULATION_REF,
+} from "@/lib/scoring";
 import { AppNavbar } from "@/components/AppNavbar";
 import { PassingGradeChecker } from "@/components/PassingGradeChecker";
 
@@ -14,6 +18,18 @@ export default async function CekPassingGradePage() {
 
       <main className="flex-1 mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 py-10 space-y-10">
         <PassingGradeChecker />
+
+        {/* Rujukan Regulasi Resmi */}
+        <section className="rounded-2xl border border-blue-200 bg-blue-50/70 px-5 py-4 text-xs text-blue-950 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span className="font-bold">Dasar Hukum Resmi: </span>
+            <strong>{REGULATION_REF.number}</strong> ({REGULATION_REF.date})
+            tentang {REGULATION_REF.title}.
+          </div>
+          <span className="shrink-0 rounded-full bg-white px-3 py-1 text-[11px] font-bold text-blue-800 border border-blue-200">
+            100 Menit (130 Menit Netra)
+          </span>
+        </section>
 
         {/* Aturan Pembobotan Soal */}
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
@@ -104,19 +120,29 @@ export default async function CekPassingGradePage() {
                 {FORMASI_PASSING_GRADES.map((f) => (
                   <tr key={f.id}>
                     <td className="px-4 py-3 font-semibold text-slate-900">
-                      {f.label}
+                      <div>{f.label}</div>
+                      <div className="text-[11px] font-normal text-slate-500">
+                        {f.description}
+                      </div>
                     </td>
                     <td className="px-4 py-3">{f.pgTwk ?? "-"}</td>
                     <td className="px-4 py-3 font-bold text-blue-800">
-                      {f.pgTiu}
+                      {f.pgTiu ?? "Dinamis*"}
                     </td>
                     <td className="px-4 py-3">{f.pgTkp ?? "-"}</td>
-                    <td className="px-4 py-3 font-bold">{f.pgCumulative}</td>
+                    <td className="px-4 py-3 font-bold">
+                      {f.pgCumulative ?? "Nilai Terendah*"}
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          <p className="text-[11px] text-slate-500">
+            * Khusus kebutuhan <strong>Olahragawan Berprestasi</strong>{" "}
+            (Kementerian Pemuda dan Olahraga), Nilai Ambang Batas diberlakukan
+            berdasarkan nilai terendah dari pelamar pada jalur tersebut.
+          </p>
         </section>
       </main>
     </div>

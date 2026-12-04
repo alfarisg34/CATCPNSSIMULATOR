@@ -38,6 +38,7 @@ export default async function ModuleDetailPage({
         category: true,
         level: true,
         description: true,
+        content: true,
         materialPdfUrls: true,
         parent: {
           select: {
@@ -204,7 +205,20 @@ export default async function ModuleDetailPage({
             : (materiPdfsMap as Record<string, string[]>)[pdfKey] ?? [
                 `/materi-pdfs/${pdfKey}.pdf`,
               ];
-        if (pdfUrls.length === 0) return null;
+        if (pdfUrls.length === 0) {
+          if (!mod.content.trim()) return null;
+          return (
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-800">
+                <BookOpen className="h-4 w-4 text-blue-700" />
+                Ringkasan Materi Resmi (KepmenPANRB No. 674 Tahun 2026)
+              </div>
+              <div className="text-sm leading-relaxed text-slate-800 whitespace-pre-line">
+                {mod.content}
+              </div>
+            </section>
+          );
+        }
         const hasMultipleSources = pdfUrls.length > 1;
 
         return (
