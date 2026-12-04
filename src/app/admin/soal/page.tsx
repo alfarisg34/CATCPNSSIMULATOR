@@ -1,14 +1,9 @@
 import { redirect } from "next/navigation";
 import { Database } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
+import { queryBankSoalPage } from "@/lib/bank-soal-server";
 import { AppNavbar } from "@/components/AppNavbar";
 import { AdminBankSoalClient } from "@/components/AdminBankSoalClient";
-import pdfQuestionBankRaw from "@/lib/pdf-question-bank.json";
-import {
-  matchPdfQuestionsWithDb,
-  type PdfBankQuestion,
-} from "@/lib/pdf-question-bank";
 
 export const dynamic = "force-dynamic";
 
@@ -17,57 +12,15 @@ export default async function AdminBankSoalPage() {
   if (!user) redirect("/login");
   if (user.role !== "ADMIN") redirect("/");
 
-  const pdfQuestions = Array.isArray(pdfQuestionBankRaw)
-    ? (pdfQuestionBankRaw as PdfBankQuestion[])
-    : [];
-
-  const [moduleQuestions, simulationQuestions, counts] = await Promise.all([
-    prisma.exampleQuestion.findMany({
-      select: {
-        id: true,
-        questionText: true,
-        module: {
-          select: {
-            id: true,
-            title: true,
-            category: true,
-          },
-        },
-      },
-    }),
-    prisma.simulationQuestion.findMany({
-      select: {
-        id: true,
-        category: true,
-        questionText: true,
-        simulation: {
-          select: {
-            id: true,
-            title: true,
-          },
-        },
-      },
-    }),
-    Promise.all([prisma.module.count(), prisma.simulation.count()]),
-  ]);
-
-  const enrichedQuestions = matchPdfQuestionsWithDb(
-    pdfQuestions,
-    moduleQuestions.map((q) => ({
-      id: q.id,
-      category: q.module.category,
-      questionText: q.questionText,
-      moduleId: q.module.id,
-      moduleTitle: q.module.title,
-    })),
-    simulationQuestions.map((q) => ({
-      id: q.id,
-      category: q.category,
-      questionText: q.questionText,
-      simulationId: q.simulation.id,
-      simulationTitle: q.simulation.title,
-    }))
-  );
+  const initialData = await queryBankSoalPage({
+    status: "ALL",
+    category: "ALL",
+    source: "ALL",
+    target: "ALL",
+    search: "",
+    page: 1,
+    pageSize: 15,
+  });
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-slate-50">
@@ -88,15 +41,7 @@ export default async function AdminBankSoalPage() {
           </div>
         </div>
 
-        <AdminBankSoalClient
-          questions={enrichedQuestions}
-          dbStats={{
-            moduleQuestionsCount: moduleQuestions.length,
-            simulationQuestionsCount: simulationQuestions.length,
-            modulesCount: counts[0],
-            simulationsCount: counts[1],
-          }}
-        />
+        <AdminBankSoalClient initialData={initialData} />
       </main>
     </div>
   );

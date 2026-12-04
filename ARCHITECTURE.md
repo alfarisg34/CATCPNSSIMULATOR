@@ -33,14 +33,17 @@
 │   │   ├── profil/                # Pengaturan profil & ubah password
 │   │   ├── changelog/             # Halaman Release Notes & Log Versi
 │   │   ├── admin/                 # Root redirect + /akun, /modul, /paket-soal, /soal
-│   │   └── api/                   # Route Handlers (auth, profile, attempts, modules, admin)
-│   ├── components/                # Client & shared UI components
+│   │   └── api/                   # Route Handlers (auth, profile, attempts, modules, admin, bank-soal)
+│   ├── components/                # Client & shared UI components (MateriCatalogClient, SimulasiCatalogClient, AdminBankSoalClient, dll.)
 │   └── lib/
-│       ├── auth.ts                # JWT sign/verify, bcrypt, getSessionUser()
+│       ├── auth.ts                # JWT sign/verify, bcrypt, getSessionUser() (cached per-request)
+│       ├── ensure-seeded.ts       # Penjamin seeder dengan guard memori global
 │       ├── login-rate-limit.ts    # Proteksi brute-force login (maks. 5 attempt / 15 menit)
+│       ├── module-catalog.ts      # Cache katalog modul (unstable_cache + invalidasi tag)
 │       ├── prisma.ts              # Singleton PrismaClient
 │       ├── study-time.ts          # Kalkulasi & format durasi belajar
 │       ├── changelog.ts           # Sumber data rilis SemVer X.Y.Z
+│       ├── bank-soal-server.ts    # Indeks & cache server-side Bank Soal PDF + data reviu DB
 │       ├── pdf-question-bank.ts   # Pencocokan Bank Soal PDF vs Modul & Paket Soal DB
 │       ├── pdf-question-bank.json # Inventaris 3.221 soal SKD hasil ekstraksi 3 PDF
 │       ├── materi-pdfs.json       # Mapping slug -> array URL PDF
@@ -76,6 +79,17 @@
 
 ---
 
-## 5. Penegakan Aturan Changelog (`pre-push`)
+## 5. Optimasi Performa, Caching & Bank Soal Server
+1. **Per-Request & Katalog Cache (`auth.ts`, `module-catalog.ts`, `ensure-seeded.ts`):**
+   - `getSessionUser()` dibungkus `React.cache()` agar validasi sesi di `layout` dan `page` pada request yang sama hanya mengeksekusi 1 query PostgreSQL.
+   - `getCachedModuleCatalog()` menggunakan `unstable_cache` (tag `modules-catalog`) dan otomatis diinvalidasi (`revalidateTag` / `invalidateModuleCatalogCache()`) setiap kali admin mengubah modul atau soal di `/api/admin/modules*`.
+   - `ensureDatabaseSeeded()` menggunakan penanda in-memory (`globalThis.__cpnsSeededVerified`) serta dynamic import data seed agar tidak menjalankan query pengecekan penuh berulang kali.
+2. **Bank Soal Server-Side & Reviu (`/admin/soal`):**
+   - `src/lib/bank-soal-server.ts` mem-build indeks 3.221 soal PDF + status pemakaian DB + `PdfQuestionReview` sekali di memori dan menyajikannya terpaginasi via `GET /api/admin/bank-soal`.
+   - Pembaruan reviu melalui `PATCH /api/admin/bank-soal/review` menyimpan ke PostgreSQL dan langsung memperbarui indeks cache melalui `applyReviewToBankCache()`.
+
+---
+
+## 6. Penegakan Aturan Changelog (`pre-push`)
 - `.git/hooks/pre-push` menjalankan `scripts/check-changelog-before-push.mjs`.
 - Push diblokir jika ada perubahan di `src/` atau `prisma/` yang belum disertai pembaruan valid (SemVer `X.Y.Z`, tanggal `YYYY-MM-DD`, urutan menurun) pada `src/lib/changelog.ts`.

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { SkdCategory } from "@prisma/client";
 import { getSessionUser } from "@/lib/auth";
+import { invalidateModuleCatalogCache } from "@/lib/module-catalog";
 import { prisma } from "@/lib/prisma";
 
 export async function POST(req: NextRequest) {
@@ -69,5 +70,6 @@ export async function POST(req: NextRequest) {
     },
   });
 
+  invalidateModuleCatalogCache();
   return NextResponse.json({ module: created }, { status: 201 });
 }

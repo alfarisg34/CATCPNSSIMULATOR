@@ -1,9 +1,9 @@
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { getCachedModuleCatalog } from "@/lib/module-catalog";
 import { AppNavbar } from "@/components/AppNavbar";
 import { MateriSidebar } from "@/components/MateriSidebar";
-import { buildModuleDurationMap } from "@/lib/study-time";
 
 export default async function MateriLayout({
   children,
@@ -13,45 +13,22 @@ export default async function MateriLayout({
   const user = await getSessionUser();
   if (!user) redirect("/login");
 
-  const [rawModules, progresses] = await Promise.all([
-    prisma.module.findMany({
-      select: {
-        id: true,
-        slug: true,
-        title: true,
-        category: true,
-        level: true,
-        parentId: true,
-        content: true,
-        _count: { select: { exampleQuestions: true } },
-      },
-      orderBy: { order: "asc" },
-    }),
+  const [catalog, progresses] = await Promise.all([
+    getCachedModuleCatalog(),
     prisma.moduleProgress.findMany({
       where: { userId: user.userId },
       select: { moduleId: true },
     }),
   ]);
 
-  const { subtreeMap } = buildModuleDurationMap(
-    rawModules.map((m) => ({
-      id: m.id,
-      slug: m.slug,
-      parentId: m.parentId,
-      category: m.category,
-      content: m.content,
-      questionCount: m._count.exampleQuestions,
-    }))
-  );
-
-  const modules = rawModules.map((m) => ({
+  const modules = catalog.map((m) => ({
     id: m.id,
     slug: m.slug,
     title: m.title,
     category: m.category,
     level: m.level,
     parentId: m.parentId,
-    estimatedMinutes: subtreeMap.get(m.id) ?? 10,
+    estimatedMinutes: m.subtreeMinutes,
   }));
 
   const completedIds = progresses.map((p) => p.moduleId);

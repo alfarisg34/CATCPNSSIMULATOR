@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { SignJWT, jwtVerify } from "jose";
 import bcrypt from "bcryptjs";
@@ -66,32 +67,38 @@ export async function verifySessionToken(
   }
 }
 
-export async function getSessionUser(): Promise<SessionPayload | null> {
-  const cookieStore = await cookies();
-  const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
-  if (!token) return null;
-  const verified = await verifySessionToken(token);
-  if (!verified) return null;
+export const getSessionUser = cache(
+  async (): Promise<SessionPayload | null> => {
+    const cookieStore = await cookies();
+    const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
+    if (!token) return null;
+    const verified = await verifySessionToken(token);
+    if (!verified) return null;
 
-  const dbUser = await prisma.user.findUnique({
-    where: { id: verified.userId },
-    select: {
-      id: true,
-      username: true,
-      name: true,
-      role: true,
-      activeSessionId: true,
-    },
-  });
-  if (!dbUser || !dbUser.activeSessionId || dbUser.activeSessionId !== verified.sessionId) {
-    return null;
+    const dbUser = await prisma.user.findUnique({
+      where: { id: verified.userId },
+      select: {
+        id: true,
+        username: true,
+        name: true,
+        role: true,
+        activeSessionId: true,
+      },
+    });
+    if (
+      !dbUser ||
+      !dbUser.activeSessionId ||
+      dbUser.activeSessionId !== verified.sessionId
+    ) {
+      return null;
+    }
+
+    return {
+      userId: dbUser.id,
+      username: dbUser.username,
+      name: dbUser.name,
+      role: dbUser.role,
+      sessionId: verified.sessionId,
+    };
   }
-
-  return {
-    userId: dbUser.id,
-    username: dbUser.username,
-    name: dbUser.name,
-    role: dbUser.role,
-    sessionId: verified.sessionId,
-  };
-}
+);

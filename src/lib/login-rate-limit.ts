@@ -85,46 +85,51 @@ export async function recordFailedLoginAttempt(
   const now = new Date();
   const nowMs = now.getTime();
 
+  const existingRows = await prisma.loginAttemptGuard.findMany({
+    where: { key: { in: keys } },
+  });
+  const existingMap = new Map(existingRows.map((r) => [r.key, r]));
+
   let highestAttempts = 0;
   let maxLockedUntil: number | null = null;
 
-  for (const key of keys) {
-    const existing = await prisma.loginAttemptGuard.findUnique({
-      where: { key },
-    });
+  await Promise.all(
+    keys.map((key) => {
+      const existing = existingMap.get(key);
+      const isWindowExpired =
+        !existing ||
+        nowMs - existing.windowStart.getTime() > ATTEMPT_WINDOW_MS ||
+        (existing.lockedUntil !== null &&
+          existing.lockedUntil.getTime() <= nowMs);
 
-    const isWindowExpired =
-      !existing ||
-      nowMs - existing.windowStart.getTime() > ATTEMPT_WINDOW_MS ||
-      (existing.lockedUntil !== null && existing.lockedUntil.getTime() <= nowMs);
+      const nextAttempts = isWindowExpired ? 1 : existing.attempts + 1;
+      const nextWindowStart = isWindowExpired ? now : existing.windowStart;
+      const shouldLock = nextAttempts >= MAX_LOGIN_ATTEMPTS;
+      const nextLockedUntil = shouldLock
+        ? new Date(nowMs + LOCKOUT_DURATION_MS)
+        : null;
 
-    const nextAttempts = isWindowExpired ? 1 : existing.attempts + 1;
-    const nextWindowStart = isWindowExpired ? now : existing.windowStart;
-    const shouldLock = nextAttempts >= MAX_LOGIN_ATTEMPTS;
-    const nextLockedUntil = shouldLock
-      ? new Date(nowMs + LOCKOUT_DURATION_MS)
-      : null;
+      highestAttempts = Math.max(highestAttempts, nextAttempts);
+      if (nextLockedUntil) {
+        maxLockedUntil = Math.max(maxLockedUntil ?? 0, nextLockedUntil.getTime());
+      }
 
-    await prisma.loginAttemptGuard.upsert({
-      where: { key },
-      create: {
-        key,
-        attempts: nextAttempts,
-        windowStart: nextWindowStart,
-        lockedUntil: nextLockedUntil,
-      },
-      update: {
-        attempts: nextAttempts,
-        windowStart: nextWindowStart,
-        lockedUntil: nextLockedUntil,
-      },
-    });
-
-    highestAttempts = Math.max(highestAttempts, nextAttempts);
-    if (nextLockedUntil) {
-      maxLockedUntil = Math.max(maxLockedUntil ?? 0, nextLockedUntil.getTime());
-    }
-  }
+      return prisma.loginAttemptGuard.upsert({
+        where: { key },
+        create: {
+          key,
+          attempts: nextAttempts,
+          windowStart: nextWindowStart,
+          lockedUntil: nextLockedUntil,
+        },
+        update: {
+          attempts: nextAttempts,
+          windowStart: nextWindowStart,
+          lockedUntil: nextLockedUntil,
+        },
+      });
+    })
+  );
 
   if (maxLockedUntil && maxLockedUntil > nowMs) {
     return {

@@ -11,6 +11,7 @@
 - **`Role`**: `USER`, `ADMIN`
 - **`SkdCategory`**: `TWK`, `TIU`, `TKP`
 - **`AttemptStatus`**: `IN_PROGRESS`, `COMPLETED`
+- **`ReviewStatus`**: `UNREVIEWED`, `NEEDS_FIX`, `REVIEWED_OK`
 
 ---
 
@@ -99,6 +100,15 @@ Menyimpan file PDF materi belajar yang diunggah langsung melalui Admin Panel.
 - `id` (`String`, PK, `cuid()`)
 - `filename` (`String`), `mimeType` (`String`, default `"application/pdf"`), `data` (`Bytes`), `sizeBytes` (`Int`), `createdAt` (`DateTime`)
 - Disajikan melalui `GET /api/materi-files/[fileId]`.
+
+### 3.9 `PdfQuestionReview`
+Menyimpan status penandaan (*flag*) dan keterangan teks reviu admin terhadap butir soal di Bank Soal PDF (`/admin/soal`) untuk pelacakan perbaikan soal.
+- `questionId` (`String`, PK — merujuk ID butir soal pada `src/lib/pdf-question-bank.json`)
+- `isFlagged` (`Boolean`, default `false`)
+- `status` (`ReviewStatus`, default `UNREVIEWED`: `UNREVIEWED` | `NEEDS_FIX` | `REVIEWED_OK`)
+- `note` (`String`, `@db.Text`, default `""`) — catatan teks perbaikan oleh admin
+- `updatedBy` (`String?`) — username admin terakhir yang memperbarui reviu
+- `updatedAt` (`DateTime`, `@updatedAt`)
 
 ---
 

@@ -12,8 +12,8 @@ import {
   XCircle,
 } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
+import { getCachedModuleCatalog } from "@/lib/module-catalog";
 import { prisma } from "@/lib/prisma";
-import { ensureSeeded } from "@/lib/ensure-seeded";
 import { AppNavbar } from "@/components/AppNavbar";
 import { StartSimulationButton } from "@/components/StartSimulationButton";
 
@@ -26,21 +26,37 @@ export default async function DashboardPage() {
     redirect("/admin/akun");
   }
 
-  await ensureSeeded();
-
   const [modules, simulations, attempts] = await Promise.all([
-    prisma.module.findMany({
-      include: { _count: { select: { exampleQuestions: true } } },
-      orderBy: { order: "asc" },
-    }),
+    getCachedModuleCatalog(),
     prisma.simulation.findMany({
       where: { isPublished: true },
-      include: { _count: { select: { questions: true } } },
+      select: {
+        id: true,
+        title: true,
+        description: true,
+        durationMinutes: true,
+        isOfficialFormat: true,
+        passingGradeTwk: true,
+        passingGradeTiu: true,
+        passingGradeTkp: true,
+        _count: { select: { questions: true } },
+      },
       orderBy: [{ isOfficialFormat: "desc" }, { createdAt: "asc" }],
     }),
     prisma.simulationAttempt.findMany({
       where: { userId: user.userId },
-      include: { simulation: true },
+      select: {
+        id: true,
+        simulationId: true,
+        status: true,
+        startedAt: true,
+        twkScore: true,
+        tiuScore: true,
+        tkpScore: true,
+        totalScore: true,
+        passed: true,
+        simulation: { select: { title: true } },
+      },
       orderBy: { startedAt: "desc" },
       take: 10,
     }),

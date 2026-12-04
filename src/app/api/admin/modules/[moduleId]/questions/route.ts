@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
+import { invalidateModuleCatalogCache } from "@/lib/module-catalog";
 import { prisma } from "@/lib/prisma";
 
 export async function POST(
@@ -54,5 +55,6 @@ export async function POST(
     },
   });
 
+  invalidateModuleCatalogCache();
   return NextResponse.json({ question: created }, { status: 201 });
 }

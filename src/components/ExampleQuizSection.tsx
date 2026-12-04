@@ -47,7 +47,7 @@ export function ExampleQuizSection({
   function goToPage(nextPage: number, scrollTop = false) {
     setPage(nextPage);
     if (scrollTop) {
-      topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      topRef.current?.scrollIntoView({ behavior: "instant", block: "nearest" });
     }
   }
 

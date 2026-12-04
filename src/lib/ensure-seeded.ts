@@ -3,7 +3,6 @@ import path from "node:path";
 import { SkdCategory } from "@prisma/client";
 import { prisma } from "./prisma";
 import { hashPassword } from "./auth";
-import { SEED_SIMULATIONS } from "../../prisma/seed-data/simulations";
 
 interface CurriculumQuestion {
   questionText: string;
@@ -149,6 +148,9 @@ export async function runSeed() {
   }
 
   // 3. Seed CAT Simulations + Questions
+  const { SEED_SIMULATIONS } = await import(
+    "../../prisma/seed-data/simulations"
+  );
   for (const sim of SEED_SIMULATIONS) {
     const existingSim = await prisma.simulation.findUnique({
       where: { slug: sim.slug },
@@ -188,14 +190,27 @@ export async function runSeed() {
   }
 }
 
+const globalSeedState = globalThis as typeof globalThis & {
+  __cpnsSeededVerified?: boolean;
+};
+
 export async function ensureSeeded() {
+  if (globalSeedState.__cpnsSeededVerified) return;
+
   const userCount = await prisma.user.count();
-  if (userCount > 0) return;
+  if (userCount > 0) {
+    globalSeedState.__cpnsSeededVerified = true;
+    return;
+  }
 
   if (!seedPromise) {
-    seedPromise = runSeed().finally(() => {
-      seedPromise = null;
-    });
+    seedPromise = runSeed()
+      .then(() => {
+        globalSeedState.__cpnsSeededVerified = true;
+      })
+      .finally(() => {
+        seedPromise = null;
+      });
   }
   await seedPromise;
 }

@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
+  AlertTriangle,
   BookOpen,
+  Check,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
@@ -13,26 +15,28 @@ import {
   Clock,
   FileText,
   Filter,
+  Flag,
+  Loader2,
+  MessageSquareText,
+  Save,
   Search,
   Sparkles,
 } from "lucide-react";
 import type {
   BankCategory,
   BankSourceBook,
-  PdfBankQuestionWithUsage,
+  PdfQuestionReviewData,
+  ReviewStatusType,
 } from "@/lib/pdf-question-bank";
+import type {
+  BankReviewFilter,
+  BankSoalPageResult,
+  BankSoalSummary,
+} from "@/lib/bank-soal-server";
 
 interface AdminBankSoalClientProps {
-  questions: PdfBankQuestionWithUsage[];
-  dbStats: {
-    moduleQuestionsCount: number;
-    simulationQuestionsCount: number;
-    modulesCount: number;
-    simulationsCount: number;
-  };
+  initialData: BankSoalPageResult;
 }
-
-const PAGE_SIZE = 15;
 
 const CATEGORY_BADGE: Record<BankCategory, string> = {
   TWK: "bg-red-50 text-red-700 border-red-200",
@@ -44,6 +48,24 @@ const SOURCE_BADGE: Record<BankSourceBook, string> = {
   "Bintang Wahyu": "bg-amber-50 text-amber-800 border-amber-200",
   Grasindo: "bg-indigo-50 text-indigo-800 border-indigo-200",
   "Garuda Eduka": "bg-cyan-50 text-cyan-800 border-cyan-200",
+};
+
+const REVIEW_STATUS_META: Record<
+  ReviewStatusType,
+  { label: string; badge: string }
+> = {
+  UNREVIEWED: {
+    label: "Belum Direviu",
+    badge: "border-slate-200 bg-white text-slate-600",
+  },
+  NEEDS_FIX: {
+    label: "Perlu Perbaikan",
+    badge: "border-rose-300 bg-rose-50 text-rose-700",
+  },
+  REVIEWED_OK: {
+    label: "Sudah Oke",
+    badge: "border-emerald-300 bg-emerald-50 text-emerald-700",
+  },
 };
 
 function getPageNumbers(current: number, total: number): (number | "dots")[] {
@@ -61,10 +83,8 @@ function getPageNumbers(current: number, total: number): (number | "dots")[] {
   return pages;
 }
 
-export function AdminBankSoalClient({
-  questions,
-  dbStats,
-}: AdminBankSoalClientProps) {
+export function AdminBankSoalClient({ initialData }: AdminBankSoalClientProps) {
+  const [data, setData] = useState<BankSoalPageResult>(initialData);
   const [statusFilter, setStatusFilter] = useState<"ALL" | "USED" | "UNUSED">(
     "ALL"
   );
@@ -77,125 +97,161 @@ export function AdminBankSoalClient({
   const [targetFilter, setTargetFilter] = useState<
     "ALL" | "MODUL" | "PAKET_SOAL"
   >("ALL");
+  const [reviewFilter, setReviewFilter] = useState<BankReviewFilter>("ALL");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
+  const [fetching, setFetching] = useState(false);
 
-  const summary = useMemo(() => {
-    let used = 0;
-    let usedInModul = 0;
-    let usedInPaket = 0;
+  const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
+  const [savingMap, setSavingMap] = useState<Record<string, boolean>>({});
+  const [savedNoticeMap, setSavedNoticeMap] = useState<Record<string, boolean>>(
+    {}
+  );
+  const [reviewError, setReviewError] = useState<Record<string, string>>({});
 
-    const byCat: Record<BankCategory, { total: number; used: number }> = {
-      TWK: { total: 0, used: 0 },
-      TIU: { total: 0, used: 0 },
-      TKP: { total: 0, used: 0 },
-    };
+  const isFirstRender = useRef(true);
+  const abortRef = useRef<AbortController | null>(null);
 
-    const byBook: Record<BankSourceBook, { total: number; used: number }> = {
-      "Bintang Wahyu": { total: 0, used: 0 },
-      Grasindo: { total: 0, used: 0 },
-      "Garuda Eduka": { total: 0, used: 0 },
-    };
-
-    for (const q of questions) {
-      const isUsed = q.usages.length > 0;
-      const inMod = q.usages.some((u) => u.kind === "MODUL");
-      const inPkg = q.usages.some((u) => u.kind === "PAKET_SOAL");
-
-      if (isUsed) used++;
-      if (inMod) usedInModul++;
-      if (inPkg) usedInPaket++;
-
-      byCat[q.category].total++;
-      if (isUsed) byCat[q.category].used++;
-
-      byBook[q.sourceBook].total++;
-      if (isUsed) byBook[q.sourceBook].used++;
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
     }
 
-    return {
-      total: questions.length,
-      used,
-      unused: questions.length - used,
-      usedInModul,
-      usedInPaket,
-      byCat,
-      byBook,
-    };
-  }, [questions]);
+    const delay = search ? 180 : 0;
+    const timer = window.setTimeout(async () => {
+      abortRef.current?.abort();
+      const ctrl = new AbortController();
+      abortRef.current = ctrl;
+      setFetching(true);
 
-  const filtered = useMemo(() => {
-    const qLower = search.trim().toLowerCase();
-    return questions.filter((item) => {
-      const isUsed = item.usages.length > 0;
-      if (statusFilter === "USED" && !isUsed) return false;
-      if (statusFilter === "UNUSED" && isUsed) return false;
-      if (categoryFilter !== "ALL" && item.category !== categoryFilter) {
-        return false;
+      try {
+        const qs = new URLSearchParams({
+          status: statusFilter,
+          category: categoryFilter,
+          source: sourceFilter,
+          target: targetFilter,
+          review: reviewFilter,
+          q: search,
+          page: String(page),
+        });
+        const res = await fetch(`/api/admin/bank-soal?${qs.toString()}`, {
+          signal: ctrl.signal,
+          cache: "no-store",
+        });
+        if (res.ok) {
+          const json = (await res.json()) as BankSoalPageResult;
+          setData(json);
+        }
+      } catch (err) {
+        if ((err as Error)?.name !== "AbortError") {
+          // ignore network hiccup
+        }
+      } finally {
+        if (!ctrl.signal.aborted) {
+          setFetching(false);
+        }
       }
-      if (sourceFilter !== "ALL" && item.sourceBook !== sourceFilter) {
-        return false;
-      }
-      if (targetFilter === "MODUL") {
-        if (!item.usages.some((u) => u.kind === "MODUL")) return false;
-      } else if (targetFilter === "PAKET_SOAL") {
-        if (!item.usages.some((u) => u.kind === "PAKET_SOAL")) return false;
-      }
+    }, delay);
 
-      if (qLower) {
-        const hay = [
-          item.questionText,
-          item.optionA,
-          item.optionB,
-          item.optionC,
-          item.optionD,
-          item.optionE,
-          item.explanation,
-          item.sectionTitle,
-          item.sourceBook,
-          ...item.usages.map((u) => u.title),
-        ]
-          .join(" ")
-          .toLowerCase();
-        if (!hay.includes(qLower)) return false;
-      }
-      return true;
-    });
+    return () => window.clearTimeout(timer);
   }, [
-    questions,
     statusFilter,
     categoryFilter,
     sourceFilter,
     targetFilter,
+    reviewFilter,
     search,
+    page,
   ]);
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const { summary, dbStats, items, totalFiltered, pageSize, totalPages } = data;
   const safePage = Math.min(page, totalPages);
-  const startIdx = (safePage - 1) * PAGE_SIZE;
-  const visible = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+  const startIdx = (safePage - 1) * pageSize;
 
   function resetPageAnd(fn: () => void) {
     fn();
     setPage(1);
   }
 
+  async function saveReview(
+    questionId: string,
+    patch: {
+      isFlagged?: boolean;
+      status?: ReviewStatusType;
+      note?: string;
+    }
+  ) {
+    setSavingMap((prev) => ({ ...prev, [questionId]: true }));
+    setReviewError((prev) => ({ ...prev, [questionId]: "" }));
+
+    try {
+      const res = await fetch("/api/admin/bank-soal/review", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ questionId, ...patch }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setReviewError((prev) => ({
+          ...prev,
+          [questionId]: json?.error || "Gagal menyimpan reviu.",
+        }));
+        return;
+      }
+
+      const nextReview = (json.review ?? null) as PdfQuestionReviewData | null;
+      const nextSummary = json.summary as BankSoalSummary | undefined;
+
+      setData((prev) => ({
+        ...prev,
+        summary: nextSummary ?? prev.summary,
+        items: prev.items.map((item) =>
+          item.id === questionId ? { ...item, review: nextReview } : item
+        ),
+      }));
+
+      setNoteDrafts((prev) => {
+        const copy = { ...prev };
+        delete copy[questionId];
+        return copy;
+      });
+
+      setSavedNoticeMap((prev) => ({ ...prev, [questionId]: true }));
+      window.setTimeout(() => {
+        setSavedNoticeMap((prev) => ({ ...prev, [questionId]: false }));
+      }, 2200);
+    } catch {
+      setReviewError((prev) => ({
+        ...prev,
+        [questionId]: "Terjadi kesalahan jaringan saat menyimpan reviu.",
+      }));
+    } finally {
+      setSavingMap((prev) => ({ ...prev, [questionId]: false }));
+    }
+  }
+
   function renderPagination() {
-    if (filtered.length === 0) return null;
+    if (totalFiltered === 0) return null;
     const pageNums = getPageNumbers(safePage, totalPages);
     const showStart = startIdx + 1;
-    const showEnd = Math.min(filtered.length, startIdx + PAGE_SIZE);
+    const showEnd = Math.min(totalFiltered, startIdx + items.length);
 
     return (
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-xs">
-        <p className="text-xs text-slate-600">
-          Menampilkan{" "}
-          <span className="font-bold text-slate-900">
-            {showStart}–{showEnd}
-          </span>{" "}
-          dari{" "}
-          <span className="font-bold text-slate-900">{filtered.length}</span>{" "}
-          soal PDF
+        <p className="text-xs text-slate-600 flex items-center gap-2">
+          <span>
+            Menampilkan{" "}
+            <span className="font-bold text-slate-900">
+              {showStart}–{showEnd}
+            </span>{" "}
+            dari{" "}
+            <span className="font-bold text-slate-900">{totalFiltered}</span>{" "}
+            soal PDF
+          </span>
+          {fetching && (
+            <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-700" />
+          )}
         </p>
 
         <div className="flex flex-wrap items-center gap-1">
@@ -203,7 +259,7 @@ export function AdminBankSoalClient({
             type="button"
             onClick={() => setPage(1)}
             disabled={safePage <= 1}
-            className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >
             <ChevronsLeft className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">First</span>
@@ -212,7 +268,7 @@ export function AdminBankSoalClient({
             type="button"
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             disabled={safePage <= 1}
-            className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Prev</span>
@@ -231,7 +287,7 @@ export function AdminBankSoalClient({
                 key={p}
                 type="button"
                 onClick={() => setPage(p)}
-                className={`inline-flex h-8 min-w-[2rem] items-center justify-center rounded-lg px-2 text-xs font-bold transition ${
+                className={`inline-flex h-8 min-w-[2rem] items-center justify-center rounded-lg px-2 text-xs font-bold transition cursor-pointer ${
                   p === safePage
                     ? "bg-blue-700 text-white shadow-xs"
                     : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
@@ -246,7 +302,7 @@ export function AdminBankSoalClient({
             type="button"
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
             disabled={safePage >= totalPages}
-            className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >
             <span className="hidden sm:inline">Next</span>
             <ChevronRight className="h-3.5 w-3.5" />
@@ -255,7 +311,7 @@ export function AdminBankSoalClient({
             type="button"
             onClick={() => setPage(totalPages)}
             disabled={safePage >= totalPages}
-            className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >
             <span className="hidden sm:inline">Last</span>
             <ChevronsRight className="h-3.5 w-3.5" />
@@ -364,18 +420,97 @@ export function AdminBankSoalClient({
         </div>
       </div>
 
-      {/* Live DB Context Bar */}
-      <div className="rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-3 text-xs text-blue-900 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          Pencocokan langsung dengan database aktif:{" "}
-          <strong>{dbStats.moduleQuestionsCount.toLocaleString("id-ID")}</strong>{" "}
-          soal pada <strong>{dbStats.modulesCount} Modul</strong> &amp;{" "}
-          <strong>
-            {dbStats.simulationQuestionsCount.toLocaleString("id-ID")}
-          </strong>{" "}
-          soal pada <strong>{dbStats.simulationsCount} Paket Soal</strong>.
+      {/* Live DB & Review Quick Stats Bar */}
+      <div className="rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-3 text-xs text-blue-900 flex flex-wrap items-center justify-between gap-3">
+        <div className="space-y-1">
+          <div>
+            Pencocokan langsung dengan database aktif:{" "}
+            <strong>
+              {dbStats.moduleQuestionsCount.toLocaleString("id-ID")}
+            </strong>{" "}
+            soal pada <strong>{dbStats.modulesCount} Modul</strong> &amp;{" "}
+            <strong>
+              {dbStats.simulationQuestionsCount.toLocaleString("id-ID")}
+            </strong>{" "}
+            soal pada <strong>{dbStats.simulationsCount} Paket Soal</strong>.
+          </div>
+          <div className="flex flex-wrap items-center gap-2 text-[11px] text-blue-800">
+            <span className="font-semibold">Ringkasan Reviu Admin:</span>
+            <button
+              type="button"
+              onClick={() =>
+                resetPageAnd(() =>
+                  setReviewFilter(
+                    reviewFilter === "FLAGGED" ? "ALL" : "FLAGGED"
+                  )
+                )
+              }
+              className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-semibold cursor-pointer transition ${
+                reviewFilter === "FLAGGED"
+                  ? "border-amber-500 bg-amber-500 text-white"
+                  : "border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100"
+              }`}
+            >
+              <Flag className="h-3 w-3" />
+              Ditandai: {summary.review.flagged}
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                resetPageAnd(() =>
+                  setReviewFilter(
+                    reviewFilter === "NEEDS_FIX" ? "ALL" : "NEEDS_FIX"
+                  )
+                )
+              }
+              className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-semibold cursor-pointer transition ${
+                reviewFilter === "NEEDS_FIX"
+                  ? "border-rose-600 bg-rose-600 text-white"
+                  : "border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100"
+              }`}
+            >
+              <AlertTriangle className="h-3 w-3" />
+              Perlu Perbaikan: {summary.review.needsFix}
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                resetPageAnd(() =>
+                  setReviewFilter(
+                    reviewFilter === "REVIEWED_OK" ? "ALL" : "REVIEWED_OK"
+                  )
+                )
+              }
+              className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-semibold cursor-pointer transition ${
+                reviewFilter === "REVIEWED_OK"
+                  ? "border-emerald-600 bg-emerald-600 text-white"
+                  : "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+              }`}
+            >
+              <CheckCircle2 className="h-3 w-3" />
+              Sudah Oke: {summary.review.reviewedOk}
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                resetPageAnd(() =>
+                  setReviewFilter(
+                    reviewFilter === "WITH_NOTE" ? "ALL" : "WITH_NOTE"
+                  )
+                )
+              }
+              className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-semibold cursor-pointer transition ${
+                reviewFilter === "WITH_NOTE"
+                  ? "border-blue-700 bg-blue-700 text-white"
+                  : "border-blue-200 bg-white text-blue-800 hover:bg-blue-100"
+              }`}
+            >
+              <MessageSquareText className="h-3 w-3" />
+              Ada Keterangan: {summary.review.withNote}
+            </button>
+          </div>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           <Link
             href="/admin/modul"
             className="font-bold text-blue-800 hover:underline inline-flex items-center gap-1"
@@ -412,7 +547,7 @@ export function AdminBankSoalClient({
                 key={opt.key}
                 type="button"
                 onClick={() => resetPageAnd(() => setStatusFilter(opt.key))}
-                className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                className={`rounded-lg px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
                   statusFilter === opt.key
                     ? "bg-white text-blue-900 shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
@@ -430,7 +565,7 @@ export function AdminBankSoalClient({
               type="text"
               value={search}
               onChange={(e) => resetPageAnd(() => setSearch(e.target.value))}
-              placeholder="Cari pertanyaan, opsi, pembahasan, atau nama modul/paket..."
+              placeholder="Cari pertanyaan, opsi, pembahasan, catatan reviu, atau modul/paket..."
               className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
             />
           </div>
@@ -449,7 +584,7 @@ export function AdminBankSoalClient({
                 key={cat}
                 type="button"
                 onClick={() => resetPageAnd(() => setCategoryFilter(cat))}
-                className={`rounded-lg border px-2.5 py-1 text-xs font-bold transition ${
+                className={`rounded-lg border px-2.5 py-1 text-xs font-bold transition cursor-pointer ${
                   categoryFilter === cat
                     ? cat === "TWK"
                       ? "border-red-600 bg-red-600 text-white"
@@ -508,6 +643,34 @@ export function AdminBankSoalClient({
               Sudah Digunakan di Paket Soal ({summary.usedInPaket})
             </option>
           </select>
+
+          {/* Review Filter Select */}
+          <select
+            value={reviewFilter}
+            onChange={(e) =>
+              resetPageAnd(() =>
+                setReviewFilter(e.target.value as BankReviewFilter)
+              )
+            }
+            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 focus:border-blue-500 focus:outline-none"
+          >
+            <option value="ALL">Semua Status Reviu</option>
+            <option value="FLAGGED">
+              Ditandai ({summary.review.flagged})
+            </option>
+            <option value="NEEDS_FIX">
+              Perlu Perbaikan ({summary.review.needsFix})
+            </option>
+            <option value="REVIEWED_OK">
+              Sudah Oke ({summary.review.reviewedOk})
+            </option>
+            <option value="WITH_NOTE">
+              Ada Keterangan ({summary.review.withNote})
+            </option>
+            <option value="UNREVIEWED">
+              Belum Direviu ({summary.review.unreviewed})
+            </option>
+          </select>
         </div>
       </div>
 
@@ -515,18 +678,18 @@ export function AdminBankSoalClient({
       {renderPagination()}
 
       {/* Question List */}
-      {visible.length === 0 ? (
+      {items.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
           <p className="text-sm font-semibold text-slate-700">
             Tidak ada soal PDF yang sesuai dengan filter.
           </p>
           <p className="mt-1 text-xs text-slate-500">
-            Coba ubah filter status, kategori, sumber buku, atau kata kunci pencarian.
+            Coba ubah filter status, kategori, sumber buku, filter reviu, atau kata kunci pencarian.
           </p>
         </div>
       ) : (
         <div className="space-y-4">
-          {visible.map((q, idx) => {
+          {items.map((q, idx) => {
             const globalNo = startIdx + idx + 1;
             const options: {
               key: "A" | "B" | "C" | "D" | "E";
@@ -546,12 +709,31 @@ export function AdminBankSoalClient({
                   )[0]?.[0] as "A" | "B" | "C" | "D" | "E" | undefined) ?? null
                 : null);
 
+            const revStatus: ReviewStatusType =
+              q.review?.status ?? "UNREVIEWED";
+            const isFlagged = Boolean(q.review?.isFlagged);
+            const savedNote = q.review?.note ?? "";
+            const draftNote = noteDrafts[q.id] ?? savedNote;
+            const isNoteDirty = draftNote !== savedNote;
+            const isSaving = Boolean(savingMap[q.id]);
+            const isJustSaved = Boolean(savedNoticeMap[q.id]);
+            const errMsg = reviewError[q.id];
+
+            const cardHighlight =
+              revStatus === "NEEDS_FIX"
+                ? "border-rose-300 ring-1 ring-rose-100"
+                : isFlagged
+                  ? "border-amber-300 ring-1 ring-amber-100"
+                  : revStatus === "REVIEWED_OK"
+                    ? "border-emerald-200"
+                    : "border-slate-200";
+
             return (
               <article
                 key={q.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4"
+                className={`rounded-2xl border bg-white p-5 shadow-xs space-y-4 ${cardHighlight}`}
               >
-                {/* Header Badges */}
+                {/* Header Badges & Quick Flag */}
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="inline-flex h-6 min-w-[2rem] items-center justify-center rounded-md bg-slate-900 px-2 text-xs font-bold text-white">
@@ -574,7 +756,7 @@ export function AdminBankSoalClient({
                     </span>
                   </div>
 
-                  {/* Usage Badges */}
+                  {/* Usage Badges + Flag Button */}
                   <div className="flex flex-wrap items-center gap-1.5">
                     {q.usages.length === 0 ? (
                       <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
@@ -602,6 +784,29 @@ export function AdminBankSoalClient({
                         </Link>
                       ))
                     )}
+
+                    <button
+                      type="button"
+                      disabled={isSaving}
+                      onClick={() =>
+                        saveReview(q.id, { isFlagged: !isFlagged })
+                      }
+                      title={
+                        isFlagged
+                          ? "Hapus penandaan soal"
+                          : "Tandai soal ini untuk reviu"
+                      }
+                      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold transition cursor-pointer disabled:opacity-50 ${
+                        isFlagged
+                          ? "border-amber-400 bg-amber-100 text-amber-900"
+                          : "border-slate-200 bg-white text-slate-600 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-800"
+                      }`}
+                    >
+                      <Flag
+                        className={`h-3 w-3 ${isFlagged ? "fill-amber-500 text-amber-600" : ""}`}
+                      />
+                      {isFlagged ? "Ditandai" : "Tandai"}
+                    </button>
                   </div>
                 </div>
 
@@ -689,8 +894,115 @@ export function AdminBankSoalClient({
                     Pembahasan
                   </p>
                   <p className="text-xs leading-relaxed text-slate-700 whitespace-pre-line">
-                    {q.explanation || "Pembahasan tidak tersedia di halaman terkait."}
+                    {q.explanation ||
+                      "Pembahasan tidak tersedia di halaman terkait."}
                   </p>
+                </div>
+
+                {/* Panel Penandaan & Keterangan Reviu Admin */}
+                <div className="rounded-xl border border-amber-200/80 bg-amber-50/40 p-3.5 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-slate-600 mr-1">
+                        <MessageSquareText className="h-3.5 w-3.5 text-amber-700" />
+                        Reviu Admin:
+                      </span>
+                      {(
+                        [
+                          "UNREVIEWED",
+                          "NEEDS_FIX",
+                          "REVIEWED_OK",
+                        ] as ReviewStatusType[]
+                      ).map((st) => {
+                        const active = revStatus === st;
+                        const meta = REVIEW_STATUS_META[st];
+                        return (
+                          <button
+                            key={st}
+                            type="button"
+                            disabled={isSaving}
+                            onClick={() => saveReview(q.id, { status: st })}
+                            className={`rounded-lg border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer disabled:opacity-50 ${
+                              active
+                                ? st === "NEEDS_FIX"
+                                  ? "border-rose-600 bg-rose-600 text-white"
+                                  : st === "REVIEWED_OK"
+                                    ? "border-emerald-600 bg-emerald-600 text-white"
+                                    : "border-slate-700 bg-slate-700 text-white"
+                                : `${meta.badge} hover:bg-slate-100`
+                            }`}
+                          >
+                            {meta.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="flex items-center gap-2 text-[11px]">
+                      {isSaving && (
+                        <span className="inline-flex items-center gap-1 text-blue-700 font-semibold">
+                          <Loader2 className="h-3 w-3 animate-spin" />
+                          Menyimpan...
+                        </span>
+                      )}
+                      {isJustSaved && !isSaving && (
+                        <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100 px-2 py-0.5 font-bold text-emerald-800">
+                          <Check className="h-3 w-3" />
+                          Tersimpan
+                        </span>
+                      )}
+                      {q.review?.updatedBy && (
+                        <span className="text-slate-500">
+                          Oleh <strong>@{q.review.updatedBy}</strong>
+                          {q.review.updatedAt
+                            ? ` · ${new Intl.DateTimeFormat("id-ID", {
+                                dateStyle: "short",
+                                timeStyle: "short",
+                                timeZone: "Asia/Jakarta",
+                              }).format(new Date(q.review.updatedAt))}`
+                            : ""}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <textarea
+                      rows={2}
+                      value={draftNote}
+                      onChange={(e) =>
+                        setNoteDrafts((prev) => ({
+                          ...prev,
+                          [q.id]: e.target.value,
+                        }))
+                      }
+                      onKeyDown={(e) => {
+                        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+                          e.preventDefault();
+                          saveReview(q.id, { note: draftNote });
+                        }
+                      }}
+                      placeholder="Tambahkan keterangan atau catatan perbaikan untuk soal ini (misal: opsi C terpotong OCR, perbaiki kunci jawaban, atau cocok untuk modul Pancasila)..."
+                      className="flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"
+                    />
+                    <div className="flex sm:flex-col justify-end gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        disabled={isSaving || !isNoteDirty}
+                        onClick={() => saveReview(q.id, { note: draftNote })}
+                        className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-800 px-3.5 py-2 text-xs font-bold text-white hover:bg-blue-900 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition"
+                      >
+                        <Save className="h-3.5 w-3.5" />
+                        Simpan Keterangan
+                      </button>
+                    </div>
+                  </div>
+
+                  {errMsg && (
+                    <p className="text-xs font-semibold text-rose-700">
+                      {errMsg}
+                    </p>
+                  )}
                 </div>
               </article>
             );

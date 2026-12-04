@@ -23,6 +23,12 @@ enum AttemptStatus {
   COMPLETED
 }
 
+enum ReviewStatus {
+  UNREVIEWED
+  NEEDS_FIX
+  REVIEWED_OK
+}
+
 model User {
   id               String              @id @default(cuid())
   username         String              @unique
@@ -163,4 +169,13 @@ model AttemptAnswer {
   updatedAt      DateTime           @updatedAt
 
   @@unique([attemptId, questionId])
+}
+
+model PdfQuestionReview {
+  questionId String       @id
+  isFlagged  Boolean      @default(false)
+  status     ReviewStatus @default(UNREVIEWED)
+  note       String       @default("") @db.Text
+  updatedBy  String?
+  updatedAt  DateTime     @updatedAt
 }

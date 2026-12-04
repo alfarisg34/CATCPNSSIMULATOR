@@ -16,7 +16,7 @@
    - Mengelola seluruh akun peserta dan admin (**Menu Akun**: `/admin/akun`).
    - Mengelola hierarki modul materi (**Menu Modul**: `/admin/modul`).
    - Mengelola paket simulasi CAT dan butir soal di dalamnya (**Menu Paket Soal**: `/admin/paket-soal`).
-   - Memantau bank soal referensi PDF beserta status penggunaannya (**Menu Soal**: `/admin/soal`).
+   - Memantau bank soal referensi PDF beserta status penggunaannya, menandai butir soal (*flag*), menetapkan status reviu, dan menulis keterangan perbaikan (**Menu Soal**: `/admin/soal`).
    - Memantau catatan rilis sistem (**Menu Changelog**: `/changelog`) dan profil (**Menu Profil**: `/profil`).
 
 ---
@@ -64,7 +64,7 @@
 - **Akun (`/admin/akun`):** CRUD akun (`USER`/`ADMIN`), filter peran, validasi username unik *case-insensitive*, pembuatan akun dengan password default, reset password dan hapus akun dengan modal konfirmasi ketik ulang (`username` / `"HAPUS"`).
 - **Modul (`/admin/modul`):** CRUD modul (Bab/Sub-Bab/Sub-Sub-Bab), editor PDF materi belajar dengan unggahan file ke PostgreSQL, dukungan tampilan PDF sub-modul pada Bab induk, serta CRUD butir latihan.
 - **Paket Soal (`/admin/paket-soal`):** CRUD paket simulasi (judul, deskripsi, durasi, passing grade, status Terbit/Draft) serta CRUD butir soal TWK/TIU/TKP di dalam paket. Total 17 paket simulasi tersedia, termasuk 3 paket Standar Resmi BKN (110 soal, 100 menit) dan 3 paket Latihan Bebas SKD Lengkap (110 soal, tanpa batas waktu).
-- **Soal / Bank Soal PDF (`/admin/soal`):** Inventaris 3.221 soal dari buku referensi PDF (`Bintang Wahyu`, `Grasindo`, `Garuda Eduka`) lengkap dengan tag TWK/TIU/TKP, status Sudah/Belum Digunakan beserta tautan ke Modul atau Paket Soal terkait, pertanyaan, pilihan ganda, kunci jawaban, dan pembahasan.
+- **Soal / Bank Soal PDF (`/admin/soal`):** Inventaris 3.221 soal dari buku referensi PDF (`Bintang Wahyu`, `Grasindo`, `Garuda Eduka`) lengkap dengan tag TWK/TIU/TKP, status Sudah/Belum Digunakan beserta tautan ke Modul atau Paket Soal terkait, pertanyaan, pilihan ganda, kunci jawaban, pembahasan, serta fitur **Penandaan & Keterangan Reviu Soal** (tombol *flag* 1-klik **Tandai/Ditandai**, status reviu `Belum Direviu` / `Perlu Perbaikan` / `Sudah Oke`, kotak catatan keterangan teks dengan pintasan `Ctrl+Enter`, ringkasan penghitung, serta filter dan pencarian isi keterangan).
 
 ### 3.6 Changelog (`/changelog`)
 - Halaman khusus `ADMIN` (peserta biasa diarahkan kembali ke `/`) untuk memantau *Release Notes & Log Versi* dengan Semantic Versioning (`X.Y.Z`), lengkap dengan aturan wajib pembaruan sebelum `git push`.

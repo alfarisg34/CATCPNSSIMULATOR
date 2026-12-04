@@ -62,7 +62,7 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
       verifyActiveSession();
     };
     window.addEventListener("focus", onFocus);
-    const intervalId = window.setInterval(verifyActiveSession, 15000);
+    const intervalId = window.setInterval(verifyActiveSession, 30000);
 
     return () => {
       cancelled = true;

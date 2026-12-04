@@ -27,8 +27,27 @@ export interface PdfQuestionUsage {
   href: string;
 }
 
+const gBank = globalThis as typeof globalThis & {
+  __cpnsMatchedBankCache?: unknown | null;
+};
+
+export function invalidateBankSoalCache(): void {
+  gBank.__cpnsMatchedBankCache = null;
+}
+
+export type ReviewStatusType = "UNREVIEWED" | "NEEDS_FIX" | "REVIEWED_OK";
+
+export interface PdfQuestionReviewData {
+  isFlagged: boolean;
+  status: ReviewStatusType;
+  note: string;
+  updatedBy: string | null;
+  updatedAt: string | null;
+}
+
 export interface PdfBankQuestionWithUsage extends PdfBankQuestion {
   usages: PdfQuestionUsage[];
+  review: PdfQuestionReviewData | null;
 }
 
 export interface DbModuleQuestionRef {
@@ -249,6 +268,7 @@ export function matchPdfQuestionsWithDb(
     return {
       ...pq,
       usages,
+      review: null,
     };
   });
 }

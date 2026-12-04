@@ -48,3 +48,5 @@ Antarmuka **CAT CPNS 2026** mengusung gaya **Clean Academic & Professional Gover
    - 1 soal per halaman dengan navigasi `<< First`, `< Prev`, nomor halaman, `Next >`, `Last >>` di **atas** dan **bawah** soal, opsi radio interaktif, tombol cek pembahasan, dan penanda benar/salah atau skor TKP `1–5`.
 5. **Changelog Timeline (`ChangelogTimelineClient.tsx`):**
    - Garis waktu vertikal dengan pill versi di sisi kiri, header rilis (`Version X.Y.Z`, tanggal, badge `MAJOR`/`MINOR`/`PATCH`), kartu perubahan berkategori (`FEAT`, `UI / UX`, `SECURITY`, `FIX`, `INFRA`, `MATERI`), serta tombol ekspansi versi lama.
+6. **Bank Soal & Reviu Admin (`AdminBankSoalClient.tsx`):**
+   - Toolbar ringkasan status pemakaian dan status reviu (`Perlu Perbaikan` bertema `rose`, `Ditandai` bertema `amber`, `Sudah Oke` bertema `emerald`), paginasi server-side per 15 soal, tombol *flag* 1-klik pada header kartu soal, serta panel catatan reviu inline untuk penulisan keterangan perbaikan.

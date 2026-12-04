@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
+import { invalidateModuleCatalogCache } from "@/lib/module-catalog";
 import { prisma } from "@/lib/prisma";
 
 export async function PATCH(
@@ -65,6 +66,7 @@ export async function PATCH(
     },
   });
 
+  invalidateModuleCatalogCache();
   return NextResponse.json({ question: updated });
 }
 
@@ -79,5 +81,6 @@ export async function DELETE(
 
   const { questionId } = await context.params;
   await prisma.exampleQuestion.delete({ where: { id: questionId } });
+  invalidateModuleCatalogCache();
   return NextResponse.json({ ok: true });
 }

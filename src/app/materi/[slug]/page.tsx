@@ -9,11 +9,9 @@ import {
   Layers,
 } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
+import { getCachedModuleCatalog } from "@/lib/module-catalog";
 import { prisma } from "@/lib/prisma";
-import {
-  buildModuleDurationMap,
-  formatStudyDuration,
-} from "@/lib/study-time";
+import { formatStudyDuration } from "@/lib/study-time";
 import materiPdfsMap from "@/lib/materi-pdfs.json";
 import { ExampleQuizSection } from "@/components/ExampleQuizSection";
 import { ModuleProgressToggle } from "@/components/ModuleProgressToggle";
@@ -29,66 +27,57 @@ export default async function ModuleDetailPage({
 
   const { slug } = await params;
 
-  const mod = await prisma.module.findUnique({
-    where: { slug },
-    include: {
-      parent: {
-        select: {
-          slug: true,
-          title: true,
-          parent: { select: { slug: true, title: true } },
-        },
-      },
-      children: {
-        orderBy: { order: "asc" },
-        include: {
-          _count: { select: { exampleQuestions: true, children: true } },
-        },
-      },
-      exampleQuestions: {
-        orderBy: { order: "asc" },
-      },
-    },
-  });
-
-  if (!mod) notFound();
-
-  const [progress, allSiblings, allModulesForDuration] = await Promise.all([
-    prisma.moduleProgress.findUnique({
-      where: {
-        userId_moduleId: {
-          userId: user.userId,
-          moduleId: mod.id,
-        },
-      },
-    }),
-    prisma.module.findMany({
-      where: { level: mod.level, category: mod.category },
-      orderBy: { order: "asc" },
-      select: { slug: true, title: true },
-    }),
-    prisma.module.findMany({
+  const [catalog, mod] = await Promise.all([
+    getCachedModuleCatalog(),
+    prisma.module.findUnique({
+      where: { slug },
       select: {
         id: true,
         slug: true,
-        parentId: true,
+        title: true,
         category: true,
-        content: true,
-        _count: { select: { exampleQuestions: true } },
+        level: true,
+        description: true,
+        materialPdfUrls: true,
+        parent: {
+          select: {
+            slug: true,
+            title: true,
+            parent: { select: { slug: true, title: true } },
+          },
+        },
+        children: {
+          orderBy: { order: "asc" },
+          select: {
+            id: true,
+            slug: true,
+            title: true,
+            _count: { select: { exampleQuestions: true } },
+          },
+        },
+        exampleQuestions: {
+          orderBy: { order: "asc" },
+        },
       },
     }),
   ]);
 
-  const { subtreeMap } = buildModuleDurationMap(
-    allModulesForDuration.map((m) => ({
-      id: m.id,
-      slug: m.slug,
-      parentId: m.parentId,
-      category: m.category,
-      content: m.content,
-      questionCount: m._count.exampleQuestions,
-    }))
-  );
+  if (!mod) notFound();
+
+  const progress = await prisma.moduleProgress.findUnique({
+    where: {
+      userId_moduleId: {
+        userId: user.userId,
+        moduleId: mod.id,
+      },
+    },
+    select: { moduleId: true },
+  });
+
+  const subtreeMap = new Map(catalog.map((m) => [m.id, m.subtreeMinutes]));
+  const allSiblings = catalog
+    .filter((m) => m.level === mod.level && m.category === mod.category)
+    .map((m) => ({ slug: m.slug, title: m.title }));
 
   const currentIdx = allSiblings.findIndex((m) => m.slug === mod.slug);
   const prevMod = currentIdx > 0 ? allSiblings[currentIdx - 1] : null;

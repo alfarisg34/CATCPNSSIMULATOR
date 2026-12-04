@@ -24,6 +24,32 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.6.0",
+    date: "2026-12-04",
+    type: "MINOR",
+    title: "Penandaan & Keterangan Reviu Bank Soal (/admin/soal) serta Optimasi Performa Sistem",
+    items: [
+      {
+        tag: "FEAT",
+        title: "Penandaan (Flag), Status Reviu & Catatan Teks pada /admin/soal",
+        description:
+          "Menambahkan model PdfQuestionReview di PostgreSQL dan endpoint PATCH /api/admin/bank-soal/review agar admin dapat menandai soal (1-klik Tandai/Ditandai), memilih status reviu (Belum Direviu, Perlu Perbaikan, Sudah Oke), serta menyimpan keterangan teks perbaikan (mendukung Ctrl+Enter), lengkap dengan ringkasan penghitung, filter status reviu, dan pencarian isi catatan.",
+      },
+      {
+        tag: "INFRA",
+        title: "Optimasi Kecepatan Server, Caching Katalog & Query Login",
+        description:
+          "Membungkus getSessionUser() dengan React cache(), mem-cache katalog modul menggunakan unstable_cache dengan invalidasi otomatis saat CRUD admin, menyimpan guard memori pada ensureDatabaseSeeded(), memparalelkan query brute-force guard login, serta memindahkan pengindeksan & paginasi 3.221 soal /admin/soal ke cache server-side (/api/admin/bank-soal).",
+      },
+      {
+        tag: "UX",
+        title: "Responsivitas Katalog Materi, Simulasi & Latihan Soal",
+        description:
+          "Menambahkan kontrol pencarian/filter instan dan pemuatan bertahap (MateriCatalogClient & SimulasiCatalogClient) agar perpindahan menu, filter kategori, dan navigasi soal berjalan ringan dan responsif baik untuk peserta maupun admin.",
+      },
+    ],
+  },
+  {
     version: "1.5.1",
     date: "2026-12-03",
     type: "PATCH",

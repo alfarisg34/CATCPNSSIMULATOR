@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma, SkdCategory } from "@prisma/client";
 import { getSessionUser } from "@/lib/auth";
+import { invalidateModuleCatalogCache } from "@/lib/module-catalog";
 import { prisma } from "@/lib/prisma";
 
 export async function PATCH(
@@ -101,6 +102,7 @@ export async function PATCH(
     },
   });
 
+  invalidateModuleCatalogCache();
   return NextResponse.json({ module: updated });
 }
 
@@ -115,5 +117,6 @@ export async function DELETE(
 
   const { moduleId } = await context.params;
   await prisma.module.delete({ where: { id: moduleId } });
+  invalidateModuleCatalogCache();
   return NextResponse.json({ ok: true });
 }

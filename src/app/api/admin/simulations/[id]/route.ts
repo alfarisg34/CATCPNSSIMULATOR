@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
+import { invalidateBankSoalCache } from "@/lib/pdf-question-bank";
 import { prisma } from "@/lib/prisma";
 
 export async function GET(
@@ -97,6 +98,7 @@ export async function PATCH(
     include: { _count: { select: { questions: true } } },
   });
 
+  invalidateBankSoalCache();
   return NextResponse.json({ simulation: updated });
 }
 
@@ -111,5 +113,6 @@ export async function DELETE(
 
   const { id } = await context.params;
   await prisma.simulation.delete({ where: { id } });
+  invalidateBankSoalCache();
   return NextResponse.json({ ok: true });
 }
