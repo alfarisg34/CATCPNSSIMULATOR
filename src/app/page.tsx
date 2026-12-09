@@ -33,7 +33,11 @@ export default async function DashboardPage() {
   const [allModules, simulations, attempts] = await Promise.all([
     getCachedModuleCatalog(),
     prisma.simulation.findMany({
-      where: buildVisibleSimulationsWhere(user.userId, user.role),
+      where: buildVisibleSimulationsWhere(
+        user.userId,
+        user.role,
+        user.hasCpnsAccess
+      ),
       select: {
         id: true,
         title: true,
@@ -66,7 +70,12 @@ export default async function DashboardPage() {
     }),
   ]);
 
-  const modules = filterVisibleModules(allModules, user.userId, user.role);
+  const modules = filterVisibleModules(
+    allModules,
+    user.userId,
+    user.role,
+    user.hasCpnsAccess
+  );
 
   const visibleSimIds = new Set(simulations.map((s) => s.id));
   const visibleAttempts = attempts.filter((a) => visibleSimIds.has(a.simulationId));

@@ -64,7 +64,7 @@ export default async function ModuleDetailPage({
     }),
   ]);
 
-  const catalog = filterVisibleModules(allCatalog, user.userId, user.role);
+  const catalog = filterVisibleModules(allCatalog, user.userId, user.role, user.hasCpnsAccess);
 
   if (!mod || !catalog.some((m) => m.id === mod.id)) notFound();
 

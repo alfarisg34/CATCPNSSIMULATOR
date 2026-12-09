@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { finalizeAttempt } from "@/lib/grade-attempt";
+import { recordUserActivity } from "@/lib/activity-log";
 
 export async function POST(
   req: NextRequest,
@@ -35,9 +36,9 @@ export async function POST(
   }
 
   if (
-    simulation.isRestricted &&
     user.role !== "ADMIN" &&
-    simulation.allowedUsers.length === 0
+    ((simulation.program === "CPNS" && !user.hasCpnsAccess) ||
+      (simulation.isRestricted && simulation.allowedUsers.length === 0))
   ) {
     return NextResponse.json(
       { error: "Anda tidak memiliki akses ke paket soal ini." },
@@ -74,6 +75,12 @@ export async function POST(
       simulationId: simulation.id,
       status: "IN_PROGRESS",
     },
+  });
+
+  await recordUserActivity({
+    userId: user.userId,
+    type: "SIMULATION_START",
+    detail: simulation.title,
   });
 
   return NextResponse.json({ attemptId: created.id });

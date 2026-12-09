@@ -20,6 +20,7 @@ export interface SessionPayload {
   name: string;
   role: Role;
   sessionId: string;
+  hasCpnsAccess?: boolean;
 }
 
 export async function hashPassword(password: string): Promise<string> {
@@ -68,7 +69,7 @@ export async function verifySessionToken(
 }
 
 export const getSessionUser = cache(
-  async (): Promise<SessionPayload | null> => {
+  async (): Promise<(SessionPayload & { hasCpnsAccess: boolean }) | null> => {
     const cookieStore = await cookies();
     const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
     if (!token) return null;
@@ -82,7 +83,9 @@ export const getSessionUser = cache(
         username: true,
         name: true,
         role: true,
+        hasCpnsAccess: true,
         activeSessionId: true,
+        lastActiveAt: true,
       },
     });
     if (
@@ -93,11 +96,25 @@ export const getSessionUser = cache(
       return null;
     }
 
+    const nowMs = Date.now();
+    if (
+      !dbUser.lastActiveAt ||
+      nowMs - dbUser.lastActiveAt.getTime() > 5 * 60 * 1000
+    ) {
+      prisma.user
+        .update({
+          where: { id: dbUser.id },
+          data: { lastActiveAt: new Date(nowMs) },
+        })
+        .catch(() => {});
+    }
+
     return {
       userId: dbUser.id,
       username: dbUser.username,
       name: dbUser.name,
       role: dbUser.role,
+      hasCpnsAccess: dbUser.hasCpnsAccess,
       sessionId: verified.sessionId,
     };
   }

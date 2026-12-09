@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
-import { KeyRound, Pencil, Plus, Search, ShieldCheck, Trash2, UserCheck } from "lucide-react";
+import { CheckCircle2, KeyRound, Loader2, Lock, Pencil, Plus, Search, ShieldCheck, Trash2, UserCheck } from "lucide-react";
 import { ConfirmActionModal } from "@/components/ConfirmActionModal";
 
 interface AdminUserRow {
@@ -11,14 +11,22 @@ interface AdminUserRow {
   name: string;
   role: "USER" | "ADMIN";
   createdAt: string;
+  hasCpnsAccess?: boolean;
+  hasPbjpAccess?: boolean;
+  pbjpModuleCount?: number;
+  pbjpSimulationCount?: number;
 }
 
 export function AdminAkunClient({
   currentUserId,
   initialUsers,
+  totalPbjpModules = 0,
+  totalPbjpSimulations = 0,
 }: {
   currentUserId: string;
   initialUsers: AdminUserRow[];
+  totalPbjpModules?: number;
+  totalPbjpSimulations?: number;
 }) {
   const [users, setUsers] = useState<AdminUserRow[]>(initialUsers);
   const [roleFilter, setRoleFilter] = useState<"ALL" | "USER" | "ADMIN">("ALL");
@@ -26,12 +34,16 @@ export function AdminAkunClient({
   const [feedback, setFeedback] = useState<{ type: "ok" | "err"; text: string } | null>(
     null
   );
+  const [togglingCpnsId, setTogglingCpnsId] = useState<string | null>(null);
+  const [togglingPbjpId, setTogglingPbjpId] = useState<string | null>(null);
 
   // Create form
   const [showCreate, setShowCreate] = useState(false);
   const [cUsername, setCUsername] = useState("");
   const [cName, setCName] = useState("");
   const [cRole, setCRole] = useState<"USER" | "ADMIN">("USER");
+  const [cCpnsAccess, setCCpnsAccess] = useState(true);
+  const [cPbjpAccess, setCPbjpAccess] = useState(false);
   const [creating, setCreating] = useState(false);
 
   const filtered = users.filter((u) => {
@@ -74,6 +86,8 @@ export function AdminAkunClient({
           username: cUsername,
           name: cName,
           role: cRole,
+          grantCpnsAccess: cRole === "USER" && cCpnsAccess,
+          grantPbjpAccess: cRole === "USER" && cPbjpAccess,
         }),
       });
       const data = await res.json();
@@ -85,6 +99,8 @@ export function AdminAkunClient({
       setCUsername("");
       setCName("");
       setCRole("USER");
+      setCCpnsAccess(true);
+      setCPbjpAccess(false);
       setShowCreate(false);
       setFeedback({
         type: "ok",
@@ -267,6 +283,50 @@ export function AdminAkunClient({
               </select>
             </div>
           </div>
+          {cRole === "USER" && (
+            <div className="space-y-2">
+              <div className="text-xs font-semibold text-slate-700">
+                Program yang Dapat Diakses (Multiple Choice)
+              </div>
+              <div className="flex flex-wrap gap-2.5">
+                <label
+                  className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold cursor-pointer transition ${
+                    cCpnsAccess
+                      ? "border-emerald-300 bg-emerald-50 text-emerald-900"
+                      : "border-slate-200 bg-slate-50 text-slate-600"
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={cCpnsAccess}
+                    onChange={(e) => setCCpnsAccess(e.target.checked)}
+                    className="h-3.5 w-3.5 rounded border-slate-300 text-emerald-700"
+                  />
+                  <span>Program CPNS (SKD: TWK, TIU, TKP)</span>
+                </label>
+                {(totalPbjpModules > 0 || totalPbjpSimulations > 0) && (
+                  <label
+                    className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold cursor-pointer transition ${
+                      cPbjpAccess
+                        ? "border-slate-900 bg-slate-900 text-white"
+                        : "border-slate-200 bg-slate-50 text-slate-700"
+                    }`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={cPbjpAccess}
+                      onChange={(e) => setCPbjpAccess(e.target.checked)}
+                      className="h-3.5 w-3.5 rounded border-slate-300 text-blue-700"
+                    />
+                    <span>
+                      Program PBJP Level-1 ({totalPbjpModules} modul &amp;{" "}
+                      {totalPbjpSimulations} paket soal)
+                    </span>
+                  </label>
+                )}
+              </div>
+            </div>
+          )}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-[11px] text-slate-500">
               Password awal akun baru otomatis diset ke{" "}
@@ -303,6 +363,7 @@ export function AdminAkunClient({
                 <th className="py-3 px-4 font-semibold">Nama Tampilan</th>
                 <th className="py-3 px-4 font-semibold">Username</th>
                 <th className="py-3 px-4 font-semibold">Peran</th>
+                <th className="py-3 px-4 font-semibold">Akses Program</th>
                 <th className="py-3 px-4 font-semibold">Terdaftar</th>
                 <th className="py-3 px-4 font-semibold text-right">Aksi</th>
               </tr>
@@ -330,6 +391,136 @@ export function AdminAkunClient({
                         <UserCheck className="h-3 w-3" />
                         USER
                       </span>
+                    )}
+                  </td>
+                  <td className="py-3 px-4">
+                    {u.role === "ADMIN" ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700">
+                        Semua Program
+                      </span>
+                    ) : (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          disabled={togglingCpnsId === u.id}
+                          onClick={async () => {
+                            const currentCpns = u.hasCpnsAccess ?? true;
+                            const nextEnabled = !currentCpns;
+                            setTogglingCpnsId(u.id);
+                            setFeedback(null);
+                            try {
+                              const res = await fetch(`/api/admin/users/${u.id}`, {
+                                method: "PATCH",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({
+                                  action: "set_cpns_access",
+                                  enabled: nextEnabled,
+                                }),
+                              });
+                              const json = await res.json();
+                              if (!res.ok) {
+                                setFeedback({
+                                  type: "err",
+                                  text: json.error || "Gagal memperbarui akses CPNS.",
+                                });
+                                return;
+                              }
+                              setUsers((prev) =>
+                                prev.map((row) =>
+                                  row.id === u.id
+                                    ? { ...row, hasCpnsAccess: json.hasCpnsAccess }
+                                    : row
+                                )
+                              );
+                              setFeedback({
+                                type: "ok",
+                                text: nextEnabled
+                                  ? `Akses Program CPNS untuk @${u.username} diaktifkan.`
+                                  : `Akses Program CPNS untuk @${u.username} dinonaktifkan.`,
+                              });
+                            } finally {
+                              setTogglingCpnsId(null);
+                            }
+                          }}
+                          title="Klik untuk mengaktifkan/menonaktifkan akses modul & paket soal CPNS"
+                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold transition cursor-pointer disabled:opacity-50 ${
+                            (u.hasCpnsAccess ?? true)
+                              ? "border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
+                              : "border-slate-200 bg-white text-slate-500 hover:border-slate-400 hover:text-slate-800"
+                          }`}
+                        >
+                          {togglingCpnsId === u.id ? (
+                            <Loader2 className="h-3 w-3 animate-spin" />
+                          ) : (u.hasCpnsAccess ?? true) ? (
+                            <CheckCircle2 className="h-3 w-3" />
+                          ) : (
+                            <Lock className="h-3 w-3" />
+                          )}
+                          CPNS: {(u.hasCpnsAccess ?? true) ? "Aktif" : "Nonaktif"}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={togglingPbjpId === u.id}
+                          onClick={async () => {
+                            const nextEnabled = !u.hasPbjpAccess;
+                            setTogglingPbjpId(u.id);
+                            setFeedback(null);
+                            try {
+                              const res = await fetch(`/api/admin/users/${u.id}`, {
+                                method: "PATCH",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({
+                                  action: "set_pbjp_access",
+                                  enabled: nextEnabled,
+                                }),
+                              });
+                              const json = await res.json();
+                              if (!res.ok) {
+                                setFeedback({
+                                  type: "err",
+                                  text: json.error || "Gagal memperbarui akses PBJP.",
+                                });
+                                return;
+                              }
+                              setUsers((prev) =>
+                                prev.map((row) =>
+                                  row.id === u.id
+                                    ? {
+                                        ...row,
+                                        hasPbjpAccess: json.hasPbjpAccess,
+                                        pbjpModuleCount: json.pbjpModuleCount,
+                                        pbjpSimulationCount: json.pbjpSimulationCount,
+                                      }
+                                    : row
+                                )
+                              );
+                              setFeedback({
+                                type: "ok",
+                                text: nextEnabled
+                                  ? `Akses Program PBJP untuk @${u.username} diaktifkan (${json.pbjpModuleCount} modul & ${json.pbjpSimulationCount} paket soal).`
+                                  : `Akses Program PBJP untuk @${u.username} dinonaktifkan (hanya CPNS).`,
+                              });
+                            } finally {
+                              setTogglingPbjpId(null);
+                            }
+                          }}
+                          title="Klik untuk mengaktifkan/menonaktifkan akses modul & paket soal PBJP"
+                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold transition cursor-pointer disabled:opacity-50 ${
+                            u.hasPbjpAccess
+                              ? "border-slate-900 bg-slate-900 text-white hover:bg-slate-800"
+                              : "border-slate-200 bg-white text-slate-500 hover:border-slate-400 hover:text-slate-800"
+                          }`}
+                        >
+                          {togglingPbjpId === u.id ? (
+                            <Loader2 className="h-3 w-3 animate-spin" />
+                          ) : u.hasPbjpAccess ? (
+                            <CheckCircle2 className="h-3 w-3" />
+                          ) : (
+                            <Lock className="h-3 w-3" />
+                          )}
+                          PBJP: {u.hasPbjpAccess ? "Aktif" : "Nonaktif"}
+                        </button>
+                      </div>
                     )}
                   </td>
                   <td className="py-3 px-4 text-slate-500">
@@ -375,7 +566,7 @@ export function AdminAkunClient({
               ))}
               {filtered.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="py-8 text-center text-slate-500">
+                  <td colSpan={6} className="py-8 text-center text-slate-500">
                     Tidak ada akun yang cocok dengan pencarian.
                   </td>
                 </tr>

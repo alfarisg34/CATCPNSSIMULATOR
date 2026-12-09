@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser, hashPassword } from "@/lib/auth";
 import { clearLoginRateLimit } from "@/lib/login-rate-limit";
+import { invalidateModuleCatalogCache } from "@/lib/module-catalog";
 import { prisma } from "@/lib/prisma";
 
 export async function PATCH(
@@ -37,6 +38,75 @@ export async function PATCH(
     });
     await clearLoginRateLimit([`user:${updated.username.toLowerCase()}`]);
     return NextResponse.json({ user: updated });
+  }
+
+  if (body.action === "set_pbjp_access") {
+    const enabled = Boolean(body.enabled);
+    const [pbjpModules, pbjpSimulations] = await Promise.all([
+      prisma.module.findMany({
+        where: { program: "PBJP", isRestricted: true },
+        select: { id: true },
+      }),
+      prisma.simulation.findMany({
+        where: { program: "PBJP", isRestricted: true },
+        select: { id: true },
+      }),
+    ]);
+
+    await prisma.$transaction(async (tx) => {
+      if (enabled) {
+        if (pbjpModules.length > 0) {
+          await tx.moduleAccess.createMany({
+            data: pbjpModules.map((m) => ({ moduleId: m.id, userId })),
+            skipDuplicates: true,
+          });
+        }
+        if (pbjpSimulations.length > 0) {
+          await tx.simulationAccess.createMany({
+            data: pbjpSimulations.map((s) => ({
+              simulationId: s.id,
+              userId,
+            })),
+            skipDuplicates: true,
+          });
+        }
+      } else {
+        await tx.moduleAccess.deleteMany({
+          where: {
+            userId,
+            module: { program: "PBJP" },
+          },
+        });
+        await tx.simulationAccess.deleteMany({
+          where: {
+            userId,
+            simulation: { program: "PBJP" },
+          },
+        });
+      }
+    });
+
+    invalidateModuleCatalogCache();
+
+    return NextResponse.json({
+      ok: true,
+      hasPbjpAccess: enabled,
+      pbjpModuleCount: enabled ? pbjpModules.length : 0,
+      pbjpSimulationCount: enabled ? pbjpSimulations.length : 0,
+    });
+  }
+
+  if (body.action === "set_cpns_access") {
+    const enabled = Boolean(body.enabled);
+    await prisma.user.update({
+      where: { id: userId },
+      data: { hasCpnsAccess: enabled },
+    });
+
+    return NextResponse.json({
+      ok: true,
+      hasCpnsAccess: enabled,
+    });
   }
 
   const username =

@@ -35,18 +35,42 @@ enum ReviewStatus {
   REVIEWED_OK
 }
 
+enum ActivityType {
+  LOGIN
+  SIMULATION_START
+  SIMULATION_SUBMIT
+  MODULE_COMPLETE
+}
+
 model User {
   id               String              @id @default(cuid())
   username         String              @unique
   name             String
   passwordHash     String
   role             Role                @default(USER)
+  hasCpnsAccess    Boolean             @default(true)
   activeSessionId  String?
-  createdAt          DateTime            @default(now())
-  attempts           SimulationAttempt[]
-  moduleProgresses   ModuleProgress[]
+  lastLoginAt      DateTime?
+  lastActiveAt     DateTime?
+  createdAt        DateTime            @default(now())
+  attempts         SimulationAttempt[]
+  moduleProgresses ModuleProgress[]
   simulationAccesses SimulationAccess[]
-  moduleAccesses     ModuleAccess[]
+  moduleAccesses   ModuleAccess[]
+  activityLogs     UserActivityLog[]
+}
+
+model UserActivityLog {
+  id        String       @id @default(cuid())
+  userId    String
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      ActivityType
+  detail    String?
+  ipAddress String?
+  createdAt DateTime     @default(now())
+
+  @@index([userId, createdAt])
+  @@index([createdAt])
 }
 
 model LoginAttemptGuard {

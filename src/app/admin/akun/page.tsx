@@ -10,16 +10,27 @@ export default async function AdminAkunPage() {
   if (!user) redirect("/login");
   if (user.role !== "ADMIN") redirect("/");
 
-  const users = await prisma.user.findMany({
-    select: {
-      id: true,
-      username: true,
-      name: true,
-      role: true,
-      createdAt: true,
-    },
-    orderBy: { createdAt: "desc" },
-  });
+  const [users, totalPbjpModules, totalPbjpSimulations] = await Promise.all([
+    prisma.user.findMany({
+      select: {
+        id: true,
+        username: true,
+        name: true,
+        role: true,
+        hasCpnsAccess: true,
+        createdAt: true,
+        _count: {
+          select: {
+            moduleAccesses: { where: { module: { program: "PBJP" } } },
+            simulationAccesses: { where: { simulation: { program: "PBJP" } } },
+          },
+        },
+      },
+      orderBy: { createdAt: "desc" },
+    }),
+    prisma.module.count({ where: { program: "PBJP" } }),
+    prisma.simulation.count({ where: { program: "PBJP" } }),
+  ]);
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-slate-50">
@@ -33,16 +44,28 @@ export default async function AdminAkunPage() {
           <div>
             <h1 className="text-2xl font-bold text-slate-900">Kelola Akun</h1>
             <p className="text-xs text-slate-500">
-              Tambah, ubah, atur peran, reset password, atau hapus akun peserta dan admin.
+              Tambah, ubah, atur peran, kelola akses program (CPNS &amp; PBJP), reset password, atau hapus akun.
             </p>
           </div>
         </div>
 
         <AdminAkunClient
           currentUserId={user.userId}
+          totalPbjpModules={totalPbjpModules}
+          totalPbjpSimulations={totalPbjpSimulations}
           initialUsers={users.map((u) => ({
-            ...u,
+            id: u.id,
+            username: u.username,
+            name: u.name,
+            role: u.role,
             createdAt: u.createdAt.toISOString(),
+            hasCpnsAccess: u.role === "ADMIN" || u.hasCpnsAccess,
+            hasPbjpAccess:
+              u.role === "ADMIN" ||
+              u._count.moduleAccesses > 0 ||
+              u._count.simulationAccesses > 0,
+            pbjpModuleCount: u._count.moduleAccesses,
+            pbjpSimulationCount: u._count.simulationAccesses,
           }))}
         />
       </main>

@@ -55,7 +55,8 @@ export default async function CatExamPage({
   const access = await canUserAccessSimulation(
     attempt.simulationId,
     user.userId,
-    user.role
+    user.role,
+    user.hasCpnsAccess
   );
   if (!access.allowed) {
     notFound();

@@ -22,7 +22,7 @@ export default async function MateriLayout({
     }),
   ]);
 
-  const catalog = filterVisibleModules(allCatalog, user.userId, user.role);
+  const catalog = filterVisibleModules(allCatalog, user.userId, user.role, user.hasCpnsAccess);
 
   const modules = catalog.map((m) => ({
     id: m.id,

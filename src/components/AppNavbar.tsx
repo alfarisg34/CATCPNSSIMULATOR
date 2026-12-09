@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
+  Activity,
   BookOpen,
   Calculator,
   ChevronDown,
@@ -116,6 +117,7 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
   }> = isAdminView
     ? [
         { href: "/admin/akun", label: "Akun", icon: Users },
+        { href: "/admin/log", label: "Log", icon: Activity },
         {
           href: "/admin/modul",
           label: "Modul",

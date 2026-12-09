@@ -13,6 +13,7 @@
 - **`TrackProgram`**: `CPNS`, `PBJP`
 - **`AttemptStatus`**: `IN_PROGRESS`, `COMPLETED`
 - **`ReviewStatus`**: `UNREVIEWED`, `NEEDS_FIX`, `REVIEWED_OK`
+- **`ActivityType`**: `LOGIN`, `SIMULATION_START`, `SIMULATION_SUBMIT`, `MODULE_COMPLETE`
 
 ---
 
@@ -25,9 +26,12 @@ Menyimpan akun peserta dan administrator.
 - `name` (`String`)
 - `passwordHash` (`String`)
 - `role` (`Role`, default `USER`)
+- `hasCpnsAccess` (`Boolean`, default `true`) — mengatur apakah akun peserta dapat mengakses modul dan paket soal program `CPNS`
 - `activeSessionId` (`String?`) — menyimpan ID sesi aktif tunggal untuk mencegah multi-login bersamaan
+- `lastLoginAt` (`DateTime?`) — waktu login berhasil terakhir
+- `lastActiveAt` (`DateTime?`) — waktu aktivitas terakhir (diperbarui saat login, mengerjakan simulasi/modul, dan sesi aktif)
 - `createdAt` (`DateTime`)
-- Relasi: `attempts` (`SimulationAttempt[]`), `moduleProgresses` (`ModuleProgress[]`)
+- Relasi: `attempts` (`SimulationAttempt[]`), `moduleProgresses` (`ModuleProgress[]`), `simulationAccesses` (`SimulationAccess[]`), `moduleAccesses` (`ModuleAccess[]`), `activityLogs` (`UserActivityLog[]`)
 
 ### 3.1b `LoginAttemptGuard`
 Menyimpan penghitung percobaan login gagal dan status penguncian (*brute-force protection*) berdasarkan IP (`ip:...`) dan username (`user:...`).
@@ -126,6 +130,16 @@ Menyimpan hasil penyuntingan langsung butir soal Bank Soal PDF dari `/admin/soal
 Mengatur hak akses eksklusif per akun peserta (`User`) apabila `Simulation.isRestricted = true` atau `Module.isRestricted = true`.
 - `SimulationAccess`: `id`, `simulationId` (FK → `Simulation`), `userId` (FK → `User`), `@@unique([simulationId, userId])`.
 - `ModuleAccess`: `id`, `moduleId` (FK → `Module`), `userId` (FK → `User`), `@@unique([moduleId, userId])`.
+
+### 3.12 `UserActivityLog`
+Mencatat riwayat aktivitas pengguna untuk pemantauan di `/admin/log`.
+- `id` (`String`, PK, `cuid()`)
+- `userId` (`String`, FK → `User`, `onDelete: Cascade`)
+- `type` (`ActivityType`: `LOGIN` | `SIMULATION_START` | `SIMULATION_SUBMIT` | `MODULE_COMPLETE`)
+- `detail` (`String?`) — keterangan aktivitas (misalnya judul simulasi/modul atau status login)
+- `ipAddress` (`String?`) — alamat IP saat login
+- `createdAt` (`DateTime`)
+- Index: `@@index([userId, createdAt])`, `@@index([createdAt])`
 
 ---
 

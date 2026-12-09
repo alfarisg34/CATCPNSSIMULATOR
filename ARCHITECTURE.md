@@ -34,10 +34,11 @@
 │   │   ├── cek-pg/                # Kalkulator Passing Grade
 │   │   ├── profil/                # Pengaturan profil & ubah password
 │   │   ├── changelog/             # Halaman Release Notes & Log Versi
-│   │   ├── admin/                 # Root redirect + /akun, /modul, /paket-soal, /soal
+│   │   ├── admin/                 # Root redirect + /akun, /log, /modul, /paket-soal, /soal
 │   │   └── api/                   # Route Handlers (auth, profile, attempts, modules, admin, bank-soal)
-│   ├── components/                # Client & shared UI components (MateriCatalogClient, SimulasiCatalogClient, AdminBankSoalClient, dll.)
+│   ├── components/                # Client & shared UI components (AdminAkunClient, AdminLogClient, MateriCatalogClient, dll.)
 │   └── lib/
+│       ├── activity-log.ts        # Pencatatan UserActivityLog & lastActiveAt
 │       ├── auth.ts                # JWT sign/verify, bcrypt, getSessionUser() (cached per-request)
 │       ├── ensure-seeded.ts       # Penjamin seeder dengan guard memori global
 │       ├── login-rate-limit.ts    # Proteksi brute-force login (maks. 5 attempt / 15 menit)
@@ -92,7 +93,7 @@
    - `src/lib/bank-soal-server.ts` mem-build indeks terpisah per program (`CPNS`: 3.221 soal PDF; `PBJP`: 220 soal unik PBJP) beserta status pemakaian DB, `PdfQuestionReview`, dan `PdfQuestionOverride` sekali di memori, lalu menyajikannya terpaginasi via `GET /api/admin/bank-soal?program=...`.
    - Pembaruan reviu melalui `PATCH /api/admin/bank-soal/review` menyimpan ke PostgreSQL dan langsung memperbarui indeks cache melalui `applyReviewToBankCache()`.
    - Penyuntingan butir soal melalui `PATCH /api/admin/bank-soal/edit` menyimpan ke `PdfQuestionOverride`, otomatis menyinkronkan butir `SimulationQuestion` (Paket Soal) & `ExampleQuestion` (Modul) yang terhubung, serta memperbarui cache melalui `applyEditToBankCache()`.
-   - Hak akses per akun pada modul & paket privat (`isRestricted = true`) ditegakkan di server (`/`, `/materi`, `/materi/[slug]`, `/simulasi`, `/simulasi/ujian/[attemptId]`, dan `POST /api/simulations/[id]/start`) melalui `src/lib/simulation-access.ts`.
+   - Hak akses program (`User.hasCpnsAccess`) serta akses per akun pada modul & paket privat (`isRestricted = true`) ditegakkan di server (`/`, `/materi`, `/materi/[slug]`, `/simulasi`, `/simulasi/ujian/[attemptId]`, dan `POST /api/simulations/[id]/start`) melalui `src/lib/simulation-access.ts`.
 
 ---
 

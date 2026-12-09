@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { recordUserActivity } from "@/lib/activity-log";
 
 export async function POST(
   req: NextRequest,
@@ -31,6 +32,15 @@ export async function POST(
       update: {
         completedAt: new Date(),
       },
+    });
+    const mod = await prisma.module.findUnique({
+      where: { id: moduleId },
+      select: { title: true },
+    });
+    await recordUserActivity({
+      userId: user.userId,
+      type: "MODULE_COMPLETE",
+      detail: mod?.title ?? "Modul selesai",
     });
   } else {
     await prisma.moduleProgress.deleteMany({

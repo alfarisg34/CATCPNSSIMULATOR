@@ -24,6 +24,26 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.9.0",
+    date: "2026-12-09",
+    type: "MINOR",
+    title: "Kontrol Akses Program Terpusat di Kelola Akun & Log Aktivitas User",
+    items: [
+      {
+        tag: "FEAT",
+        title: "Pengaturan Akses Program CPNS & PBJP Terpusat di /admin/akun",
+        description:
+          "Menambahkan kolom User.hasCpnsAccess (default aktif), pilihan multiple-choice program (CPNS tercentang default & PBJP Level-1) pada form Tambah Akun Baru, serta tombol toggle 1-klik CPNS dan PBJP pada tabel Kelola Akun yang ditegakkan di Dashboard, /materi, /simulasi, dan API ujian.",
+      },
+      {
+        tag: "FEAT",
+        title: "Halaman & Menu Log Aktivitas User (/admin/log)",
+        description:
+          "Menambahkan menu Log pada sidebar admin serta model UserActivityLog (LOGIN, SIMULATION_START, SIMULATION_SUBMIT, MODULE_COMPLETE) dan kolom User.lastLoginAt / User.lastActiveAt untuk memantau login terakhir dan ringkasan penggunaan 3 hari, 7 hari, dan 1 bulan terakhir.",
+      },
+    ],
+  },
+  {
     version: "1.8.0",
     date: "2026-12-09",
     type: "MINOR",

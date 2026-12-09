@@ -129,10 +129,25 @@ export async function POST(req: NextRequest) {
     await clearLoginRateLimit(keys);
 
     const sessionId = randomUUID();
-    await prisma.user.update({
-      where: { id: user.id },
-      data: { activeSessionId: sessionId },
-    });
+    const now = new Date();
+    await prisma.$transaction([
+      prisma.user.update({
+        where: { id: user.id },
+        data: {
+          activeSessionId: sessionId,
+          lastLoginAt: now,
+          lastActiveAt: now,
+        },
+      }),
+      prisma.userActivityLog.create({
+        data: {
+          userId: user.id,
+          type: "LOGIN",
+          detail: "Login berhasil",
+          ipAddress: ip,
+        },
+      }),
+    ]);
 
     const token = await signSessionToken({
       userId: user.id,

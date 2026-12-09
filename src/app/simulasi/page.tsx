@@ -50,7 +50,11 @@ export default async function SimulasiListPage({
     userAttempts,
   ] = await Promise.all([
     prisma.simulation.findMany({
-      where: buildVisibleSimulationsWhere(user.userId, user.role),
+      where: buildVisibleSimulationsWhere(
+        user.userId,
+        user.role,
+        user.hasCpnsAccess
+      ),
       select: {
         id: true,
         title: true,
