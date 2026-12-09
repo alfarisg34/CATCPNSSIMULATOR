@@ -39,18 +39,21 @@ import type {
 
 interface AdminBankSoalClientProps {
   initialData: BankSoalPageResult;
+  program?: "CPNS" | "PBJP";
 }
 
 const CATEGORY_BADGE: Record<BankCategory, string> = {
   TWK: "bg-red-50 text-red-700 border-red-200",
   TIU: "bg-blue-50 text-blue-700 border-blue-200",
   TKP: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  PBJP: "bg-indigo-50 text-indigo-700 border-indigo-200",
 };
 
 const SOURCE_BADGE: Record<BankSourceBook, string> = {
   "Bintang Wahyu": "bg-amber-50 text-amber-800 border-amber-200",
   Grasindo: "bg-indigo-50 text-indigo-800 border-indigo-200",
   "Garuda Eduka": "bg-cyan-50 text-cyan-800 border-cyan-200",
+  "Pelatihan PBJP Level-1": "bg-indigo-50 text-indigo-800 border-indigo-200",
 };
 
 const REVIEW_STATUS_META: Record<
@@ -86,7 +89,10 @@ function getPageNumbers(current: number, total: number): (number | "dots")[] {
   return pages;
 }
 
-export function AdminBankSoalClient({ initialData }: AdminBankSoalClientProps) {
+export function AdminBankSoalClient({
+  initialData,
+  program = "CPNS",
+}: AdminBankSoalClientProps) {
   const [data, setData] = useState<BankSoalPageResult>(initialData);
   const [statusFilter, setStatusFilter] = useState<"ALL" | "USED" | "UNUSED">(
     "ALL"
@@ -160,6 +166,7 @@ export function AdminBankSoalClient({ initialData }: AdminBankSoalClientProps) {
 
       try {
         const qs = new URLSearchParams({
+          program,
           status: statusFilter,
           category: categoryFilter,
           source: sourceFilter,
@@ -533,12 +540,15 @@ export function AdminBankSoalClient({ initialData }: AdminBankSoalClientProps) {
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">
-              Tag TWK / TIU / TKP (PDF)
+              {program === "PBJP" ? "Kategori PBJP" : "Tag TWK / TIU / TKP (PDF)"}
             </span>
             <Sparkles className="h-4 w-4 text-slate-600" />
           </div>
           <div className="space-y-1.5 pt-0.5 text-xs">
-            {(["TWK", "TIU", "TKP"] as BankCategory[]).map((cat) => (
+            {(program === "PBJP"
+              ? (["PBJP"] as BankCategory[])
+              : (["TWK", "TIU", "TKP"] as BankCategory[])
+            ).map((cat) => (
               <div key={cat} className="flex items-center justify-between">
                 <span
                   className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-bold ${CATEGORY_BADGE[cat]}`}
@@ -714,51 +724,55 @@ export function AdminBankSoalClient({ initialData }: AdminBankSoalClientProps) {
             Filter:
           </div>
 
-          {/* Category Pills */}
-          <div className="inline-flex flex-wrap items-center gap-1.5">
-            {(["ALL", "TWK", "TIU", "TKP"] as const).map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => resetPageAnd(() => setCategoryFilter(cat))}
-                className={`rounded-lg border px-2.5 py-1 text-xs font-bold transition cursor-pointer ${
-                  categoryFilter === cat
-                    ? cat === "TWK"
-                      ? "border-red-600 bg-red-600 text-white"
-                      : cat === "TIU"
-                        ? "border-blue-600 bg-blue-600 text-white"
-                        : cat === "TKP"
-                          ? "border-emerald-600 bg-emerald-600 text-white"
-                          : "border-slate-800 bg-slate-800 text-white"
-                    : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-                }`}
-              >
-                {cat === "ALL" ? "Semua Kategori" : cat}
-              </button>
-            ))}
-          </div>
+          {/* Category Pills (CPNS only) */}
+          {program === "CPNS" && (
+            <div className="inline-flex flex-wrap items-center gap-1.5">
+              {(["ALL", "TWK", "TIU", "TKP"] as const).map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => resetPageAnd(() => setCategoryFilter(cat))}
+                  className={`rounded-lg border px-2.5 py-1 text-xs font-bold transition cursor-pointer ${
+                    categoryFilter === cat
+                      ? cat === "TWK"
+                        ? "border-red-600 bg-red-600 text-white"
+                        : cat === "TIU"
+                          ? "border-blue-600 bg-blue-600 text-white"
+                          : cat === "TKP"
+                            ? "border-emerald-600 bg-emerald-600 text-white"
+                            : "border-slate-800 bg-slate-800 text-white"
+                      : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                  }`}
+                >
+                  {cat === "ALL" ? "Semua Kategori" : cat}
+                </button>
+              ))}
+            </div>
+          )}
 
-          {/* Source PDF Select */}
-          <select
-            value={sourceFilter}
-            onChange={(e) =>
-              resetPageAnd(() =>
-                setSourceFilter(e.target.value as "ALL" | BankSourceBook)
-              )
-            }
-            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 focus:border-blue-500 focus:outline-none"
-          >
-            <option value="ALL">Semua Sumber PDF (3 Buku)</option>
-            <option value="Bintang Wahyu">
-              Bintang Wahyu ({summary.byBook["Bintang Wahyu"].total})
-            </option>
-            <option value="Grasindo">
-              Grasindo ({summary.byBook.Grasindo.total})
-            </option>
-            <option value="Garuda Eduka">
-              Garuda Eduka ({summary.byBook["Garuda Eduka"].total})
-            </option>
-          </select>
+          {/* Source PDF Select (CPNS only) */}
+          {program === "CPNS" && (
+            <select
+              value={sourceFilter}
+              onChange={(e) =>
+                resetPageAnd(() =>
+                  setSourceFilter(e.target.value as "ALL" | BankSourceBook)
+                )
+              }
+              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 focus:border-blue-500 focus:outline-none"
+            >
+              <option value="ALL">Semua Sumber PDF (3 Buku)</option>
+              <option value="Bintang Wahyu">
+                Bintang Wahyu ({summary.byBook["Bintang Wahyu"].total})
+              </option>
+              <option value="Grasindo">
+                Grasindo ({summary.byBook.Grasindo.total})
+              </option>
+              <option value="Garuda Eduka">
+                Garuda Eduka ({summary.byBook["Garuda Eduka"].total})
+              </option>
+            </select>
+          )}
 
           {/* Target Location Filter */}
           <select
@@ -831,13 +845,15 @@ export function AdminBankSoalClient({ initialData }: AdminBankSoalClientProps) {
             const options: {
               key: "A" | "B" | "C" | "D" | "E";
               text: string;
-            }[] = [
-              { key: "A", text: q.optionA },
-              { key: "B", text: q.optionB },
-              { key: "C", text: q.optionC },
-              { key: "D", text: q.optionD },
-              { key: "E", text: q.optionE },
-            ];
+            }[] = (
+              [
+                { key: "A", text: q.optionA },
+                { key: "B", text: q.optionB },
+                { key: "C", text: q.optionC },
+                { key: "D", text: q.optionD },
+                { key: "E", text: q.optionE },
+              ] as const
+            ).filter((o) => o.key !== "E" || o.text.trim().length > 0);
             const bestKey =
               q.correctOption ??
               (q.optionScores
@@ -1235,6 +1251,7 @@ export function AdminBankSoalClient({ initialData }: AdminBankSoalClientProps) {
                     <option value="TWK">TWK</option>
                     <option value="TIU">TIU</option>
                     <option value="TKP">TKP</option>
+                    <option value="PBJP">PBJP</option>
                   </select>
                 </div>
 
@@ -1294,7 +1311,7 @@ export function AdminBankSoalClient({ initialData }: AdminBankSoalClientProps) {
                     </span>
                     <textarea
                       rows={2}
-                      required
+                      required={opt !== "E" || editCategory !== "PBJP"}
                       value={val}
                       onChange={(e) => setter(e.target.value)}
                       className="flex-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"

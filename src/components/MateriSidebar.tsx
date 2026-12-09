@@ -48,6 +48,11 @@ const CATEGORIES: {
     label: "Karakteristik Pribadi",
     badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
   },
+  {
+    key: "PBJP",
+    label: "Pelatihan PBJP Level-1",
+    badgeClass: "bg-indigo-50 text-indigo-700 border-indigo-200",
+  },
 ];
 
 export function MateriSidebar({ modules, completedIds }: MateriSidebarProps) {
@@ -79,6 +84,7 @@ export function MateriSidebar({ modules, completedIds }: MateriSidebarProps) {
     TWK: activeCategory === "TWK" || !activeSlug,
     TIU: activeCategory === "TIU",
     TKP: activeCategory === "TKP",
+    PBJP: activeCategory === "PBJP",
   });
 
   const [openNodes, setOpenNodes] =
@@ -119,7 +125,9 @@ export function MateriSidebar({ modules, completedIds }: MateriSidebarProps) {
       </div>
 
       <div className="space-y-2">
-        {CATEGORIES.map((cat) => {
+        {CATEGORIES.filter((cat) =>
+          modules.some((m) => m.category === cat.key)
+        ).map((cat) => {
           const babs = modules.filter(
             (m) => m.category === cat.key && m.level === 1
           );

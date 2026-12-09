@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { CheckCircle2, History, ShieldAlert, XCircle } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { buildVisibleSimulationsWhere } from "@/lib/simulation-access";
 import { AppNavbar } from "@/components/AppNavbar";
 import {
   SimCategoryTag,
@@ -10,7 +11,13 @@ import {
   SimulasiCatalogClient,
 } from "@/components/SimulasiCatalogClient";
 
-function getSimulationTag(twk: number, tiu: number, tkp: number): SimCategoryTag {
+function getSimulationTag(
+  twk: number,
+  tiu: number,
+  tkp: number,
+  pbjp: number
+): SimCategoryTag {
+  if (pbjp > 0 && twk === 0 && tiu === 0 && tkp === 0) return "PBJP";
   if (twk > 0 && tiu === 0 && tkp === 0) return "TWK";
   if (tiu > 0 && twk === 0 && tkp === 0) return "TIU";
   if (tkp > 0 && twk === 0 && tiu === 0) return "TKP";
@@ -30,6 +37,7 @@ export default async function SimulasiListPage({
     kategori === "TWK" ||
     kategori === "TIU" ||
     kategori === "TKP" ||
+    kategori === "PBJP" ||
     kategori === "CAMPURAN"
       ? (kategori as SimCategoryTag)
       : "ALL";
@@ -42,16 +50,18 @@ export default async function SimulasiListPage({
     userAttempts,
   ] = await Promise.all([
     prisma.simulation.findMany({
-      where: { isPublished: true },
+      where: buildVisibleSimulationsWhere(user.userId, user.role),
       select: {
         id: true,
         title: true,
         description: true,
+        program: true,
         durationMinutes: true,
         isOfficialFormat: true,
         passingGradeTwk: true,
         passingGradeTiu: true,
         passingGradeTkp: true,
+        passingGradeTotal: true,
         createdAt: true,
         _count: { select: { questions: true } },
       },
@@ -92,9 +102,17 @@ export default async function SimulasiListPage({
     }),
   ]);
 
-  const catCountMap = new Map<string, { TWK: number; TIU: number; TKP: number }>();
+  const catCountMap = new Map<
+    string,
+    { TWK: number; TIU: number; TKP: number; PBJP: number }
+  >();
   for (const row of questionCategoryCounts) {
-    const cur = catCountMap.get(row.simulationId) ?? { TWK: 0, TIU: 0, TKP: 0 };
+    const cur = catCountMap.get(row.simulationId) ?? {
+      TWK: 0,
+      TIU: 0,
+      TKP: 0,
+      PBJP: 0,
+    };
     cur[row.category] = row._count._all;
     catCountMap.set(row.simulationId, cur);
   }
@@ -126,22 +144,30 @@ export default async function SimulasiListPage({
   );
 
   const cardsData: SimulasiCardData[] = allSortedSimulations.map((sim) => {
-    const counts = catCountMap.get(sim.id) ?? { TWK: 0, TIU: 0, TKP: 0 };
+    const counts = catCountMap.get(sim.id) ?? {
+      TWK: 0,
+      TIU: 0,
+      TKP: 0,
+      PBJP: 0,
+    };
     const pkgStat = statsMap.get(sim.id);
     return {
       id: sim.id,
       title: sim.title,
       description: sim.description,
+      program: sim.program,
       durationMinutes: sim.durationMinutes,
       isOfficialFormat: sim.isOfficialFormat,
       passingGradeTwk: sim.passingGradeTwk,
       passingGradeTiu: sim.passingGradeTiu,
       passingGradeTkp: sim.passingGradeTkp,
+      passingGradeTotal: sim.passingGradeTotal,
       totalQuestions: sim._count.questions,
       twkCount: counts.TWK,
       tiuCount: counts.TIU,
       tkpCount: counts.TKP,
-      simTag: getSimulationTag(counts.TWK, counts.TIU, counts.TKP),
+      pbjpCount: counts.PBJP,
+      simTag: getSimulationTag(counts.TWK, counts.TIU, counts.TKP, counts.PBJP),
       hasInProgress: inProgressSet.has(sim.id),
       hasCompletedBefore: completedSimSet.has(sim.id),
       maxScore: pkgStat?.maxScore ?? null,

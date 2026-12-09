@@ -3,9 +3,15 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
-import { ArrowLeft, Pencil, Plus, Save, Trash2 } from "lucide-react";
+import { ArrowLeft, Globe, Lock, Pencil, Plus, Save, Search, Trash2 } from "lucide-react";
 
-type SkdCat = "TWK" | "TIU" | "TKP";
+type SkdCat = "TWK" | "TIU" | "TKP" | "PBJP";
+
+interface ParticipantUserOption {
+  id: string;
+  username: string;
+  name: string;
+}
 
 interface QuestionRow {
   id: string;
@@ -25,18 +31,24 @@ interface QuestionRow {
 
 export function AdminSoalEditClient({
   simulation,
+  participantUsers,
   initialQuestions,
 }: {
   simulation: {
     id: string;
+    program: "CPNS" | "PBJP";
     title: string;
     description: string;
     durationMinutes: number;
     passingGradeTwk: number;
     passingGradeTiu: number;
     passingGradeTkp: number;
+    passingGradeTotal: number | null;
     isPublished: boolean;
+    isRestricted: boolean;
+    allowedUserIds: string[];
   };
+  participantUsers: ParticipantUserOption[];
   initialQuestions: QuestionRow[];
 }) {
   const router = useRouter();
@@ -51,7 +63,15 @@ export function AdminSoalEditClient({
   const [pgTwk, setPgTwk] = useState(simulation.passingGradeTwk);
   const [pgTiu, setPgTiu] = useState(simulation.passingGradeTiu);
   const [pgTkp, setPgTkp] = useState(simulation.passingGradeTkp);
+  const [pgTotal, setPgTotal] = useState<number>(
+    simulation.passingGradeTotal ?? 80
+  );
   const [isPublished, setIsPublished] = useState(simulation.isPublished);
+  const [isRestricted, setIsRestricted] = useState(simulation.isRestricted);
+  const [allowedUserIds, setAllowedUserIds] = useState<string[]>(
+    simulation.allowedUserIds
+  );
+  const [userSearch, setUserSearch] = useState("");
   const [savingSim, setSavingSim] = useState(false);
 
   // Butir Soal
@@ -60,7 +80,9 @@ export function AdminSoalEditClient({
   const [qPage, setQPage] = useState(1);
   const [showQForm, setShowQForm] = useState(false);
   const [editingQ, setEditingQ] = useState<QuestionRow | null>(null);
-  const [qCat, setQCat] = useState<SkdCat>("TWK");
+  const [qCat, setQCat] = useState<SkdCat>(
+    simulation.program === "PBJP" ? "PBJP" : "TWK"
+  );
   const [qSubtopic, setQSubtopic] = useState("");
   const [qText, setQText] = useState("");
   const [qA, setQA] = useState("");
@@ -94,7 +116,10 @@ export function AdminSoalEditClient({
           passingGradeTwk: pgTwk,
           passingGradeTiu: pgTiu,
           passingGradeTkp: pgTkp,
+          passingGradeTotal: simulation.program === "PBJP" ? pgTotal : null,
           isPublished,
+          isRestricted,
+          allowedUserIds,
         }),
       });
       const data = await res.json();
@@ -297,39 +322,169 @@ export function AdminSoalEditClient({
                 className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
               />
             </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                PG TWK
-              </label>
-              <input
-                type="number"
-                value={pgTwk}
-                onChange={(e) => setPgTwk(Number(e.target.value))}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
-              />
+            {simulation.program === "PBJP" ? (
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  PG Total (PBJP)
+                </label>
+                <input
+                  type="number"
+                  value={pgTotal}
+                  onChange={(e) => setPgTotal(Number(e.target.value))}
+                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                />
+              </div>
+            ) : (
+              <>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    PG TWK
+                  </label>
+                  <input
+                    type="number"
+                    value={pgTwk}
+                    onChange={(e) => setPgTwk(Number(e.target.value))}
+                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    PG TIU
+                  </label>
+                  <input
+                    type="number"
+                    value={pgTiu}
+                    onChange={(e) => setPgTiu(Number(e.target.value))}
+                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    PG TKP
+                  </label>
+                  <input
+                    type="number"
+                    value={pgTkp}
+                    onChange={(e) => setPgTkp(Number(e.target.value))}
+                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  />
+                </div>
+              </>
+            )}
+          </div>
+
+          {/* Akses Peserta (Semua Akun vs Akun Tertentu) */}
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-bold text-slate-800">
+                Hak Akses Akun Peserta
+              </span>
+              <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setIsRestricted(false)}
+                  className={`inline-flex items-center gap-1 rounded-md px-3 py-1 font-semibold cursor-pointer transition ${
+                    !isRestricted
+                      ? "bg-blue-800 text-white"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  <Globe className="h-3.5 w-3.5" />
+                  Semua Akun
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsRestricted(true)}
+                  className={`inline-flex items-center gap-1 rounded-md px-3 py-1 font-semibold cursor-pointer transition ${
+                    isRestricted
+                      ? "bg-amber-600 text-white"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  <Lock className="h-3.5 w-3.5" />
+                  Khusus Akun Tertentu ({allowedUserIds.length})
+                </button>
+              </div>
             </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                PG TIU
-              </label>
-              <input
-                type="number"
-                value={pgTiu}
-                onChange={(e) => setPgTiu(Number(e.target.value))}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                PG TKP
-              </label>
-              <input
-                type="number"
-                value={pgTkp}
-                onChange={(e) => setPgTkp(Number(e.target.value))}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
-              />
-            </div>
+
+            {isRestricted && (
+              <div className="space-y-2.5 pt-1">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="relative flex-1 min-w-[200px]">
+                    <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={userSearch}
+                      onChange={(e) => setUserSearch(e.target.value)}
+                      placeholder="Cari nama atau username akun..."
+                      className="w-full rounded-lg border border-slate-200 bg-white pl-8 pr-3 py-1.5 text-xs"
+                    />
+                  </div>
+                  <div className="flex items-center gap-2 text-[11px]">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setAllowedUserIds(participantUsers.map((u) => u.id))
+                      }
+                      className="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
+                    >
+                      Pilih Semua
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAllowedUserIds([])}
+                      className="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
+                    >
+                      Kosongkan
+                    </button>
+                  </div>
+                </div>
+
+                <div className="max-h-44 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                  {participantUsers
+                    .filter((u) => {
+                      const q = userSearch.trim().toLowerCase();
+                      if (!q) return true;
+                      return (
+                        u.name.toLowerCase().includes(q) ||
+                        u.username.toLowerCase().includes(q)
+                      );
+                    })
+                    .map((u) => {
+                      const checked = allowedUserIds.includes(u.id);
+                      return (
+                        <label
+                          key={u.id}
+                          className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-xs cursor-pointer transition ${
+                            checked
+                              ? "border-blue-400 bg-blue-50 text-blue-950 font-semibold"
+                              : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                          }`}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() =>
+                              setAllowedUserIds((prev) =>
+                                checked
+                                  ? prev.filter((id) => id !== u.id)
+                                  : [...prev, u.id]
+                              )
+                            }
+                            className="h-3.5 w-3.5 rounded border-slate-300 text-blue-700"
+                          />
+                          <span className="truncate">
+                            {u.name}{" "}
+                            <span className="text-[11px] font-normal text-slate-500">
+                              @{u.username}
+                            </span>
+                          </span>
+                        </label>
+                      );
+                    })}
+                </div>
+              </div>
+            )}
           </div>
           <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
             <input
@@ -411,6 +566,7 @@ export function AdminSoalEditClient({
                   <option value="TWK">TWK</option>
                   <option value="TIU">TIU</option>
                   <option value="TKP">TKP</option>
+                  <option value="PBJP">PBJP</option>
                 </select>
               </div>
               <div>
@@ -454,7 +610,7 @@ export function AdminSoalEditClient({
                   </label>
                   <input
                     type="text"
-                    required
+                    required={opt !== "E" || qCat !== "PBJP"}
                     value={val}
                     onChange={(e) => setter(e.target.value)}
                     className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"

@@ -3,6 +3,7 @@ import { Prisma } from "@prisma/client";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import pdfQuestionBankRaw from "@/lib/pdf-question-bank.json";
+import pbjpQuestionBankRaw from "@/lib/pbjp-question-bank.json";
 import {
   matchPdfQuestionsWithDb,
   type BankCategory,
@@ -16,7 +17,7 @@ import {
 } from "@/lib/bank-soal-server";
 import { invalidateModuleCatalogCache } from "@/lib/module-catalog";
 
-const VALID_CATEGORIES: BankCategory[] = ["TWK", "TIU", "TKP"];
+const VALID_CATEGORIES: BankCategory[] = ["TWK", "TIU", "TKP", "PBJP"];
 const VALID_OPTIONS = ["A", "B", "C", "D", "E"] as const;
 type OptionLetter = (typeof VALID_OPTIONS)[number];
 
@@ -74,10 +75,18 @@ export async function PATCH(req: NextRequest) {
     );
   }
 
-  const bankList = Array.isArray(pdfQuestionBankRaw)
+  const cpnsList = Array.isArray(pdfQuestionBankRaw)
     ? (pdfQuestionBankRaw as PdfBankQuestion[])
     : [];
-  const originalQuestion = bankList.find((q) => q.id === questionId);
+  const pbjpList = Array.isArray(pbjpQuestionBankRaw)
+    ? (pbjpQuestionBankRaw as PdfBankQuestion[])
+    : [];
+  const originalQuestion =
+    cpnsList.find((q) => q.id === questionId) ??
+    pbjpList.find((q) => q.id === questionId);
+  const questionProgram = pbjpList.some((q) => q.id === questionId)
+    ? "PBJP"
+    : "CPNS";
   if (!originalQuestion) {
     return NextResponse.json(
       { error: "Soal tidak ditemukan di Bank Soal PDF." },
@@ -103,9 +112,9 @@ export async function PATCH(req: NextRequest) {
   const explanation =
     typeof body.explanation === "string" ? body.explanation.trim() : "";
 
-  if (!questionText || !optionA || !optionB || !optionC || !optionD || !optionE) {
+  if (!questionText || !optionA || !optionB || !optionC || !optionD || (category !== "PBJP" && !optionE)) {
     return NextResponse.json(
-      { error: "Pertanyaan dan seluruh opsi A–E tidak boleh kosong." },
+      { error: "Pertanyaan dan pilihan jawaban wajib diisi." },
       { status: 400 }
     );
   }
@@ -328,6 +337,7 @@ export async function PATCH(req: NextRequest) {
   if (!responseQuestion || !responseSummary) {
     invalidateBankSoalCache();
     const fresh = await queryBankSoalPage({
+      program: questionProgram,
       search: questionText.slice(0, 48),
       page: 1,
       pageSize: 50,

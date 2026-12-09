@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { SkdCategory } from "@prisma/client";
+import { SkdCategory, TrackProgram } from "@prisma/client";
 import { getSessionUser } from "@/lib/auth";
 import { invalidateModuleCatalogCache } from "@/lib/module-catalog";
 import { prisma } from "@/lib/prisma";
@@ -15,6 +15,8 @@ export async function POST(req: NextRequest) {
   const description =
     typeof body?.description === "string" ? body.description.trim() : "";
   const category = body?.category as SkdCategory;
+  const program: TrackProgram =
+    body?.program === "PBJP" || category === "PBJP" ? "PBJP" : "CPNS";
   const level = Number(body?.level) || 1;
   const parentId =
     typeof body?.parentId === "string" && body.parentId.trim()
@@ -22,9 +24,9 @@ export async function POST(req: NextRequest) {
       : null;
   const order = Number(body?.order) || 0;
 
-  if (!title || !["TWK", "TIU", "TKP"].includes(category)) {
+  if (!title || !["TWK", "TIU", "TKP", "PBJP"].includes(category)) {
     return NextResponse.json(
-      { error: "Judul dan kategori (TWK/TIU/TKP) wajib diisi." },
+      { error: "Judul dan kategori (TWK/TIU/TKP/PBJP) wajib diisi." },
       { status: 400 }
     );
   }
@@ -56,6 +58,7 @@ export async function POST(req: NextRequest) {
     data: {
       slug,
       title,
+      program,
       category,
       level: Math.min(3, Math.max(1, level)),
       parentId: level > 1 ? parentId : null,

@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { ConfirmActionModal } from "@/components/ConfirmActionModal";
 
-type SkdCat = "TWK" | "TIU" | "TKP";
+type SkdCat = "TWK" | "TIU" | "TKP" | "PBJP";
 
 interface AdminModuleRow {
   id: string;
@@ -31,12 +31,15 @@ const CAT_BADGE: Record<SkdCat, string> = {
   TWK: "bg-red-50 text-red-700 border-red-200",
   TIU: "bg-blue-50 text-blue-700 border-blue-200",
   TKP: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  PBJP: "bg-indigo-50 text-indigo-700 border-indigo-200",
 };
 
 export function AdminModulClient({
   initialModules,
+  program = "CPNS",
 }: {
   initialModules: AdminModuleRow[];
+  program?: "CPNS" | "PBJP";
 }) {
   const [modules, setModules] = useState<AdminModuleRow[]>(initialModules);
   const [catFilter, setCatFilter] = useState<"ALL" | SkdCat>("ALL");

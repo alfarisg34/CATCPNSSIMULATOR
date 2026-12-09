@@ -24,6 +24,32 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.8.0",
+    date: "2026-12-09",
+    type: "MINOR",
+    title: "Program PBJP Level-1 Eksklusif, Hak Akses Paket per Akun & Dropdown Sidebar Admin",
+    items: [
+      {
+        tag: "FEAT",
+        title: "Hak Akses Paket Soal & Modul Khusus Akun Tertentu",
+        description:
+          "Menambahkan model SimulationAccess dan ModuleAccess (isRestricted) beserta kontrol pemilihan akun peserta pada /admin/paket-soal dan /admin/paket-soal/[id], serta penegakan filter akses di Dashboard, /materi, /simulasi, dan API ujian.",
+      },
+      {
+        tag: "FEAT",
+        title: "Dropdown Sidebar Admin CPNS & PBJP (Modul, Paket Soal, Soal)",
+        description:
+          "Menambahkan sub-menu dropdown pada sidebar admin untuk memisahkan pengelolaan CPNS dan PBJP pada menu Modul (/admin/modul), Paket Soal (/admin/paket-soal), dan Bank Soal (/admin/soal?program=PBJP).",
+      },
+      {
+        tag: "CONTENT",
+        title: "6 Modul & 9 Paket Latihan PBJP Level-1 Eksklusif (Tanpa Duplikasi)",
+        description:
+          "Menambahkan 6 Modul PDF PBJP Level-1 beserta 220 soal unik (6 paket modul @ 20 soal, 1 paket gabungan 100 soal, paket Rekap Modul 2 @ 15 soal, dan paket Cheatsheet Modul 2 Batas % & Nominal @ 30 soal) khusus untuk akun alfarisidnanghilmana, lengkap dengan dukungan ujian 4 opsi (A–D) dan ambang batas 80%.",
+      },
+    ],
+  },
+  {
     version: "1.7.0",
     date: "2026-12-04",
     type: "MINOR",

@@ -21,7 +21,7 @@
 │       └── kepmenpanrb-2026-modules.ts # 4 modul kisi-kisi resmi 2026 + 65 soal latihan SVG/TKP
 ├── public/
 │   ├── logo.png                   # Logo aplikasi
-│   └── materi-pdfs/               # 101 file PDF materi terpotong per sub-bab & sumber
+│   └── materi-pdfs/               # 101 PDF materi CPNS + subfolder pbjp/ (6 PDF Modul PBJP Level-1)
 ├── scripts/
 │   ├── split_materi_pdfs.py       # Pemotong PDF + generator manifest & statistik halaman
 │   └── check-changelog-before-push.mjs # Validator changelog sebelum git push
@@ -48,6 +48,8 @@
 │       ├── bank-soal-server.ts    # Indeks & cache server-side Bank Soal PDF + data reviu DB
 │       ├── pdf-question-bank.ts   # Pencocokan Bank Soal PDF vs Modul & Paket Soal DB
 │       ├── pdf-question-bank.json # Inventaris 3.221 soal SKD hasil ekstraksi 3 PDF
+│       ├── pbjp-question-bank.json# Inventaris 220 soal unik PBJP Level-1 (6x20 + 100 gabungan)
+│       ├── simulation-access.ts   # Helper filter & verifikasi hak akses SimulationAccess & ModuleAccess
 │       ├── materi-pdfs.json       # Mapping slug -> array URL PDF
 │       └── materi-pdf-stats.json  # Mapping slug -> { sources, pages }
 ```
@@ -86,10 +88,11 @@
    - `getSessionUser()` dibungkus `React.cache()` agar validasi sesi di `layout` dan `page` pada request yang sama hanya mengeksekusi 1 query PostgreSQL.
    - `getCachedModuleCatalog()` menggunakan `unstable_cache` (tag `modules-catalog`) dan otomatis diinvalidasi (`revalidateTag` / `invalidateModuleCatalogCache()`) setiap kali admin mengubah modul atau soal di `/api/admin/modules*`.
    - `ensureDatabaseSeeded()` menggunakan penanda in-memory (`globalThis.__cpnsSeededVerified`) serta dynamic import data seed agar tidak menjalankan query pengecekan penuh berulang kali.
-2. **Bank Soal Server-Side, Reviu & Edit (`/admin/soal`):**
-   - `src/lib/bank-soal-server.ts` mem-build indeks 3.221 soal PDF + status pemakaian DB + `PdfQuestionReview` + `PdfQuestionOverride` sekali di memori dan menyajikannya terpaginasi via `GET /api/admin/bank-soal`.
+2. **Bank Soal Server-Side, Reviu, Edit & Multi-Program (`/admin/soal`):**
+   - `src/lib/bank-soal-server.ts` mem-build indeks terpisah per program (`CPNS`: 3.221 soal PDF; `PBJP`: 220 soal unik PBJP) beserta status pemakaian DB, `PdfQuestionReview`, dan `PdfQuestionOverride` sekali di memori, lalu menyajikannya terpaginasi via `GET /api/admin/bank-soal?program=...`.
    - Pembaruan reviu melalui `PATCH /api/admin/bank-soal/review` menyimpan ke PostgreSQL dan langsung memperbarui indeks cache melalui `applyReviewToBankCache()`.
    - Penyuntingan butir soal melalui `PATCH /api/admin/bank-soal/edit` menyimpan ke `PdfQuestionOverride`, otomatis menyinkronkan butir `SimulationQuestion` (Paket Soal) & `ExampleQuestion` (Modul) yang terhubung, serta memperbarui cache melalui `applyEditToBankCache()`.
+   - Hak akses per akun pada modul & paket privat (`isRestricted = true`) ditegakkan di server (`/`, `/materi`, `/materi/[slug]`, `/simulasi`, `/simulasi/ujian/[attemptId]`, dan `POST /api/simulations/[id]/start`) melalui `src/lib/simulation-access.ts`.
 
 ---
 

@@ -9,7 +9,8 @@
 
 ## 2. Enum
 - **`Role`**: `USER`, `ADMIN`
-- **`SkdCategory`**: `TWK`, `TIU`, `TKP`
+- **`SkdCategory`**: `TWK`, `TIU`, `TKP`, `PBJP`
+- **`TrackProgram`**: `CPNS`, `PBJP`
 - **`AttemptStatus`**: `IN_PROGRESS`, `COMPLETED`
 - **`ReviewStatus`**: `UNREVIEWED`, `NEEDS_FIX`, `REVIEWED_OK`
 
@@ -49,8 +50,10 @@ Menyimpan struktur kurikulum materi 3 tingkat (Bab → Sub-Bab → Sub-Sub-Bab).
 - `description` (`String`)
 - `content` (`String`, `@db.Text`)
 - `order` (`Int`, default `0`)
+- `program` (`TrackProgram`, default `CPNS`)
+- `isRestricted` (`Boolean`, default `false`)
 - `createdAt` (`DateTime`)
-- Relasi: `parent`, `children`, `exampleQuestions` (`ExampleQuestion[]`), `progresses` (`ModuleProgress[]`)
+- Relasi: `parent`, `children`, `exampleQuestions` (`ExampleQuestion[]`), `progresses` (`ModuleProgress[]`), `allowedUsers` (`ModuleAccess[]`)
 
 ### 3.3 `ModuleProgress`
 Mencatat status penyelesaian modul per pengguna.
@@ -76,11 +79,13 @@ Paket ujian simulasi CAT.
 - `slug` (`String`, unique)
 - `title`, `description`
 - `durationMinutes` (`Int`, default `100`)
+- `program` (`TrackProgram`, default `CPNS`)
 - `isPublished` (`Boolean`, default `true`)
 - `isOfficialFormat` (`Boolean`, default `false`)
-- `passingGradeTwk` (`Int`, default `65`), `passingGradeTiu` (`Int`, default `80`), `passingGradeTkp` (`Int`, default `166`)
+- `isRestricted` (`Boolean`, default `false`)
+- `passingGradeTwk` (`Int`, default `65`), `passingGradeTiu` (`Int`, default `80`), `passingGradeTkp` (`Int`, default `166`), `passingGradeTotal` (`Int?`, digunakan untuk program `PBJP`)
 - `createdAt` (`DateTime`)
-- Relasi: `questions` (`SimulationQuestion[]`), `attempts` (`SimulationAttempt[]`)
+- Relasi: `questions` (`SimulationQuestion[]`), `attempts` (`SimulationAttempt[]`), `allowedUsers` (`SimulationAccess[]`)
 
 ### 3.6 `SimulationQuestion`
 Butir soal di dalam sebuah paket `Simulation`.
@@ -116,6 +121,11 @@ Menyimpan hasil penyuntingan langsung butir soal Bank Soal PDF dari `/admin/soal
 - `category` (`SkdCategory`), `questionText` (`@db.Text`), `optionA`..`optionE` (`@db.Text`)
 - `correctOption` (`String?`), `optionScores` (`Json?`), `explanation` (`@db.Text`)
 - `updatedBy` (`String?`), `updatedAt` (`DateTime`, `@updatedAt`)
+
+### 3.11 `SimulationAccess` & `ModuleAccess`
+Mengatur hak akses eksklusif per akun peserta (`User`) apabila `Simulation.isRestricted = true` atau `Module.isRestricted = true`.
+- `SimulationAccess`: `id`, `simulationId` (FK → `Simulation`), `userId` (FK → `User`), `@@unique([simulationId, userId])`.
+- `ModuleAccess`: `id`, `moduleId` (FK → `Module`), `userId` (FK → `User`), `@@unique([moduleId, userId])`.
 
 ---
 

@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import {
   BookOpen,
   Calculator,
+  ChevronDown,
   ClipboardCheck,
   Database,
   History,
@@ -35,6 +36,28 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+  const [activeProgram, setActiveProgram] = useState<"CPNS" | "PBJP">("CPNS");
+  const [openDropdowns, setOpenDropdowns] = useState<Record<string, boolean>>({
+    "/admin/modul": pathname.startsWith("/admin/modul"),
+    "/admin/paket-soal": pathname.startsWith("/admin/paket-soal"),
+    "/admin/soal": pathname.startsWith("/admin/soal"),
+  });
+
+  useEffect(() => {
+    try {
+      const p = new URLSearchParams(window.location.search).get("program");
+      setActiveProgram(p === "PBJP" ? "PBJP" : "CPNS");
+    } catch {
+      // ignore
+    }
+    if (pathname.startsWith("/admin/modul")) {
+      setOpenDropdowns((prev) => ({ ...prev, "/admin/modul": true }));
+    } else if (pathname.startsWith("/admin/paket-soal")) {
+      setOpenDropdowns((prev) => ({ ...prev, "/admin/paket-soal": true }));
+    } else if (pathname.startsWith("/admin/soal")) {
+      setOpenDropdowns((prev) => ({ ...prev, "/admin/soal": true }));
+    }
+  }, [pathname]);
 
   useEffect(() => {
     try {
@@ -85,12 +108,65 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
 
   const isAdminView = adminOnly || user.role === "ADMIN";
 
-  const navItems = isAdminView
+  const navItems: Array<{
+    href: string;
+    label: string;
+    icon: typeof Users;
+    children?: Array<{ href: string; label: string; program: "CPNS" | "PBJP" }>;
+  }> = isAdminView
     ? [
         { href: "/admin/akun", label: "Akun", icon: Users },
-        { href: "/admin/modul", label: "Modul", icon: BookOpen },
-        { href: "/admin/paket-soal", label: "Paket Soal", icon: ClipboardCheck },
-        { href: "/admin/soal", label: "Soal", icon: Database },
+        {
+          href: "/admin/modul",
+          label: "Modul",
+          icon: BookOpen,
+          children: [
+            {
+              href: "/admin/modul?program=CPNS",
+              label: "Modul CPNS",
+              program: "CPNS",
+            },
+            {
+              href: "/admin/modul?program=PBJP",
+              label: "Modul PBJP",
+              program: "PBJP",
+            },
+          ],
+        },
+        {
+          href: "/admin/paket-soal",
+          label: "Paket Soal",
+          icon: ClipboardCheck,
+          children: [
+            {
+              href: "/admin/paket-soal?program=CPNS",
+              label: "Paket Soal CPNS",
+              program: "CPNS",
+            },
+            {
+              href: "/admin/paket-soal?program=PBJP",
+              label: "Paket Soal PBJP",
+              program: "PBJP",
+            },
+          ],
+        },
+        {
+          href: "/admin/soal",
+          label: "Soal",
+          icon: Database,
+          children: [
+            {
+              href: "/admin/soal?program=CPNS",
+              label: "Soal CPNS",
+              program: "CPNS",
+            },
+            {
+              href: "/admin/soal?program=PBJP",
+              label: "Soal PBJP",
+              program: "PBJP",
+            },
+          ],
+        },
         { href: "/changelog", label: "Changelog", icon: History },
         { href: "/profil", label: "Profil", icon: UserCog },
       ]
@@ -142,6 +218,75 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
           item.href === "/"
             ? pathname === "/"
             : pathname.startsWith(item.href);
+
+        if (item.children && !isCollapsed) {
+          const isOpen = Boolean(openDropdowns[item.href]);
+          return (
+            <div key={item.href} className="space-y-1">
+              <button
+                type="button"
+                onClick={() =>
+                  setOpenDropdowns((prev) => ({
+                    ...prev,
+                    [item.href]: !prev[item.href],
+                  }))
+                }
+                className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors cursor-pointer ${
+                  active
+                    ? "bg-blue-50 text-blue-800 font-semibold"
+                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                }`}
+              >
+                <span className="flex items-center gap-2.5 min-w-0">
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span className="truncate">{item.label}</span>
+                </span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 shrink-0 transition-transform ${
+                    isOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {isOpen && (
+                <div className="ml-4 pl-3 border-l border-slate-200 space-y-1">
+                  {item.children.map((sub) => {
+                    const subActive = active && activeProgram === sub.program;
+                    return (
+                      <Link
+                        key={sub.href}
+                        href={sub.href}
+                        onClick={() => {
+                          setActiveProgram(sub.program);
+                          setMobileOpen(false);
+                        }}
+                        className={`flex items-center justify-between rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                          subActive
+                            ? "bg-blue-800 text-white font-semibold"
+                            : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                        }`}
+                      >
+                        <span>{sub.label}</span>
+                        {sub.program === "PBJP" && (
+                          <span
+                            className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                              subActive
+                                ? "bg-white/20 text-white"
+                                : "bg-indigo-100 text-indigo-800"
+                            }`}
+                          >
+                            PBJP
+                          </span>
+                        )}
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          );
+        }
+
         return (
           <Link
             key={item.href}

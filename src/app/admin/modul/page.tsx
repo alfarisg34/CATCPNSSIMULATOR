@@ -1,16 +1,25 @@
 import { redirect } from "next/navigation";
 import { BookOpen } from "lucide-react";
+import { TrackProgram } from "@prisma/client";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { AppNavbar } from "@/components/AppNavbar";
 import { AdminModulClient } from "@/components/AdminModulClient";
 
-export default async function AdminModulPage() {
+export default async function AdminModulPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ program?: string }>;
+}) {
   const user = await getSessionUser();
   if (!user) redirect("/login");
   if (user.role !== "ADMIN") redirect("/");
 
+  const { program } = await searchParams;
+  const activeProgram: TrackProgram = program === "PBJP" ? "PBJP" : "CPNS";
+
   const modules = await prisma.module.findMany({
+    where: { program: activeProgram },
     select: {
       id: true,
       slug: true,
@@ -36,14 +45,22 @@ export default async function AdminModulPage() {
             <BookOpen className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Kelola Modul</h1>
+            <h1 className="text-2xl font-bold text-slate-900">
+              Kelola Modul — {activeProgram}
+            </h1>
             <p className="text-xs text-slate-500">
-              Tambah, ubah struktur Bab/Sub-Bab/Sub-Sub-Bab, atau hapus modul materi SKD.
+              {activeProgram === "PBJP"
+                ? "Modul materi PBJP Level-1 (khusus akun terpilih)."
+                : "Tambah, ubah struktur Bab/Sub-Bab/Sub-Sub-Bab, atau hapus modul materi SKD."}
             </p>
           </div>
         </div>
 
-        <AdminModulClient initialModules={modules} />
+        <AdminModulClient
+          key={activeProgram}
+          initialModules={modules}
+          program={activeProgram}
+        />
       </main>
     </div>
   );

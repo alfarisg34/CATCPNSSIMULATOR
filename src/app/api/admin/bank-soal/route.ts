@@ -22,6 +22,7 @@ export async function GET(req: NextRequest) {
   }
 
   const sp = req.nextUrl.searchParams;
+  const program = sp.get("program") === "PBJP" ? "PBJP" : "CPNS";
   const statusRaw = sp.get("status");
   const catRaw = sp.get("category");
   const sourceRaw = sp.get("source");
@@ -31,16 +32,21 @@ export async function GET(req: NextRequest) {
   const page = Number(sp.get("page")) || 1;
 
   const result = await queryBankSoalPage({
+    program,
     status:
       statusRaw === "USED" || statusRaw === "UNUSED" ? statusRaw : "ALL",
     category:
-      catRaw === "TWK" || catRaw === "TIU" || catRaw === "TKP"
+      catRaw === "TWK" ||
+      catRaw === "TIU" ||
+      catRaw === "TKP" ||
+      catRaw === "PBJP"
         ? (catRaw as BankCategory)
         : "ALL",
     source:
       sourceRaw === "Bintang Wahyu" ||
       sourceRaw === "Grasindo" ||
-      sourceRaw === "Garuda Eduka"
+      sourceRaw === "Garuda Eduka" ||
+      sourceRaw === "Pelatihan PBJP Level-1"
         ? (sourceRaw as BankSourceBook)
         : "ALL",
     target:

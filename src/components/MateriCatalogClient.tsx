@@ -37,6 +37,11 @@ const CATEGORY_META: Record<
     label: "Tes Karakteristik Pribadi",
     pg: "PG Umum ≥ 166 (45 Soal)",
   },
+  PBJP: {
+    badge: "bg-indigo-50 text-indigo-700 border-indigo-200",
+    label: "Pelatihan PBJP Level-1",
+    pg: "Ambang Batas 80 / 100",
+  },
 };
 
 const TWK_OUTLINE_BADGE: Record<string, { label: string; style: string }> = {
@@ -142,7 +147,17 @@ export function MateriCatalogClient({
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {(["ALL", "TWK", "TIU", "TKP"] as const).map((cat) => {
+          {(
+            [
+              "ALL",
+              "TWK",
+              "TIU",
+              "TKP",
+              ...(levelOneModules.some((m) => m.category === "PBJP")
+                ? (["PBJP"] as const)
+                : []),
+            ] as const
+          ).map((cat) => {
             const isSelected = activeCat === cat;
             return (
               <button

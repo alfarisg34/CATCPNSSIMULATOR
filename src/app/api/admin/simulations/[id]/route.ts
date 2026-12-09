@@ -19,6 +19,9 @@ export async function GET(
       questions: {
         orderBy: { order: "asc" },
       },
+      allowedUsers: {
+        select: { userId: true },
+      },
     },
   });
 
@@ -65,7 +68,7 @@ export async function PATCH(
       : existing.description;
   const durationMinutes =
     body.durationMinutes !== undefined
-      ? Math.max(1, Number(body.durationMinutes) || 100)
+      ? Math.max(0, Number(body.durationMinutes) || 0)
       : existing.durationMinutes;
   const passingGradeTwk =
     body.passingGradeTwk !== undefined
@@ -79,23 +82,62 @@ export async function PATCH(
     body.passingGradeTkp !== undefined
       ? Math.max(0, Number(body.passingGradeTkp) || 0)
       : existing.passingGradeTkp;
+  const passingGradeTotal =
+    body.passingGradeTotal !== undefined
+      ? body.passingGradeTotal === null
+        ? null
+        : Math.max(0, Number(body.passingGradeTotal) || 0)
+      : existing.passingGradeTotal;
   const isPublished =
     typeof body.isPublished === "boolean"
       ? body.isPublished
       : existing.isPublished;
+  const isRestricted =
+    typeof body.isRestricted === "boolean"
+      ? body.isRestricted
+      : existing.isRestricted;
+  const hasAllowedUsersField = Array.isArray(body.allowedUserIds);
+  const allowedUserIds: string[] = hasAllowedUsersField
+    ? Array.from(
+        new Set(
+          body.allowedUserIds.filter(
+            (uid: unknown): uid is string =>
+              typeof uid === "string" && uid.trim().length > 0
+          )
+        )
+      )
+    : [];
 
-  const updated = await prisma.simulation.update({
-    where: { id },
-    data: {
-      title,
-      description,
-      durationMinutes,
-      passingGradeTwk,
-      passingGradeTiu,
-      passingGradeTkp,
-      isPublished,
-    },
-    include: { _count: { select: { questions: true } } },
+  const updated = await prisma.$transaction(async (tx) => {
+    const sim = await tx.simulation.update({
+      where: { id },
+      data: {
+        title,
+        description,
+        durationMinutes,
+        passingGradeTwk,
+        passingGradeTiu,
+        passingGradeTkp,
+        passingGradeTotal,
+        isPublished,
+        isRestricted,
+      },
+      include: {
+        _count: { select: { questions: true, allowedUsers: true } },
+      },
+    });
+
+    if (hasAllowedUsersField || !isRestricted) {
+      await tx.simulationAccess.deleteMany({ where: { simulationId: id } });
+      if (isRestricted && allowedUserIds.length > 0) {
+        await tx.simulationAccess.createMany({
+          data: allowedUserIds.map((userId) => ({ simulationId: id, userId })),
+          skipDuplicates: true,
+        });
+      }
+    }
+
+    return sim;
   });
 
   invalidateBankSoalCache();

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { TrackProgram } from "@prisma/client";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
@@ -12,10 +13,20 @@ export async function POST(req: NextRequest) {
   const title = typeof body?.title === "string" ? body.title.trim() : "";
   const description =
     typeof body?.description === "string" ? body.description.trim() : "";
-  const durationMinutes = Number(body?.durationMinutes) || 100;
+  const program: TrackProgram = body?.program === "PBJP" ? "PBJP" : "CPNS";
+  const durationMinutes =
+    body?.durationMinutes === 0 ? 0 : Number(body?.durationMinutes) || 100;
   const passingGradeTwk = Number(body?.passingGradeTwk) || 0;
   const passingGradeTiu = Number(body?.passingGradeTiu) || 0;
   const passingGradeTkp = Number(body?.passingGradeTkp) || 0;
+  const passingGradeTotal =
+    body?.passingGradeTotal !== undefined && body?.passingGradeTotal !== null
+      ? Number(body.passingGradeTotal) || 0
+      : null;
+  const isRestricted = Boolean(body?.isRestricted);
+  const allowedUserIds = Array.isArray(body?.allowedUserIds)
+    ? body.allowedUserIds.filter((id: unknown): id is string => typeof id === "string" && id.trim().length > 0)
+    : [];
 
   if (!title || !description) {
     return NextResponse.json(
@@ -35,12 +46,25 @@ export async function POST(req: NextRequest) {
       slug,
       title,
       description,
+      program,
       durationMinutes,
       passingGradeTwk,
       passingGradeTiu,
       passingGradeTkp,
+      passingGradeTotal,
       isOfficialFormat: false,
+      isRestricted,
       isPublished: true,
+      ...(isRestricted && allowedUserIds.length > 0
+        ? {
+            allowedUsers: {
+              create: allowedUserIds.map((uid: string) => ({ userId: uid })),
+            },
+          }
+        : {}),
+    },
+    include: {
+      _count: { select: { questions: true, allowedUsers: true } },
     },
   });
 

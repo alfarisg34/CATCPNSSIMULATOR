@@ -156,7 +156,7 @@ export function ExampleQuizSection({
           { key: "C", text: q.optionC },
           { key: "D", text: q.optionD },
           { key: "E", text: q.optionE },
-        ];
+        ].filter((o) => o.key !== "E" || o.text.trim().length > 0);
         const tkpScores =
           category === "TKP" && q.optionScores && typeof q.optionScores === "object"
             ? (q.optionScores as Record<string, number>)

@@ -47,9 +47,10 @@
   - Dihitung dari jumlah halaman PDF, jumlah sumber, dan jumlah latihan soal.
   - Level Bab menjumlahkan estimasi waktu seluruh sub-bab di bawahnya + latihan soal Bab.
   - Durasi `>= 60` menit ditampilkan dalam format jam dan menit (`X jam Y menit` / `Xj Ym`).
-- **Materi & Ringkasan Resmi 2026:**
+- **Materi & Ringkasan Resmi 2026 & PBJP Level-1:**
   - Dilengkapi 4 modul kisi-kisi resmi **KepmenPANRB Nomor 674 Tahun 2026** beserta 65 soal latihan tambahan: *Penalaran Induktif* (20 soal), *Perbandingan Kuantitatif* (20 soal), *Penalaran Matriks* (20 soal dengan diagram matriks SVG 3×3), dan *Anti Radikalisme* (5 soal TKP).
   - Katalog modul TWK menampilkan penanda klasifikasi (**Empat Konsensus**, **Kisi-Kisi Inti 2026**, dan **Pengayaan**).
+  - Mendukung program khusus **Pelatihan PBJP Level-1** (6 Modul PDF + 20 soal latihan unik per modul) yang dibatasi aksesnya secara eksklusif untuk akun tertentu (`ModuleAccess`).
 - **Paginasi Latihan Soal:**
   - 1 soal per halaman dengan navigasi `<< First`, `< Prev`, nomor halaman, `Next >`, `Last >>` di **atas** dan **bawah** soal.
 
@@ -65,9 +66,9 @@
 
 ### 3.5 Panel Admin Terpadu
 - **Akun (`/admin/akun`):** CRUD akun (`USER`/`ADMIN`), filter peran, validasi username unik *case-insensitive*, pembuatan akun dengan password default, reset password dan hapus akun dengan modal konfirmasi ketik ulang (`username` / `"HAPUS"`).
-- **Modul (`/admin/modul`):** CRUD modul (Bab/Sub-Bab/Sub-Sub-Bab), editor PDF materi belajar dengan unggahan file ke PostgreSQL, dukungan tampilan PDF sub-modul pada Bab induk, serta CRUD butir latihan.
-- **Paket Soal (`/admin/paket-soal`):** CRUD paket simulasi (judul, deskripsi, durasi, passing grade, status Terbit/Draft) serta CRUD butir soal TWK/TIU/TKP di dalam paket. Total 17 paket simulasi tersedia, termasuk 3 paket Standar Resmi BKN (110 soal, 100 menit) dan 3 paket Latihan Bebas SKD Lengkap (110 soal, tanpa batas waktu).
-- **Soal / Bank Soal PDF (`/admin/soal`):** Inventaris 3.221 soal dari buku referensi PDF (`Bintang Wahyu`, `Grasindo`, `Garuda Eduka`) lengkap dengan tag TWK/TIU/TKP, status Sudah/Belum Digunakan beserta tautan ke Modul atau Paket Soal terkait, pertanyaan, pilihan ganda, kunci jawaban, pembahasan, fitur **Penandaan & Keterangan Reviu Soal** (tombol *flag* 1-klik **Tandai/Ditandai**, status reviu `Belum Direviu` / `Perlu Perbaikan` / `Sudah Oke`, kotak catatan keterangan teks dengan pintasan `Ctrl+Enter`, ringkasan penghitung, serta filter dan pencarian isi keterangan), serta fitur **Edit Soal Langsung** (modal penyuntingan kategori, pertanyaan, opsi A–E, kunci/skor TKP, dan pembahasan yang otomatis tersinkronisasi ke `SimulationQuestion` & `ExampleQuestion` terkait).
+- **Modul (`/admin/modul`):** Dropdown **Modul CPNS** & **Modul PBJP** untuk CRUD modul (Bab/Sub-Bab/Sub-Sub-Bab), editor PDF materi belajar dengan unggahan file ke PostgreSQL, dukungan tampilan PDF sub-modul pada Bab induk, serta CRUD butir latihan.
+- **Paket Soal (`/admin/paket-soal`):** Dropdown **Paket Soal CPNS** & **Paket Soal PBJP** untuk CRUD paket simulasi (judul, deskripsi, durasi, passing grade, status Terbit/Draft, serta **Hak Akses Peserta**: *Semua Akun* vs *Khusus Akun Tertentu*) dan CRUD butir soal di dalamnya. Tersedia paket standar CPNS plus paket khusus **PBJP Level-1** untuk akun `alfarisidnanghilmana` (6 paket modul × 20 soal, 1 paket gabungan 100 soal unik, Rekap Modul 2 15 soal, dan Cheatsheet Modul 2 30 soal).
+- **Soal / Bank Soal (`/admin/soal`):** Dropdown **Soal CPNS** (3.221 soal PDF) & **Soal PBJP** (220 soal unik PBJP Level-1), lengkap dengan status Sudah/Belum Digunakan beserta tautan ke Modul atau Paket Soal terkait, pertanyaan, pilihan ganda (`A–E` atau `A–D`), kunci jawaban, pembahasan, fitur **Penandaan & Keterangan Reviu Soal**, serta fitur **Edit Soal Langsung** yang otomatis tersinkronisasi ke `SimulationQuestion` & `ExampleQuestion` terkait.
 
 ### 3.6 Changelog (`/changelog`)
 - Halaman khusus `ADMIN` (peserta biasa diarahkan kembali ke `/`) untuk memantau *Release Notes & Log Versi* dengan Semantic Versioning (`X.Y.Z`), lengkap dengan aturan wajib pembaruan sebelum `git push`.

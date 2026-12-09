@@ -1,5 +1,9 @@
-export type BankCategory = "TWK" | "TIU" | "TKP";
-export type BankSourceBook = "Bintang Wahyu" | "Grasindo" | "Garuda Eduka";
+export type BankCategory = "TWK" | "TIU" | "TKP" | "PBJP";
+export type BankSourceBook =
+  | "Bintang Wahyu"
+  | "Grasindo"
+  | "Garuda Eduka"
+  | "Pelatihan PBJP Level-1";
 
 export interface PdfBankQuestion {
   id: string;
@@ -30,10 +34,12 @@ export interface PdfQuestionUsage {
 
 const gBank = globalThis as typeof globalThis & {
   __cpnsMatchedBankCache?: unknown | null;
+  __pbjpMatchedBankCache?: unknown | null;
 };
 
 export function invalidateBankSoalCache(): void {
   gBank.__cpnsMatchedBankCache = null;
+  gBank.__pbjpMatchedBankCache = null;
 }
 
 export type ReviewStatusType = "UNREVIEWED" | "NEEDS_FIX" | "REVIEWED_OK";

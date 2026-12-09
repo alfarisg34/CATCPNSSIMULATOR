@@ -19,7 +19,7 @@ import {
   Upload,
 } from "lucide-react";
 
-type SkdCat = "TWK" | "TIU" | "TKP";
+type SkdCat = "TWK" | "TIU" | "TKP" | "PBJP";
 
 interface ModuleCandidate {
   id: string;

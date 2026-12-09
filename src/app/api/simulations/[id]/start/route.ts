@@ -18,12 +18,30 @@ export async function POST(
 
   const simulation = await prisma.simulation.findUnique({
     where: { id: simulationId },
+    include: {
+      allowedUsers: {
+        where: { userId: user.userId },
+        select: { id: true },
+        take: 1,
+      },
+    },
   });
 
   if (!simulation || !simulation.isPublished) {
     return NextResponse.json(
       { error: "Simulasi tidak ditemukan." },
       { status: 404 }
+    );
+  }
+
+  if (
+    simulation.isRestricted &&
+    user.role !== "ADMIN" &&
+    simulation.allowedUsers.length === 0
+  ) {
+    return NextResponse.json(
+      { error: "Anda tidak memiliki akses ke paket soal ini." },
+      { status: 403 }
     );
   }
 

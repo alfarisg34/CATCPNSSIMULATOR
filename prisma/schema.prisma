@@ -16,6 +16,12 @@ enum SkdCategory {
   TWK
   TIU
   TKP
+  PBJP
+}
+
+enum TrackProgram {
+  CPNS
+  PBJP
 }
 
 enum AttemptStatus {
@@ -36,9 +42,11 @@ model User {
   passwordHash     String
   role             Role                @default(USER)
   activeSessionId  String?
-  createdAt        DateTime            @default(now())
-  attempts         SimulationAttempt[]
-  moduleProgresses ModuleProgress[]
+  createdAt          DateTime            @default(now())
+  attempts           SimulationAttempt[]
+  moduleProgresses   ModuleProgress[]
+  simulationAccesses SimulationAccess[]
+  moduleAccesses     ModuleAccess[]
 }
 
 model LoginAttemptGuard {
@@ -53,6 +61,7 @@ model Module {
   id               String            @id @default(cuid())
   slug             String            @unique
   title            String
+  program          TrackProgram      @default(CPNS)
   category         SkdCategory
   level            Int               @default(1)
   parentId         String?
@@ -63,9 +72,11 @@ model Module {
   description      String
   content          String            @db.Text
   order            Int               @default(0)
+  isRestricted     Boolean           @default(false)
   createdAt        DateTime          @default(now())
   exampleQuestions ExampleQuestion[]
   progresses       ModuleProgress[]
+  allowedUsers     ModuleAccess[]
 }
 
 model UploadedPdf {
@@ -106,19 +117,23 @@ model ExampleQuestion {
 }
 
 model Simulation {
-  id               String               @id @default(cuid())
-  slug             String               @unique
-  title            String
-  description      String               @db.Text
-  durationMinutes  Int                  @default(100)
-  isPublished      Boolean              @default(true)
-  isOfficialFormat Boolean              @default(false)
-  passingGradeTwk  Int                  @default(65)
-  passingGradeTiu  Int                  @default(80)
-  passingGradeTkp  Int                  @default(166)
-  createdAt        DateTime             @default(now())
-  questions        SimulationQuestion[]
-  attempts         SimulationAttempt[]
+  id                String               @id @default(cuid())
+  slug              String               @unique
+  title             String
+  description       String               @db.Text
+  program           TrackProgram         @default(CPNS)
+  durationMinutes   Int                  @default(100)
+  isPublished       Boolean              @default(true)
+  isOfficialFormat  Boolean              @default(false)
+  isRestricted      Boolean              @default(false)
+  passingGradeTwk   Int                  @default(65)
+  passingGradeTiu   Int                  @default(80)
+  passingGradeTkp   Int                  @default(166)
+  passingGradeTotal Int?
+  createdAt         DateTime             @default(now())
+  questions         SimulationQuestion[]
+  attempts          SimulationAttempt[]
+  allowedUsers      SimulationAccess[]
 }
 
 model SimulationQuestion {
@@ -194,4 +209,26 @@ model PdfQuestionOverride {
   explanation   String      @db.Text
   updatedBy     String?
   updatedAt     DateTime    @updatedAt
+}
+
+model SimulationAccess {
+  id           String     @id @default(cuid())
+  simulationId String
+  simulation   Simulation @relation(fields: [simulationId], references: [id], onDelete: Cascade)
+  userId       String
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt    DateTime   @default(now())
+
+  @@unique([simulationId, userId])
+}
+
+model ModuleAccess {
+  id        String   @id @default(cuid())
+  moduleId  String
+  module    Module   @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([moduleId, userId])
 }

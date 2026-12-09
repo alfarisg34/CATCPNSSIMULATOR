@@ -208,7 +208,7 @@ export function CatExamClient({
     { key: "C", text: currentQuestion.optionC },
     { key: "D", text: currentQuestion.optionD },
     { key: "E", text: currentQuestion.optionE },
-  ];
+  ].filter((o) => o.key !== "E" || o.text.trim().length > 0);
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-100">

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { ChangeEvent, FormEvent, useState } from "react";
 import { ArrowLeft, FileText, Plus, Save, Trash2, Upload } from "lucide-react";
 
-type SkdCat = "TWK" | "TIU" | "TKP";
+type SkdCat = "TWK" | "TIU" | "TKP" | "PBJP";
 
 interface ModuleCandidate {
   id: string;

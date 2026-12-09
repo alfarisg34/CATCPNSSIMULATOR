@@ -16,12 +16,20 @@ export default async function AdminEditPaketSoalPage({
 
   const { id } = await params;
 
-  const simulation = await prisma.simulation.findUnique({
-    where: { id },
-    include: {
-      questions: { orderBy: { order: "asc" } },
-    },
-  });
+  const [simulation, participantUsers] = await Promise.all([
+    prisma.simulation.findUnique({
+      where: { id },
+      include: {
+        questions: { orderBy: { order: "asc" } },
+        allowedUsers: { select: { userId: true } },
+      },
+    }),
+    prisma.user.findMany({
+      where: { role: "USER" },
+      select: { id: true, username: true, name: true },
+      orderBy: { name: "asc" },
+    }),
+  ]);
 
   if (!simulation) notFound();
 
@@ -36,10 +44,10 @@ export default async function AdminEditPaketSoalPage({
           </div>
           <div>
             <h1 className="text-2xl font-bold text-slate-900">
-              Edit Paket Soal — {simulation.title}
+              Edit Paket Soal ({simulation.program}) — {simulation.title}
             </h1>
             <p className="text-xs text-slate-500">
-              Ubah konfigurasi paket simulasi CAT dan kelola seluruh butir soal di dalamnya.
+              Ubah konfigurasi paket, hak akses akun peserta, dan kelola seluruh butir soal di dalamnya.
             </p>
           </div>
         </div>
@@ -47,14 +55,19 @@ export default async function AdminEditPaketSoalPage({
         <AdminSoalEditClient
           simulation={{
             id: simulation.id,
+            program: simulation.program,
             title: simulation.title,
             description: simulation.description,
             durationMinutes: simulation.durationMinutes,
             passingGradeTwk: simulation.passingGradeTwk,
             passingGradeTiu: simulation.passingGradeTiu,
             passingGradeTkp: simulation.passingGradeTkp,
+            passingGradeTotal: simulation.passingGradeTotal,
             isPublished: simulation.isPublished,
+            isRestricted: simulation.isRestricted,
+            allowedUserIds: simulation.allowedUsers.map((a) => a.userId),
           }}
+          participantUsers={participantUsers}
           initialQuestions={simulation.questions.map((q) => ({
             ...q,
             optionScores: (q.optionScores as Record<string, number> | null) ?? null,

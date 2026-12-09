@@ -1,4 +1,6 @@
 import pdfQuestionBankRaw from "@/lib/pdf-question-bank.json";
+import pbjpQuestionBankRaw from "@/lib/pbjp-question-bank.json";
+import { TrackProgram } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import {
   invalidateBankSoalCache,
@@ -45,6 +47,7 @@ export interface BankSoalDbStats {
 }
 
 export interface BankSoalQueryParams {
+  program?: TrackProgram;
   status?: "ALL" | "USED" | "UNUSED";
   category?: "ALL" | BankCategory;
   source?: "ALL" | BankSourceBook;
@@ -75,6 +78,7 @@ interface MatchedCacheEntry {
 
 const g = globalThis as typeof globalThis & {
   __cpnsMatchedBankCache?: MatchedCacheEntry | null;
+  __pbjpMatchedBankCache?: MatchedCacheEntry | null;
 };
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
@@ -111,12 +115,14 @@ function buildSummary(questions: PdfBankQuestionWithUsage[]): BankSoalSummary {
     TWK: { total: 0, used: 0 },
     TIU: { total: 0, used: 0 },
     TKP: { total: 0, used: 0 },
+    PBJP: { total: 0, used: 0 },
   };
 
   const byBook: Record<BankSourceBook, { total: number; used: number }> = {
     "Bintang Wahyu": { total: 0, used: 0 },
     Grasindo: { total: 0, used: 0 },
     "Garuda Eduka": { total: 0, used: 0 },
+    "Pelatihan PBJP Level-1": { total: 0, used: 0 },
   };
 
   for (const q of questions) {
@@ -164,19 +170,20 @@ export function applyReviewToBankCache(
   questionId: string,
   review: PdfQuestionReviewData | null
 ): BankSoalSummary | null {
-  const cache = g.__cpnsMatchedBankCache;
-  if (!cache) return null;
-
-  const idx = cache.questions.findIndex((q) => q.id === questionId);
-  if (idx >= 0) {
-    cache.questions[idx] = {
-      ...cache.questions[idx],
-      review,
-    };
-    cache.searchIndex[idx] = buildSearchRow(cache.questions[idx]);
-    cache.summary = buildSummary(cache.questions);
+  for (const cache of [g.__cpnsMatchedBankCache, g.__pbjpMatchedBankCache]) {
+    if (!cache) continue;
+    const idx = cache.questions.findIndex((q) => q.id === questionId);
+    if (idx >= 0) {
+      cache.questions[idx] = {
+        ...cache.questions[idx],
+        review,
+      };
+      cache.searchIndex[idx] = buildSearchRow(cache.questions[idx]);
+      cache.summary = buildSummary(cache.questions);
+      return cache.summary;
+    }
   }
-  return cache.summary;
+  return null;
 }
 
 export interface BankQuestionEditPatch {
@@ -199,50 +206,54 @@ export function applyEditToBankCache(
   patch: BankQuestionEditPatch,
   review?: PdfQuestionReviewData | null
 ): { question: PdfBankQuestionWithUsage | null; summary: BankSoalSummary } | null {
-  const cache = g.__cpnsMatchedBankCache;
-  if (!cache) return null;
-
-  const idx = cache.questions.findIndex((q) => q.id === questionId);
-  if (idx >= 0) {
-    const prev = cache.questions[idx];
-    const nextItem: PdfBankQuestionWithUsage = {
-      ...prev,
-      category: patch.category,
-      questionText: patch.questionText,
-      optionA: patch.optionA,
-      optionB: patch.optionB,
-      optionC: patch.optionC,
-      optionD: patch.optionD,
-      optionE: patch.optionE,
-      correctOption: patch.correctOption,
-      optionScores: patch.optionScores,
-      explanation: patch.explanation,
-      isEdited: true,
-      editedBy: patch.editedBy,
-      editedAt: patch.editedAt,
-      review: review !== undefined ? review : prev.review,
-    };
-    cache.questions[idx] = nextItem;
-    cache.searchIndex[idx] = buildSearchRow(nextItem);
-    cache.summary = buildSummary(cache.questions);
-    return { question: nextItem, summary: cache.summary };
+  for (const cache of [g.__cpnsMatchedBankCache, g.__pbjpMatchedBankCache]) {
+    if (!cache) continue;
+    const idx = cache.questions.findIndex((q) => q.id === questionId);
+    if (idx >= 0) {
+      const prev = cache.questions[idx];
+      const nextItem: PdfBankQuestionWithUsage = {
+        ...prev,
+        category: patch.category,
+        questionText: patch.questionText,
+        optionA: patch.optionA,
+        optionB: patch.optionB,
+        optionC: patch.optionC,
+        optionD: patch.optionD,
+        optionE: patch.optionE,
+        correctOption: patch.correctOption,
+        optionScores: patch.optionScores,
+        explanation: patch.explanation,
+        isEdited: true,
+        editedBy: patch.editedBy,
+        editedAt: patch.editedAt,
+        review: review !== undefined ? review : prev.review,
+      };
+      cache.questions[idx] = nextItem;
+      cache.searchIndex[idx] = buildSearchRow(nextItem);
+      cache.summary = buildSummary(cache.questions);
+      return { question: nextItem, summary: cache.summary };
+    }
   }
-  return { question: null, summary: cache.summary };
+  return null;
 }
 
-async function getMatchedBank(): Promise<MatchedCacheEntry> {
+async function getMatchedBank(program: TrackProgram = "CPNS"): Promise<MatchedCacheEntry> {
   const now = Date.now();
-  if (g.__cpnsMatchedBankCache && g.__cpnsMatchedBankCache.expiresAt > now) {
-    return g.__cpnsMatchedBankCache;
+  const cached =
+    program === "PBJP" ? g.__pbjpMatchedBankCache : g.__cpnsMatchedBankCache;
+  if (cached && cached.expiresAt > now) {
+    return cached;
   }
 
-  const pdfQuestions = Array.isArray(pdfQuestionBankRaw)
-    ? (pdfQuestionBankRaw as PdfBankQuestion[])
+  const rawSource = program === "PBJP" ? pbjpQuestionBankRaw : pdfQuestionBankRaw;
+  const pdfQuestions = Array.isArray(rawSource)
+    ? (rawSource as PdfBankQuestion[])
     : [];
 
   const [moduleQuestions, simulationQuestions, counts, reviews, overrides] =
     await Promise.all([
       prisma.exampleQuestion.findMany({
+        where: { module: { program } },
         select: {
           id: true,
           questionText: true,
@@ -256,6 +267,7 @@ async function getMatchedBank(): Promise<MatchedCacheEntry> {
         },
       }),
       prisma.simulationQuestion.findMany({
+        where: { simulation: { program } },
         select: {
           id: true,
           category: true,
@@ -268,7 +280,10 @@ async function getMatchedBank(): Promise<MatchedCacheEntry> {
           },
         },
       }),
-      Promise.all([prisma.module.count(), prisma.simulation.count()]),
+      Promise.all([
+        prisma.module.count({ where: { program } }),
+        prisma.simulation.count({ where: { program } }),
+      ]),
       prisma.pdfQuestionReview.findMany(),
       prisma.pdfQuestionOverride.findMany(),
     ]);
@@ -361,7 +376,11 @@ async function getMatchedBank(): Promise<MatchedCacheEntry> {
     expiresAt: now + CACHE_TTL_MS,
   };
 
-  g.__cpnsMatchedBankCache = entry;
+  if (program === "PBJP") {
+    g.__pbjpMatchedBankCache = entry;
+  } else {
+    g.__cpnsMatchedBankCache = entry;
+  }
   return entry;
 }
 
@@ -369,6 +388,7 @@ export async function queryBankSoalPage(
   params: BankSoalQueryParams = {}
 ): Promise<BankSoalPageResult> {
   const {
+    program = "CPNS",
     status = "ALL",
     category = "ALL",
     source = "ALL",
@@ -379,7 +399,7 @@ export async function queryBankSoalPage(
     pageSize = 15,
   } = params;
 
-  const entry = await getMatchedBank();
+  const entry = await getMatchedBank(program);
   const qLower = search.trim().toLowerCase();
 
   const filtered: PdfBankQuestionWithUsage[] = [];

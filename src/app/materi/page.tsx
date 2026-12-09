@@ -4,6 +4,7 @@ import { SkdCategory } from "@prisma/client";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getCachedModuleCatalog } from "@/lib/module-catalog";
+import { filterVisibleModules } from "@/lib/simulation-access";
 import { MateriCatalogClient } from "@/components/MateriCatalogClient";
 
 export default async function MateriPage({
@@ -16,17 +17,22 @@ export default async function MateriPage({
 
   const { kategori } = await searchParams;
   const activeCat =
-    kategori === "TWK" || kategori === "TIU" || kategori === "TKP"
+    kategori === "TWK" ||
+    kategori === "TIU" ||
+    kategori === "TKP" ||
+    kategori === "PBJP"
       ? (kategori as SkdCategory)
       : "ALL";
 
-  const [catalog, progresses] = await Promise.all([
+  const [allCatalog, progresses] = await Promise.all([
     getCachedModuleCatalog(),
     prisma.moduleProgress.findMany({
       where: { userId: user.userId },
       select: { moduleId: true },
     }),
   ]);
+
+  const catalog = filterVisibleModules(allCatalog, user.userId, user.role);
 
   const completedIds = progresses.map((p) => p.moduleId);
   const completedSet = new Set(completedIds);

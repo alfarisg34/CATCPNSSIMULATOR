@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { Database } from "lucide-react";
+import { TrackProgram } from "@prisma/client";
 import { getSessionUser } from "@/lib/auth";
 import { queryBankSoalPage } from "@/lib/bank-soal-server";
 import { AppNavbar } from "@/components/AppNavbar";
@@ -7,12 +8,20 @@ import { AdminBankSoalClient } from "@/components/AdminBankSoalClient";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminBankSoalPage() {
+export default async function AdminBankSoalPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ program?: string }>;
+}) {
   const user = await getSessionUser();
   if (!user) redirect("/login");
   if (user.role !== "ADMIN") redirect("/");
 
+  const { program } = await searchParams;
+  const activeProgram: TrackProgram = program === "PBJP" ? "PBJP" : "CPNS";
+
   const initialData = await queryBankSoalPage({
+    program: activeProgram,
     status: "ALL",
     category: "ALL",
     source: "ALL",
@@ -33,15 +42,23 @@ export default async function AdminBankSoalPage() {
           </div>
           <div>
             <h1 className="text-2xl font-bold text-slate-900">
-              Bank Soal PDF (TWK, TIU, TKP)
+              {activeProgram === "PBJP"
+                ? "Bank Soal PBJP Level-1 (220 Soal)"
+                : "Bank Soal PDF CPNS (TWK, TIU, TKP)"}
             </h1>
             <p className="text-xs text-slate-500">
-              Inventaris seluruh soal dari buku referensi PDF, lengkap dengan status penggunaan di Modul maupun Paket Soal, pilihan ganda, jawaban benar, dan pembahasan.
+              {activeProgram === "PBJP"
+                ? "Inventaris 220 soal unik PBJP Level-1 (6 modul × 20 soal + gabungan 100 soal) beserta status penggunaan, reviu, dan edit soal."
+                : "Inventaris seluruh soal dari buku referensi PDF, lengkap dengan status penggunaan di Modul maupun Paket Soal, pilihan ganda, jawaban benar, dan pembahasan."}
             </p>
           </div>
         </div>
 
-        <AdminBankSoalClient initialData={initialData} />
+        <AdminBankSoalClient
+          key={activeProgram}
+          program={activeProgram}
+          initialData={initialData}
+        />
       </main>
     </div>
   );

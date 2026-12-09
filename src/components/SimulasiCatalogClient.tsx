@@ -4,21 +4,24 @@ import { useState } from "react";
 import { ClipboardCheck, Clock, ArrowUpRight, ArrowDownRight } from "lucide-react";
 import { StartSimulationButton } from "@/components/StartSimulationButton";
 
-export type SimCategoryTag = "TWK" | "TIU" | "TKP" | "CAMPURAN";
+export type SimCategoryTag = "TWK" | "TIU" | "TKP" | "PBJP" | "CAMPURAN";
 
 export interface SimulasiCardData {
   id: string;
   title: string;
   description: string;
+  program: "CPNS" | "PBJP";
   durationMinutes: number;
   isOfficialFormat: boolean;
   passingGradeTwk: number;
   passingGradeTiu: number;
   passingGradeTkp: number;
+  passingGradeTotal: number | null;
   totalQuestions: number;
   twkCount: number;
   tiuCount: number;
   tkpCount: number;
+  pbjpCount: number;
   simTag: SimCategoryTag;
   hasInProgress: boolean;
   hasCompletedBefore: boolean;
@@ -31,6 +34,7 @@ const SIM_TAG_STYLES: Record<SimCategoryTag, string> = {
   TWK: "bg-red-50 text-red-700 border-red-200",
   TIU: "bg-blue-50 text-blue-700 border-blue-200",
   TKP: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  PBJP: "bg-indigo-50 text-indigo-700 border-indigo-200",
   CAMPURAN: "bg-purple-50 text-purple-700 border-purple-200",
 };
 
@@ -50,6 +54,7 @@ export function SimulasiCatalogClient({
     TWK: 0,
     TIU: 0,
     TKP: 0,
+    PBJP: 0,
     CAMPURAN: 0,
   };
   for (const s of simulations) {
@@ -108,6 +113,16 @@ export function SimulasiCatalogClient({
                 active: "bg-emerald-600 text-white shadow-xs",
                 dot: "bg-emerald-500",
               },
+              ...(catCounts.PBJP > 0
+                ? ([
+                    {
+                      key: "PBJP",
+                      label: "PBJP",
+                      active: "bg-slate-900 text-white shadow-xs",
+                      dot: "bg-slate-700",
+                    },
+                  ] as const)
+                : []),
               {
                 key: "CAMPURAN",
                 label: "Campuran",
@@ -209,6 +224,14 @@ export function SimulasiCatalogClient({
                 {sim.tkpCount > 0 && (
                   <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-emerald-700">
                     TKP: {sim.tkpCount} (PG {sim.passingGradeTkp})
+                  </span>
+                )}
+                {sim.pbjpCount > 0 && (
+                  <span className="rounded-lg bg-indigo-50 px-2.5 py-1 text-indigo-700">
+                    PBJP: {sim.pbjpCount} (PG{" "}
+                    {sim.passingGradeTotal ??
+                      Math.round(sim.pbjpCount * 5 * 0.8)}
+                    )
                   </span>
                 )}
               </div>

@@ -37,7 +37,7 @@ Antarmuka **CAT CPNS 2026** mengusung gaya **Clean Academic & Professional Gover
 ## 4. Layout & Komponen Utama
 1. **Sidebar Navigasi Kiri (`AppNavbar.tsx`):**
    - Responsif: drawer pada mobile (`md:hidden`) dan sidebar tetap di desktop (`md:w-64`, dapat diciutkan menjadi `md:w-20` dengan state tersimpan di `localStorage`).
-   - Memisahkan tampilan menu **Peserta** (`Dashboard`, `Materi SKD`, `Simulasi CAT`, `Cek Passing Grade`, `Profil`) dan **Admin** (`Akun`, `Modul`, `Paket Soal`, `Soal`, `Changelog`, `Profil`).
+   - Memisahkan tampilan menu **Peserta** (`Dashboard`, `Materi SKD`, `Simulasi CAT`, `Cek Passing Grade`, `Profil`) dan **Admin** (`Akun`, dropdown `Modul` [CPNS/PBJP], dropdown `Paket Soal` [CPNS/PBJP], dropdown `Soal` [CPNS/PBJP], `Changelog`, `Profil`).
 2. **Sidebar Kurikulum Materi (`MateriSidebar.tsx`):**
    - Pohon navigasi 3 tingkat dengan toggle expand/collapse per kategori (`TWK`, `TIU`, `TKP`), Bab, dan `Aspek-Aspek TKP`.
    - Menampilkan estimasi durasi belajar ringkas (`~21m`, `~1j 20m`) dan indikator selesai.
@@ -51,4 +51,4 @@ Antarmuka **CAT CPNS 2026** mengusung gaya **Clean Academic & Professional Gover
 6. **Bank Soal, Reviu & Edit Admin (`AdminBankSoalClient.tsx`):**
    - Toolbar ringkasan status pemakaian dan status reviu (`Perlu Perbaikan` bertema `rose`, `Ditandai` bertema `amber`, `Sudah Oke` bertema `emerald`), paginasi server-side per 15 soal, tombol *flag* 1-klik dan **Edit Soal** pada header kartu soal, badge `Diedit` untuk soal yang telah disunting, modal **Edit Soal Bank PDF**, serta panel catatan reviu inline untuk penulisan keterangan perbaikan.
 7. **Klasifikasi Kisi-Kisi Materi (`MateriCatalogClient.tsx` & `materi/[slug]/page.tsx`):**
-   - Badge klasifikasi modul TWK (**Empat Konsensus** bertema `amber`, **Kisi-Kisi Inti 2026** bertema `blue`, **Pengayaan** bertema `slate`), serta kartu **Ringkasan Materi Resmi (KepmenPANRB No. 674 Tahun 2026)** bagi modul tanpa PDF.
+   - Badge klasifikasi modul TWK (**Empat Konsensus** bertema `amber`, **Kisi-Kisi Inti 2026** bertema `blue`, **Pengayaan** bertema `slate`), kategori **PBJP** bertema `indigo`, kartu **Ringkasan Materi Resmi (KepmenPANRB No. 674 Tahun 2026)** bagi modul tanpa PDF, serta penyembunyian otomatis Opsi E pada soal 4 pilihan (PBJP).

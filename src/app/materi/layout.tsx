@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getCachedModuleCatalog } from "@/lib/module-catalog";
+import { filterVisibleModules } from "@/lib/simulation-access";
 import { AppNavbar } from "@/components/AppNavbar";
 import { MateriSidebar } from "@/components/MateriSidebar";
 
@@ -13,13 +14,15 @@ export default async function MateriLayout({
   const user = await getSessionUser();
   if (!user) redirect("/login");
 
-  const [catalog, progresses] = await Promise.all([
+  const [allCatalog, progresses] = await Promise.all([
     getCachedModuleCatalog(),
     prisma.moduleProgress.findMany({
       where: { userId: user.userId },
       select: { moduleId: true },
     }),
   ]);
+
+  const catalog = filterVisibleModules(allCatalog, user.userId, user.role);
 
   const modules = catalog.map((m) => ({
     id: m.id,

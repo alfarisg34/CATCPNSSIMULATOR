@@ -1,5 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth";
+import { canUserAccessSimulation } from "@/lib/simulation-access";
 import { prisma } from "@/lib/prisma";
 import { finalizeAttempt } from "@/lib/grade-attempt";
 import { CatExamClient } from "@/components/CatExamClient";
@@ -48,6 +49,15 @@ export default async function CatExamPage({
   });
 
   if (!attempt || attempt.userId !== user.userId) {
+    notFound();
+  }
+
+  const access = await canUserAccessSimulation(
+    attempt.simulationId,
+    user.userId,
+    user.role
+  );
+  if (!access.allowed) {
     notFound();
   }
 

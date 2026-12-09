@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { getCachedModuleCatalog } from "@/lib/module-catalog";
+import { filterVisibleModules } from "@/lib/simulation-access";
 import { prisma } from "@/lib/prisma";
 import { formatStudyDuration } from "@/lib/study-time";
 import materiPdfsMap from "@/lib/materi-pdfs.json";
@@ -27,7 +28,7 @@ export default async function ModuleDetailPage({
 
   const { slug } = await params;
 
-  const [catalog, mod] = await Promise.all([
+  const [allCatalog, mod] = await Promise.all([
     getCachedModuleCatalog(),
     prisma.module.findUnique({
       where: { slug },
@@ -63,7 +64,9 @@ export default async function ModuleDetailPage({
     }),
   ]);
 
-  if (!mod) notFound();
+  const catalog = filterVisibleModules(allCatalog, user.userId, user.role);
+
+  if (!mod || !catalog.some((m) => m.id === mod.id)) notFound();
 
   const progress = await prisma.moduleProgress.findUnique({
     where: {

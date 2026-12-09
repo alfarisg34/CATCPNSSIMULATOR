@@ -1,19 +1,37 @@
 import { redirect } from "next/navigation";
 import { ClipboardCheck } from "lucide-react";
+import { TrackProgram } from "@prisma/client";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { AppNavbar } from "@/components/AppNavbar";
 import { AdminSoalClient } from "@/components/AdminSoalClient";
 
-export default async function AdminPaketSoalPage() {
+export default async function AdminPaketSoalPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ program?: string }>;
+}) {
   const user = await getSessionUser();
   if (!user) redirect("/login");
   if (user.role !== "ADMIN") redirect("/");
 
-  const simulations = await prisma.simulation.findMany({
-    include: { _count: { select: { questions: true } } },
-    orderBy: { createdAt: "desc" },
-  });
+  const { program } = await searchParams;
+  const activeProgram: TrackProgram = program === "PBJP" ? "PBJP" : "CPNS";
+
+  const [simulations, participantUsers] = await Promise.all([
+    prisma.simulation.findMany({
+      where: { program: activeProgram },
+      include: {
+        _count: { select: { questions: true, allowedUsers: true } },
+      },
+      orderBy: { createdAt: "desc" },
+    }),
+    prisma.user.findMany({
+      where: { role: "USER" },
+      select: { id: true, username: true, name: true },
+      orderBy: { name: "asc" },
+    }),
+  ]);
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-slate-50">
@@ -26,15 +44,22 @@ export default async function AdminPaketSoalPage() {
           </div>
           <div>
             <h1 className="text-2xl font-bold text-slate-900">
-              Kelola Paket Soal
+              Kelola Paket Soal — {activeProgram}
             </h1>
             <p className="text-xs text-slate-500">
-              Buat, ubah, publikasikan, atau hapus paket simulasi CAT serta kelola butir soal di dalamnya.
+              {activeProgram === "PBJP"
+                ? "Kelola paket latihan modul (20 soal) dan paket gabungan (100 soal) PBJP serta hak akses akun peserta."
+                : "Buat, ubah, publikasikan, atur akses akun, atau hapus paket simulasi CAT serta kelola butir soal di dalamnya."}
             </p>
           </div>
         </div>
 
-        <AdminSoalClient initialSimulations={simulations} />
+        <AdminSoalClient
+          key={activeProgram}
+          program={activeProgram}
+          initialSimulations={simulations}
+          participantUsers={participantUsers}
+        />
       </main>
     </div>
   );

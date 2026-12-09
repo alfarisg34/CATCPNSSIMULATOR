@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
-import { Eye, EyeOff, Pencil, Plus, Trash2 } from "lucide-react";
+import { Eye, EyeOff, Globe, Lock, Pencil, Plus, Trash2 } from "lucide-react";
 import { ConfirmActionModal } from "@/components/ConfirmActionModal";
 
 interface SimulationRow {
@@ -10,19 +10,32 @@ interface SimulationRow {
   slug: string;
   title: string;
   description: string;
+  program?: "CPNS" | "PBJP";
   durationMinutes: number;
   isPublished: boolean;
   isOfficialFormat: boolean;
+  isRestricted?: boolean;
   passingGradeTwk: number;
   passingGradeTiu: number;
   passingGradeTkp: number;
-  _count: { questions: number };
+  passingGradeTotal?: number | null;
+  _count: { questions: number; allowedUsers?: number };
+}
+
+interface ParticipantUserOption {
+  id: string;
+  username: string;
+  name: string;
 }
 
 export function AdminSoalClient({
   initialSimulations,
+  program = "CPNS",
+  participantUsers = [],
 }: {
   initialSimulations: SimulationRow[];
+  program?: "CPNS" | "PBJP";
+  participantUsers?: ParticipantUserOption[];
 }) {
   const [sims, setSims] = useState<SimulationRow[]>(initialSimulations);
   const [feedback, setFeedback] = useState<{ type: "ok" | "err"; text: string } | null>(
@@ -33,10 +46,19 @@ export function AdminSoalClient({
   const [showCreateSim, setShowCreateSim] = useState(false);
   const [sTitle, setSTitle] = useState("");
   const [sDesc, setSDesc] = useState("");
-  const [sDuration, setSDuration] = useState(100);
+  const [sDuration, setSDuration] = useState(program === "PBJP" ? 30 : 100);
   const [sPgTwk, setSPgTwk] = useState(65);
   const [sPgTiu, setSPgTiu] = useState(80);
   const [sPgTkp, setSPgTkp] = useState(166);
+  const [sPgTotal, setSPgTotal] = useState(80);
+  const [sRestricted, setSRestricted] = useState(program === "PBJP");
+  const [sAllowedIds, setSAllowedIds] = useState<string[]>(() =>
+    program === "PBJP"
+      ? participantUsers
+          .filter((u) => u.username === "alfarisidnanghilmana")
+          .map((u) => u.id)
+      : []
+  );
   const [creatingSim, setCreatingSim] = useState(false);
 
   const totalQuestions = sims.reduce((acc, s) => acc + s._count.questions, 0);
@@ -53,10 +75,14 @@ export function AdminSoalClient({
         body: JSON.stringify({
           title: sTitle,
           description: sDesc,
+          program,
           durationMinutes: sDuration,
-          passingGradeTwk: sPgTwk,
-          passingGradeTiu: sPgTiu,
-          passingGradeTkp: sPgTkp,
+          passingGradeTwk: program === "PBJP" ? 0 : sPgTwk,
+          passingGradeTiu: program === "PBJP" ? 0 : sPgTiu,
+          passingGradeTkp: program === "PBJP" ? 0 : sPgTkp,
+          passingGradeTotal: program === "PBJP" ? sPgTotal : null,
+          isRestricted: sRestricted,
+          allowedUserIds: sRestricted ? sAllowedIds : [],
         }),
       });
       const data = await res.json();
@@ -273,21 +299,37 @@ export function AdminSoalClient({
                       : `${sim.durationMinutes} Menit`}
                   </td>
                   <td className="py-3 px-4 text-slate-600">
-                    TWK {sim.passingGradeTwk} · TIU {sim.passingGradeTiu} · TKP{" "}
-                    {sim.passingGradeTkp}
+                    {sim.program === "PBJP"
+                      ? `PBJP Total PG ${sim.passingGradeTotal ?? 80}`
+                      : `TWK ${sim.passingGradeTwk} · TIU ${sim.passingGradeTiu} · TKP ${sim.passingGradeTkp}`}
                   </td>
-                  <td className="py-3 px-4">
-                    {sim.isPublished ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
-                        <Eye className="h-3 w-3" />
-                        Terbit
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
-                        <EyeOff className="h-3 w-3" />
-                        Draft
-                      </span>
-                    )}
+                  <td className="py-3 px-4 space-y-1">
+                    <div>
+                      {sim.isPublished ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
+                          <Eye className="h-3 w-3" />
+                          Terbit
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
+                          <EyeOff className="h-3 w-3" />
+                          Draft
+                        </span>
+                      )}
+                    </div>
+                    <div>
+                      {sim.isRestricted ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold text-amber-800">
+                          <Lock className="h-2.5 w-2.5" />
+                          Khusus {sim._count.allowedUsers ?? 0} Akun
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-0.5 text-[10px] font-semibold text-blue-700">
+                          <Globe className="h-2.5 w-2.5" />
+                          Semua Akun
+                        </span>
+                      )}
+                    </div>
                   </td>
                   <td className="py-3 px-4 text-right font-bold text-slate-800">
                     {sim._count.questions}

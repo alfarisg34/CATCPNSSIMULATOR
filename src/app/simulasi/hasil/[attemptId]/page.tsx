@@ -60,6 +60,9 @@ export default async function SimulationResultPage({
   const tkpQuestions = attempt.simulation.questions.filter(
     (q) => q.category === "TKP"
   );
+  const pbjpQuestions = attempt.simulation.questions.filter(
+    (q) => q.category === "PBJP"
+  );
 
   const isFullSkdPackage =
     twkQuestions.length > 0 &&
@@ -102,6 +105,16 @@ export default async function SimulationResultPage({
       pg: attempt.simulation.passingGradeTkp,
       max: tkpQuestions.length * 5,
       count: tkpQuestions.length,
+    },
+    {
+      key: "PBJP",
+      label: "Kompetensi PBJP Level-1",
+      score: attempt.totalScore ?? 0,
+      pg:
+        attempt.simulation.passingGradeTotal ??
+        Math.round(pbjpQuestions.length * 5 * 0.8),
+      max: pbjpQuestions.length * 5,
+      count: pbjpQuestions.length,
     },
   ].filter((s) => s.count > 0);
 
@@ -293,7 +306,7 @@ export default async function SimulationResultPage({
                 { key: "C", text: q.optionC },
                 { key: "D", text: q.optionD },
                 { key: "E", text: q.optionE },
-              ];
+              ].filter((o) => o.key !== "E" || o.text.trim().length > 0);
 
               return (
                 <div

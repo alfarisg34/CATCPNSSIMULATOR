@@ -13,6 +13,10 @@ import {
 } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { getCachedModuleCatalog } from "@/lib/module-catalog";
+import {
+  buildVisibleSimulationsWhere,
+  filterVisibleModules,
+} from "@/lib/simulation-access";
 import { prisma } from "@/lib/prisma";
 import { AppNavbar } from "@/components/AppNavbar";
 import { StartSimulationButton } from "@/components/StartSimulationButton";
@@ -26,10 +30,10 @@ export default async function DashboardPage() {
     redirect("/admin/akun");
   }
 
-  const [modules, simulations, attempts] = await Promise.all([
+  const [allModules, simulations, attempts] = await Promise.all([
     getCachedModuleCatalog(),
     prisma.simulation.findMany({
-      where: { isPublished: true },
+      where: buildVisibleSimulationsWhere(user.userId, user.role),
       select: {
         id: true,
         title: true,
@@ -62,7 +66,14 @@ export default async function DashboardPage() {
     }),
   ]);
 
-  const completedAttempts = attempts.filter((a) => a.status === "COMPLETED");
+  const modules = filterVisibleModules(allModules, user.userId, user.role);
+
+  const visibleSimIds = new Set(simulations.map((s) => s.id));
+  const visibleAttempts = attempts.filter((a) => visibleSimIds.has(a.simulationId));
+
+  const completedAttempts = visibleAttempts.filter(
+    (a) => a.status === "COMPLETED"
+  );
   const bestScore = completedAttempts.reduce(
     (max, a) => Math.max(max, a.totalScore ?? 0),
     0

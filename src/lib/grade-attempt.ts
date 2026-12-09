@@ -29,6 +29,7 @@ export async function finalizeAttempt(attemptId: string) {
   let twkScore = 0;
   let tiuScore = 0;
   let tkpScore = 0;
+  let pbjpScore = 0;
 
   for (const q of attempt.simulation.questions) {
     const selected = answerMap.get(q.id);
@@ -42,14 +43,22 @@ export async function finalizeAttempt(attemptId: string) {
     if (q.category === "TWK") twkScore += pts;
     else if (q.category === "TIU") tiuScore += pts;
     else if (q.category === "TKP") tkpScore += pts;
+    else if (q.category === "PBJP") pbjpScore += pts;
   }
 
-  const totalScore = twkScore + tiuScore + tkpScore;
+  const totalScore = twkScore + tiuScore + tkpScore + pbjpScore;
 
-  const passedTwk = twkScore >= attempt.simulation.passingGradeTwk;
-  const passedTiu = tiuScore >= attempt.simulation.passingGradeTiu;
-  const passedTkp = tkpScore >= attempt.simulation.passingGradeTkp;
-  const passed = passedTwk && passedTiu && passedTkp;
+  const isPbjp =
+    attempt.simulation.program === "PBJP" ||
+    attempt.simulation.passingGradeTotal !== null;
+
+  const passed = isPbjp
+    ? totalScore >=
+      (attempt.simulation.passingGradeTotal ??
+        Math.round(attempt.simulation.questions.length * 5 * 0.8))
+    : twkScore >= attempt.simulation.passingGradeTwk &&
+      tiuScore >= attempt.simulation.passingGradeTiu &&
+      tkpScore >= attempt.simulation.passingGradeTkp;
 
   return prisma.simulationAttempt.update({
     where: { id: attempt.id },
