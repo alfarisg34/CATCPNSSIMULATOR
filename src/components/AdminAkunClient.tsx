@@ -13,18 +13,28 @@ interface AdminUserRow {
   createdAt: string;
   hasCpnsAccess?: boolean;
   hasPbjpAccess?: boolean;
+  activeProgramCodes?: string[];
   pbjpModuleCount?: number;
   pbjpSimulationCount?: number;
+}
+
+interface ProgramOption {
+  code: string;
+  name: string;
+  isDefault: boolean;
 }
 
 export function AdminAkunClient({
   currentUserId,
   initialUsers,
-  totalPbjpModules = 0,
-  totalPbjpSimulations = 0,
+  programOptions = [
+    { code: "CPNS", name: "Program CPNS (SKD: TWK, TIU, TKP)", isDefault: true },
+    { code: "PBJP", name: "Program PBJP Level-1", isDefault: false },
+  ],
 }: {
   currentUserId: string;
   initialUsers: AdminUserRow[];
+  programOptions?: ProgramOption[];
   totalPbjpModules?: number;
   totalPbjpSimulations?: number;
 }) {
@@ -34,16 +44,16 @@ export function AdminAkunClient({
   const [feedback, setFeedback] = useState<{ type: "ok" | "err"; text: string } | null>(
     null
   );
-  const [togglingCpnsId, setTogglingCpnsId] = useState<string | null>(null);
-  const [togglingPbjpId, setTogglingPbjpId] = useState<string | null>(null);
+  const defaultCodes = programOptions.filter((p) => p.isDefault).map((p) => p.code);
 
   // Create form
   const [showCreate, setShowCreate] = useState(false);
   const [cUsername, setCUsername] = useState("");
   const [cName, setCName] = useState("");
   const [cRole, setCRole] = useState<"USER" | "ADMIN">("USER");
-  const [cCpnsAccess, setCCpnsAccess] = useState(true);
-  const [cPbjpAccess, setCPbjpAccess] = useState(false);
+  const [cProgramCodes, setCProgramCodes] = useState<string[]>(
+    defaultCodes.length > 0 ? defaultCodes : ["CPNS"]
+  );
   const [creating, setCreating] = useState(false);
 
   const filtered = users.filter((u) => {
@@ -86,8 +96,9 @@ export function AdminAkunClient({
           username: cUsername,
           name: cName,
           role: cRole,
-          grantCpnsAccess: cRole === "USER" && cCpnsAccess,
-          grantPbjpAccess: cRole === "USER" && cPbjpAccess,
+          grantedProgramCodes: cRole === "USER" ? cProgramCodes : programOptions.map((p) => p.code),
+          grantCpnsAccess: cRole === "USER" && cProgramCodes.includes("CPNS"),
+          grantPbjpAccess: cRole === "USER" && cProgramCodes.includes("PBJP"),
         }),
       });
       const data = await res.json();
@@ -99,8 +110,7 @@ export function AdminAkunClient({
       setCUsername("");
       setCName("");
       setCRole("USER");
-      setCCpnsAccess(true);
-      setCPbjpAccess(false);
+      setCProgramCodes(defaultCodes.length > 0 ? defaultCodes : ["CPNS"]);
       setShowCreate(false);
       setFeedback({
         type: "ok",
@@ -289,41 +299,39 @@ export function AdminAkunClient({
                 Program yang Dapat Diakses (Multiple Choice)
               </div>
               <div className="flex flex-wrap gap-2.5">
-                <label
-                  className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold cursor-pointer transition ${
-                    cCpnsAccess
-                      ? "border-emerald-300 bg-emerald-50 text-emerald-900"
-                      : "border-slate-200 bg-slate-50 text-slate-600"
-                  }`}
-                >
-                  <input
-                    type="checkbox"
-                    checked={cCpnsAccess}
-                    onChange={(e) => setCCpnsAccess(e.target.checked)}
-                    className="h-3.5 w-3.5 rounded border-slate-300 text-emerald-700"
-                  />
-                  <span>Program CPNS (SKD: TWK, TIU, TKP)</span>
-                </label>
-                {(totalPbjpModules > 0 || totalPbjpSimulations > 0) && (
-                  <label
-                    className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold cursor-pointer transition ${
-                      cPbjpAccess
-                        ? "border-slate-900 bg-slate-900 text-white"
-                        : "border-slate-200 bg-slate-50 text-slate-700"
-                    }`}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={cPbjpAccess}
-                      onChange={(e) => setCPbjpAccess(e.target.checked)}
-                      className="h-3.5 w-3.5 rounded border-slate-300 text-blue-700"
-                    />
-                    <span>
-                      Program PBJP Level-1 ({totalPbjpModules} modul &amp;{" "}
-                      {totalPbjpSimulations} paket soal)
-                    </span>
-                  </label>
-                )}
+                {programOptions.map((prog) => {
+                  const checked = cProgramCodes.includes(prog.code);
+                  return (
+                    <label
+                      key={prog.code}
+                      className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold cursor-pointer transition ${
+                        checked
+                          ? prog.code === "CPNS"
+                            ? "border-emerald-300 bg-emerald-50 text-emerald-900"
+                            : "border-slate-900 bg-slate-900 text-white"
+                          : "border-slate-200 bg-slate-50 text-slate-600"
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setCProgramCodes((prev) =>
+                              prev.includes(prog.code) ? prev : [...prev, prog.code]
+                            );
+                          } else {
+                            setCProgramCodes((prev) =>
+                              prev.filter((c) => c !== prog.code)
+                            );
+                          }
+                        }}
+                        className="h-3.5 w-3.5 rounded border-slate-300 text-blue-700"
+                      />
+                      <span>{prog.name}</span>
+                    </label>
+                  );
+                })}
               </div>
             </div>
           )}
@@ -400,24 +408,37 @@ export function AdminAkunClient({
                       </span>
                     ) : (
                       <div className="flex flex-wrap items-center gap-1.5">
-                        {(u.hasCpnsAccess ?? true) && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800">
-                            <CheckCircle2 className="h-3 w-3" />
-                            CPNS: Aktif
-                          </span>
-                        )}
-                        {u.hasPbjpAccess && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-slate-900 bg-slate-900 px-2.5 py-0.5 text-[10px] font-bold text-white">
-                            <CheckCircle2 className="h-3 w-3" />
-                            PBJP: Aktif
-                          </span>
-                        )}
-                        {!(u.hasCpnsAccess ?? true) && !u.hasPbjpAccess && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[10px] font-medium text-slate-400">
-                            <Lock className="h-3 w-3" />
-                            Tidak ada program aktif
-                          </span>
-                        )}
+                        {(() => {
+                          const codes =
+                            u.activeProgramCodes ??
+                            [
+                              ...(u.hasCpnsAccess ?? true ? ["CPNS"] : []),
+                              ...(u.hasPbjpAccess ? ["PBJP"] : []),
+                            ];
+                          if (codes.length === 0) {
+                            return (
+                              <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[10px] font-medium text-slate-400">
+                                <Lock className="h-3 w-3" />
+                                Tidak ada program aktif
+                              </span>
+                            );
+                          }
+                          return codes.map((code) => (
+                            <span
+                              key={code}
+                              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${
+                                code === "CPNS"
+                                  ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                                  : code === "PBJP"
+                                    ? "border-slate-900 bg-slate-900 text-white"
+                                    : "border-blue-200 bg-blue-50 text-blue-800"
+                              }`}
+                            >
+                              <CheckCircle2 className="h-3 w-3" />
+                              {code}: Aktif
+                            </span>
+                          ));
+                        })()}
                       </div>
                     )}
                   </td>

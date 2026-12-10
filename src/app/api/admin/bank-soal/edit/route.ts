@@ -49,6 +49,8 @@ export async function PATCH(req: NextRequest) {
   let body: {
     questionId?: string;
     category?: string;
+    subCategory?: string | null;
+    subSubCategory?: string | null;
     questionText?: string;
     optionA?: string;
     optionB?: string;
@@ -207,6 +209,17 @@ export async function PATCH(req: NextRequest) {
   const simulationQuestionIds = Array.from(simQuestionIdSet);
   const exampleQuestionIds = Array.from(modQuestionIdSet);
 
+  const subCategory =
+    typeof body.subCategory === "string" && body.subCategory.trim()
+      ? body.subCategory.trim()
+      : existingOverride?.subCategory ?? originalQuestion.subCategory ?? null;
+  const subSubCategory =
+    typeof body.subSubCategory === "string" && body.subSubCategory.trim()
+      ? body.subSubCategory.trim()
+      : existingOverride?.subSubCategory ??
+        originalQuestion.subSubCategory ??
+        null;
+
   const scoreJsonValue =
     optionScores !== null ? optionScores : Prisma.JsonNull;
 
@@ -217,6 +230,8 @@ export async function PATCH(req: NextRequest) {
         create: {
           questionId,
           category,
+          subCategory,
+          subSubCategory,
           questionText,
           optionA,
           optionB,
@@ -230,6 +245,8 @@ export async function PATCH(req: NextRequest) {
         },
         update: {
           category,
+          subCategory,
+          subSubCategory,
           questionText,
           optionA,
           optionB,
@@ -248,6 +265,8 @@ export async function PATCH(req: NextRequest) {
           where: { id: { in: simulationQuestionIds } },
           data: {
             category,
+            subCategory,
+            subSubCategory,
             questionText,
             optionA,
             optionB,
@@ -265,6 +284,8 @@ export async function PATCH(req: NextRequest) {
         await tx.exampleQuestion.updateMany({
           where: { id: { in: exampleQuestionIds } },
           data: {
+            subCategory,
+            subSubCategory,
             questionText,
             optionA,
             optionB,
@@ -316,6 +337,8 @@ export async function PATCH(req: NextRequest) {
     questionId,
     {
       category,
+      subCategory,
+      subSubCategory,
       questionText,
       optionA,
       optionB,

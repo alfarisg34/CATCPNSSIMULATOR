@@ -1,6 +1,5 @@
 import { redirect } from "next/navigation";
 import { ClipboardCheck } from "lucide-react";
-import { TrackProgram } from "@prisma/client";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { AppNavbar } from "@/components/AppNavbar";
@@ -18,7 +17,10 @@ export default async function AdminPaketSoalPage({
   if (user.role !== "ADMIN") redirect("/");
 
   const { program } = await searchParams;
-  const activeProgram: TrackProgram = program === "PBJP" ? "PBJP" : "CPNS";
+  const activeProgram =
+    typeof program === "string" && program.trim()
+      ? program.trim().toUpperCase()
+      : "CPNS";
 
   const [simulations, participantUsers] = await Promise.all([
     prisma.simulation.findMany({
@@ -49,9 +51,9 @@ export default async function AdminPaketSoalPage({
               Kelola Paket Soal — {activeProgram}
             </h1>
             <p className="text-xs text-slate-500">
-              {activeProgram === "PBJP"
-                ? "Kelola paket latihan modul (20 soal) dan paket gabungan (100 soal) PBJP serta hak akses akun peserta."
-                : "Buat, ubah, publikasikan, atur akses akun, atau hapus paket simulasi CAT serta kelola butir soal di dalamnya."}
+              {activeProgram === "CPNS"
+                ? "Buat, ubah, publikasikan, atur akses akun, atau hapus paket simulasi CAT serta kelola butir soal di dalamnya."
+                : `Kelola paket latihan & simulasi untuk program ${activeProgram}.`}
             </p>
           </div>
         </div>

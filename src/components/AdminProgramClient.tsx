@@ -100,6 +100,7 @@ export function AdminProgramClient({
         type: "ok",
         text: `Program "${data.program.name}" (${data.program.code}) berhasil ditambahkan.`,
       });
+      window.dispatchEvent(new Event("programs-updated"));
     } finally {
       setCreating(false);
     }
@@ -151,6 +152,7 @@ export function AdminProgramClient({
         type: "ok",
         text: `Program "${data.program.name}" berhasil diperbarui.`,
       });
+      window.dispatchEvent(new Event("programs-updated"));
     } finally {
       setSavingEdit(false);
     }
@@ -178,6 +180,7 @@ export function AdminProgramClient({
         type: "ok",
         text: `Program "${deleteTarget.name}" (${deleteTarget.code}) berhasil dihapus.`,
       });
+      window.dispatchEvent(new Event("programs-updated"));
       setDeleteTarget(null);
     } finally {
       setDeleting(false);

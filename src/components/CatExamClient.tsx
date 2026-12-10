@@ -10,6 +10,7 @@ import {
   Clock,
   Eraser,
   Flag,
+  LogOut,
   Send,
 } from "lucide-react";
 import { SkdCategory } from "@prisma/client";
@@ -81,6 +82,7 @@ export function CatExamClient({
       : 0
   );
   const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [showExitConfirmModal, setShowExitConfirmModal] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [savingStatus, setSavingStatus] = useState<"idle" | "saving" | "saved">(
     "idle"
@@ -124,6 +126,21 @@ export function CatExamClient({
     }, 1000);
     return () => clearInterval(interval);
   }, [expiresAtMs, submitExam]);
+
+  function handleExitExam() {
+    if (expiresAtMs !== null) {
+      setShowExitConfirmModal(true);
+      return;
+    }
+    router.push("/simulasi");
+    router.refresh();
+  }
+
+  function confirmExitExam() {
+    setShowExitConfirmModal(false);
+    router.push("/simulasi");
+    router.refresh();
+  }
 
   const currentQuestion = questions[currentIndex];
   const currentState = answers[currentQuestion.id] ?? {
@@ -253,6 +270,15 @@ export function CatExamClient({
                 <span>Tanpa Batas Waktu</span>
               </div>
             )}
+
+            <button
+              type="button"
+              onClick={handleExitExam}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 shadow-xs cursor-pointer"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              Keluar
+            </button>
 
             <button
               type="button"
@@ -525,6 +551,61 @@ export function CatExamClient({
               >
                 <CheckCircle2 className="h-4 w-4" />
                 {submitting ? "Memproses Nilai..." : "Ya, Kumpulkan Sekarang"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Exit Confirmation Modal (Timed Exams) */}
+      {showExitConfirmModal && expiresAtMs !== null && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700">
+                <AlertTriangle className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-slate-900">
+                  Apakah Anda yakin ingin keluar?
+                </h3>
+                <p className="text-xs text-slate-500">
+                  Paket soal ini memiliki batas waktu. Waktu ujian akan tetap
+                  berjalan meskipun Anda keluar dari halaman soal.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-4 rounded-xl bg-slate-50 p-4 space-y-2 text-xs">
+              <div className="flex justify-between">
+                <span className="text-slate-600">Sisa Soal Belum Dijawab</span>
+                <span className="font-bold text-slate-900">
+                  {stats.unansweredCount} dari {questions.length} soal
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-600">Sisa Waktu</span>
+                <span className="font-mono font-bold text-red-600">
+                  {formatTimer(secondsLeft)}
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-6 flex items-center justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => setShowExitConfirmModal(false)}
+                className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+              >
+                Batal, Lanjut Ujian
+              </button>
+              <button
+                type="button"
+                onClick={confirmExitExam}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-red-600 px-4 py-2 text-xs font-bold text-white hover:bg-red-700 cursor-pointer"
+              >
+                <LogOut className="h-4 w-4" />
+                Ya, Keluar dari Soal
               </button>
             </div>
           </div>

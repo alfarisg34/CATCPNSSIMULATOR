@@ -57,7 +57,8 @@ export default async function CatExamPage({
     user.userId,
     user.role,
     user.hasCpnsAccess,
-    user.hasPbjpAccess
+    user.hasPbjpAccess,
+    user.allowedProgramCodes
   );
   if (!access.allowed) {
     notFound();

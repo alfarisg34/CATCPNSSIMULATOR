@@ -99,38 +99,68 @@ export async function PATCH(
 
   const passwordRaw =
     typeof body.password === "string" ? body.password.trim() : "";
+  const hasGrantedList = Array.isArray(body.grantedProgramCodes);
+  const grantedCodes: string[] = hasGrantedList
+    ? body.grantedProgramCodes
+        .filter((c: unknown): c is string => typeof c === "string")
+        .map((c: string) => c.trim().toUpperCase())
+    : [];
   const hasCpnsAccess =
     role === "ADMIN"
       ? true
-      : typeof body.hasCpnsAccess === "boolean"
-        ? body.hasCpnsAccess
-        : existing.hasCpnsAccess;
+      : hasGrantedList
+        ? grantedCodes.includes("CPNS")
+        : typeof body.hasCpnsAccess === "boolean"
+          ? body.hasCpnsAccess
+          : existing.hasCpnsAccess;
   const hasPbjpAccess =
     role === "ADMIN"
       ? true
-      : typeof body.hasPbjpAccess === "boolean"
-        ? body.hasPbjpAccess
-        : existing.hasPbjpAccess;
+      : hasGrantedList
+        ? grantedCodes.includes("PBJP")
+        : typeof body.hasPbjpAccess === "boolean"
+          ? body.hasPbjpAccess
+          : existing.hasPbjpAccess;
 
-  const updated = await prisma.user.update({
-    where: { id: userId },
-    data: {
-      username,
-      name,
-      role,
-      hasCpnsAccess,
-      hasPbjpAccess,
-      ...(passwordRaw ? { passwordHash: await hashPassword(passwordRaw) } : {}),
-    },
-    select: {
-      id: true,
-      username: true,
-      name: true,
-      role: true,
-      hasCpnsAccess: true,
-      hasPbjpAccess: true,
-      createdAt: true,
-    },
+  const updated = await prisma.$transaction(async (tx) => {
+    const userRow = await tx.user.update({
+      where: { id: userId },
+      data: {
+        username,
+        name,
+        role,
+        hasCpnsAccess,
+        hasPbjpAccess,
+        ...(passwordRaw ? { passwordHash: await hashPassword(passwordRaw) } : {}),
+      },
+      select: {
+        id: true,
+        username: true,
+        name: true,
+        role: true,
+        hasCpnsAccess: true,
+        hasPbjpAccess: true,
+        createdAt: true,
+      },
+    });
+
+    if (hasGrantedList) {
+      await tx.userProgramAccess.deleteMany({ where: { userId } });
+      if (role === "USER" && grantedCodes.length > 0) {
+        const matched = await tx.program.findMany({
+          where: { code: { in: grantedCodes } },
+          select: { id: true },
+        });
+        if (matched.length > 0) {
+          await tx.userProgramAccess.createMany({
+            data: matched.map((p) => ({ userId, programId: p.id })),
+            skipDuplicates: true,
+          });
+        }
+      }
+    }
+
+    return userRow;
   });
 
   return NextResponse.json({ user: updated });

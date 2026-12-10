@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { Users } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
+import { getPrograms } from "@/lib/programs";
 import { prisma } from "@/lib/prisma";
 import { AppNavbar } from "@/components/AppNavbar";
 import { AdminAkunClient } from "@/components/AdminAkunClient";
@@ -10,28 +11,33 @@ export default async function AdminAkunPage() {
   if (!user) redirect("/login");
   if (user.role !== "ADMIN") redirect("/");
 
-  const [users, totalPbjpModules, totalPbjpSimulations] = await Promise.all([
-    prisma.user.findMany({
-      select: {
-        id: true,
-        username: true,
-        name: true,
-        role: true,
-        hasCpnsAccess: true,
-        hasPbjpAccess: true,
-        createdAt: true,
-        _count: {
-          select: {
-            moduleAccesses: { where: { module: { program: "PBJP" } } },
-            simulationAccesses: { where: { simulation: { program: "PBJP" } } },
+  const [users, programs, totalPbjpModules, totalPbjpSimulations] =
+    await Promise.all([
+      prisma.user.findMany({
+        select: {
+          id: true,
+          username: true,
+          name: true,
+          role: true,
+          hasCpnsAccess: true,
+          hasPbjpAccess: true,
+          createdAt: true,
+          programAccesses: {
+            select: { program: { select: { code: true } } },
+          },
+          _count: {
+            select: {
+              moduleAccesses: { where: { module: { program: "PBJP" } } },
+              simulationAccesses: { where: { simulation: { program: "PBJP" } } },
+            },
           },
         },
-      },
-      orderBy: { createdAt: "desc" },
-    }),
-    prisma.module.count({ where: { program: "PBJP" } }),
-    prisma.simulation.count({ where: { program: "PBJP" } }),
-  ]);
+        orderBy: { createdAt: "desc" },
+      }),
+      getPrograms(true),
+      prisma.module.count({ where: { program: "PBJP" } }),
+      prisma.simulation.count({ where: { program: "PBJP" } }),
+    ]);
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-slate-50">
@@ -52,19 +58,32 @@ export default async function AdminAkunPage() {
 
         <AdminAkunClient
           currentUserId={user.userId}
+          programOptions={programs.map((p) => ({
+            code: p.code,
+            name: p.name,
+            isDefault: p.isDefault,
+          }))}
           totalPbjpModules={totalPbjpModules}
           totalPbjpSimulations={totalPbjpSimulations}
-          initialUsers={users.map((u) => ({
-            id: u.id,
-            username: u.username,
-            name: u.name,
-            role: u.role,
-            createdAt: u.createdAt.toISOString(),
-            hasCpnsAccess: u.role === "ADMIN" || u.hasCpnsAccess,
-            hasPbjpAccess: u.role === "ADMIN" || u.hasPbjpAccess,
-            pbjpModuleCount: u._count.moduleAccesses,
-            pbjpSimulationCount: u._count.simulationAccesses,
-          }))}
+          initialUsers={users.map((u) => {
+            const codeSet = new Set<string>(
+              u.programAccesses.map((pa) => pa.program.code)
+            );
+            if (u.hasCpnsAccess) codeSet.add("CPNS");
+            if (u.hasPbjpAccess) codeSet.add("PBJP");
+            return {
+              id: u.id,
+              username: u.username,
+              name: u.name,
+              role: u.role,
+              createdAt: u.createdAt.toISOString(),
+              hasCpnsAccess: u.role === "ADMIN" || u.hasCpnsAccess,
+              hasPbjpAccess: u.role === "ADMIN" || u.hasPbjpAccess,
+              activeProgramCodes: Array.from(codeSet),
+              pbjpModuleCount: u._count.moduleAccesses,
+              pbjpSimulationCount: u._count.simulationAccesses,
+            };
+          })}
         />
       </main>
     </div>

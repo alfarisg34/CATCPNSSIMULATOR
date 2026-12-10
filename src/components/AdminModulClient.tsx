@@ -39,7 +39,7 @@ export function AdminModulClient({
   program = "CPNS",
 }: {
   initialModules: AdminModuleRow[];
-  program?: "CPNS" | "PBJP";
+  program?: string;
 }) {
   const [modules, setModules] = useState<AdminModuleRow[]>(initialModules);
   const [catFilter, setCatFilter] = useState<"ALL" | SkdCat>("ALL");

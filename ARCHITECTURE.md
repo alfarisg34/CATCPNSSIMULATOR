@@ -91,10 +91,10 @@
    - `getCachedModuleCatalog()` menggunakan `unstable_cache` (tag `modules-catalog`) dan otomatis diinvalidasi (`revalidateTag` / `invalidateModuleCatalogCache()`) setiap kali admin mengubah modul atau soal di `/api/admin/modules*`.
    - `ensureDatabaseSeeded()` menggunakan penanda in-memory (`globalThis.__cpnsSeededVerified`) serta dynamic import data seed agar tidak menjalankan query pengecekan penuh berulang kali.
 2. **Bank Soal Server-Side, Reviu, Edit & Multi-Program (`/admin/soal`):**
-   - `src/lib/bank-soal-server.ts` mem-build indeks terpisah per program (`CPNS`: 3.221 soal PDF; `PBJP`: 220 soal unik PBJP) beserta status pemakaian DB, `PdfQuestionReview`, dan `PdfQuestionOverride` sekali di memori, lalu menyajikannya terpaginasi via `GET /api/admin/bank-soal?program=...`.
+   - `src/lib/bank-soal-server.ts` mem-build indeks terpisah per program (`CPNS`: soal PDF dengan taksonomi `subCategory`/`subSubCategory`; `PBJP`: 556 soal unik PBJP) beserta status pemakaian DB, `PdfQuestionReview`, dan `PdfQuestionOverride` sekali di memori, lalu menyajikannya terpaginasi via `GET /api/admin/bank-soal?program=...`.
    - Pembaruan reviu melalui `PATCH /api/admin/bank-soal/review` menyimpan ke PostgreSQL dan langsung memperbarui indeks cache melalui `applyReviewToBankCache()`.
    - Penyuntingan butir soal melalui `PATCH /api/admin/bank-soal/edit` menyimpan ke `PdfQuestionOverride`, otomatis menyinkronkan butir `SimulationQuestion` (Paket Soal) & `ExampleQuestion` (Modul) yang terhubung, serta memperbarui cache melalui `applyEditToBankCache()`.
-   - Hak akses program (`User.hasCpnsAccess` & `User.hasPbjpAccess`) serta akses per akun pada modul & paket privat (`isRestricted = true`) ditegakkan di server (`/`, `/materi`, `/materi/[slug]`, `/simulasi`, `/simulasi/ujian/[attemptId]`, dan `POST /api/simulations/[id]/start`) melalui `src/lib/simulation-access.ts`.
+   - Hak akses program (`User.hasCpnsAccess`, `User.hasPbjpAccess`, dan `UserProgramAccess` via model `Program`) ditegakkan di server (`/`, `/materi`, `/materi/[slug]`, `/simulasi`, `/simulasi/ujian/[attemptId]`, dan `POST /api/simulations/[id]/start`) melalui `src/lib/simulation-access.ts`.
    - `src/lib/prisma.ts` membungkus `PrismaClient` dengan `$extends` auto-retry (1x jeda 600ms) untuk error koneksi sementara Neon serverless.
 
 ---

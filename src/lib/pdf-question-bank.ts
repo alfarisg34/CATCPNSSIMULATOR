@@ -3,13 +3,16 @@ export type BankSourceBook =
   | "Bintang Wahyu"
   | "Grasindo"
   | "Garuda Eduka"
-  | "Pelatihan PBJP Level-1";
+  | "Pelatihan PBJP Level-1"
+  | "Pusdiklat Pemerintahan RI — Tryout PBJP Level-1";
 
 export interface PdfBankQuestion {
   id: string;
   sourceBook: BankSourceBook;
   sectionTitle: string;
   category: BankCategory;
+  subCategory?: string | null;
+  subSubCategory?: string | null;
   questionNumber: number;
   sourcePage: number;
   answerPage: number | null;

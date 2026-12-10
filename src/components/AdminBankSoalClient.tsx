@@ -7,6 +7,7 @@ import {
   BookOpen,
   Check,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   ChevronsLeft,
@@ -36,6 +37,7 @@ import type {
   BankSoalPageResult,
   BankSoalSummary,
 } from "@/lib/bank-soal-server";
+import { CPNS_TAXONOMY } from "@/lib/cpns-taxonomy";
 
 interface AdminBankSoalClientProps {
   initialData: BankSoalPageResult;
@@ -54,6 +56,8 @@ const SOURCE_BADGE: Record<BankSourceBook, string> = {
   Grasindo: "bg-indigo-50 text-indigo-800 border-indigo-200",
   "Garuda Eduka": "bg-cyan-50 text-cyan-800 border-cyan-200",
   "Pelatihan PBJP Level-1": "bg-indigo-50 text-indigo-800 border-indigo-200",
+  "Pusdiklat Pemerintahan RI — Tryout PBJP Level-1":
+    "bg-violet-50 text-violet-800 border-violet-200",
 };
 
 const REVIEW_STATUS_META: Record<
@@ -100,6 +104,7 @@ export function AdminBankSoalClient({
   const [categoryFilter, setCategoryFilter] = useState<"ALL" | BankCategory>(
     "ALL"
   );
+  const [subCategoryFilter, setSubCategoryFilter] = useState<string>("ALL");
   const [sourceFilter, setSourceFilter] = useState<"ALL" | BankSourceBook>(
     "ALL"
   );
@@ -117,11 +122,20 @@ export function AdminBankSoalClient({
     {}
   );
   const [reviewError, setReviewError] = useState<Record<string, string>>({});
+  const [openOptionsMap, setOpenOptionsMap] = useState<Record<string, boolean>>(
+    {}
+  );
+  const [openExpMap, setOpenExpMap] = useState<Record<string, boolean>>({});
+  const [openReviewMap, setOpenReviewMap] = useState<Record<string, boolean>>(
+    {}
+  );
 
   // Edit Soal Modal
   const [editingItem, setEditingItem] =
     useState<PdfBankQuestionWithUsage | null>(null);
   const [editCategory, setEditCategory] = useState<BankCategory>("TWK");
+  const [editSubCategory, setEditSubCategory] = useState("");
+  const [editSubSubCategory, setEditSubSubCategory] = useState("");
   const [editText, setEditText] = useState("");
   const [editA, setEditA] = useState("");
   const [editB, setEditB] = useState("");
@@ -169,6 +183,7 @@ export function AdminBankSoalClient({
           program,
           status: statusFilter,
           category: categoryFilter,
+          subCategory: subCategoryFilter,
           source: sourceFilter,
           target: targetFilter,
           review: reviewFilter,
@@ -198,6 +213,7 @@ export function AdminBankSoalClient({
   }, [
     statusFilter,
     categoryFilter,
+    subCategoryFilter,
     sourceFilter,
     targetFilter,
     reviewFilter,
@@ -274,6 +290,8 @@ export function AdminBankSoalClient({
   function openEditModal(q: PdfBankQuestionWithUsage) {
     setEditingItem(q);
     setEditCategory(q.category);
+    setEditSubCategory(q.subCategory ?? "");
+    setEditSubSubCategory(q.subSubCategory ?? "");
     setEditText(q.questionText);
     setEditA(q.optionA);
     setEditB(q.optionB);
@@ -312,6 +330,8 @@ export function AdminBankSoalClient({
         body: JSON.stringify({
           questionId: targetId,
           category: editCategory,
+          subCategory: editSubCategory || null,
+          subSubCategory: editSubSubCategory || null,
           questionText: editText,
           optionA: editA,
           optionB: editB,
@@ -731,7 +751,12 @@ export function AdminBankSoalClient({
                 <button
                   key={cat}
                   type="button"
-                  onClick={() => resetPageAnd(() => setCategoryFilter(cat))}
+                  onClick={() =>
+                    resetPageAnd(() => {
+                      setCategoryFilter(cat);
+                      setSubCategoryFilter("ALL");
+                    })
+                  }
                   className={`rounded-lg border px-2.5 py-1 text-xs font-bold transition cursor-pointer ${
                     categoryFilter === cat
                       ? cat === "TWK"
@@ -748,6 +773,33 @@ export function AdminBankSoalClient({
                 </button>
               ))}
             </div>
+          )}
+
+          {/* Sub Category Select (CPNS only) */}
+          {program === "CPNS" && (
+            <select
+              value={subCategoryFilter}
+              onChange={(e) =>
+                resetPageAnd(() => setSubCategoryFilter(e.target.value))
+              }
+              className="max-w-[230px] rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 focus:border-blue-500 focus:outline-none"
+            >
+              <option value="ALL">Semua Sub Kategori</option>
+              {(categoryFilter === "TWK" ||
+              categoryFilter === "TIU" ||
+              categoryFilter === "TKP"
+                ? CPNS_TAXONOMY[categoryFilter]
+                : [
+                    ...CPNS_TAXONOMY.TWK,
+                    ...CPNS_TAXONOMY.TIU,
+                    ...CPNS_TAXONOMY.TKP,
+                  ]
+              ).map((node) => (
+                <option key={node.subCategory} value={node.subCategory}>
+                  {node.subCategory}
+                </option>
+              ))}
+            </select>
           )}
 
           {/* Source PDF Select (CPNS only) */}
@@ -920,6 +972,20 @@ export function AdminBankSoalClient({
                       {q.sourcePage}
                       {q.answerPage ? ` · Pemb. Hal. ${q.answerPage}` : ""})
                     </span>
+                    {(q.subCategory || q.subSubCategory) && (
+                      <div className="flex flex-wrap items-center gap-1">
+                        {q.subCategory && (
+                          <span className="rounded-md border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-800">
+                            {q.subCategory}
+                          </span>
+                        )}
+                        {q.subSubCategory && (
+                          <span className="rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-700">
+                            {q.subSubCategory}
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
 
                   {/* Usage Badges + Edit + Flag Button */}
@@ -963,6 +1029,29 @@ export function AdminBankSoalClient({
 
                     <button
                       type="button"
+                      onClick={() =>
+                        setOpenReviewMap((prev) => ({
+                          ...prev,
+                          [q.id]: !prev[q.id],
+                        }))
+                      }
+                      title="Buka/tutup panel reviu admin"
+                      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold transition cursor-pointer ${
+                        openReviewMap[q.id]
+                          ? "border-amber-500 bg-amber-500 text-white"
+                          : revStatus === "NEEDS_FIX"
+                            ? "border-rose-300 bg-rose-50 text-rose-800 hover:bg-rose-100"
+                            : revStatus === "REVIEWED_OK"
+                              ? "border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
+                              : "border-slate-200 bg-white text-slate-700 hover:border-amber-300 hover:bg-amber-50"
+                      }`}
+                    >
+                      <MessageSquareText className="h-3 w-3" />
+                      Reviu
+                    </button>
+
+                    <button
+                      type="button"
                       disabled={isSaving}
                       onClick={() =>
                         saveReview(q.id, { isFlagged: !isFlagged })
@@ -996,87 +1085,139 @@ export function AdminBankSoalClient({
                   </p>
                 </div>
 
-                {/* Pilihan Ganda */}
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                      Pilihan Ganda
-                    </p>
-                    {bestKey ? (
-                      <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800">
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        {q.category === "TKP" && q.optionScores
-                          ? `Poin Tertinggi: ${bestKey} (Skor ${q.optionScores[bestKey]})`
-                          : `Jawaban Benar: ${bestKey}`}
-                      </span>
-                    ) : (
-                      <span className="text-[11px] italic text-slate-400">
-                        Kunci jawaban belum terdeteksi
-                      </span>
-                    )}
-                  </div>
+                {/* Toggle Bar: Pilihan Ganda & Pembahasan */}
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOpenOptionsMap((prev) => ({
+                        ...prev,
+                        [q.id]: !prev[q.id],
+                      }))
+                    }
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                      openOptionsMap[q.id]
+                        ? "border-blue-300 bg-blue-50 text-blue-800"
+                        : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                    }`}
+                  >
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform ${
+                        openOptionsMap[q.id] ? "rotate-180" : ""
+                      }`}
+                    />
+                    Pilihan Ganda &amp; Jawaban Benar
+                  </button>
 
-                  <div className="grid grid-cols-1 gap-1.5">
-                    {options.map((opt) => {
-                      const isCorrect = bestKey === opt.key;
-                      const score = q.optionScores?.[opt.key];
-                      return (
-                        <div
-                          key={opt.key}
-                          className={`flex items-start justify-between gap-3 rounded-xl border px-3 py-2 text-xs ${
-                            isCorrect
-                              ? "border-emerald-300 bg-emerald-50/70 text-emerald-950 font-semibold"
-                              : "border-slate-200 bg-slate-50/50 text-slate-700"
-                          }`}
-                        >
-                          <div className="flex items-start gap-2">
-                            <span
-                              className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[11px] font-bold ${
-                                isCorrect
-                                  ? "bg-emerald-700 text-white"
-                                  : "bg-slate-200 text-slate-700"
-                              }`}
-                            >
-                              {opt.key}
-                            </span>
-                            <span className="leading-relaxed">
-                              {opt.text || (
-                                <em className="text-slate-400">
-                                  (opsi tidak terbaca)
-                                </em>
-                              )}
-                            </span>
-                          </div>
-                          {q.category === "TKP" && typeof score === "number" && (
-                            <span
-                              className={`shrink-0 rounded-md px-2 py-0.5 text-[11px] font-bold ${
-                                score === 5
-                                  ? "bg-emerald-700 text-white"
-                                  : "bg-slate-200 text-slate-700"
-                              }`}
-                            >
-                              Skor {score}
-                            </span>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Pembahasan */}
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-1">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOpenExpMap((prev) => ({
+                        ...prev,
+                        [q.id]: !prev[q.id],
+                      }))
+                    }
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                      openExpMap[q.id]
+                        ? "border-blue-300 bg-blue-50 text-blue-800"
+                        : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                    }`}
+                  >
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform ${
+                        openExpMap[q.id] ? "rotate-180" : ""
+                      }`}
+                    />
                     Pembahasan
-                  </p>
-                  <p className="text-xs leading-relaxed text-slate-700 whitespace-pre-line">
-                    {q.explanation ||
-                      "Pembahasan tidak tersedia di halaman terkait."}
-                  </p>
+                  </button>
                 </div>
+
+                {/* Pilihan Ganda (Dropdown/Toggle) */}
+                {openOptionsMap[q.id] && (
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                        Pilihan Ganda
+                      </p>
+                      {bestKey ? (
+                        <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800">
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                          {q.category === "TKP" && q.optionScores
+                            ? `Poin Tertinggi: ${bestKey} (Skor ${q.optionScores[bestKey]})`
+                            : `Jawaban Benar: ${bestKey}`}
+                        </span>
+                      ) : (
+                        <span className="text-[11px] italic text-slate-400">
+                          Kunci jawaban belum terdeteksi
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-1.5">
+                      {options.map((opt) => {
+                        const isCorrect = bestKey === opt.key;
+                        const score = q.optionScores?.[opt.key];
+                        return (
+                          <div
+                            key={opt.key}
+                            className={`flex items-start justify-between gap-3 rounded-xl border px-3 py-2 text-xs ${
+                              isCorrect
+                                ? "border-emerald-300 bg-emerald-50/70 text-emerald-950 font-semibold"
+                                : "border-slate-200 bg-slate-50/50 text-slate-700"
+                            }`}
+                          >
+                            <div className="flex items-start gap-2">
+                              <span
+                                className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[11px] font-bold ${
+                                  isCorrect
+                                    ? "bg-emerald-700 text-white"
+                                    : "bg-slate-200 text-slate-700"
+                                }`}
+                              >
+                                {opt.key}
+                              </span>
+                              <span className="leading-relaxed">
+                                {opt.text || (
+                                  <em className="text-slate-400">
+                                    (opsi tidak terbaca)
+                                  </em>
+                                )}
+                              </span>
+                            </div>
+                            {q.category === "TKP" && typeof score === "number" && (
+                              <span
+                                className={`shrink-0 rounded-md px-2 py-0.5 text-[11px] font-bold ${
+                                  score === 5
+                                    ? "bg-emerald-700 text-white"
+                                    : "bg-slate-200 text-slate-700"
+                                }`}
+                              >
+                                Skor {score}
+                              </span>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {/* Pembahasan (Dropdown/Toggle) */}
+                {openExpMap[q.id] && (
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-1">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                      Pembahasan
+                    </p>
+                    <p className="text-xs leading-relaxed text-slate-700 whitespace-pre-line">
+                      {q.explanation ||
+                        "Pembahasan tidak tersedia di halaman terkait."}
+                    </p>
+                  </div>
+                )}
 
                 {/* Panel Penandaan & Keterangan Reviu Admin */}
-                <div className="rounded-xl border border-amber-200/80 bg-amber-50/40 p-3.5 space-y-2.5">
+                {openReviewMap[q.id] && (
+                  <div className="rounded-xl border border-amber-200/80 bg-amber-50/40 p-3.5 space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-slate-600 mr-1">
@@ -1185,7 +1326,8 @@ export function AdminBankSoalClient({
                       {editSuccessMap[q.id]}
                     </p>
                   )}
-                </div>
+                  </div>
+                )}
               </article>
             );
           })}
@@ -1278,6 +1420,60 @@ export function AdminBankSoalClient({
                   </div>
                 )}
               </div>
+
+              {(editCategory === "TWK" ||
+                editCategory === "TIU" ||
+                editCategory === "TKP") && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      Sub Kategori
+                    </label>
+                    <select
+                      value={editSubCategory}
+                      onChange={(e) => {
+                        const nextSub = e.target.value;
+                        setEditSubCategory(nextSub);
+                        const node = CPNS_TAXONOMY[editCategory].find(
+                          (n) => n.subCategory === nextSub
+                        );
+                        if (node && node.subSubCategories.length > 0) {
+                          setEditSubSubCategory(node.subSubCategories[0]);
+                        }
+                      }}
+                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-blue-500 focus:outline-none"
+                    >
+                      <option value="">— Pilih Sub Kategori —</option>
+                      {CPNS_TAXONOMY[editCategory].map((node) => (
+                        <option key={node.subCategory} value={node.subCategory}>
+                          {node.subCategory}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      Sub-Sub Kategori
+                    </label>
+                    <select
+                      value={editSubSubCategory}
+                      onChange={(e) => setEditSubSubCategory(e.target.value)}
+                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-blue-500 focus:outline-none"
+                    >
+                      <option value="">— Pilih Sub-Sub Kategori —</option>
+                      {(
+                        CPNS_TAXONOMY[editCategory].find(
+                          (n) => n.subCategory === editSubCategory
+                        )?.subSubCategories ?? []
+                      ).map((sub2) => (
+                        <option key={sub2} value={sub2}>
+                          {sub2}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              )}
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">

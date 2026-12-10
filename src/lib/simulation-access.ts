@@ -5,10 +5,24 @@ export function buildVisibleSimulationsWhere(
   userId: string,
   role: Role,
   hasCpnsAccess = true,
-  hasPbjpAccess = false
+  hasPbjpAccess = false,
+  allowedProgramCodes?: string[]
 ): Prisma.SimulationWhereInput {
   if (role === "ADMIN") {
     return { isPublished: true };
+  }
+  if (allowedProgramCodes) {
+    return {
+      isPublished: true,
+      program:
+        allowedProgramCodes.length > 0
+          ? { in: allowedProgramCodes }
+          : { in: ["__NONE__"] },
+      OR: [
+        { isRestricted: false },
+        { allowedUsers: { some: { userId } } },
+      ],
+    };
   }
   const blockedPrograms: string[] = [];
   if (!hasCpnsAccess) blockedPrograms.push("CPNS");
@@ -30,7 +44,8 @@ export async function canUserAccessSimulation(
   userId: string,
   role: Role,
   hasCpnsAccess = true,
-  hasPbjpAccess = false
+  hasPbjpAccess = false,
+  allowedProgramCodes?: string[]
 ): Promise<{ allowed: boolean; exists: boolean; isPublished: boolean }> {
   const sim = await prisma.simulation.findUnique({
     where: { id: simulationId },
@@ -56,7 +71,11 @@ export async function canUserAccessSimulation(
   if (!sim.isPublished) {
     return { allowed: false, exists: true, isPublished: false };
   }
-  if (
+  if (allowedProgramCodes) {
+    if (!allowedProgramCodes.includes(sim.program)) {
+      return { allowed: false, exists: true, isPublished: true };
+    }
+  } else if (
     (sim.program === "CPNS" && !hasCpnsAccess) ||
     (sim.program === "PBJP" && !hasPbjpAccess)
   ) {
@@ -83,12 +102,17 @@ export function filterVisibleModules<
   userId: string,
   role: Role,
   hasCpnsAccess = true,
-  hasPbjpAccess = false
+  hasPbjpAccess = false,
+  allowedProgramCodes?: string[]
 ): T[] {
   if (role === "ADMIN") return modules;
   return modules.filter((m) => {
-    if (m.program === "CPNS" && !hasCpnsAccess) return false;
-    if (m.program === "PBJP" && !hasPbjpAccess) return false;
+    if (allowedProgramCodes) {
+      if (!allowedProgramCodes.includes(m.program)) return false;
+    } else {
+      if (m.program === "CPNS" && !hasCpnsAccess) return false;
+      if (m.program === "PBJP" && !hasPbjpAccess) return false;
+    }
     return !m.isRestricted || m.allowedUserIds.includes(userId);
   });
 }

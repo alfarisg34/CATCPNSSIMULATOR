@@ -55,20 +55,21 @@
   - 1 soal per halaman dengan navigasi `<< First`, `< Prev`, nomor halaman, `Next >`, `Last >>` di **atas** dan **bawah** soal.
 
 ### 3.3 Simulasi CAT (`/simulasi`, `/simulasi/ujian/[attemptId]`, `/simulasi/hasil/[attemptId]`)
-- Mendukung mode **berbatas waktu** (sesuai durasi paket, standar 100 menit) dan **bebas waktu (untimed)**.
+- Mendukung mode **berbatas waktu** (sesuai durasi paket, standar 100 menit) dan **bebas waktu (untimed)**, termasuk tombol **Keluar** dari ujian (dengan double validasi konfirmasi pada paket berbatas waktu) serta tampilan **Sisa Soal** dan countdown **Sisa Waktu** pada kartu `/simulasi`.
 - Evaluasi skor otomatis berdasarkan bobot resmi:
   - TWK & TIU: Benar `+5`, Salah/Kosong `0`.
   - TKP: Skala `1–5` per opsi, Kosong `0`.
 - Menampilkan riwayat pengerjaan, skor terendah/tertinggi sepanjang masa, rincian pembahasan per soal, serta panel **Evaluasi Kelulusan per Jalur Kebutuhan (KepmenPANRB No. 674 Tahun 2026)** pada hasil paket SKD lengkap.
 
 ### 3.4 Cek Passing Grade (`/cek-pg`)
-- Kalkulator interaktif sesuai **KepmenPANRB Nomor 674 Tahun 2026** (20 November 2026) untuk 5 jalur kebutuhan: **Kebutuhan Umum** (`TWK ≥ 65`, `TIU ≥ 80`, `TKP ≥ 166`), **Cum Laude & Diaspora** (`Kumulatif ≥ 311`, `TIU ≥ 85`), **Penyandang Disabilitas** (`Kumulatif ≥ 286`, `TIU ≥ 60`), **Putra/Putri Papua** (`Kumulatif ≥ 286`, `TIU ≥ 60`), dan **Olahragawan Berprestasi (Kemenpora)** (ambang batas dinamis nilai terendah pelamar), lengkap dengan indikator skor kumulatif minimal.
+- Kalkulator interaktif sesuai **KepmenPANRB Nomor 674 Tahun 2026** (20 November 2026) untuk 5 jalur kebutuhan: **Kebutuhan Umum** (`TWK ≥ 65`, `TIU ≥ 80`, `TKP ≥ 166`), **Cum Laude & Diaspora** (`Kumulatif ≥ 311`, `TIU ≥ 85`), **Penyandang Disabilitas** (`Kumulatif ≥ 286`, `TIU ≥ 60`), **Putra/Putri Papua** (`Kumulatif ≥ 286`, `TIU ≥ 60`), dan **Olahragawan Berprestasi (Kemenpora)** (ambang batas dinamis nilai terendah pelamar), lengkap dengan indikator skor kumulatif minimal dan **tabel target waktu pengerjaan per subtes**.
 
 ### 3.5 Panel Admin Terpadu
-- **Akun (`/admin/akun`):** CRUD akun (`USER`/`ADMIN`), filter peran, validasi username unik *case-insensitive*, pembuatan akun dengan password default, reset password dan hapus akun dengan modal konfirmasi ketik ulang (`username` / `"HAPUS"`).
-- **Modul (`/admin/modul`):** Dropdown **Modul CPNS** & **Modul PBJP** untuk CRUD modul (Bab/Sub-Bab/Sub-Sub-Bab), editor PDF materi belajar dengan unggahan file ke PostgreSQL, dukungan tampilan PDF sub-modul pada Bab induk, serta CRUD butir latihan.
-- **Paket Soal (`/admin/paket-soal`):** Dropdown **Paket Soal CPNS** & **Paket Soal PBJP** untuk CRUD paket simulasi (judul, deskripsi, durasi, passing grade, status Terbit/Draft, serta **Hak Akses Peserta**: *Semua Akun* vs *Khusus Akun Tertentu*) dan CRUD butir soal di dalamnya. Tersedia paket standar CPNS plus paket khusus **PBJP Level-1** untuk akun `alfarisidnanghilmana` (6 paket modul × 20 soal, 1 paket gabungan 100 soal unik, Rekap Modul 2 15 soal, dan Cheatsheet Modul 2 30 soal).
-- **Soal / Bank Soal (`/admin/soal`):** Dropdown **Soal CPNS** (3.221 soal PDF) & **Soal PBJP** (220 soal unik PBJP Level-1), lengkap dengan status Sudah/Belum Digunakan beserta tautan ke Modul atau Paket Soal terkait, pertanyaan, pilihan ganda (`A–E` atau `A–D`), kunci jawaban, pembahasan, fitur **Penandaan & Keterangan Reviu Soal**, serta fitur **Edit Soal Langsung** yang otomatis tersinkronisasi ke `SimulationQuestion` & `ExampleQuestion` terkait.
+- **Program (`/admin/program`):** CRUD program belajar (`CPNS`, `PBJP`, dan program baru), status aktif/default, serta sinkronisasi dinamis sub-menu dropdown sidebar admin.
+- **Akun (`/admin/akun`):** CRUD akun (`USER`/`ADMIN`), filter peran, pengaturan akses program terpusat, validasi username unik *case-insensitive*, pembuatan akun dengan password default, reset password dan hapus akun dengan modal konfirmasi ketik ulang (`username` / `"HAPUS"`).
+- **Modul (`/admin/modul`):** Dropdown dinamis per program aktif (CPNS & PBJP) untuk CRUD modul (Bab/Sub-Bab/Sub-Sub-Bab), editor PDF materi belajar dengan unggahan file ke PostgreSQL, dukungan tampilan PDF sub-modul pada Bab induk, serta CRUD butir latihan.
+- **Paket Soal (`/admin/paket-soal`):** Dropdown dinamis per program aktif untuk CRUD paket simulasi (judul, deskripsi, durasi, passing grade, status Terbit/Draft) dan CRUD butir soal di dalamnya. Tersedia paket standar & paket fokus CPNS (TWK/TIU/TKP) serta paket **PBJP Level-1** (paket modul, gabungan 100 soal, tryout 100 soal Pusat Diklat Nasional, tryout 80 soal Pusdiklat Pemerintahan RI, dan paket latihan lainnya).
+- **Soal / Bank Soal (`/admin/soal`):** Dropdown dinamis per program aktif (**Soal CPNS** dengan taksonomi `subCategory` & `subSubCategory` serta **Soal PBJP** 556 soal unik), tampilan kartu ringkas dengan toggle Pilihan Ganda, Pembahasan, dan Reviu Admin, lengkap dengan status Sudah/Belum Digunakan beserta tautan ke Modul atau Paket Soal terkait, fitur **Penandaan & Keterangan Reviu Soal**, serta fitur **Edit Soal Langsung** yang otomatis tersinkronisasi ke `SimulationQuestion` & `ExampleQuestion` terkait.
 
 ### 3.6 Changelog (`/changelog`)
 - Halaman khusus `ADMIN` (peserta biasa diarahkan kembali ke `/`) untuk memantau *Release Notes & Log Versi* dengan Semantic Versioning (`X.Y.Z`), lengkap dengan aturan wajib pembaruan sebelum `git push`.

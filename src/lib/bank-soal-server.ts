@@ -50,6 +50,7 @@ export interface BankSoalQueryParams {
   program?: TrackProgram;
   status?: "ALL" | "USED" | "UNUSED";
   category?: "ALL" | BankCategory;
+  subCategory?: string;
   source?: "ALL" | BankSourceBook;
   target?: "ALL" | "MODUL" | "PAKET_SOAL";
   review?: BankReviewFilter;
@@ -93,6 +94,8 @@ function buildSearchRow(item: PdfBankQuestionWithUsage): string {
     item.optionE,
     item.explanation,
     item.sectionTitle,
+    item.subCategory ?? "",
+    item.subSubCategory ?? "",
     item.sourceBook,
     ...item.usages.map((u) => u.title),
     item.review?.note ?? "",
@@ -123,6 +126,7 @@ function buildSummary(questions: PdfBankQuestionWithUsage[]): BankSoalSummary {
     Grasindo: { total: 0, used: 0 },
     "Garuda Eduka": { total: 0, used: 0 },
     "Pelatihan PBJP Level-1": { total: 0, used: 0 },
+    "Pusdiklat Pemerintahan RI — Tryout PBJP Level-1": { total: 0, used: 0 },
   };
 
   for (const q of questions) {
@@ -137,6 +141,9 @@ function buildSummary(questions: PdfBankQuestionWithUsage[]): BankSoalSummary {
     byCat[q.category].total++;
     if (isUsed) byCat[q.category].used++;
 
+    if (!byBook[q.sourceBook]) {
+      byBook[q.sourceBook] = { total: 0, used: 0 };
+    }
     byBook[q.sourceBook].total++;
     if (isUsed) byBook[q.sourceBook].used++;
 
@@ -188,6 +195,8 @@ export function applyReviewToBankCache(
 
 export interface BankQuestionEditPatch {
   category: BankCategory;
+  subCategory?: string | null;
+  subSubCategory?: string | null;
   questionText: string;
   optionA: string;
   optionB: string;
@@ -214,6 +223,12 @@ export function applyEditToBankCache(
       const nextItem: PdfBankQuestionWithUsage = {
         ...prev,
         category: patch.category,
+        subCategory:
+          patch.subCategory !== undefined ? patch.subCategory : prev.subCategory,
+        subSubCategory:
+          patch.subSubCategory !== undefined
+            ? patch.subSubCategory
+            : prev.subSubCategory,
         questionText: patch.questionText,
         optionA: patch.optionA,
         optionB: patch.optionB,
@@ -322,6 +337,8 @@ async function getMatchedBank(program: TrackProgram = "CPNS"): Promise<MatchedCa
     return {
       ...pq,
       category: ov.category,
+      subCategory: ov.subCategory ?? pq.subCategory ?? null,
+      subSubCategory: ov.subSubCategory ?? pq.subSubCategory ?? null,
       questionText: ov.questionText,
       optionA: ov.optionA,
       optionB: ov.optionB,
@@ -391,6 +408,7 @@ export async function queryBankSoalPage(
     program = "CPNS",
     status = "ALL",
     category = "ALL",
+    subCategory = "ALL",
     source = "ALL",
     target = "ALL",
     review = "ALL",
@@ -409,6 +427,7 @@ export async function queryBankSoalPage(
     if (status === "USED" && !isUsed) continue;
     if (status === "UNUSED" && isUsed) continue;
     if (category !== "ALL" && item.category !== category) continue;
+    if (subCategory !== "ALL" && item.subCategory !== subCategory) continue;
     if (source !== "ALL" && item.sourceBook !== source) continue;
     if (target === "MODUL" && !item.usages.some((u) => u.kind === "MODUL")) {
       continue;

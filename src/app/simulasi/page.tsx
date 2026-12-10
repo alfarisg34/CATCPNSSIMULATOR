@@ -54,7 +54,8 @@ export default async function SimulasiListPage({
         user.userId,
         user.role,
         user.hasCpnsAccess,
-        user.hasPbjpAccess
+        user.hasPbjpAccess,
+        user.allowedProgramCodes
       ),
       select: {
         id: true,
@@ -78,7 +79,16 @@ export default async function SimulasiListPage({
     }),
     prisma.simulationAttempt.findMany({
       where: { userId: user.userId, status: "IN_PROGRESS" },
-      select: { simulationId: true },
+      select: {
+        simulationId: true,
+        startedAt: true,
+        _count: {
+          select: {
+            answers: { where: { selectedOption: { not: null } } },
+          },
+        },
+      },
+      orderBy: { startedAt: "desc" },
     }),
     prisma.simulationAttempt.groupBy({
       by: ["simulationId"],
@@ -131,7 +141,19 @@ export default async function SimulasiListPage({
     (a, b) => getPriority(a) - getPriority(b)
   );
 
-  const inProgressSet = new Set(inProgressAttempts.map((a) => a.simulationId));
+  const nowMs = Date.now();
+  const inProgressMap = new Map<
+    string,
+    { startedAt: Date; answeredCount: number }
+  >();
+  for (const a of inProgressAttempts) {
+    if (!inProgressMap.has(a.simulationId)) {
+      inProgressMap.set(a.simulationId, {
+        startedAt: a.startedAt,
+        answeredCount: a._count.answers,
+      });
+    }
+  }
   const statsMap = new Map(
     allTimeStats.map((s) => [
       s.simulationId,
@@ -156,6 +178,13 @@ export default async function SimulasiListPage({
       PBJP: 0,
     };
     const pkgStat = statsMap.get(sim.id);
+    const inProg = inProgressMap.get(sim.id);
+    const expiresAtMs =
+      inProg && sim.durationMinutes > 0
+        ? inProg.startedAt.getTime() + sim.durationMinutes * 60 * 1000
+        : null;
+    const isActiveInProgress =
+      Boolean(inProg) && (expiresAtMs === null || nowMs < expiresAtMs);
     return {
       id: sim.id,
       title: sim.title,
@@ -173,7 +202,12 @@ export default async function SimulasiListPage({
       tkpCount: counts.TKP,
       pbjpCount: counts.PBJP,
       simTag: getSimulationTag(counts.TWK, counts.TIU, counts.TKP, counts.PBJP),
-      hasInProgress: inProgressSet.has(sim.id),
+      hasInProgress: isActiveInProgress,
+      remainingQuestions:
+        isActiveInProgress && inProg
+          ? Math.max(0, sim._count.questions - inProg.answeredCount)
+          : null,
+      inProgressExpiresAtMs: isActiveInProgress ? expiresAtMs : null,
       hasCompletedBefore: completedSimSet.has(sim.id),
       maxScore: pkgStat?.maxScore ?? null,
       minScore: pkgStat?.minScore ?? null,

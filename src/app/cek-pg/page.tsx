@@ -100,6 +100,60 @@ export default async function CekPassingGradePage() {
           </div>
         </section>
 
+        {/* Target Waktu Pengerjaan Soal */}
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-base font-bold text-slate-900">
+              Target Waktu Pengerjaan Soal SKD
+            </h2>
+            <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold text-slate-700">
+              Total 100 Menit (110 Soal)
+            </span>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-slate-50 text-slate-600 uppercase">
+                <tr>
+                  <th className="px-4 py-3 font-semibold">Subtes</th>
+                  <th className="px-4 py-3 font-semibold">Jumlah Soal</th>
+                  <th className="px-4 py-3 font-semibold">Alokasi Waktu</th>
+                  <th className="px-4 py-3 font-semibold">Target per Soal</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-slate-900">TWK</td>
+                  <td className="px-4 py-3">30 soal</td>
+                  <td className="px-4 py-3">25 menit</td>
+                  <td className="px-4 py-3 font-bold text-blue-800">50 detik</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-slate-900">TIU</td>
+                  <td className="px-4 py-3">35 soal</td>
+                  <td className="px-4 py-3">40 menit</td>
+                  <td className="px-4 py-3 font-bold text-blue-800">±68 detik</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-slate-900">TKP</td>
+                  <td className="px-4 py-3">45 soal</td>
+                  <td className="px-4 py-3">30 menit</td>
+                  <td className="px-4 py-3 font-bold text-blue-800">40 detik</td>
+                </tr>
+                <tr className="bg-slate-50/70">
+                  <td className="px-4 py-3 font-semibold text-slate-900">
+                    Cek Ulang
+                  </td>
+                  <td className="px-4 py-3">110 soal</td>
+                  <td className="px-4 py-3">5 menit</td>
+                  <td className="px-4 py-3 font-medium text-slate-700">
+                    Pastikan semua terisi
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
         {/* Tabel Passing Grade Semua Formasi */}
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
           <h2 className="text-base font-bold text-slate-900">

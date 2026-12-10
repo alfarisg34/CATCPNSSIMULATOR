@@ -38,7 +38,13 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
-  const [activeProgram, setActiveProgram] = useState<"CPNS" | "PBJP">("CPNS");
+  const [activeProgram, setActiveProgram] = useState<string>("CPNS");
+  const [programList, setProgramList] = useState<
+    Array<{ code: string; name: string }>
+  >([
+    { code: "CPNS", name: "CPNS" },
+    { code: "PBJP", name: "PBJP" },
+  ]);
   const [openDropdowns, setOpenDropdowns] = useState<Record<string, boolean>>({
     "/admin/modul": pathname.startsWith("/admin/modul"),
     "/admin/paket-soal": pathname.startsWith("/admin/paket-soal"),
@@ -48,7 +54,7 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
   useEffect(() => {
     try {
       const p = new URLSearchParams(window.location.search).get("program");
-      setActiveProgram(p === "PBJP" ? "PBJP" : "CPNS");
+      setActiveProgram(p ? p.toUpperCase() : "CPNS");
     } catch {
       // ignore
     }
@@ -110,11 +116,42 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
 
   const isAdminView = adminOnly || user.role === "ADMIN";
 
+  useEffect(() => {
+    if (!isAdminView) return;
+    let cancelled = false;
+    async function loadPrograms() {
+      try {
+        const res = await fetch("/api/admin/programs?onlyActive=true", {
+          cache: "no-store",
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!cancelled && Array.isArray(data?.programs) && data.programs.length > 0) {
+          setProgramList(
+            data.programs.map((p: { code: string; name: string }) => ({
+              code: p.code,
+              name: p.name,
+            }))
+          );
+        }
+      } catch {
+        // keep fallback
+      }
+    }
+    loadPrograms();
+    const onProgramsUpdated = () => loadPrograms();
+    window.addEventListener("programs-updated", onProgramsUpdated);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("programs-updated", onProgramsUpdated);
+    };
+  }, [isAdminView]);
+
   const navItems: Array<{
     href: string;
     label: string;
     icon: typeof Users;
-    children?: Array<{ href: string; label: string; program: "CPNS" | "PBJP" }>;
+    children?: Array<{ href: string; label: string; program: string }>;
   }> = isAdminView
     ? [
         { href: "/admin/akun", label: "Akun", icon: Users },
@@ -124,52 +161,31 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
           href: "/admin/modul",
           label: "Modul",
           icon: BookOpen,
-          children: [
-            {
-              href: "/admin/modul?program=CPNS",
-              label: "Modul CPNS",
-              program: "CPNS",
-            },
-            {
-              href: "/admin/modul?program=PBJP",
-              label: "Modul PBJP",
-              program: "PBJP",
-            },
-          ],
+          children: programList.map((p) => ({
+            href: `/admin/modul?program=${encodeURIComponent(p.code)}`,
+            label: `Modul ${p.code}`,
+            program: p.code,
+          })),
         },
         {
           href: "/admin/paket-soal",
           label: "Paket Soal",
           icon: ClipboardCheck,
-          children: [
-            {
-              href: "/admin/paket-soal?program=CPNS",
-              label: "Paket Soal CPNS",
-              program: "CPNS",
-            },
-            {
-              href: "/admin/paket-soal?program=PBJP",
-              label: "Paket Soal PBJP",
-              program: "PBJP",
-            },
-          ],
+          children: programList.map((p) => ({
+            href: `/admin/paket-soal?program=${encodeURIComponent(p.code)}`,
+            label: `Paket Soal ${p.code}`,
+            program: p.code,
+          })),
         },
         {
           href: "/admin/soal",
           label: "Soal",
           icon: Database,
-          children: [
-            {
-              href: "/admin/soal?program=CPNS",
-              label: "Soal CPNS",
-              program: "CPNS",
-            },
-            {
-              href: "/admin/soal?program=PBJP",
-              label: "Soal PBJP",
-              program: "PBJP",
-            },
-          ],
+          children: programList.map((p) => ({
+            href: `/admin/soal?program=${encodeURIComponent(p.code)}`,
+            label: `Soal ${p.code}`,
+            program: p.code,
+          })),
         },
         { href: "/changelog", label: "Changelog", icon: History },
         { href: "/profil", label: "Profil", icon: UserCog },

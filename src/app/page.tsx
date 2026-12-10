@@ -37,7 +37,8 @@ export default async function DashboardPage() {
         user.userId,
         user.role,
         user.hasCpnsAccess,
-        user.hasPbjpAccess
+        user.hasPbjpAccess,
+        user.allowedProgramCodes
       ),
       select: {
         id: true,
@@ -77,7 +78,8 @@ export default async function DashboardPage() {
     user.userId,
     user.role,
     user.hasCpnsAccess,
-    user.hasPbjpAccess
+    user.hasPbjpAccess,
+    user.allowedProgramCodes
   );
 
   const visibleSimIds = new Set(simulations.map((s) => s.id));

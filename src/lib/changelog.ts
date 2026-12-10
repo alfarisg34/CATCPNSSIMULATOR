@@ -24,48 +24,41 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
-    version: "1.11.0",
-    date: "2026-12-10",
-    type: "MINOR",
-    title: "CRUD Program Admin (/admin/program), Kontrol Akses PBJP Terpusat & Ketahanan Koneksi DB",
-    items: [
-      {
-        tag: "FEAT",
-        title: "Halaman & Menu CRUD Program Belajar (/admin/program)",
-        description:
-          "Menambahkan model Program dan UserProgramAccess beserta halaman /admin/program dan API /api/admin/programs untuk mengelola daftar program (CPNS, PBJP, dan program baru), status aktif/default, serta dropdown Program pada halaman edit Paket Soal (/admin/paket-soal/[id]) dan edit Modul (/admin/modul/[moduleId]).",
-      },
-      {
-        tag: "FEAT",
-        title: "Migrasi Akses PBJP Berbasis Akun (User.hasPbjpAccess) & Edit Program di Detail Akun",
-        description:
-          "Menambahkan User.hasPbjpAccess agar seluruh modul dan paket soal PBJP terbuka bagi akun yang memiliki akses PBJP (tidak lagi terkunci 1 akun), menambahkan editor akses program CPNS & PBJP di /admin/akun/[userId], serta menampilkan hanya program aktif pada kolom Akses Program di /admin/akun.",
-      },
-      {
-        tag: "FIX",
-        title: "Auto-Retry Koneksi Neon, Hapus Badge Sidebar PBJP & Perbaikan Label Paket",
-        description:
-          "Menambahkan mekanisme auto-retry pada Prisma Client untuk gangguan koneksi sementara Neon, menghapus badge PBJP di sub-menu sidebar admin, serta membatasi label STANDAR RESMI BKN agar hanya tampil untuk paket CPNS.",
-      },
-    ],
-  },
-  {
     version: "1.10.0",
     date: "2026-12-10",
     type: "MINOR",
-    title: "Paket Try Out Kompetensi PBJP Level-1 (100 Soal) & Pembaruan Bank Soal PBJP",
+    title:
+      "CRUD Program Dinamis, Keluar Ujian & Sisa Waktu, Taksonomi CPNS, serta Ekspansi Paket Soal CPNS & PBJP",
     items: [
       {
-        tag: "CONTENT",
-        title: "Paket Try Out Kompetensi PBJP Level-1 — Paket Lengkap (100 Soal)",
+        tag: "FEAT",
+        title: "Halaman CRUD Program Belajar (/admin/program) & Sinkronisasi Sidebar Dinamis",
         description:
-          "Menambahkan 100 soal Try Out Pelatihan Kompetensi PBJP Level-1 (4 opsi A–D, durasi 120 menit, passing grade 80% / skor 400 dari 500) lengkap dengan kunci jawaban terverifikasi, pembahasan, serta penugasan akses untuk akun program PBJP.",
+          "Menambahkan model Program dan UserProgramAccess beserta halaman /admin/program dan API /api/admin/programs untuk mengelola daftar program aktif/default, menampilkan dropdown sidebar admin (Modul, Paket Soal, Bank Soal) secara dinamis mengikuti program yang aktif, menambahkan editor akses program di /admin/akun/[userId], serta menyederhanakan kontrol akses agar terpusat per program.",
+      },
+      {
+        tag: "FEAT",
+        title: "Tombol Keluar Ujian, Double Validasi & Info Sisa Soal / Sisa Waktu",
+        description:
+          "Menambahkan tombol Keluar pada halaman ujian CAT (/simulasi/ujian/[attemptId]) untuk semua paket soal dan semua program. Paket dengan batas waktu menampilkan modal konfirmasi ('Apakah Anda yakin ingin keluar?') sebelum keluar, dan kartu paket pada /simulasi menampilkan Sisa Soal serta countdown Sisa Waktu secara real-time.",
+      },
+      {
+        tag: "FEAT",
+        title: "Taksonomi Sub-Kategori Soal CPNS, Kartu Ringkas Bank Soal & Target Waktu di /cek-pg",
+        description:
+          "Menambahkan klasifikasi subCategory dan subSubCategory (src/lib/cpns-taxonomy.ts) untuk seluruh soal CPNS, menyederhanakan kartu soal di /admin/soal dengan toggle Pilihan Ganda, Pembahasan, dan Reviu Admin, serta menambahkan tabel target waktu pengerjaan per subtes (TWK, TIU, TKP, Cek Ulang) pada halaman /cek-pg.",
+      },
+      {
+        tag: "CONTENT",
+        title: "Ekspansi Bank Soal PBJP (556 Soal), Paket Tryout PBJP & 9 Paket Fokus CPNS",
+        description:
+          "Menambahkan paket Try Out Kompetensi PBJP Level-1 (100 soal), 3 paket Google Form PBJP, Tryout PBJ Level-1 Pusat Diklat Nasional (100 soal), dan Tryout PBJP Level-1 Pusdiklat Pemerintahan RI (80 soal) sehingga Bank Soal PBJP mencapai 556 soal unik; serta menambahkan 9 paket fokus CPNS baru (3 paket TWK @ 30 soal, 3 paket TIU @ 35 soal, 3 paket TKP @ 45 soal — total 330 soal unik belum terpakai dengan distribusi sub-kategori merata).",
       },
       {
         tag: "FIX",
-        title: "Tampilan Dinamis Jumlah Bank Soal PBJP & Force-Dynamic Paket Soal",
+        title: "Audit & Deduplikasi Bank Soal, Ketahanan Koneksi Neon & Perbaikan Filter byBook",
         description:
-          "Memperbarui judul dan deskripsi Bank Soal PBJP di /admin/soal agar menampilkan total soal secara dinamis (320 soal) dan memastikan /admin/paket-soal selalu memuat data terbaru dari database.",
+          "Mengaudit dan membersihkan duplikasi serta opsi bermasalah pada bank soal CPNS, menambahkan mekanisme auto-retry pada Prisma Client untuk gangguan koneksi sementara Neon, membatasi label STANDAR RESMI BKN khusus paket CPNS, serta memperbaiki inisialisasi dinamis byBook pada bank-soal-server.ts.",
       },
     ],
   },

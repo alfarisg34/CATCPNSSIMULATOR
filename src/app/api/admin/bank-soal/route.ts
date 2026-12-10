@@ -25,6 +25,7 @@ export async function GET(req: NextRequest) {
   const program = sp.get("program") === "PBJP" ? "PBJP" : "CPNS";
   const statusRaw = sp.get("status");
   const catRaw = sp.get("category");
+  const subCategoryRaw = sp.get("subCategory")?.trim() || "ALL";
   const sourceRaw = sp.get("source");
   const targetRaw = sp.get("target");
   const reviewRaw = sp.get("review") as BankReviewFilter | null;
@@ -42,6 +43,7 @@ export async function GET(req: NextRequest) {
       catRaw === "PBJP"
         ? (catRaw as BankCategory)
         : "ALL",
+    subCategory: subCategoryRaw,
     source:
       sourceRaw === "Bintang Wahyu" ||
       sourceRaw === "Grasindo" ||

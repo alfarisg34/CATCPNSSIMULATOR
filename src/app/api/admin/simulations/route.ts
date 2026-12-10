@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { TrackProgram } from "@prisma/client";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
@@ -13,7 +12,10 @@ export async function POST(req: NextRequest) {
   const title = typeof body?.title === "string" ? body.title.trim() : "";
   const description =
     typeof body?.description === "string" ? body.description.trim() : "";
-  const program: TrackProgram = body?.program === "PBJP" ? "PBJP" : "CPNS";
+  const program: string =
+    typeof body?.program === "string" && body.program.trim()
+      ? body.program.trim().toUpperCase()
+      : "CPNS";
   const durationMinutes =
     body?.durationMinutes === 0 ? 0 : Number(body?.durationMinutes) || 100;
   const passingGradeTwk = Number(body?.passingGradeTwk) || 0;

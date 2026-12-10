@@ -40,6 +40,14 @@ export async function POST(
       simulationId,
       category,
       subtopic: typeof body.subtopic === "string" ? body.subtopic : category,
+      subCategory:
+        typeof body.subCategory === "string" && body.subCategory.trim()
+          ? body.subCategory.trim()
+          : null,
+      subSubCategory:
+        typeof body.subSubCategory === "string" && body.subSubCategory.trim()
+          ? body.subSubCategory.trim()
+          : null,
       questionText: String(body.questionText),
       optionA: String(body.optionA || ""),
       optionB: String(body.optionB || ""),

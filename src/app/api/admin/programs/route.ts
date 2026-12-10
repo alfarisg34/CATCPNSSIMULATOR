@@ -3,15 +3,18 @@ import { getSessionUser } from "@/lib/auth";
 import { ensureDefaultPrograms } from "@/lib/programs";
 import { prisma } from "@/lib/prisma";
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   const session = await getSessionUser();
   if (!session || session.role !== "ADMIN") {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
+  const onlyActive = req.nextUrl.searchParams.get("onlyActive") === "true";
+
   await ensureDefaultPrograms();
   const [programs, modCounts, simCounts] = await Promise.all([
     prisma.program.findMany({
+      where: onlyActive ? { isActive: true } : undefined,
       include: { _count: { select: { userAccesses: true } } },
       orderBy: [{ order: "asc" }, { createdAt: "asc" }],
     }),

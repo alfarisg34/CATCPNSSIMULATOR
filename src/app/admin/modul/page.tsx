@@ -1,10 +1,11 @@
 import { redirect } from "next/navigation";
 import { BookOpen } from "lucide-react";
-import { TrackProgram } from "@prisma/client";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { AppNavbar } from "@/components/AppNavbar";
 import { AdminModulClient } from "@/components/AdminModulClient";
+
+export const dynamic = "force-dynamic";
 
 export default async function AdminModulPage({
   searchParams,
@@ -16,7 +17,10 @@ export default async function AdminModulPage({
   if (user.role !== "ADMIN") redirect("/");
 
   const { program } = await searchParams;
-  const activeProgram: TrackProgram = program === "PBJP" ? "PBJP" : "CPNS";
+  const activeProgram =
+    typeof program === "string" && program.trim()
+      ? program.trim().toUpperCase()
+      : "CPNS";
 
   const modules = await prisma.module.findMany({
     where: { program: activeProgram },
@@ -49,9 +53,9 @@ export default async function AdminModulPage({
               Kelola Modul — {activeProgram}
             </h1>
             <p className="text-xs text-slate-500">
-              {activeProgram === "PBJP"
-                ? "Modul materi PBJP Level-1 (khusus akun terpilih)."
-                : "Tambah, ubah struktur Bab/Sub-Bab/Sub-Sub-Bab, atau hapus modul materi SKD."}
+              {activeProgram === "CPNS"
+                ? "Tambah, ubah struktur Bab/Sub-Bab/Sub-Sub-Bab, atau hapus modul materi SKD."
+                : `Kelola modul materi untuk program ${activeProgram}.`}
             </p>
           </div>
         </div>

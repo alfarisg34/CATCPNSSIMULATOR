@@ -13,21 +13,32 @@ interface EditUserData {
   role: "USER" | "ADMIN";
   hasCpnsAccess: boolean;
   hasPbjpAccess: boolean;
+  activeProgramCodes?: string[];
 }
 
 export function AdminAkunEditClient({
   user,
+  programOptions = [
+    { code: "CPNS", name: "Program CPNS (SKD: TWK, TIU, TKP)" },
+    { code: "PBJP", name: "Program PBJP Level-1" },
+  ],
   isSelf,
 }: {
   user: EditUserData;
+  programOptions?: Array<{ code: string; name: string }>;
   isSelf: boolean;
 }) {
   const router = useRouter();
   const [username, setUsername] = useState(user.username);
   const [name, setName] = useState(user.name);
   const [role, setRole] = useState<"USER" | "ADMIN">(user.role);
-  const [hasCpnsAccess, setHasCpnsAccess] = useState(user.hasCpnsAccess);
-  const [hasPbjpAccess, setHasPbjpAccess] = useState(user.hasPbjpAccess);
+  const initialCodes =
+    user.activeProgramCodes ??
+    [
+      ...(user.hasCpnsAccess ? ["CPNS"] : []),
+      ...(user.hasPbjpAccess ? ["PBJP"] : []),
+    ];
+  const [programCodes, setProgramCodes] = useState<string[]>(initialCodes);
   const [password, setPassword] = useState("");
   const [saving, setSaving] = useState(false);
   const [showResetModal, setShowResetModal] = useState(false);
@@ -48,8 +59,12 @@ export function AdminAkunEditClient({
           username,
           name,
           role,
-          hasCpnsAccess: role === "ADMIN" ? true : hasCpnsAccess,
-          hasPbjpAccess: role === "ADMIN" ? true : hasPbjpAccess,
+          grantedProgramCodes:
+            role === "ADMIN" ? programOptions.map((p) => p.code) : programCodes,
+          hasCpnsAccess:
+            role === "ADMIN" ? true : programCodes.includes("CPNS"),
+          hasPbjpAccess:
+            role === "ADMIN" ? true : programCodes.includes("PBJP"),
           password,
         }),
       });
@@ -144,36 +159,39 @@ export function AdminAkunEditClient({
             </div>
           ) : (
             <div className="flex flex-wrap gap-2.5">
-              <label
-                className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold cursor-pointer transition ${
-                  hasCpnsAccess
-                    ? "border-emerald-300 bg-emerald-50 text-emerald-900"
-                    : "border-slate-200 bg-slate-50 text-slate-600"
-                }`}
-              >
-                <input
-                  type="checkbox"
-                  checked={hasCpnsAccess}
-                  onChange={(e) => setHasCpnsAccess(e.target.checked)}
-                  className="h-3.5 w-3.5 rounded border-slate-300 text-emerald-700"
-                />
-                <span>Program CPNS (SKD: TWK, TIU, TKP)</span>
-              </label>
-              <label
-                className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold cursor-pointer transition ${
-                  hasPbjpAccess
-                    ? "border-slate-900 bg-slate-900 text-white"
-                    : "border-slate-200 bg-slate-50 text-slate-700"
-                }`}
-              >
-                <input
-                  type="checkbox"
-                  checked={hasPbjpAccess}
-                  onChange={(e) => setHasPbjpAccess(e.target.checked)}
-                  className="h-3.5 w-3.5 rounded border-slate-300 text-blue-700"
-                />
-                <span>Program PBJP Level-1</span>
-              </label>
+              {programOptions.map((prog) => {
+                const checked = programCodes.includes(prog.code);
+                return (
+                  <label
+                    key={prog.code}
+                    className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold cursor-pointer transition ${
+                      checked
+                        ? prog.code === "CPNS"
+                          ? "border-emerald-300 bg-emerald-50 text-emerald-900"
+                          : "border-slate-900 bg-slate-900 text-white"
+                        : "border-slate-200 bg-slate-50 text-slate-600"
+                    }`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={(e) => {
+                        if (e.target.checked) {
+                          setProgramCodes((prev) =>
+                            prev.includes(prog.code) ? prev : [...prev, prog.code]
+                          );
+                        } else {
+                          setProgramCodes((prev) =>
+                            prev.filter((c) => c !== prog.code)
+                          );
+                        }
+                      }}
+                      className="h-3.5 w-3.5 rounded border-slate-300 text-blue-700"
+                    />
+                    <span>{prog.name}</span>
+                  </label>
+                );
+              })}
             </div>
           )}
         </div>

@@ -34,7 +34,7 @@ export function AdminSoalClient({
   participantUsers = [],
 }: {
   initialSimulations: SimulationRow[];
-  program?: "CPNS" | "PBJP";
+  program?: string;
   participantUsers?: ParticipantUserOption[];
 }) {
   const [sims, setSims] = useState<SimulationRow[]>(initialSimulations);
@@ -303,7 +303,7 @@ export function AdminSoalClient({
                       ? `PBJP Total PG ${sim.passingGradeTotal ?? 80}`
                       : `TWK ${sim.passingGradeTwk} · TIU ${sim.passingGradeTiu} · TKP ${sim.passingGradeTkp}`}
                   </td>
-                  <td className="py-3 px-4 space-y-1">
+                  <td className="py-3 px-4">
                     <div>
                       {sim.isPublished ? (
                         <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
@@ -314,19 +314,6 @@ export function AdminSoalClient({
                         <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
                           <EyeOff className="h-3 w-3" />
                           Draft
-                        </span>
-                      )}
-                    </div>
-                    <div>
-                      {sim.isRestricted ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold text-amber-800">
-                          <Lock className="h-2.5 w-2.5" />
-                          Khusus {sim._count.allowedUsers ?? 0} Akun
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-0.5 text-[10px] font-semibold text-blue-700">
-                          <Globe className="h-2.5 w-2.5" />
-                          Semua Akun
                         </span>
                       )}
                     </div>

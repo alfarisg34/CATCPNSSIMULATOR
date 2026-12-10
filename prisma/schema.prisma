@@ -150,10 +150,12 @@ model ModuleProgress {
 }
 
 model ExampleQuestion {
-  id            String   @id @default(cuid())
-  moduleId      String
-  module        Module   @relation(fields: [moduleId], references: [id], onDelete: Cascade)
-  questionText  String   @db.Text
+  id             String   @id @default(cuid())
+  moduleId       String
+  module         Module   @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  subCategory    String?
+  subSubCategory String?
+  questionText   String   @db.Text
   imageUrl      String?
   optionA       String   @db.Text
   optionB       String   @db.Text
@@ -187,12 +189,14 @@ model Simulation {
 }
 
 model SimulationQuestion {
-  id            String          @id @default(cuid())
-  simulationId  String
-  simulation    Simulation      @relation(fields: [simulationId], references: [id], onDelete: Cascade)
-  category      SkdCategory
-  subtopic      String?
-  questionText  String          @db.Text
+  id             String          @id @default(cuid())
+  simulationId   String
+  simulation     Simulation      @relation(fields: [simulationId], references: [id], onDelete: Cascade)
+  category       SkdCategory
+  subtopic       String?
+  subCategory    String?
+  subSubCategory String?
+  questionText   String          @db.Text
   imageUrl      String?
   optionA       String          @db.Text
   optionB       String          @db.Text
@@ -246,9 +250,11 @@ model PdfQuestionReview {
 }
 
 model PdfQuestionOverride {
-  questionId    String      @id
-  category      SkdCategory
-  questionText  String      @db.Text
+  questionId     String      @id
+  category       SkdCategory
+  subCategory    String?
+  subSubCategory String?
+  questionText   String      @db.Text
   optionA       String      @db.Text
   optionB       String      @db.Text
   optionC       String      @db.Text

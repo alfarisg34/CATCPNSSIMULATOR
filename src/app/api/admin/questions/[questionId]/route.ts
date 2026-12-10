@@ -38,6 +38,18 @@ export async function PATCH(
         typeof body.subtopic === "string"
           ? body.subtopic.trim() || category
           : existing.subtopic,
+      subCategory:
+        body.subCategory !== undefined
+          ? typeof body.subCategory === "string" && body.subCategory.trim()
+            ? body.subCategory.trim()
+            : null
+          : existing.subCategory,
+      subSubCategory:
+        body.subSubCategory !== undefined
+          ? typeof body.subSubCategory === "string" && body.subSubCategory.trim()
+            ? body.subSubCategory.trim()
+            : null
+          : existing.subSubCategory,
       questionText:
         typeof body.questionText === "string" && body.questionText.trim()
           ? body.questionText.trim()

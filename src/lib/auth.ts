@@ -22,6 +22,7 @@ export interface SessionPayload {
   sessionId: string;
   hasCpnsAccess?: boolean;
   hasPbjpAccess?: boolean;
+  allowedProgramCodes?: string[];
 }
 
 export async function hashPassword(password: string): Promise<string> {
@@ -71,7 +72,12 @@ export async function verifySessionToken(
 
 export const getSessionUser = cache(
   async (): Promise<
-    (SessionPayload & { hasCpnsAccess: boolean; hasPbjpAccess: boolean }) | null
+    | (SessionPayload & {
+        hasCpnsAccess: boolean;
+        hasPbjpAccess: boolean;
+        allowedProgramCodes: string[];
+      })
+    | null
   > => {
     const cookieStore = await cookies();
     const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
@@ -90,6 +96,9 @@ export const getSessionUser = cache(
         hasPbjpAccess: true,
         activeSessionId: true,
         lastActiveAt: true,
+        programAccesses: {
+          select: { program: { select: { code: true } } },
+        },
       },
     });
     if (
@@ -113,6 +122,12 @@ export const getSessionUser = cache(
         .catch(() => {});
     }
 
+    const codeSet = new Set<string>(
+      dbUser.programAccesses.map((pa) => pa.program.code)
+    );
+    if (dbUser.hasCpnsAccess) codeSet.add("CPNS");
+    if (dbUser.hasPbjpAccess) codeSet.add("PBJP");
+
     return {
       userId: dbUser.id,
       username: dbUser.username,
@@ -120,6 +135,7 @@ export const getSessionUser = cache(
       role: dbUser.role,
       hasCpnsAccess: dbUser.hasCpnsAccess,
       hasPbjpAccess: dbUser.hasPbjpAccess,
+      allowedProgramCodes: Array.from(codeSet),
       sessionId: verified.sessionId,
     };
   }

@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { Users } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
+import { getPrograms } from "@/lib/programs";
 import { prisma } from "@/lib/prisma";
 import { AppNavbar } from "@/components/AppNavbar";
 import { AdminAkunEditClient } from "@/components/AdminAkunEditClient";
@@ -17,19 +18,31 @@ export default async function AdminEditAkunPage({
   if (session.role !== "ADMIN") redirect("/");
 
   const { userId } = await params;
-  const targetUser = await prisma.user.findUnique({
-    where: { id: userId },
-    select: {
-      id: true,
-      username: true,
-      name: true,
-      role: true,
-      hasCpnsAccess: true,
-      hasPbjpAccess: true,
-    },
-  });
+  const [targetUser, programs] = await Promise.all([
+    prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        id: true,
+        username: true,
+        name: true,
+        role: true,
+        hasCpnsAccess: true,
+        hasPbjpAccess: true,
+        programAccesses: {
+          select: { program: { select: { code: true } } },
+        },
+      },
+    }),
+    getPrograms(true),
+  ]);
 
   if (!targetUser) notFound();
+
+  const codeSet = new Set<string>(
+    targetUser.programAccesses.map((pa) => pa.program.code)
+  );
+  if (targetUser.hasCpnsAccess) codeSet.add("CPNS");
+  if (targetUser.hasPbjpAccess) codeSet.add("PBJP");
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-slate-50">
@@ -51,7 +64,19 @@ export default async function AdminEditAkunPage({
         </div>
 
         <AdminAkunEditClient
-          user={targetUser}
+          user={{
+            id: targetUser.id,
+            username: targetUser.username,
+            name: targetUser.name,
+            role: targetUser.role,
+            hasCpnsAccess: targetUser.hasCpnsAccess,
+            hasPbjpAccess: targetUser.hasPbjpAccess,
+            activeProgramCodes: Array.from(codeSet),
+          }}
+          programOptions={programs.map((p) => ({
+            code: p.code,
+            name: p.name,
+          }))}
           isSelf={targetUser.id === session.userId}
         />
       </main>

@@ -43,13 +43,28 @@ export async function POST(req: NextRequest) {
   }
 
   const role = body?.role === "ADMIN" ? "ADMIN" : "USER";
-  const grantCpnsAccess =
-    body?.grantCpnsAccess !== undefined ? Boolean(body.grantCpnsAccess) : true;
-  const grantPbjpAccess = Boolean(body?.grantPbjpAccess);
+  const grantedCodes: string[] = Array.isArray(body?.grantedProgramCodes)
+    ? body.grantedProgramCodes
+        .filter((c: unknown): c is string => typeof c === "string")
+        .map((c: string) => c.trim().toUpperCase())
+    : [
+        ...(body?.grantCpnsAccess !== false ? ["CPNS"] : []),
+        ...(body?.grantPbjpAccess ? ["PBJP"] : []),
+      ];
+  const grantCpnsAccess = grantedCodes.includes("CPNS");
+  const grantPbjpAccess = grantedCodes.includes("PBJP");
   const rawPassword =
     typeof body?.password === "string" && body.password.trim()
       ? body.password.trim()
       : "catcpnssimulator";
+
+  const matchedPrograms =
+    role === "USER" && grantedCodes.length > 0
+      ? await prisma.program.findMany({
+          where: { code: { in: grantedCodes } },
+          select: { id: true, code: true },
+        })
+      : [];
 
   const created = await prisma.user.create({
     data: {
@@ -59,6 +74,13 @@ export async function POST(req: NextRequest) {
       role,
       hasCpnsAccess: role === "ADMIN" ? true : grantCpnsAccess,
       hasPbjpAccess: role === "ADMIN" ? true : grantPbjpAccess,
+      ...(matchedPrograms.length > 0
+        ? {
+            programAccesses: {
+              create: matchedPrograms.map((p) => ({ programId: p.id })),
+            },
+          }
+        : {}),
     },
     select: {
       id: true,
@@ -77,6 +99,8 @@ export async function POST(req: NextRequest) {
         ...created,
         hasCpnsAccess: role === "ADMIN" || created.hasCpnsAccess,
         hasPbjpAccess: role === "ADMIN" || created.hasPbjpAccess,
+        activeProgramCodes:
+          role === "ADMIN" ? ["CPNS", "PBJP"] : grantedCodes,
         pbjpModuleCount: 0,
         pbjpSimulationCount: 0,
       },

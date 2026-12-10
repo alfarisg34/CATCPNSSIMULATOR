@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ClipboardCheck, Clock, ArrowUpRight, ArrowDownRight } from "lucide-react";
 import { StartSimulationButton } from "@/components/StartSimulationButton";
 
@@ -24,6 +24,8 @@ export interface SimulasiCardData {
   pbjpCount: number;
   simTag: SimCategoryTag;
   hasInProgress: boolean;
+  remainingQuestions: number | null;
+  inProgressExpiresAtMs: number | null;
   hasCompletedBefore: boolean;
   maxScore: number | null;
   minScore: number | null;
@@ -37,6 +39,57 @@ const SIM_TAG_STYLES: Record<SimCategoryTag, string> = {
   PBJP: "bg-indigo-50 text-indigo-700 border-indigo-200",
   CAMPURAN: "bg-purple-50 text-purple-700 border-purple-200",
 };
+
+function formatRemainingDuration(secondsLeft: number): string {
+  const s = Math.max(0, Math.floor(secondsLeft));
+  const hrs = Math.floor(s / 3600);
+  const mins = Math.floor((s % 3600) / 60);
+  const secs = s % 60;
+  return [hrs, mins, secs].map((v) => String(v).padStart(2, "0")).join(":");
+}
+
+function InProgressStatusBadge({
+  remainingQuestions,
+  expiresAtMs,
+}: {
+  remainingQuestions: number | null;
+  expiresAtMs: number | null;
+}) {
+  const [secondsLeft, setSecondsLeft] = useState<number | null>(() =>
+    expiresAtMs !== null
+      ? Math.max(0, Math.floor((expiresAtMs - Date.now()) / 1000))
+      : null
+  );
+
+  useEffect(() => {
+    if (expiresAtMs === null) {
+      setSecondsLeft(null);
+      return;
+    }
+    const update = () => {
+      setSecondsLeft(Math.max(0, Math.floor((expiresAtMs - Date.now()) / 1000)));
+    };
+    update();
+    const interval = setInterval(update, 1000);
+    return () => clearInterval(interval);
+  }, [expiresAtMs]);
+
+  return (
+    <div className="flex flex-wrap items-center gap-2 text-xs">
+      {remainingQuestions !== null && (
+        <span className="inline-flex items-center gap-1 rounded-lg bg-amber-50 border border-amber-200 px-2.5 py-1 font-semibold text-amber-800">
+          Sisa Soal: {remainingQuestions} soal
+        </span>
+      )}
+      {secondsLeft !== null && (
+        <span className="inline-flex items-center gap-1 rounded-lg bg-red-50 border border-red-200 px-2.5 py-1 font-mono font-bold text-red-700">
+          <Clock className="h-3.5 w-3.5" />
+          Sisa Waktu: {formatRemainingDuration(secondsLeft)}
+        </span>
+      )}
+    </div>
+  );
+}
 
 export function SimulasiCatalogClient({
   simulations,
@@ -266,7 +319,15 @@ export function SimulasiCatalogClient({
               </div>
             </div>
 
-            <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-end">
+            <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                {sim.hasInProgress && (
+                  <InProgressStatusBadge
+                    remainingQuestions={sim.remainingQuestions}
+                    expiresAtMs={sim.inProgressExpiresAtMs}
+                  />
+                )}
+              </div>
               <StartSimulationButton
                 simulationId={sim.id}
                 hasInProgress={sim.hasInProgress}
