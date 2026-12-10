@@ -1,17 +1,23 @@
-import { Prisma, Role, TrackProgram } from "@prisma/client";
+import { Prisma, Role } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 
 export function buildVisibleSimulationsWhere(
   userId: string,
   role: Role,
-  hasCpnsAccess = true
+  hasCpnsAccess = true,
+  hasPbjpAccess = false
 ): Prisma.SimulationWhereInput {
   if (role === "ADMIN") {
     return { isPublished: true };
   }
+  const blockedPrograms: string[] = [];
+  if (!hasCpnsAccess) blockedPrograms.push("CPNS");
+  if (!hasPbjpAccess) blockedPrograms.push("PBJP");
   return {
     isPublished: true,
-    ...(hasCpnsAccess ? {} : { NOT: { program: "CPNS" } }),
+    ...(blockedPrograms.length > 0
+      ? { program: { notIn: blockedPrograms } }
+      : {}),
     OR: [
       { isRestricted: false },
       { allowedUsers: { some: { userId } } },
@@ -23,7 +29,8 @@ export async function canUserAccessSimulation(
   simulationId: string,
   userId: string,
   role: Role,
-  hasCpnsAccess = true
+  hasCpnsAccess = true,
+  hasPbjpAccess = false
 ): Promise<{ allowed: boolean; exists: boolean; isPublished: boolean }> {
   const sim = await prisma.simulation.findUnique({
     where: { id: simulationId },
@@ -49,7 +56,10 @@ export async function canUserAccessSimulation(
   if (!sim.isPublished) {
     return { allowed: false, exists: true, isPublished: false };
   }
-  if (sim.program === "CPNS" && !hasCpnsAccess) {
+  if (
+    (sim.program === "CPNS" && !hasCpnsAccess) ||
+    (sim.program === "PBJP" && !hasPbjpAccess)
+  ) {
     return { allowed: false, exists: true, isPublished: true };
   }
   if (!sim.isRestricted) {
@@ -64,14 +74,21 @@ export async function canUserAccessSimulation(
 
 export function filterVisibleModules<
   T extends {
-    program: TrackProgram;
+    program: string;
     isRestricted: boolean;
     allowedUserIds: string[];
   }
->(modules: T[], userId: string, role: Role, hasCpnsAccess = true): T[] {
+>(
+  modules: T[],
+  userId: string,
+  role: Role,
+  hasCpnsAccess = true,
+  hasPbjpAccess = false
+): T[] {
   if (role === "ADMIN") return modules;
   return modules.filter((m) => {
     if (m.program === "CPNS" && !hasCpnsAccess) return false;
+    if (m.program === "PBJP" && !hasPbjpAccess) return false;
     return !m.isRestricted || m.allowedUserIds.includes(userId);
   });
 }

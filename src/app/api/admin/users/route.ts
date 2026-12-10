@@ -51,20 +51,6 @@ export async function POST(req: NextRequest) {
       ? body.password.trim()
       : "catcpnssimulator";
 
-  const [pbjpMods, pbjpSims] =
-    grantPbjpAccess && role === "USER"
-      ? await Promise.all([
-          prisma.module.findMany({
-            where: { program: "PBJP", isRestricted: true },
-            select: { id: true },
-          }),
-          prisma.simulation.findMany({
-            where: { program: "PBJP", isRestricted: true },
-            select: { id: true },
-          }),
-        ])
-      : [[], []];
-
   const created = await prisma.user.create({
     data: {
       username,
@@ -72,20 +58,7 @@ export async function POST(req: NextRequest) {
       passwordHash: await hashPassword(rawPassword),
       role,
       hasCpnsAccess: role === "ADMIN" ? true : grantCpnsAccess,
-      ...(pbjpMods.length > 0
-        ? {
-            moduleAccesses: {
-              create: pbjpMods.map((m) => ({ moduleId: m.id })),
-            },
-          }
-        : {}),
-      ...(pbjpSims.length > 0
-        ? {
-            simulationAccesses: {
-              create: pbjpSims.map((s) => ({ simulationId: s.id })),
-            },
-          }
-        : {}),
+      hasPbjpAccess: role === "ADMIN" ? true : grantPbjpAccess,
     },
     select: {
       id: true,
@@ -93,22 +66,19 @@ export async function POST(req: NextRequest) {
       name: true,
       role: true,
       hasCpnsAccess: true,
+      hasPbjpAccess: true,
       createdAt: true,
     },
   });
-
-  if (pbjpMods.length > 0) {
-    invalidateModuleCatalogCache();
-  }
 
   return NextResponse.json(
     {
       user: {
         ...created,
         hasCpnsAccess: role === "ADMIN" || created.hasCpnsAccess,
-        hasPbjpAccess: role === "ADMIN" || grantPbjpAccess,
-        pbjpModuleCount: pbjpMods.length,
-        pbjpSimulationCount: pbjpSims.length,
+        hasPbjpAccess: role === "ADMIN" || created.hasPbjpAccess,
+        pbjpModuleCount: 0,
+        pbjpSimulationCount: 0,
       },
     },
     { status: 201 }

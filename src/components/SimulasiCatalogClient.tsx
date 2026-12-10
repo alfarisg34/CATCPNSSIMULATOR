@@ -10,7 +10,7 @@ export interface SimulasiCardData {
   id: string;
   title: string;
   description: string;
-  program: "CPNS" | "PBJP";
+  program: string;
   durationMinutes: number;
   isOfficialFormat: boolean;
   passingGradeTwk: number;
@@ -177,7 +177,7 @@ export function SimulasiCatalogClient({
                   >
                     {sim.simTag}
                   </span>
-                  {sim.isOfficialFormat ? (
+                  {sim.isOfficialFormat && sim.program === "CPNS" ? (
                     <span className="rounded-full bg-blue-100 px-3 py-1 text-[11px] font-bold text-blue-800">
                       STANDAR RESMI BKN
                     </span>

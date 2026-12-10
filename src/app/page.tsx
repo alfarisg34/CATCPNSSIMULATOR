@@ -36,12 +36,14 @@ export default async function DashboardPage() {
       where: buildVisibleSimulationsWhere(
         user.userId,
         user.role,
-        user.hasCpnsAccess
+        user.hasCpnsAccess,
+        user.hasPbjpAccess
       ),
       select: {
         id: true,
         title: true,
         description: true,
+        program: true,
         durationMinutes: true,
         isOfficialFormat: true,
         passingGradeTwk: true,
@@ -74,7 +76,8 @@ export default async function DashboardPage() {
     allModules,
     user.userId,
     user.role,
-    user.hasCpnsAccess
+    user.hasCpnsAccess,
+    user.hasPbjpAccess
   );
 
   const visibleSimIds = new Set(simulations.map((s) => s.id));
@@ -341,7 +344,7 @@ export default async function DashboardPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      {sim.isOfficialFormat ? (
+                      {sim.isOfficialFormat && sim.program === "CPNS" ? (
                         <span className="rounded-full bg-blue-100 px-2.5 py-0.5 text-[11px] font-bold text-blue-800">
                           STANDAR RESMI BKN
                         </span>

@@ -36,9 +36,13 @@ export async function PATCH(
           .replace(/[^a-z0-9-]+/g, "-")
           .replace(/(^-|-$)/g, "")
       : existing.slug;
-  const category = ["TWK", "TIU", "TKP"].includes(body.category)
+  const category = ["TWK", "TIU", "TKP", "PBJP"].includes(body.category)
     ? (body.category as SkdCategory)
     : existing.category;
+  const program: string =
+    typeof body.program === "string" && body.program.trim()
+      ? body.program.trim().toUpperCase()
+      : existing.program;
   const level =
     body.level !== undefined
       ? Math.min(3, Math.max(1, Number(body.level) || 1))
@@ -89,6 +93,7 @@ export async function PATCH(
     data: {
       title,
       slug,
+      program,
       category,
       level,
       parentId,

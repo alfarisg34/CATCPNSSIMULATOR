@@ -49,6 +49,7 @@ model User {
   passwordHash     String
   role             Role                @default(USER)
   hasCpnsAccess    Boolean             @default(true)
+  hasPbjpAccess    Boolean             @default(false)
   activeSessionId  String?
   lastLoginAt      DateTime?
   lastActiveAt     DateTime?
@@ -58,6 +59,31 @@ model User {
   simulationAccesses SimulationAccess[]
   moduleAccesses   ModuleAccess[]
   activityLogs     UserActivityLog[]
+  programAccesses  UserProgramAccess[]
+}
+
+model Program {
+  id           String              @id @default(cuid())
+  code         String              @unique
+  name         String
+  description  String              @default("")
+  isActive     Boolean             @default(true)
+  isDefault    Boolean             @default(false)
+  order        Int                 @default(0)
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+  userAccesses UserProgramAccess[]
+}
+
+model UserProgramAccess {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  programId String
+  program   Program  @relation(fields: [programId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, programId])
 }
 
 model UserActivityLog {
@@ -85,7 +111,7 @@ model Module {
   id               String            @id @default(cuid())
   slug             String            @unique
   title            String
-  program          TrackProgram      @default(CPNS)
+  program          String            @default("CPNS")
   category         SkdCategory
   level            Int               @default(1)
   parentId         String?
@@ -145,7 +171,7 @@ model Simulation {
   slug              String               @unique
   title             String
   description       String               @db.Text
-  program           TrackProgram         @default(CPNS)
+  program           String               @default("CPNS")
   durationMinutes   Int                  @default(100)
   isPublished       Boolean              @default(true)
   isOfficialFormat  Boolean              @default(false)

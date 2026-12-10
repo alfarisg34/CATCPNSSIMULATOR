@@ -53,7 +53,8 @@ export default async function SimulasiListPage({
       where: buildVisibleSimulationsWhere(
         user.userId,
         user.role,
-        user.hasCpnsAccess
+        user.hasCpnsAccess,
+        user.hasPbjpAccess
       ),
       select: {
         id: true,

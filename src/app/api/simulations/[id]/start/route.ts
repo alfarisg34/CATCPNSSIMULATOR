@@ -38,6 +38,7 @@ export async function POST(
   if (
     user.role !== "ADMIN" &&
     ((simulation.program === "CPNS" && !user.hasCpnsAccess) ||
+      (simulation.program === "PBJP" && !user.hasPbjpAccess) ||
       (simulation.isRestricted && simulation.allowedUsers.length === 0))
   ) {
     return NextResponse.json(

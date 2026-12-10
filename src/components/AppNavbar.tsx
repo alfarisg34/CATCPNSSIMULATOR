@@ -11,6 +11,7 @@ import {
   ClipboardCheck,
   Database,
   History,
+  Layers,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -117,6 +118,7 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
   }> = isAdminView
     ? [
         { href: "/admin/akun", label: "Akun", icon: Users },
+        { href: "/admin/program", label: "Program", icon: Layers },
         { href: "/admin/log", label: "Log", icon: Activity },
         {
           href: "/admin/modul",
@@ -269,17 +271,6 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
                         }`}
                       >
                         <span>{sub.label}</span>
-                        {sub.program === "PBJP" && (
-                          <span
-                            className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
-                              subActive
-                                ? "bg-white/20 text-white"
-                                : "bg-indigo-100 text-indigo-800"
-                            }`}
-                          >
-                            PBJP
-                          </span>
-                        )}
                       </Link>
                     );
                   })}

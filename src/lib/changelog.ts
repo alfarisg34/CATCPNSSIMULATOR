@@ -24,6 +24,32 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.11.0",
+    date: "2026-12-10",
+    type: "MINOR",
+    title: "CRUD Program Admin (/admin/program), Kontrol Akses PBJP Terpusat & Ketahanan Koneksi DB",
+    items: [
+      {
+        tag: "FEAT",
+        title: "Halaman & Menu CRUD Program Belajar (/admin/program)",
+        description:
+          "Menambahkan model Program dan UserProgramAccess beserta halaman /admin/program dan API /api/admin/programs untuk mengelola daftar program (CPNS, PBJP, dan program baru), status aktif/default, serta dropdown Program pada halaman edit Paket Soal (/admin/paket-soal/[id]) dan edit Modul (/admin/modul/[moduleId]).",
+      },
+      {
+        tag: "FEAT",
+        title: "Migrasi Akses PBJP Berbasis Akun (User.hasPbjpAccess) & Edit Program di Detail Akun",
+        description:
+          "Menambahkan User.hasPbjpAccess agar seluruh modul dan paket soal PBJP terbuka bagi akun yang memiliki akses PBJP (tidak lagi terkunci 1 akun), menambahkan editor akses program CPNS & PBJP di /admin/akun/[userId], serta menampilkan hanya program aktif pada kolom Akses Program di /admin/akun.",
+      },
+      {
+        tag: "FIX",
+        title: "Auto-Retry Koneksi Neon, Hapus Badge Sidebar PBJP & Perbaikan Label Paket",
+        description:
+          "Menambahkan mekanisme auto-retry pada Prisma Client untuk gangguan koneksi sementara Neon, menghapus badge PBJP di sub-menu sidebar admin, serta membatasi label STANDAR RESMI BKN agar hanya tampil untuk paket CPNS.",
+      },
+    ],
+  },
+  {
     version: "1.10.0",
     date: "2026-12-10",
     type: "MINOR",

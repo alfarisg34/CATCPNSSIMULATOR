@@ -42,57 +42,14 @@ export async function PATCH(
 
   if (body.action === "set_pbjp_access") {
     const enabled = Boolean(body.enabled);
-    const [pbjpModules, pbjpSimulations] = await Promise.all([
-      prisma.module.findMany({
-        where: { program: "PBJP", isRestricted: true },
-        select: { id: true },
-      }),
-      prisma.simulation.findMany({
-        where: { program: "PBJP", isRestricted: true },
-        select: { id: true },
-      }),
-    ]);
-
-    await prisma.$transaction(async (tx) => {
-      if (enabled) {
-        if (pbjpModules.length > 0) {
-          await tx.moduleAccess.createMany({
-            data: pbjpModules.map((m) => ({ moduleId: m.id, userId })),
-            skipDuplicates: true,
-          });
-        }
-        if (pbjpSimulations.length > 0) {
-          await tx.simulationAccess.createMany({
-            data: pbjpSimulations.map((s) => ({
-              simulationId: s.id,
-              userId,
-            })),
-            skipDuplicates: true,
-          });
-        }
-      } else {
-        await tx.moduleAccess.deleteMany({
-          where: {
-            userId,
-            module: { program: "PBJP" },
-          },
-        });
-        await tx.simulationAccess.deleteMany({
-          where: {
-            userId,
-            simulation: { program: "PBJP" },
-          },
-        });
-      }
+    await prisma.user.update({
+      where: { id: userId },
+      data: { hasPbjpAccess: enabled },
     });
-
-    invalidateModuleCatalogCache();
 
     return NextResponse.json({
       ok: true,
       hasPbjpAccess: enabled,
-      pbjpModuleCount: enabled ? pbjpModules.length : 0,
-      pbjpSimulationCount: enabled ? pbjpSimulations.length : 0,
     });
   }
 
@@ -142,6 +99,18 @@ export async function PATCH(
 
   const passwordRaw =
     typeof body.password === "string" ? body.password.trim() : "";
+  const hasCpnsAccess =
+    role === "ADMIN"
+      ? true
+      : typeof body.hasCpnsAccess === "boolean"
+        ? body.hasCpnsAccess
+        : existing.hasCpnsAccess;
+  const hasPbjpAccess =
+    role === "ADMIN"
+      ? true
+      : typeof body.hasPbjpAccess === "boolean"
+        ? body.hasPbjpAccess
+        : existing.hasPbjpAccess;
 
   const updated = await prisma.user.update({
     where: { id: userId },
@@ -149,6 +118,8 @@ export async function PATCH(
       username,
       name,
       role,
+      hasCpnsAccess,
+      hasPbjpAccess,
       ...(passwordRaw ? { passwordHash: await hashPassword(passwordRaw) } : {}),
     },
     select: {
@@ -156,6 +127,8 @@ export async function PATCH(
       username: true,
       name: true,
       role: true,
+      hasCpnsAccess: true,
+      hasPbjpAccess: true,
       createdAt: true,
     },
   });

@@ -57,12 +57,14 @@ export function AdminModulEditClient({
   defaultPdfUrls,
   childMaterials,
   allModules,
+  programOptions,
   initialQuestions,
 }: {
   moduleData: {
     id: string;
     slug: string;
     title: string;
+    program: string;
     category: SkdCat;
     level: number;
     parentId: string | null;
@@ -74,6 +76,7 @@ export function AdminModulEditClient({
   defaultPdfUrls: string[];
   childMaterials: ChildMaterialRow[];
   allModules: ModuleCandidate[];
+  programOptions?: Array<{ code: string; name: string }>;
   initialQuestions: ExampleQRow[];
 }) {
   const router = useRouter();
@@ -84,6 +87,7 @@ export function AdminModulEditClient({
   // 1. Info Modul
   const [title, setTitle] = useState(moduleData.title);
   const [slug, setSlug] = useState(moduleData.slug);
+  const [program, setProgram] = useState<string>(moduleData.program);
   const [category, setCategory] = useState<SkdCat>(moduleData.category);
   const [level, setLevel] = useState(moduleData.level);
   const [parentId, setParentId] = useState(moduleData.parentId || "");
@@ -141,6 +145,7 @@ export function AdminModulEditClient({
         body: JSON.stringify({
           title,
           slug,
+          program,
           category,
           level,
           parentId: level > 1 ? parentId || null : null,
@@ -443,7 +448,37 @@ export function AdminModulEditClient({
               className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-mono"
             />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                Program
+              </label>
+              <select
+                value={program}
+                onChange={(e) => {
+                  const nextProg = e.target.value;
+                  setProgram(nextProg);
+                  if (nextProg === "PBJP") {
+                    setCategory("PBJP");
+                  } else if (category === "PBJP") {
+                    setCategory("TWK");
+                  }
+                }}
+                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+              >
+                {(programOptions && programOptions.length > 0
+                  ? programOptions
+                  : [
+                      { code: "CPNS", name: "CPNS (SKD)" },
+                      { code: "PBJP", name: "PBJP Level-1" },
+                    ]
+                ).map((opt) => (
+                  <option key={opt.code} value={opt.code}>
+                    {opt.name} ({opt.code})
+                  </option>
+                ))}
+              </select>
+            </div>
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
                 Kategori
@@ -459,6 +494,7 @@ export function AdminModulEditClient({
                 <option value="TWK">TWK</option>
                 <option value="TIU">TIU</option>
                 <option value="TKP">TKP</option>
+                <option value="PBJP">PBJP</option>
               </select>
             </div>
             <div>

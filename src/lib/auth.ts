@@ -21,6 +21,7 @@ export interface SessionPayload {
   role: Role;
   sessionId: string;
   hasCpnsAccess?: boolean;
+  hasPbjpAccess?: boolean;
 }
 
 export async function hashPassword(password: string): Promise<string> {
@@ -69,7 +70,9 @@ export async function verifySessionToken(
 }
 
 export const getSessionUser = cache(
-  async (): Promise<(SessionPayload & { hasCpnsAccess: boolean }) | null> => {
+  async (): Promise<
+    (SessionPayload & { hasCpnsAccess: boolean; hasPbjpAccess: boolean }) | null
+  > => {
     const cookieStore = await cookies();
     const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
     if (!token) return null;
@@ -84,6 +87,7 @@ export const getSessionUser = cache(
         name: true,
         role: true,
         hasCpnsAccess: true,
+        hasPbjpAccess: true,
         activeSessionId: true,
         lastActiveAt: true,
       },
@@ -115,6 +119,7 @@ export const getSessionUser = cache(
       name: dbUser.name,
       role: dbUser.role,
       hasCpnsAccess: dbUser.hasCpnsAccess,
+      hasPbjpAccess: dbUser.hasPbjpAccess,
       sessionId: verified.sessionId,
     };
   }

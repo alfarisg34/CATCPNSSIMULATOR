@@ -5,6 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { AppNavbar } from "@/components/AppNavbar";
 import { AdminAkunEditClient } from "@/components/AdminAkunEditClient";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminEditAkunPage({
   params,
 }: {
@@ -17,7 +19,14 @@ export default async function AdminEditAkunPage({
   const { userId } = await params;
   const targetUser = await prisma.user.findUnique({
     where: { id: userId },
-    select: { id: true, username: true, name: true, role: true },
+    select: {
+      id: true,
+      username: true,
+      name: true,
+      role: true,
+      hasCpnsAccess: true,
+      hasPbjpAccess: true,
+    },
   });
 
   if (!targetUser) notFound();

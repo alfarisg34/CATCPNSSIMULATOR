@@ -400,126 +400,24 @@ export function AdminAkunClient({
                       </span>
                     ) : (
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <button
-                          type="button"
-                          disabled={togglingCpnsId === u.id}
-                          onClick={async () => {
-                            const currentCpns = u.hasCpnsAccess ?? true;
-                            const nextEnabled = !currentCpns;
-                            setTogglingCpnsId(u.id);
-                            setFeedback(null);
-                            try {
-                              const res = await fetch(`/api/admin/users/${u.id}`, {
-                                method: "PATCH",
-                                headers: { "Content-Type": "application/json" },
-                                body: JSON.stringify({
-                                  action: "set_cpns_access",
-                                  enabled: nextEnabled,
-                                }),
-                              });
-                              const json = await res.json();
-                              if (!res.ok) {
-                                setFeedback({
-                                  type: "err",
-                                  text: json.error || "Gagal memperbarui akses CPNS.",
-                                });
-                                return;
-                              }
-                              setUsers((prev) =>
-                                prev.map((row) =>
-                                  row.id === u.id
-                                    ? { ...row, hasCpnsAccess: json.hasCpnsAccess }
-                                    : row
-                                )
-                              );
-                              setFeedback({
-                                type: "ok",
-                                text: nextEnabled
-                                  ? `Akses Program CPNS untuk @${u.username} diaktifkan.`
-                                  : `Akses Program CPNS untuk @${u.username} dinonaktifkan.`,
-                              });
-                            } finally {
-                              setTogglingCpnsId(null);
-                            }
-                          }}
-                          title="Klik untuk mengaktifkan/menonaktifkan akses modul & paket soal CPNS"
-                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold transition cursor-pointer disabled:opacity-50 ${
-                            (u.hasCpnsAccess ?? true)
-                              ? "border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
-                              : "border-slate-200 bg-white text-slate-500 hover:border-slate-400 hover:text-slate-800"
-                          }`}
-                        >
-                          {togglingCpnsId === u.id ? (
-                            <Loader2 className="h-3 w-3 animate-spin" />
-                          ) : (u.hasCpnsAccess ?? true) ? (
+                        {(u.hasCpnsAccess ?? true) && (
+                          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800">
                             <CheckCircle2 className="h-3 w-3" />
-                          ) : (
-                            <Lock className="h-3 w-3" />
-                          )}
-                          CPNS: {(u.hasCpnsAccess ?? true) ? "Aktif" : "Nonaktif"}
-                        </button>
-                        <button
-                          type="button"
-                          disabled={togglingPbjpId === u.id}
-                          onClick={async () => {
-                            const nextEnabled = !u.hasPbjpAccess;
-                            setTogglingPbjpId(u.id);
-                            setFeedback(null);
-                            try {
-                              const res = await fetch(`/api/admin/users/${u.id}`, {
-                                method: "PATCH",
-                                headers: { "Content-Type": "application/json" },
-                                body: JSON.stringify({
-                                  action: "set_pbjp_access",
-                                  enabled: nextEnabled,
-                                }),
-                              });
-                              const json = await res.json();
-                              if (!res.ok) {
-                                setFeedback({
-                                  type: "err",
-                                  text: json.error || "Gagal memperbarui akses PBJP.",
-                                });
-                                return;
-                              }
-                              setUsers((prev) =>
-                                prev.map((row) =>
-                                  row.id === u.id
-                                    ? {
-                                        ...row,
-                                        hasPbjpAccess: json.hasPbjpAccess,
-                                        pbjpModuleCount: json.pbjpModuleCount,
-                                        pbjpSimulationCount: json.pbjpSimulationCount,
-                                      }
-                                    : row
-                                )
-                              );
-                              setFeedback({
-                                type: "ok",
-                                text: nextEnabled
-                                  ? `Akses Program PBJP untuk @${u.username} diaktifkan (${json.pbjpModuleCount} modul & ${json.pbjpSimulationCount} paket soal).`
-                                  : `Akses Program PBJP untuk @${u.username} dinonaktifkan (hanya CPNS).`,
-                              });
-                            } finally {
-                              setTogglingPbjpId(null);
-                            }
-                          }}
-                          title="Klik untuk mengaktifkan/menonaktifkan akses modul & paket soal PBJP"
-                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold transition cursor-pointer disabled:opacity-50 ${
-                            u.hasPbjpAccess
-                              ? "border-slate-900 bg-slate-900 text-white hover:bg-slate-800"
-                              : "border-slate-200 bg-white text-slate-500 hover:border-slate-400 hover:text-slate-800"
-                          }`}
-                        >
-                          {togglingPbjpId === u.id ? (
-                            <Loader2 className="h-3 w-3 animate-spin" />
-                          ) : u.hasPbjpAccess ? (
+                            CPNS: Aktif
+                          </span>
+                        )}
+                        {u.hasPbjpAccess && (
+                          <span className="inline-flex items-center gap-1 rounded-full border border-slate-900 bg-slate-900 px-2.5 py-0.5 text-[10px] font-bold text-white">
                             <CheckCircle2 className="h-3 w-3" />
-                          ) : (
+                            PBJP: Aktif
+                          </span>
+                        )}
+                        {!(u.hasCpnsAccess ?? true) && !u.hasPbjpAccess && (
+                          <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[10px] font-medium text-slate-400">
                             <Lock className="h-3 w-3" />
-                          )}
-                          PBJP: {u.hasPbjpAccess ? "Aktif" : "Nonaktif"}
-                        </button>
+                            Tidak ada program aktif
+                          </span>
+                        )}
                       </div>
                     )}
                   </td>

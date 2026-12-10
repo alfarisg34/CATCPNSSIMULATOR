@@ -18,6 +18,7 @@ export default async function AdminAkunPage() {
         name: true,
         role: true,
         hasCpnsAccess: true,
+        hasPbjpAccess: true,
         createdAt: true,
         _count: {
           select: {
@@ -60,10 +61,7 @@ export default async function AdminAkunPage() {
             role: u.role,
             createdAt: u.createdAt.toISOString(),
             hasCpnsAccess: u.role === "ADMIN" || u.hasCpnsAccess,
-            hasPbjpAccess:
-              u.role === "ADMIN" ||
-              u._count.moduleAccesses > 0 ||
-              u._count.simulationAccesses > 0,
+            hasPbjpAccess: u.role === "ADMIN" || u.hasPbjpAccess,
             pbjpModuleCount: u._count.moduleAccesses,
             pbjpSimulationCount: u._count.simulationAccesses,
           }))}

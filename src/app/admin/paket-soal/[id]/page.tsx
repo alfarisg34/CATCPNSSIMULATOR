@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { ClipboardCheck } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
+import { getPrograms } from "@/lib/programs";
 import { prisma } from "@/lib/prisma";
 import { AppNavbar } from "@/components/AppNavbar";
 import { AdminSoalEditClient } from "@/components/AdminSoalEditClient";
@@ -16,7 +17,7 @@ export default async function AdminEditPaketSoalPage({
 
   const { id } = await params;
 
-  const [simulation, participantUsers] = await Promise.all([
+  const [simulation, participantUsers, programOptions] = await Promise.all([
     prisma.simulation.findUnique({
       where: { id },
       include: {
@@ -29,6 +30,7 @@ export default async function AdminEditPaketSoalPage({
       select: { id: true, username: true, name: true },
       orderBy: { name: "asc" },
     }),
+    getPrograms(true),
   ]);
 
   if (!simulation) notFound();
@@ -68,6 +70,10 @@ export default async function AdminEditPaketSoalPage({
             allowedUserIds: simulation.allowedUsers.map((a) => a.userId),
           }}
           participantUsers={participantUsers}
+          programOptions={programOptions.map((p) => ({
+            code: p.code,
+            name: p.name,
+          }))}
           initialQuestions={simulation.questions.map((q) => ({
             ...q,
             optionScores: (q.optionScores as Record<string, number> | null) ?? null,

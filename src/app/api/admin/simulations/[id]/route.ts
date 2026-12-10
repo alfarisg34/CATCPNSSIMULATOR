@@ -62,6 +62,10 @@ export async function PATCH(
     typeof body.title === "string" && body.title.trim()
       ? body.title.trim()
       : existing.title;
+  const program: string =
+    typeof body.program === "string" && body.program.trim()
+      ? body.program.trim().toUpperCase()
+      : existing.program;
   const description =
     typeof body.description === "string" && body.description.trim()
       ? body.description.trim()
@@ -113,6 +117,7 @@ export async function PATCH(
       where: { id },
       data: {
         title,
+        program,
         description,
         durationMinutes,
         passingGradeTwk,

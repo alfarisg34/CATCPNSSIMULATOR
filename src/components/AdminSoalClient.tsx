@@ -10,7 +10,7 @@ interface SimulationRow {
   slug: string;
   title: string;
   description: string;
-  program?: "CPNS" | "PBJP";
+  program?: string;
   durationMinutes: number;
   isPublished: boolean;
   isOfficialFormat: boolean;

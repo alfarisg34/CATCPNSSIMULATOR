@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { BookOpen } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
+import { getPrograms } from "@/lib/programs";
 import { prisma } from "@/lib/prisma";
 import materiPdfsMap from "@/lib/materi-pdfs.json";
 import { AppNavbar } from "@/components/AppNavbar";
@@ -35,7 +36,7 @@ export default async function AdminEditModulPage({
 
   const { moduleId } = await params;
 
-  const [mod, allModules] = await Promise.all([
+  const [mod, allModules, programOptions] = await Promise.all([
     prisma.module.findUnique({
       where: { id: moduleId },
       include: {
@@ -55,6 +56,7 @@ export default async function AdminEditModulPage({
       select: { id: true, title: true, category: true, level: true },
       orderBy: [{ category: "asc" }, { level: "asc" }, { order: "asc" }],
     }),
+    getPrograms(true),
   ]);
 
   if (!mod) notFound();
@@ -130,6 +132,7 @@ export default async function AdminEditModulPage({
             id: mod.id,
             slug: mod.slug,
             title: mod.title,
+            program: mod.program,
             category: mod.category,
             level: mod.level,
             parentId: mod.parentId,
@@ -141,6 +144,10 @@ export default async function AdminEditModulPage({
           defaultPdfUrls={defaultPdfUrls}
           childMaterials={childMaterials}
           allModules={allModules}
+          programOptions={programOptions.map((p) => ({
+            code: p.code,
+            name: p.name,
+          }))}
           initialQuestions={mod.exampleQuestions.map((q) => ({
             ...q,
             optionScores: (q.optionScores as Record<string, number> | null) ?? null,

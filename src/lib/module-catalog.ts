@@ -1,5 +1,5 @@
 import { revalidateTag, unstable_cache } from "next/cache";
-import { SkdCategory, TrackProgram } from "@prisma/client";
+import { SkdCategory } from "@prisma/client";
 import { invalidateBankSoalCache } from "@/lib/pdf-question-bank";
 import { prisma } from "@/lib/prisma";
 import { buildModuleDurationMap } from "@/lib/study-time";
@@ -8,7 +8,7 @@ export interface CachedModuleItem {
   id: string;
   slug: string;
   title: string;
-  program: TrackProgram;
+  program: string;
   category: SkdCategory;
   level: number;
   parentId: string | null;

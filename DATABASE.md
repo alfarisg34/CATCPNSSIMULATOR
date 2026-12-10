@@ -27,11 +27,12 @@ Menyimpan akun peserta dan administrator.
 - `passwordHash` (`String`)
 - `role` (`Role`, default `USER`)
 - `hasCpnsAccess` (`Boolean`, default `true`) — mengatur apakah akun peserta dapat mengakses modul dan paket soal program `CPNS`
+- `hasPbjpAccess` (`Boolean`, default `false`) — mengatur apakah akun peserta dapat mengakses modul dan paket soal program `PBJP`
 - `activeSessionId` (`String?`) — menyimpan ID sesi aktif tunggal untuk mencegah multi-login bersamaan
 - `lastLoginAt` (`DateTime?`) — waktu login berhasil terakhir
 - `lastActiveAt` (`DateTime?`) — waktu aktivitas terakhir (diperbarui saat login, mengerjakan simulasi/modul, dan sesi aktif)
 - `createdAt` (`DateTime`)
-- Relasi: `attempts` (`SimulationAttempt[]`), `moduleProgresses` (`ModuleProgress[]`), `simulationAccesses` (`SimulationAccess[]`), `moduleAccesses` (`ModuleAccess[]`), `activityLogs` (`UserActivityLog[]`)
+- Relasi: `attempts` (`SimulationAttempt[]`), `moduleProgresses` (`ModuleProgress[]`), `simulationAccesses` (`SimulationAccess[]`), `moduleAccesses` (`ModuleAccess[]`), `activityLogs` (`UserActivityLog[]`), `programAccesses` (`UserProgramAccess[]`)
 
 ### 3.1b `LoginAttemptGuard`
 Menyimpan penghitung percobaan login gagal dan status penguncian (*brute-force protection*) berdasarkan IP (`ip:...`) dan username (`user:...`).
@@ -140,6 +141,11 @@ Mencatat riwayat aktivitas pengguna untuk pemantauan di `/admin/log`.
 - `ipAddress` (`String?`) — alamat IP saat login
 - `createdAt` (`DateTime`)
 - Index: `@@index([userId, createdAt])`, `@@index([createdAt])`
+
+### 3.13 `Program` & `UserProgramAccess`
+Menyimpan daftar program belajar yang dikelola melalui `/admin/program` (`CPNS`, `PBJP`, dan program tambahan lainnya).
+- `Program`: `id`, `code` (`String`, unique), `name`, `description`, `isActive` (`Boolean`, default `true`), `isDefault` (`Boolean`, default `false`), `order` (`Int`), `createdAt`, `updatedAt`.
+- `UserProgramAccess`: `id`, `userId` (FK → `User`), `programId` (FK → `Program`), `@@unique([userId, programId])`.
 
 ---
 

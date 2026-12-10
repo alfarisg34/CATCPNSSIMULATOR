@@ -32,11 +32,12 @@ interface QuestionRow {
 export function AdminSoalEditClient({
   simulation,
   participantUsers,
+  programOptions,
   initialQuestions,
 }: {
   simulation: {
     id: string;
-    program: "CPNS" | "PBJP";
+    program: string;
     title: string;
     description: string;
     durationMinutes: number;
@@ -49,6 +50,7 @@ export function AdminSoalEditClient({
     allowedUserIds: string[];
   };
   participantUsers: ParticipantUserOption[];
+  programOptions?: Array<{ code: string; name: string }>;
   initialQuestions: QuestionRow[];
 }) {
   const router = useRouter();
@@ -57,6 +59,7 @@ export function AdminSoalEditClient({
   );
 
   // Paket info
+  const [program, setProgram] = useState<string>(simulation.program);
   const [title, setTitle] = useState(simulation.title);
   const [description, setDescription] = useState(simulation.description);
   const [durationMinutes, setDurationMinutes] = useState(simulation.durationMinutes);
@@ -110,13 +113,14 @@ export function AdminSoalEditClient({
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          program,
           title,
           description,
           durationMinutes,
           passingGradeTwk: pgTwk,
           passingGradeTiu: pgTiu,
           passingGradeTkp: pgTkp,
-          passingGradeTotal: simulation.program === "PBJP" ? pgTotal : null,
+          passingGradeTotal: program === "PBJP" ? pgTotal : null,
           isPublished,
           isRestricted,
           allowedUserIds,
@@ -285,17 +289,41 @@ export function AdminSoalEditClient({
           1. Informasi Paket Simulasi
         </h2>
         <div className="space-y-4">
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
-              Judul Paket
-            </label>
-            <input
-              type="text"
-              required
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
-            />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                Judul Paket
+              </label>
+              <input
+                type="text"
+                required
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                Program
+              </label>
+              <select
+                value={program}
+                onChange={(e) => setProgram(e.target.value)}
+                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+              >
+                {(programOptions && programOptions.length > 0
+                  ? programOptions
+                  : [
+                      { code: "CPNS", name: "CPNS (SKD)" },
+                      { code: "PBJP", name: "PBJP Level-1" },
+                    ]
+                ).map((opt) => (
+                  <option key={opt.code} value={opt.code}>
+                    {opt.name} ({opt.code})
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
           <div>
             <label className="block text-xs font-semibold text-slate-700 mb-1">
@@ -322,7 +350,7 @@ export function AdminSoalEditClient({
                 className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
               />
             </div>
-            {simulation.program === "PBJP" ? (
+            {program === "PBJP" ? (
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
                   PG Total (PBJP)

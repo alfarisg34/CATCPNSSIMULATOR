@@ -32,7 +32,7 @@ export default async function MateriPage({
     }),
   ]);
 
-  const catalog = filterVisibleModules(allCatalog, user.userId, user.role, user.hasCpnsAccess);
+  const catalog = filterVisibleModules(allCatalog, user.userId, user.role, user.hasCpnsAccess, user.hasPbjpAccess);
 
   const completedIds = progresses.map((p) => p.moduleId);
   const completedSet = new Set(completedIds);
