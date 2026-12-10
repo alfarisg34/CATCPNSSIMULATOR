@@ -43,12 +43,12 @@ export default async function AdminBankSoalPage({
           <div>
             <h1 className="text-2xl font-bold text-slate-900">
               {activeProgram === "PBJP"
-                ? "Bank Soal PBJP Level-1 (220 Soal)"
+                ? `Bank Soal PBJP Level-1 (${initialData.summary.total} Soal)`
                 : "Bank Soal PDF CPNS (TWK, TIU, TKP)"}
             </h1>
             <p className="text-xs text-slate-500">
               {activeProgram === "PBJP"
-                ? "Inventaris 220 soal unik PBJP Level-1 (6 modul × 20 soal + gabungan 100 soal) beserta status penggunaan, reviu, dan edit soal."
+                ? `Inventaris ${initialData.summary.total} soal unik PBJP Level-1 (modul, rekap, cheatsheet, dan try out 100 soal) beserta status penggunaan, reviu, dan edit soal.`
                 : "Inventaris seluruh soal dari buku referensi PDF, lengkap dengan status penggunaan di Modul maupun Paket Soal, pilihan ganda, jawaban benar, dan pembahasan."}
             </p>
           </div>

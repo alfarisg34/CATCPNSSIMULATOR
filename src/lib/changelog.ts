@@ -24,6 +24,26 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.10.0",
+    date: "2026-12-10",
+    type: "MINOR",
+    title: "Paket Try Out Kompetensi PBJP Level-1 (100 Soal) & Pembaruan Bank Soal PBJP",
+    items: [
+      {
+        tag: "CONTENT",
+        title: "Paket Try Out Kompetensi PBJP Level-1 — Paket Lengkap (100 Soal)",
+        description:
+          "Menambahkan 100 soal Try Out Pelatihan Kompetensi PBJP Level-1 (4 opsi A–D, durasi 120 menit, passing grade 80% / skor 400 dari 500) lengkap dengan kunci jawaban terverifikasi, pembahasan, serta penugasan akses untuk akun program PBJP.",
+      },
+      {
+        tag: "FIX",
+        title: "Tampilan Dinamis Jumlah Bank Soal PBJP & Force-Dynamic Paket Soal",
+        description:
+          "Memperbarui judul dan deskripsi Bank Soal PBJP di /admin/soal agar menampilkan total soal secara dinamis (320 soal) dan memastikan /admin/paket-soal selalu memuat data terbaru dari database.",
+      },
+    ],
+  },
+  {
     version: "1.9.0",
     date: "2026-12-09",
     type: "MINOR",
