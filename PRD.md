@@ -62,6 +62,7 @@
 - Menampilkan riwayat pengerjaan, skor terendah/tertinggi sepanjang masa, rincian pembahasan per soal, serta panel **Evaluasi Kelulusan per Jalur Kebutuhan (KepmenPANRB No. 674 Tahun 2026)** pada hasil paket SKD lengkap.
 
 ### 3.4 Cek Passing Grade (`/cek-pg`)
+- Halaman khusus `ADMIN` dan peserta yang memiliki akses program **CPNS** (akun non-CPNS otomatis diarahkan ke `/`, dan menu disembunyikan di navbar).
 - Kalkulator interaktif sesuai **KepmenPANRB Nomor 674 Tahun 2026** (20 November 2026) untuk 5 jalur kebutuhan: **Kebutuhan Umum** (`TWK ≥ 65`, `TIU ≥ 80`, `TKP ≥ 166`), **Cum Laude & Diaspora** (`Kumulatif ≥ 311`, `TIU ≥ 85`), **Penyandang Disabilitas** (`Kumulatif ≥ 286`, `TIU ≥ 60`), **Putra/Putri Papua** (`Kumulatif ≥ 286`, `TIU ≥ 60`), dan **Olahragawan Berprestasi (Kemenpora)** (ambang batas dinamis nilai terendah pelamar), lengkap dengan indikator skor kumulatif minimal dan **tabel target waktu pengerjaan per subtes**.
 
 ### 3.5 Panel Admin Terpadu

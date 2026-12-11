@@ -24,6 +24,26 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.11.0",
+    date: "2026-12-11",
+    type: "MINOR",
+    title: "Penyesuaian Antarmuka & Akses Khusus Program (CPNS vs PBJP) di Seluruh Halaman Peserta",
+    items: [
+      {
+        tag: "FEAT",
+        title: "Dashboard, Materi, Simulasi, Ujian & Hasil Dinamis Sesuai Program Akun",
+        description:
+          "Menyesuaikan Dashboard (/), /materi, MateriSidebar, /simulasi, /simulasi/ujian/[attemptId], /simulasi/hasil/[attemptId], serta brand & menu AppNavbar agar akun khusus PBJP menampilkan modul, judul, kartu skor, dan tabel riwayat khusus PBJP tanpa narasi atau kolom TWK/TIU/TKP/SKB/CPNS.",
+      },
+      {
+        tag: "SECURITY",
+        title: "Pembatasan Halaman Cek Passing Grade (/cek-pg) Khusus Program CPNS",
+        description:
+          "Menegakkan pengecekan allowedProgramCodes di /cek-pg agar hanya dapat diakses oleh ADMIN dan akun yang memiliki program CPNS, serta menyembunyikan menu dan tautan Cek Passing Grade bagi akun non-CPNS.",
+      },
+    ],
+  },
+  {
     version: "1.10.0",
     date: "2026-12-10",
     type: "MINOR",

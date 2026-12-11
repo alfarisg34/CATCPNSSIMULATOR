@@ -83,6 +83,7 @@ export default async function CatExamPage({
     <CatExamClient
       attemptId={attempt.id}
       simulationTitle={attempt.simulation.title}
+      program={attempt.simulation.program}
       expiresAtMs={expiresAtMs}
       questions={attempt.simulation.questions}
       initialAnswers={attempt.answers}

@@ -143,7 +143,11 @@ export default async function SimulationResultPage({
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                HASIL SIMULASI CAT CPNS 2026
+                {attempt.simulation.program === "PBJP"
+                  ? "HASIL TRYOUT PBJP LEVEL-1"
+                  : attempt.simulation.program !== "CPNS"
+                    ? `HASIL SIMULASI ${attempt.simulation.program}`
+                    : "HASIL SIMULASI CAT CPNS 2026"}
               </div>
               <h1 className="mt-1 text-xl sm:text-2xl font-bold text-slate-900">
                 {attempt.simulation.title}

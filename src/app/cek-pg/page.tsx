@@ -11,6 +11,9 @@ import { PassingGradeChecker } from "@/components/PassingGradeChecker";
 export default async function CekPassingGradePage() {
   const user = await getSessionUser();
   if (!user) redirect("/login");
+  if (user.role !== "ADMIN" && !user.allowedProgramCodes.includes("CPNS")) {
+    redirect("/");
+  }
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-slate-50">

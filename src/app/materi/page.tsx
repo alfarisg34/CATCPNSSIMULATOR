@@ -59,6 +59,11 @@ export default async function MateriPage({
       subtreeMinutes: m.subtreeMinutes,
     }));
 
+  const hasCpnsAccess =
+    user.role === "ADMIN" || user.allowedProgramCodes.includes("CPNS");
+  const hasPbjpAccess =
+    user.role === "ADMIN" || user.allowedProgramCodes.includes("PBJP");
+
   return (
     <main className="space-y-6">
       <MateriCatalogClient
@@ -68,9 +73,12 @@ export default async function MateriPage({
         allModulesCount={catalog.length}
         totalMinutes={totalMinutes}
         completedMinutes={completedMinutes}
+        hasCpnsAccess={hasCpnsAccess}
+        hasPbjpAccess={hasPbjpAccess}
       />
 
-      {/* SKB Coming Soon Banner */}
+      {/* SKB Coming Soon Banner (Khusus Program CPNS) */}
+      {hasCpnsAccess && (
       <section
         id="skb"
         className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 sm:p-8"
@@ -99,6 +107,7 @@ export default async function MateriPage({
           </div>
         </div>
       </section>
+      )}
     </main>
   );
 }

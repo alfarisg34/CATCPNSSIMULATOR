@@ -38,6 +38,7 @@ export interface InitialAnswerState {
 interface CatExamClientProps {
   attemptId: string;
   simulationTitle: string;
+  program?: string;
   expiresAtMs: number | null;
   questions: ExamQuestionItem[];
   initialAnswers: InitialAnswerState[];
@@ -54,6 +55,7 @@ function formatTimer(secondsLeft: number): string {
 export function CatExamClient({
   attemptId,
   simulationTitle,
+  program = "CPNS",
   expiresAtMs,
   questions,
   initialAnswers,
@@ -234,7 +236,11 @@ export function CatExamClient({
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="min-w-0">
             <div className="text-[11px] font-bold uppercase tracking-wider text-blue-700">
-              SISTEM CAT CPNS 2026
+              {program === "PBJP"
+                ? "SISTEM TRYOUT PBJP LEVEL-1"
+                : program !== "CPNS"
+                  ? `SISTEM UJIAN ${program}`
+                  : "SISTEM CAT CPNS 2026"}
             </div>
             <h1 className="truncate text-sm sm:text-base font-bold text-slate-900">
               {simulationTitle}

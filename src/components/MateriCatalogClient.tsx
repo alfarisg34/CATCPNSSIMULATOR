@@ -102,6 +102,8 @@ export function MateriCatalogClient({
   allModulesCount,
   totalMinutes,
   completedMinutes,
+  hasCpnsAccess = true,
+  hasPbjpAccess = false,
 }: {
   levelOneModules: MateriCardItem[];
   initialCategory: "ALL" | SkdCategory;
@@ -109,6 +111,8 @@ export function MateriCatalogClient({
   allModulesCount: number;
   totalMinutes: number;
   completedMinutes: number;
+  hasCpnsAccess?: boolean;
+  hasPbjpAccess?: boolean;
 }) {
   const [activeCat, setActiveCat] = useState<"ALL" | SkdCategory>(
     initialCategory
@@ -138,11 +142,16 @@ export function MateriCatalogClient({
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">
-            Modul Materi SKD CPNS 2026
+            {!hasCpnsAccess && hasPbjpAccess
+              ? "Modul Materi PBJP Level-1"
+              : hasCpnsAccess && hasPbjpAccess
+                ? "Modul Materi CPNS & PBJP"
+                : "Modul Materi SKD CPNS 2026"}
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Pelajari rangkuman materi resmi TWK, TIU, dan TKP beserta contoh
-            soal dan pembahasan di setiap modul.
+            {!hasCpnsAccess && hasPbjpAccess
+              ? "Pelajari modul Pengadaan Barang/Jasa Pemerintah (PBJP) Level-1 beserta contoh soal dan pembahasan di setiap modul."
+              : "Pelajari rangkuman materi resmi beserta contoh soal dan pembahasan di setiap modul."}
           </p>
         </div>
 
@@ -150,9 +159,9 @@ export function MateriCatalogClient({
           {(
             [
               "ALL",
-              "TWK",
-              "TIU",
-              "TKP",
+              ...(hasCpnsAccess
+                ? (["TWK", "TIU", "TKP"] as const)
+                : []),
               ...(levelOneModules.some((m) => m.category === "PBJP")
                 ? (["PBJP"] as const)
                 : []),

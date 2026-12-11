@@ -28,6 +28,7 @@ interface AppNavbarProps {
     name: string;
     username: string;
     role: "USER" | "ADMIN";
+    allowedProgramCodes?: string[];
   };
   adminOnly?: boolean;
 }
@@ -115,6 +116,30 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
   }
 
   const isAdminView = adminOnly || user.role === "ADMIN";
+  const hasCpns =
+    user.role === "ADMIN" ||
+    (user.allowedProgramCodes
+      ? user.allowedProgramCodes.includes("CPNS")
+      : true);
+  const hasPbjp =
+    user.role === "ADMIN" ||
+    (user.allowedProgramCodes
+      ? user.allowedProgramCodes.includes("PBJP")
+      : false);
+  const brandTitle = isAdminView
+    ? "CAT CPNS 2026"
+    : !hasCpns && hasPbjp
+      ? "PBJP Level-1"
+      : hasCpns && hasPbjp
+        ? "CPNS & PBJP"
+        : "CAT CPNS 2026";
+  const brandSubtitle = isAdminView
+    ? "Panel Admin"
+    : !hasCpns && hasPbjp
+      ? "Simulasi & Materi PBJP"
+      : hasCpns && hasPbjp
+        ? "Simulasi & Materi"
+        : "Simulasi & Materi SKD";
 
   useEffect(() => {
     if (!isAdminView) return;
@@ -192,9 +217,24 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
       ]
     : [
         { href: "/", label: "Dashboard", icon: LayoutDashboard },
-        { href: "/materi", label: "Materi SKD", icon: BookOpen },
-        { href: "/simulasi", label: "Simulasi CAT", icon: ClipboardCheck },
-        { href: "/cek-pg", label: "Cek Passing Grade", icon: Calculator },
+        {
+          href: "/materi",
+          label:
+            !hasCpns && hasPbjp
+              ? "Materi PBJP"
+              : hasCpns && hasPbjp
+                ? "Materi Belajar"
+                : "Materi SKD",
+          icon: BookOpen,
+        },
+        {
+          href: "/simulasi",
+          label: !hasCpns && hasPbjp ? "Simulasi PBJP" : "Simulasi CAT",
+          icon: ClipboardCheck,
+        },
+        ...(hasCpns
+          ? [{ href: "/cek-pg", label: "Cek Passing Grade", icon: Calculator }]
+          : []),
         { href: "/profil", label: "Profil", icon: UserCog },
       ];
 
@@ -209,21 +249,21 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
     <Link
       href={isAdminView ? "/admin/akun" : "/"}
       onClick={() => setMobileOpen(false)}
-      title="CAT CPNS 2026"
+      title={brandTitle}
       className={`flex items-center gap-2.5 ${isCollapsed ? "justify-center" : ""}`}
     >
       <img
         src="/logo.png"
-        alt="Logo CAT CPNS 2026"
+        alt={`Logo ${brandTitle}`}
         className="h-9 w-9 rounded-lg object-cover shadow-xs shrink-0"
       />
       {!isCollapsed && (
         <div className="leading-tight min-w-0">
           <div className="text-sm font-bold text-slate-900 truncate">
-            CAT CPNS 2026
+            {brandTitle}
           </div>
           <div className="text-[11px] font-medium text-slate-500 truncate">
-            Simulasi & Materi SKD
+            {brandSubtitle}
           </div>
         </div>
       )}

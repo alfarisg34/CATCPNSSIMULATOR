@@ -215,27 +215,36 @@ export default async function SimulasiListPage({
     };
   });
 
+  const hasCpns =
+    user.role === "ADMIN" || user.allowedProgramCodes.includes("CPNS");
+  const hasPbjp =
+    user.role === "ADMIN" || user.allowedProgramCodes.includes("PBJP");
+
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-slate-50">
       <AppNavbar user={user} />
 
       <main className="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-4 flex items-start gap-3 text-xs text-blue-900">
-          <ShieldAlert className="h-5 w-5 text-blue-700 shrink-0 mt-0.5" />
-          <div className="space-y-1">
-            <div className="font-bold">Aturan Skoring Resmi SKD CPNS:</div>
-            <p>
-              <strong>TWK &amp; TIU:</strong> Benar +5, Salah 0, Kosong 0.{" "}
-              <strong>TKP:</strong> Skala nilai 1 s/d 5 per pilihan, Kosong 0.{" "}
-              <strong>Ambang Batas (Passing Grade) Umum:</strong> TWK ≥ 65, TIU
-              ≥ 80, TKP ≥ 166.
-            </p>
+        {hasCpns && (
+          <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-4 flex items-start gap-3 text-xs text-blue-900">
+            <ShieldAlert className="h-5 w-5 text-blue-700 shrink-0 mt-0.5" />
+            <div className="space-y-1">
+              <div className="font-bold">Aturan Skoring Resmi SKD CPNS:</div>
+              <p>
+                <strong>TWK &amp; TIU:</strong> Benar +5, Salah 0, Kosong 0.{" "}
+                <strong>TKP:</strong> Skala nilai 1 s/d 5 per pilihan, Kosong 0.{" "}
+                <strong>Ambang Batas (Passing Grade) Umum:</strong> TWK ≥ 65,
+                TIU ≥ 80, TKP ≥ 166.
+              </p>
+            </div>
           </div>
-        </div>
+        )}
 
         <SimulasiCatalogClient
           simulations={cardsData}
           initialFilter={activeFilter}
+          hasCpnsAccess={hasCpns}
+          hasPbjpAccess={hasPbjp}
         />
 
         {/* Log History Nilai dari Waktu ke Waktu */}
@@ -248,8 +257,9 @@ export default async function SimulasiListPage({
                   Log Riwayat Nilai Simulasi (Dari Waktu ke Waktu)
                 </h2>
                 <p className="text-xs text-slate-500">
-                  Catatan seluruh percobaan simulasi Anda beserta rincian skor
-                  TWK, TIU, TKP, dan status ambang batas.
+                  {!hasCpns && hasPbjp
+                    ? "Catatan seluruh percobaan tryout PBJP Level-1 Anda beserta rincian skor dan status ambang batas."
+                    : "Catatan seluruh percobaan simulasi Anda beserta rincian skor TWK, TIU, TKP, dan status ambang batas."}
                 </p>
               </div>
             </div>
@@ -264,9 +274,13 @@ export default async function SimulasiListPage({
                 <tr>
                   <th className="px-5 py-3 font-semibold">Waktu Pengerjaan</th>
                   <th className="px-4 py-3 font-semibold">Paket Simulasi</th>
-                  <th className="px-4 py-3 font-semibold">TWK</th>
-                  <th className="px-4 py-3 font-semibold">TIU</th>
-                  <th className="px-4 py-3 font-semibold">TKP</th>
+                  {hasCpns && (
+                    <>
+                      <th className="px-4 py-3 font-semibold">TWK</th>
+                      <th className="px-4 py-3 font-semibold">TIU</th>
+                      <th className="px-4 py-3 font-semibold">TKP</th>
+                    </>
+                  )}
                   <th className="px-4 py-3 font-semibold">Total</th>
                   <th className="px-4 py-3 font-semibold">Status PG</th>
                   <th className="px-5 py-3 font-semibold text-right">Aksi</th>
@@ -276,7 +290,7 @@ export default async function SimulasiListPage({
                 {userAttempts.length === 0 ? (
                   <tr>
                     <td
-                      colSpan={8}
+                      colSpan={hasCpns ? 8 : 5}
                       className="px-5 py-8 text-center text-slate-500"
                     >
                       Belum ada riwayat pengerjaan simulasi. Pilih salah satu
@@ -299,9 +313,13 @@ export default async function SimulasiListPage({
                         <td className="px-4 py-3.5 font-medium text-slate-900">
                           {a.simulation.title}
                         </td>
-                        <td className="px-4 py-3.5">{a.twkScore ?? "-"}</td>
-                        <td className="px-4 py-3.5">{a.tiuScore ?? "-"}</td>
-                        <td className="px-4 py-3.5">{a.tkpScore ?? "-"}</td>
+                        {hasCpns && (
+                          <>
+                            <td className="px-4 py-3.5">{a.twkScore ?? "-"}</td>
+                            <td className="px-4 py-3.5">{a.tiuScore ?? "-"}</td>
+                            <td className="px-4 py-3.5">{a.tkpScore ?? "-"}</td>
+                          </>
+                        )}
                         <td className="px-4 py-3.5 font-bold text-slate-900">
                           {a.totalScore ?? "-"}
                         </td>

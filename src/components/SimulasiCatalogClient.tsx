@@ -94,9 +94,13 @@ function InProgressStatusBadge({
 export function SimulasiCatalogClient({
   simulations,
   initialFilter,
+  hasCpnsAccess = true,
+  hasPbjpAccess = false,
 }: {
   simulations: SimulasiCardData[];
   initialFilter: "ALL" | SimCategoryTag;
+  hasCpnsAccess?: boolean;
+  hasPbjpAccess?: boolean;
 }) {
   const [activeFilter, setActiveFilter] = useState<"ALL" | SimCategoryTag>(
     initialFilter
@@ -130,11 +134,16 @@ export function SimulasiCatalogClient({
       <div className="space-y-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">
-            Simulasi Tes CAT CPNS 2026
+            {!hasCpnsAccess && hasPbjpAccess
+              ? "Simulasi Tryout PBJP Level-1"
+              : hasCpnsAccess && hasPbjpAccess
+                ? "Simulasi Tes CAT CPNS & PBJP"
+                : "Simulasi Tes CAT CPNS 2026"}
           </h1>
           <p className="mt-1 text-sm text-slate-600 max-w-2xl">
-            Pilih paket simulasi CAT di bawah ini. Anda dapat mengulang simulasi
-            terus-menerus dan memantau log riwayat nilai dari waktu ke waktu.
+            {!hasCpnsAccess && hasPbjpAccess
+              ? "Pilih paket tryout atau latihan per modul PBJP Level-1 di bawah ini. Anda dapat mengulang simulasi terus-menerus dan memantau log riwayat nilai dari waktu ke waktu."
+              : "Pilih paket simulasi CAT di bawah ini. Anda dapat mengulang simulasi terus-menerus dan memantau log riwayat nilai dari waktu ke waktu."}
           </p>
         </div>
 
@@ -148,24 +157,36 @@ export function SimulasiCatalogClient({
                 active: "bg-blue-800 text-white shadow-xs",
                 dot: "bg-slate-400",
               },
-              {
-                key: "TWK",
-                label: "TWK",
-                active: "bg-red-600 text-white shadow-xs",
-                dot: "bg-red-500",
-              },
-              {
-                key: "TIU",
-                label: "TIU",
-                active: "bg-blue-700 text-white shadow-xs",
-                dot: "bg-blue-500",
-              },
-              {
-                key: "TKP",
-                label: "TKP",
-                active: "bg-emerald-600 text-white shadow-xs",
-                dot: "bg-emerald-500",
-              },
+              ...(catCounts.TWK > 0
+                ? ([
+                    {
+                      key: "TWK",
+                      label: "TWK",
+                      active: "bg-red-600 text-white shadow-xs",
+                      dot: "bg-red-500",
+                    },
+                  ] as const)
+                : []),
+              ...(catCounts.TIU > 0
+                ? ([
+                    {
+                      key: "TIU",
+                      label: "TIU",
+                      active: "bg-blue-700 text-white shadow-xs",
+                      dot: "bg-blue-500",
+                    },
+                  ] as const)
+                : []),
+              ...(catCounts.TKP > 0
+                ? ([
+                    {
+                      key: "TKP",
+                      label: "TKP",
+                      active: "bg-emerald-600 text-white shadow-xs",
+                      dot: "bg-emerald-500",
+                    },
+                  ] as const)
+                : []),
               ...(catCounts.PBJP > 0
                 ? ([
                     {
@@ -176,12 +197,16 @@ export function SimulasiCatalogClient({
                     },
                   ] as const)
                 : []),
-              {
-                key: "CAMPURAN",
-                label: "Campuran",
-                active: "bg-purple-700 text-white shadow-xs",
-                dot: "bg-purple-500",
-              },
+              ...(catCounts.CAMPURAN > 0
+                ? ([
+                    {
+                      key: "CAMPURAN",
+                      label: "Campuran",
+                      active: "bg-purple-700 text-white shadow-xs",
+                      dot: "bg-purple-500",
+                    },
+                  ] as const)
+                : []),
             ] as const
           ).map((item) => {
             const isSelected = activeFilter === item.key;

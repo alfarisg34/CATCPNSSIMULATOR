@@ -322,7 +322,13 @@ export function MateriSidebar({ modules, completedIds }: MateriSidebarProps) {
         >
           <span className="inline-flex items-center gap-2">
             <ListTree className="h-4 w-4 text-blue-700" />
-            Navigasi Bab & Sub-Bab Materi (TWK / TIU / TKP)
+            Navigasi Bab & Sub-Bab Materi (
+            {CATEGORIES.filter((cat) =>
+              modules.some((m) => m.category === cat.key)
+            )
+              .map((c) => c.key)
+              .join(" / ") || "Materi"}
+            )
           </span>
           <ChevronDown
             className={`h-4 w-4 transition-transform ${
