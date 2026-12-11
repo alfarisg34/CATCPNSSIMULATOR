@@ -24,6 +24,20 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.11.1",
+    date: "2026-12-11",
+    type: "PATCH",
+    title: "Perbaikan Statistik Skor & Total Pengerjaan Per Akun pada Kartu Simulasi",
+    items: [
+      {
+        tag: "FIX",
+        title: "Filter Statistik All-Time & Total Dikerjakan Berdasarkan Akun Login",
+        description:
+          "Memperbaiki query groupBy allTimeStats di /simulasi agar memfilter berdasarkan userId akun yang sedang login, sehingga akun baru tidak menampilkan skor tertinggi/terendah dan jumlah pengerjaan milik akun lain.",
+      },
+    ],
+  },
+  {
     version: "1.11.0",
     date: "2026-12-11",
     type: "MINOR",

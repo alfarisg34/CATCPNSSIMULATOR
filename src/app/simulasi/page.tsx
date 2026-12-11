@@ -92,7 +92,7 @@ export default async function SimulasiListPage({
     }),
     prisma.simulationAttempt.groupBy({
       by: ["simulationId"],
-      where: { status: "COMPLETED" },
+      where: { userId: user.userId, status: "COMPLETED" },
       _max: { totalScore: true },
       _min: { totalScore: true },
       _count: { _all: true },
