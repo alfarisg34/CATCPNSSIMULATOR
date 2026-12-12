@@ -4,6 +4,7 @@ import { CheckCircle2, History, ShieldAlert, XCircle } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { buildVisibleSimulationsWhere } from "@/lib/simulation-access";
+import { computeAttemptTimerState } from "@/lib/attempt-timer";
 import { AppNavbar } from "@/components/AppNavbar";
 import {
   SimCategoryTag,
@@ -82,6 +83,9 @@ export default async function SimulasiListPage({
       select: {
         simulationId: true,
         startedAt: true,
+        pausedAt: true,
+        lastResumedAt: true,
+        remainingSeconds: true,
         _count: {
           select: {
             answers: { where: { selectedOption: { not: null } } },
@@ -144,12 +148,21 @@ export default async function SimulasiListPage({
   const nowMs = Date.now();
   const inProgressMap = new Map<
     string,
-    { startedAt: Date; answeredCount: number }
+    {
+      startedAt: Date;
+      pausedAt: Date | null;
+      lastResumedAt: Date | null;
+      remainingSeconds: number | null;
+      answeredCount: number;
+    }
   >();
   for (const a of inProgressAttempts) {
     if (!inProgressMap.has(a.simulationId)) {
       inProgressMap.set(a.simulationId, {
         startedAt: a.startedAt,
+        pausedAt: a.pausedAt,
+        lastResumedAt: a.lastResumedAt,
+        remainingSeconds: a.remainingSeconds,
         answeredCount: a._count.answers,
       });
     }
@@ -179,12 +192,10 @@ export default async function SimulasiListPage({
     };
     const pkgStat = statsMap.get(sim.id);
     const inProg = inProgressMap.get(sim.id);
-    const expiresAtMs =
-      inProg && sim.durationMinutes > 0
-        ? inProg.startedAt.getTime() + sim.durationMinutes * 60 * 1000
-        : null;
-    const isActiveInProgress =
-      Boolean(inProg) && (expiresAtMs === null || nowMs < expiresAtMs);
+    const timerState = inProg
+      ? computeAttemptTimerState(inProg, sim.durationMinutes, nowMs)
+      : null;
+    const isActiveInProgress = Boolean(inProg) && !timerState?.isExpired;
     return {
       id: sim.id,
       title: sim.title,
@@ -207,7 +218,14 @@ export default async function SimulasiListPage({
         isActiveInProgress && inProg
           ? Math.max(0, sim._count.questions - inProg.answeredCount)
           : null,
-      inProgressExpiresAtMs: isActiveInProgress ? expiresAtMs : null,
+      inProgressExpiresAtMs:
+        isActiveInProgress && timerState && !timerState.isPaused
+          ? timerState.expiresAtMs
+          : null,
+      inProgressPausedSeconds:
+        isActiveInProgress && timerState?.isPaused
+          ? timerState.remainingSeconds
+          : null,
       hasCompletedBefore: completedSimSet.has(sim.id),
       maxScore: pkgStat?.maxScore ?? null,
       minScore: pkgStat?.minScore ?? null,

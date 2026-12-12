@@ -24,6 +24,26 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.13.0",
+    date: "2026-12-12",
+    type: "MINOR",
+    title: "Jeda Timer Simulasi saat Keluar & Audit Mutu Bank Soal PBJP/CPNS",
+    items: [
+      {
+        tag: "FEAT",
+        title: "Jeda Timer Otomatis saat Keluar dari Simulasi Berwaktu",
+        description:
+          "Menyimpan sisa waktu pengerjaan saat peserta keluar dari simulasi berwaktu melalui endpoint /api/attempts/[attemptId]/pause dan utilitas src/lib/attempt-timer.ts, sehingga timer berhenti sementara hingga peserta melanjutkan ujian kembali.",
+      },
+      {
+        tag: "CONTENT",
+        title: "Audit Mutu Soal, Kunci Jawaban & Pengayaan Pembahasan PBJP & CPNS",
+        description:
+          "Melakukan audit dan perbaikan menyeluruh pada 556 soal PBJP dan 2.556 soal CPNS (pembersihan OCR/watermark, pembakuan ejaan KBBI, koreksi kunci jawaban dan bobot opsi, serta pengayaan narasi pembahasan pada 266 soal TKP) dan menyinkronkannya ke database PostgreSQL.",
+      },
+    ],
+  },
+  {
     version: "1.12.0",
     date: "2026-12-12",
     type: "MINOR",

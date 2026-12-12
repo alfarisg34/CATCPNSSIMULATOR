@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { finalizeAttempt } from "@/lib/grade-attempt";
+import { computeAttemptTimerState } from "@/lib/attempt-timer";
 import { recordUserActivity } from "@/lib/activity-log";
 
 export async function POST(
@@ -57,12 +58,22 @@ export async function POST(
   });
 
   if (existing) {
-    const hasTimer = simulation.durationMinutes > 0;
-    const expiresAt =
-      existing.startedAt.getTime() + simulation.durationMinutes * 60 * 1000;
-    if (hasTimer && Date.now() >= expiresAt) {
+    const timer = computeAttemptTimerState(
+      existing,
+      simulation.durationMinutes
+    );
+    if (timer.isExpired) {
       await finalizeAttempt(existing.id);
     } else if (!forceNew) {
+      if (existing.pausedAt) {
+        await prisma.simulationAttempt.update({
+          where: { id: existing.id },
+          data: {
+            pausedAt: null,
+            lastResumedAt: new Date(),
+          },
+        });
+      }
       return NextResponse.json({ attemptId: existing.id });
     } else {
       await finalizeAttempt(existing.id);

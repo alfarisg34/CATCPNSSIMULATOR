@@ -3,6 +3,7 @@ import { getSessionUser } from "@/lib/auth";
 import { canUserAccessSimulation } from "@/lib/simulation-access";
 import { prisma } from "@/lib/prisma";
 import { finalizeAttempt } from "@/lib/grade-attempt";
+import { computeAttemptTimerState } from "@/lib/attempt-timer";
 import { CatExamClient } from "@/components/CatExamClient";
 
 export default async function CatExamPage({
@@ -68,15 +69,27 @@ export default async function CatExamPage({
     redirect(`/simulasi/hasil/${attempt.id}`);
   }
 
-  const hasTimer = attempt.simulation.durationMinutes > 0;
-  const expiresAtMs = hasTimer
-    ? attempt.startedAt.getTime() +
-      attempt.simulation.durationMinutes * 60 * 1000
-    : null;
+  const timerState = computeAttemptTimerState(
+    attempt,
+    attempt.simulation.durationMinutes
+  );
 
-  if (expiresAtMs !== null && Date.now() >= expiresAtMs) {
+  if (timerState.isExpired) {
     await finalizeAttempt(attempt.id);
     redirect(`/simulasi/hasil/${attempt.id}`);
+  }
+
+  let expiresAtMs = timerState.expiresAtMs;
+  if (timerState.hasTimer && attempt.pausedAt) {
+    const now = new Date();
+    await prisma.simulationAttempt.update({
+      where: { id: attempt.id },
+      data: {
+        pausedAt: null,
+        lastResumedAt: now,
+      },
+    });
+    expiresAtMs = now.getTime() + (timerState.remainingSeconds ?? 0) * 1000;
   }
 
   return (

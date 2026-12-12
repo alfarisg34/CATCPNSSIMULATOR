@@ -26,6 +26,7 @@ export interface SimulasiCardData {
   hasInProgress: boolean;
   remainingQuestions: number | null;
   inProgressExpiresAtMs: number | null;
+  inProgressPausedSeconds: number | null;
   hasCompletedBefore: boolean;
   maxScore: number | null;
   minScore: number | null;
@@ -51,9 +52,11 @@ function formatRemainingDuration(secondsLeft: number): string {
 function InProgressStatusBadge({
   remainingQuestions,
   expiresAtMs,
+  pausedSeconds,
 }: {
   remainingQuestions: number | null;
   expiresAtMs: number | null;
+  pausedSeconds: number | null;
 }) {
   const [secondsLeft, setSecondsLeft] = useState<number | null>(() =>
     expiresAtMs !== null
@@ -62,7 +65,7 @@ function InProgressStatusBadge({
   );
 
   useEffect(() => {
-    if (expiresAtMs === null) {
+    if (pausedSeconds !== null || expiresAtMs === null) {
       setSecondsLeft(null);
       return;
     }
@@ -72,7 +75,7 @@ function InProgressStatusBadge({
     update();
     const interval = setInterval(update, 1000);
     return () => clearInterval(interval);
-  }, [expiresAtMs]);
+  }, [expiresAtMs, pausedSeconds]);
 
   return (
     <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -81,11 +84,18 @@ function InProgressStatusBadge({
           Sisa Soal: {remainingQuestions} soal
         </span>
       )}
-      {secondsLeft !== null && (
-        <span className="inline-flex items-center gap-1 rounded-lg bg-red-50 border border-red-200 px-2.5 py-1 font-mono font-bold text-red-700">
-          <Clock className="h-3.5 w-3.5" />
-          Sisa Waktu: {formatRemainingDuration(secondsLeft)}
+      {pausedSeconds !== null ? (
+        <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 border border-slate-300 px-2.5 py-1 font-mono font-bold text-slate-800">
+          <Clock className="h-3.5 w-3.5 text-slate-600" />
+          Sisa Waktu: {formatRemainingDuration(pausedSeconds)} (Dijeda)
         </span>
+      ) : (
+        secondsLeft !== null && (
+          <span className="inline-flex items-center gap-1 rounded-lg bg-red-50 border border-red-200 px-2.5 py-1 font-mono font-bold text-red-700">
+            <Clock className="h-3.5 w-3.5" />
+            Sisa Waktu: {formatRemainingDuration(secondsLeft)}
+          </span>
+        )
       )}
     </div>
   );
@@ -350,6 +360,7 @@ export function SimulasiCatalogClient({
                   <InProgressStatusBadge
                     remainingQuestions={sim.remainingQuestions}
                     expiresAtMs={sim.inProgressExpiresAtMs}
+                    pausedSeconds={sim.inProgressPausedSeconds}
                   />
                 )}
               </div>

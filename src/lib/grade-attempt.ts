@@ -65,6 +65,7 @@ export async function finalizeAttempt(attemptId: string) {
     data: {
       status: "COMPLETED",
       completedAt: new Date(),
+      pausedAt: null,
       twkScore,
       tiuScore,
       tkpScore,

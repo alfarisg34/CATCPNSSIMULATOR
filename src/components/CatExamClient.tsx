@@ -85,6 +85,7 @@ export function CatExamClient({
   );
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [showExitConfirmModal, setShowExitConfirmModal] = useState(false);
+  const [exiting, setExiting] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [savingStatus, setSavingStatus] = useState<"idle" | "saving" | "saved">(
     "idle"
@@ -138,10 +139,20 @@ export function CatExamClient({
     router.refresh();
   }
 
-  function confirmExitExam() {
-    setShowExitConfirmModal(false);
-    router.push("/simulasi");
-    router.refresh();
+  async function confirmExitExam() {
+    if (exiting) return;
+    setExiting(true);
+    try {
+      await fetch(`/api/attempts/${attemptId}/pause`, {
+        method: "POST",
+      });
+    } catch {
+      // Proceed back even on transient error
+    } finally {
+      setShowExitConfirmModal(false);
+      router.push("/simulasi");
+      router.refresh();
+    }
   }
 
   const currentQuestion = questions[currentIndex];
@@ -576,8 +587,9 @@ export function CatExamClient({
                   Apakah Anda yakin ingin keluar?
                 </h3>
                 <p className="text-xs text-slate-500">
-                  Paket soal ini memiliki batas waktu. Waktu ujian akan tetap
-                  berjalan meskipun Anda keluar dari halaman soal.
+                  Paket soal ini memiliki batas waktu. Jika Anda keluar, waktu
+                  ujian akan dijeda (berhenti) dan sisa soal beserta sisa waktu
+                  Anda akan disimpan.
                 </p>
               </div>
             </div>
@@ -601,17 +613,19 @@ export function CatExamClient({
               <button
                 type="button"
                 onClick={() => setShowExitConfirmModal(false)}
-                className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                disabled={exiting}
+                className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer disabled:opacity-60"
               >
                 Batal, Lanjut Ujian
               </button>
               <button
                 type="button"
                 onClick={confirmExitExam}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-red-600 px-4 py-2 text-xs font-bold text-white hover:bg-red-700 cursor-pointer"
+                disabled={exiting}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-red-600 px-4 py-2 text-xs font-bold text-white hover:bg-red-700 cursor-pointer disabled:opacity-60"
               >
                 <LogOut className="h-4 w-4" />
-                Ya, Keluar dari Soal
+                {exiting ? "Menyimpan..." : "Ya, Keluar dari Soal"}
               </button>
             </div>
           </div>

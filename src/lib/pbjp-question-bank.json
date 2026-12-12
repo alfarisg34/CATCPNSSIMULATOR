@@ -31,7 +31,7 @@
     "questionNumber": 2,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Pokja Pemilihan UKPBJ Kota ABC melakukan proses tender pekerjaan Pembangunan Gedung Kantor dengan nilai HPS sebesar Rp. 5 Miliar. Pelaksanaan proses tender tersebut merupakan implementasi pada siklus manajemen rantai pasok ....",
+    "questionText": "Pokja Pemilihan UKPBJ Kota ABC melakukan proses tender pekerjaan Pembangunan Gedung Kantor dengan nilai HPS sebesar Rp5 Miliar. Pelaksanaan proses tender tersebut merupakan implementasi pada siklus manajemen rantai pasok ....",
     "optionA": "Source",
     "optionB": "Plan",
     "optionC": "Make",
@@ -52,11 +52,11 @@
     "questionNumber": 3,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Pemerintah Negara Jepang memberikan pinjaman untuk membantu pemerintah Indonesia mewujudkan konektivitas antar wilayah. Wujud pembangunan berupa jalan tol dengan pembangunan terowongan di beberapa titik. Kegiatan ini termasuk rantai Supply....",
+    "questionText": "Rantai suplai yang paling sederhana, di mana proses pengadaan dilakukan langsung oleh organisasi kepada pemasok tanpa melalui banyak perantara hingga ke konsumen akhir, disebut rantai suplai ....",
     "optionA": "Panjang",
     "optionB": "Pendek",
-    "optionC": "sederhana",
-    "optionD": "kompleks",
+    "optionC": "Sederhana",
+    "optionD": "Kompleks",
     "optionE": "",
     "correctOption": "D",
     "optionScores": null,
@@ -73,7 +73,7 @@
     "questionNumber": 4,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Kegiatan yang bukan termasuk aktivitas Pengadaaan Barang/Jasa Pemerintah dalam siklus Manajemen Rantai Pasok MAKE yaitu ....",
+    "questionText": "Kegiatan yang bukan termasuk aktivitas Pengadaan Barang/Jasa Pemerintah dalam siklus Manajemen Rantai Pasok MAKE yaitu ....",
     "optionA": "Administrasi pergudangan",
     "optionB": "Pengendalian kualitas mutu",
     "optionC": "Melakukan proses produksi",
@@ -98,7 +98,7 @@
     "optionA": "SOURCE",
     "optionB": "MAKE",
     "optionC": "PLAN",
-    "optionD": "DELIVER Rekapitulasi Tes Modul 1 — Pengantar Manajemen Rantai Pasok Level-1 Page 2 of 6",
+    "optionD": "DELIVER",
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
@@ -203,7 +203,7 @@
     "optionA": "Return",
     "optionB": "Make",
     "optionC": "Source",
-    "optionD": "Plan Rekapitulasi Tes Modul 1 — Pengantar Manajemen Rantai Pasok Level-1 Page 4 of 6",
+    "optionD": "Plan",
     "optionE": "",
     "correctOption": "A",
     "optionScores": null,
@@ -220,7 +220,7 @@
     "questionNumber": 11,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Pokja pemilihan melaksanakan proses pemilihan penyedia paket Pekerjaan Pembangunan Jembatan Sungai Rupat senilai Rp. 40 Miliar. Kegiatan ini termasuk penerapan manajemen Rantai Pasok pada tingkatan manajerial level ...",
+    "questionText": "Pokja pemilihan melaksanakan proses pemilihan penyedia paket Pekerjaan Pembangunan Jembatan Sungai Rupat senilai Rp40 Miliar. Kegiatan ini termasuk penerapan manajemen Rantai Pasok pada tingkatan manajerial level ...",
     "optionA": "Taktis",
     "optionB": "Strategis",
     "optionC": "Operasional",
@@ -263,7 +263,7 @@
     "sourcePage": 1,
     "answerPage": null,
     "questionText": "Contoh kegiatan yang BUKAN merupakan bagian dari Rantai pasok produk laptop yaitu....",
-    "optionA": "instalasi software setelah pembelian oleh pelanggan",
+    "optionA": "Instalasi jaringan listrik di gedung perkantoran pemerintah",
     "optionB": "Pengadaan komponen hardware oleh supplier",
     "optionC": "Perakitan laptop di pabrik",
     "optionD": "Pengantaran laptop oleh distributor",
@@ -304,8 +304,8 @@
     "questionNumber": 15,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Penyedia obat pada katalog elektronik pemerintah melaksanakan proses pengiriman dengan menggunakan moda transportasi darat yang membutuhkan waktu lama dan mengakibatkan beberapa produk kadaluarsa. Karena adanya komplain dari pembeli, pihak manajemen selanjutnya mengubah pola pengiriman dengan pengiriman melalui angkutan udara. Hal ini termasuk aspek manajemen ....",
-    "optionA": "Responsiveness(Responsif)",
+    "questionText": "Penyedia obat pada katalog elektronik pemerintah melaksanakan proses pengiriman dengan menggunakan moda transportasi darat yang membutuhkan waktu lama dan mengakibatkan beberapa produk kedaluwarsa. Karena adanya komplain dari pembeli, pihak manajemen selanjutnya mengubah pola pengiriman dengan pengiriman melalui angkutan udara. Hal ini termasuk aspek manajemen ....",
+    "optionA": "Responsiveness (Responsif)",
     "optionB": "Reliability (Andal)",
     "optionC": "Efficiency (Efisien)",
     "optionD": "Agility (Fleksibel dan Adaptif)",
@@ -459,7 +459,7 @@
     "optionE": "",
     "correctOption": "A",
     "optionScores": null,
-    "explanation": "Berdasarkan Pasal 9 ayat (1) huruf e Perpres PBJP, Pengguna Anggaran (PA) berwenang menetapkan dan mengumumkan Rencana Umum Pengadaan (RUP) pada tahap perencanaan pengadaan."
+    "explanation": "Berdasarkan Pasal 9 ayat (1) huruf d Perpres No. 16 Tahun 2018 jo. Perpres No. 12 Tahun 2021 dan Perpres No. 46 Tahun 2025, Pengguna Anggaran (PA) memiliki tugas dan kewenangan menetapkan dan mengumumkan Rencana Umum Pengadaan (RUP) (sedangkan huruf e mengatur konsolidasi PBJ)."
   },
   {
     "id": "pbjp-modul_2-q3",
@@ -493,7 +493,7 @@
     "questionNumber": 24,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Dinas Penanaman Modal Kabupaten ABC akan melakukan pengadaan mobil pajak keliling dengan nilai Rp. 300 Juta melalui e-purchasing. Proses pengadaan tersebut dilaksanakan oleh....",
+    "questionText": "Dinas Penanaman Modal Kabupaten ABC akan melakukan pengadaan mobil pajak keliling dengan nilai Rp300 Juta melalui e-purchasing. Proses pengadaan tersebut dilaksanakan oleh....",
     "optionA": "PP",
     "optionB": "Pokja pemilihan",
     "optionC": "PPK",
@@ -501,7 +501,7 @@
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
-    "explanation": "Sesuai Pasal 11 ayat (1) huruf f dan Pasal 12 Perpres PBJP, pelaksanaan E-Purchasing dengan nilai di atas Rp200 juta dilaksanakan oleh Pejabat Pembuat Komitmen (PPK), sedangkan untuk nilai paling banyak Rp200 juta dilaksanakan oleh Pejabat Pengadaan (PP)."
+    "explanation": "Berdasarkan Pasal 11 ayat (1) huruf h Perpres No. 12 Tahun 2021 jo. Perpres No. 46 Tahun 2025, Pejabat Pembuat Komitmen (PPK) bertugas melaksanakan E-Purchasing untuk nilai paling sedikit di atas Rp200 juta (sedangkan E-Purchasing paling banyak Rp200 juta dilaksanakan oleh Pejabat Pengadaan sesuai Pasal 12 huruf d)."
   },
   {
     "id": "pbjp-modul_2-q5",
@@ -514,7 +514,7 @@
     "questionNumber": 25,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Apabila penyedia terlambat menyelesaikan pekerjaan sesuai dengan kontrak, maka pengenaan sanksi berupa denda keterlambatan yang diberikan yaitu... Rekapitulasi Tes Modul 2 — Pengantar PBJP Page 2 of 6",
+    "questionText": "Apabila penyedia terlambat menyelesaikan pekerjaan sesuai dengan kontrak, maka pengenaan sanksi berupa denda keterlambatan yang diberikan yaitu...",
     "optionA": "Denda keterlambatan sebesar 1 ‰ (permil) dari nilai keuntungan atau nilai bagian keuntungan untuk setiap hari keterlambatan (tidak termasuk PPN)",
     "optionB": "Denda keterlambatan sebesar 1 ‰ (permil) dari nilai kontrak atau nilai bagian kontrak untuk setiap hari keterlambatan (termasuk PPN dan PPh)",
     "optionC": "Denda keterlambatan sebesar 1 ‰ (permil) dari nilai kontrak atau nilai bagian kontrak untuk setiap hari keterlambatan (tidak termasuk PPN)",
@@ -560,7 +560,7 @@
     "optionA": "Melakukan registrasi dan verifikasi pengguna SPSE",
     "optionB": "Menetapkan pemenang pemilihan",
     "optionC": "Melakukan penilaian kinerja penyedia",
-    "optionD": "Melaksanakan e-purchasing Rekapitulasi Tes Modul 2 — Pengantar PBJP Page 3 of 6",
+    "optionD": "Melaksanakan e-purchasing",
     "optionE": "",
     "correctOption": "A",
     "optionScores": null,
@@ -577,7 +577,7 @@
     "questionNumber": 28,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Pemerintah melaksanakan pengadaan transportasi massal dengan membeli bus dengan kapasitas 33 orang bermerek ABC karena terbukti kehandalannya. Hal ini sesuai dengan tujuan pengadaan barang/jasa yang tepat dari setiap uang yang dibelanjakan diukur dari aspek....",
+    "questionText": "Pemerintah melaksanakan pengadaan transportasi massal dengan membeli bus dengan kapasitas 33 orang bermerek ABC karena terbukti keandalannya. Hal ini sesuai dengan tujuan pengadaan barang/jasa yang tepat dari setiap uang yang dibelanjakan diukur dari aspek....",
     "optionA": "Biaya",
     "optionB": "Kualitas",
     "optionC": "Kuantitas",
@@ -585,7 +585,7 @@
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
-    "explanation": "Berdasarkan Pasal 4 huruf a Perpres PBJP, menghasilkan barang/jasa yang tepat dari setiap uang yang dibelanjakan (value for money) diukur dari aspek kualitas, jumlah, waktu, biaya, lokasi, dan Penyedia. Pemilihan bus karena kehandalannya mencerminkan ukuran aspek kualitas."
+    "explanation": "Berdasarkan Pasal 4 huruf a Perpres PBJP, menghasilkan barang/jasa yang tepat dari setiap uang yang dibelanjakan (value for money) diukur dari aspek kualitas, jumlah, waktu, biaya, lokasi, dan Penyedia. Pemilihan bus karena keandalannya mencerminkan ukuran aspek kualitas."
   },
   {
     "id": "pbjp-modul_2-q9",
@@ -619,7 +619,7 @@
     "questionNumber": 30,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Pengadaan barang/jasa adalah kegiatan pengadaan barang/jasa oleh Kementerian/Lembaga/Perangkat Daerah/Instansi Lainnya/Pemerintah Desa yang dibiayai oleh APBN/APBD/APB Des yang prosesnya sejak... Rekapitulasi Tes Modul 2 — Pengantar PBJP Page 4 of 6",
+    "questionText": "Pengadaan barang/jasa adalah kegiatan pengadaan barang/jasa oleh Kementerian/Lembaga/Perangkat Daerah/Instansi Lainnya/Pemerintah Desa yang dibiayai oleh APBN/APBD/APB Des yang prosesnya sejak...",
     "optionA": "Proses pemilihan penyedia dan pengelolaan swakelola",
     "optionB": "Identifikasi kebutuhan sampai dengan serah terima hasil pekerjaan",
     "optionC": "Identifikasi kebutuhan sampai dengan pembayaran",
@@ -705,9 +705,9 @@
     "answerPage": null,
     "questionText": "Berikut ini contoh penerapan kebijakan memperkuat kapasitas kelembagaan dan sumber daya manusia pengadaan barang dan jasa yang tepat yaitu....",
     "optionA": "Kepala UKPBJ mendelegasikan tugas pokja pemilihan kepada staf yang belum memiliki kompetensi pengadaan barang/jasa",
-    "optionB": "Kebijakan mewajibkan personil pengadaan barang dan jasa untuk membeli barang dengan TKDN paling tinggi. Ulasan Jawaban Memahami Kebijakan Pengadaan Barang/Jasa",
+    "optionB": "Kebijakan mewajibkan personel pengadaan barang dan jasa untuk membeli barang dengan TKDN paling tinggi.",
     "optionC": "Pembagian kerja pokja pemilihan lebih diarahkan kepada senioritas dalam jabatan.",
-    "optionD": "Kepala UKPBJ menyusun rencana anggaran pelatihan personil UKPBJ dalam satu tahun anggaran",
+    "optionD": "Kepala UKPBJ menyusun rencana anggaran pelatihan personel UKPBJ dalam satu tahun anggaran",
     "optionE": "",
     "correctOption": "D",
     "optionScores": null,
@@ -753,7 +753,7 @@
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
-    "explanation": "Prinsip Terbuka berarti pengadaan dapat diikuti oleh seluruh penyedia barang/jasa yang memenuhi persyaratan berdasarkan ketentuan dan prosedur yang jelas."
+    "explanation": "Prinsip Terbuka (Pasal 6 huruf d Perpres No. 16 Tahun 2018) berarti PBJ dapat diikuti oleh semua penyedia barang/jasa yang memenuhi persyaratan/kriteria tertentu berdasarkan ketentuan dan prosedur yang jelas. Opsi A, C, dan D merujuk pada prinsip Transparan, Adil, dan Efisien."
   },
   {
     "id": "pbjp-modul_2-q17",
@@ -774,7 +774,7 @@
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
-    "explanation": "Sesuai Perpres 16/2018 jo. perubahannya, PPK bertugas menyusun perencanaan pengadaan, spesifikasi teknis/KAK, HPS, rancangan kontrak, dan mengendalikan kontrak."
+    "explanation": "Sesuai Pasal 11 ayat (1) Perpres No. 16 Tahun 2018 jo. Perpres No. 12 Tahun 2021, penyusunan spesifikasi teknis/KAK, rancangan kontrak, dan penetapan HPS merupakan tugas dan kewenangan Pejabat Pembuat Komitmen (PPK), bukan KPA, Pejabat Pengadaan, maupun Pokja Pemilihan."
   },
   {
     "id": "pbjp-modul_2-q18",
@@ -795,7 +795,7 @@
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
-    "explanation": "Dalam ketentuan perubahan Perpres PBJP (Perpres 46/2025), batas Pengadaan Langsung Pekerjaan Konstruksi hingga Rp400 juta, sedangkan Barang/Jasa Lainnya hingga Rp200 juta."
+    "explanation": "Berdasarkan Pasal 38 ayat (3) Perpres No. 16 Tahun 2018 jo. Perpres No. 46 Tahun 2025, Pengadaan Langsung untuk Pekerjaan Konstruksi dinaikkan batas nilainya menjadi paling banyak Rp400 juta (dari sebelumnya Rp200 juta pada Perpres 12/2021), sedangkan untuk Barang/Jasa Lainnya tetap paling banyak Rp200 juta dan Jasa Konsultansi paling banyak Rp100 juta."
   },
   {
     "id": "pbjp-modul_2-q19",
@@ -816,7 +816,7 @@
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
-    "explanation": "Pemerintah mewajibkan Kementerian/Lembaga/Pemda mengalokasikan paling sedikit 40% nilai anggaran belanja barang/jasa untuk produk Usaha Kecil dan Koperasi hasil produksi dalam negeri."
+    "explanation": "Berdasarkan Pasal 65 ayat (2) Perpres No. 16 Tahun 2018 jo. Perpres No. 12 Tahun 2021 & Perpres No. 46 Tahun 2025, K/L/PD wajib mengalokasikan paling sedikit 40% nilai anggaran belanja barang/jasa untuk produk usaha mikro, usaha kecil, dan koperasi dari hasil produksi dalam negeri."
   },
   {
     "id": "pbjp-modul_2-q20",
@@ -837,7 +837,7 @@
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
-    "explanation": "Etika PBJP melarang keras segala bentuk pertentangan kepentingan (conflict of interest), penerimaan suap, gratifikasi, maupun persekongkolan."
+    "explanation": "Sesuai etika pengadaan pada Pasal 7 ayat (1) huruf e–f dan ayat (2) Perpres No. 16 Tahun 2018, seluruh pihak yang terlibat dalam PBJ wajib menghindari dan mencegah terjadinya pertentangan kepentingan (conflict of interest), pemborosan, kebocoran keuangan negara, serta penyalahgunaan wewenang."
   },
   {
     "id": "pbjp-modul_3-q1",
@@ -875,7 +875,7 @@
     "optionA": "Pengadaan mesin press plastik melalui e-katalog",
     "optionB": "Pengadaan mesin press plastik melalui impor",
     "optionC": "Pengadaan mesin press plastik dengan tenaga surya/matahari",
-    "optionD": "Mengalokasikan 40% anggaran belanja kepada Usaha Menengah untuk pengadaan mesin press plastik Rekapitulasi Tes Modul 3 — Melakukan Perencanaan PBJP Level-1 Page 1 of 7",
+    "optionD": "Mengalokasikan 40% anggaran belanja kepada Usaha Menengah untuk pengadaan mesin press plastik",
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
@@ -893,7 +893,7 @@
     "sourcePage": 1,
     "answerPage": null,
     "questionText": "Skenario: PPK di Instansi Saudara sedang menyusun dokumen perencanaan pengadaan dan telah selesai melakukan penetapan jenis barang/jasa. Selanjutnya PPK akan menetapkan cara pengadaan untuk masing-masing kebutuhan barang/jasa tersebut. Instruksi: Saudara diminta untuk membantu PPK mengumpulkan bahan data/informasi yang akan digunakan oleh PPK untuk menetapkan cara pengadaan. Selain spesifikasi teknis/KAK, bahan data/informasi yang dapat Saudara berikan kepada PPK yaitu....",
-    "optionA": "tipe/merk barang/jasa",
+    "optionA": "tipe/merek barang/jasa",
     "optionB": "ketentuan klasifikasi barang/jasa",
     "optionC": "kelompok pelaku usaha",
     "optionD": "harga satuan barang/jasa",
@@ -917,7 +917,7 @@
     "optionA": "Katalog elektronik",
     "optionB": "KBLI",
     "optionC": "RKBU",
-    "optionD": "KBKI Rekapitulasi Tes Modul 3 — Melakukan Perencanaan PBJP Level-1 Page 2 of 7",
+    "optionD": "KBKI",
     "optionE": "",
     "correctOption": "D",
     "optionScores": null,
@@ -963,7 +963,7 @@
     "optionE": "",
     "correctOption": "A",
     "optionScores": null,
-    "explanation": "Berdasarkan Pasal 65 ayat (4) Perpres PBJP dan aturan pemaketan jasa konsultansi konstruksi, paket pengadaan jasa konsultansi dengan nilai pagu anggaran sampai dengan Rp1 miliar dialokasikan hanya untuk penyedia jasa usaha kecil."
+    "explanation": "Paket Jasa Konsultansi Konstruksi dengan nilai pagu sampai dengan Rp1 miliar dialokasikan untuk penyedia dengan kualifikasi usaha kecil sesuai ketentuan segmentasi jasa konstruksi (PP No. 22 Tahun 2020 jo. PP No. 14 Tahun 2021 serta Peraturan LKPP tentang Pedoman Pelaksanaan PBJP; adapun Pasal 65 ayat (4) Perpres PBJP mengatur paket Barang/Konstruksi/Jasa Lainnya s.d. Rp15 miliar)."
   },
   {
     "id": "pbjp-modul_3-q7",
@@ -1022,7 +1022,7 @@
     "optionA": "Spesifikasi Jumlah",
     "optionB": "Spesifikasi Kualitas",
     "optionC": "Spesifikasi Pelayanan",
-    "optionD": "Spesifikasi Komposisi Rekapitulasi Tes Modul 3 — Melakukan Perencanaan PBJP Level-1 Page 4 of 7",
+    "optionD": "Spesifikasi Komposisi",
     "optionE": "",
     "correctOption": "A",
     "optionScores": null,
@@ -1045,9 +1045,9 @@
     "optionC": "Pejabat Pembuat Komitmen",
     "optionD": "Pengguna Anggaran",
     "optionE": "",
-    "correctOption": "B",
+    "correctOption": "C",
     "optionScores": null,
-    "explanation": "Berdasarkan Pasal 21 ayat (1) dan ayat (2) Perpres PBJP, konsolidasi pengadaan barang/jasa dilakukan oleh PA/KPA/PPK pada tahap perencanaan pengadaan, sedangkan pada tahap persiapan pengadaan dilaksanakan oleh Unit Kerja Pengadaan Barang/Jasa (UKPBJ)."
+    "explanation": "Berdasarkan Pasal 21 jo. Pasal 11 dan Pasal 25 Perpres No. 16 Tahun 2018 serta PerLKPP 11–12/2021, konsolidasi pada tahap perencanaan dilakukan oleh PA/KPA/PPK, pada tahap persiapan pengadaan melalui penyedia oleh Pejabat Pembuat Komitmen (PPK), dan pada tahap persiapan pemilihan oleh UKPBJ."
   },
   {
     "id": "pbjp-modul_3-q11",
@@ -1081,7 +1081,7 @@
     "questionNumber": 52,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Pengadaan barang/jasa di bawah ini yang TIDAK dapat menyebutkan merk dalam penyusunan spesifikasi teknisnya yaitu.... Rekapitulasi Tes Modul 3 — Melakukan Perencanaan PBJP Level-1 Page 5 of 7",
+    "questionText": "Pengadaan kapal patroli cepat dengan spesifikasi mesin 2x250 PK, panjang 12 meter, kapasitas 5 GT, dan dilengkapi peralatan navigasi serta komunikasi radio yang telah tercantum spesifikasinya dengan merek tertentu pada Katalog Elektronik, maka cara penyusunan spesifikasi teknisnya yaitu ....",
     "optionA": "penggantian bagian automatic rescue device [ARD] pada lift",
     "optionB": "pengadaan cartridge untuk printer EFG",
     "optionC": "pengadaan kapal perikanan 5GT",
@@ -1108,9 +1108,9 @@
     "optionC": "Spesifikasi Jumlah",
     "optionD": "Spesifikasi Layanan",
     "optionE": "",
-    "correctOption": "B",
+    "correctOption": "A",
     "optionScores": null,
-    "explanation": "Berdasarkan Modul 3 Perencanaan PBJP, Spesifikasi Waktu mencakup jangka waktu pelaksanaan pekerjaan, jadwal kedatangan barang/jasa, lokasi serah terima, serta metode pelaksanaan pekerjaan yang dibutuhkan untuk menjamin ketepatan waktu penyelesaian."
+    "explanation": "Dalam Modul Perencanaan PBJP Level-1, metode pelaksanaan pekerjaan konstruksi merupakan bagian dari Spesifikasi Mutu guna menjamin standar kualitas bangunan. Adapun Spesifikasi Waktu mengatur jadwal pelaksanaan, lead time, lokasi serah terima, serta metode transportasi dan pengepakan."
   },
   {
     "id": "pbjp-modul_3-q14",
@@ -1124,14 +1124,14 @@
     "sourcePage": 1,
     "answerPage": null,
     "questionText": "Tahun 2023, Dinas Pariwisata akan melaksanakan pemeliharaan bangunan kantor tetapi tidak tersedia anggaran jasa konsultan perencanaan. Dengan keterbatasan anggaran dan mengurangi risiko HPS yang kemahalan maka yang dilakukan oleh PA yaitu ...",
-    "optionA": "Menetapkan Tim Pendukung untuk menghitung anggaran biaya pemeliharaan dengan melibatkan personil dari Dinas Pekerjaan Umum",
-    "optionB": "Menunjuk tenaga ahli untuk survei anggaran biaya pemelihaan",
-    "optionC": "Menetapkan Tim Ahli untuk menghitung anggaran biaya pemeliharaan dengan melibatkan personil dari Dinas Pekerjaan Umum",
-    "optionD": "Menetapkan Tim Teknis untuk menghitung anggaran biaya pemeliharaan dengan melibatkan personil dari Dinas Pekerjaan Umum Rekapitulasi Tes Modul 3 — Melakukan Perencanaan PBJP Level-1 Page 6 of 7",
+    "optionA": "Menetapkan Tim Pendukung untuk menghitung anggaran biaya pemeliharaan dengan melibatkan personel dari Dinas Pekerjaan Umum",
+    "optionB": "Menunjuk tenaga ahli untuk survei anggaran biaya pemeliharaan",
+    "optionC": "Menetapkan Tim Ahli untuk menghitung anggaran biaya pemeliharaan dengan melibatkan personel dari Dinas Pekerjaan Umum",
+    "optionD": "Menetapkan Tim Teknis untuk menghitung anggaran biaya pemeliharaan dengan melibatkan personel dari Dinas Pekerjaan Umum",
     "optionE": "",
     "correctOption": "D",
     "optionScores": null,
-    "explanation": "Sesuai Pasal 9 ayat (1) huruf j Perpres PBJP dan penjelasan pembentukan tim dalam Modul 3, Tim Teknis dibentuk dari unsur Kementerian/Lembaga/Perangkat Daerah terkait (seperti personel dari Dinas Pekerjaan Umum) yang memiliki keahlian teknis untuk membantu tugas PPK menyusun perencanaan/perkiraan biaya apabila tidak tersedia konsultan perencana."
+    "explanation": "Berdasarkan Pasal 9 ayat (1) huruf k Perpres No. 16 Tahun 2018 jo. Perpres No. 12 Tahun 2021, Pengguna Anggaran (PA) berwenang menetapkan Tim Teknis atau Tim Ahli untuk membantu penyusunan rencana dan anggaran pengadaan (huruf j adalah menetapkan Penyelenggara Swakelola)."
   },
   {
     "id": "pbjp-modul_3-q15",
@@ -1152,7 +1152,7 @@
     "optionE": "",
     "correctOption": "D",
     "optionScores": null,
-    "explanation": "Berdasarkan Pasal 18 ayat (2) Perpres PBJP, penyusunan perencanaan pengadaan yang dananya bersumber dari APBN (Kementerian/Lembaga) dilaksanakan bersamaan dengan pembahasan RUU APBN dan Nota Keuangan."
+    "explanation": "Berdasarkan Peraturan LKPP Nomor 11 Tahun 2021 tentang Pedoman Perencanaan PBJP (pelaksanaan Pasal 18 Perpres PBJP), penyusunan perencanaan pengadaan yang sumber dananya berasal dari APBN dilakukan bersamaan dengan pembahasan RUU APBN dan Nota Keuangan (dan dapat dilakukan bersamaan penyusunan RKA-K/L setelah penetapan Pagu Indikatif sesuai Pasal 18 ayat (2))."
   },
   {
     "id": "pbjp-modul_3-q16",
@@ -1173,7 +1173,7 @@
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
-    "explanation": "Perencanaan pengadaan dimulai dari identifikasi kebutuhan, penetapan barang/jasa, cara pengadaan (swakelola/penyedia), jadwal, dan anggaran."
+    "explanation": "Berdasarkan Pasal 18 ayat (1) Perpres No. 16 Tahun 2018 jo. Perpres No. 12 Tahun 2021, perencanaan pengadaan meliputi identifikasi kebutuhan, penetapan barang/jasa, cara, jadwal, dan anggaran pengadaan. Penandatanganan kontrak, evaluasi penawaran, dan serah terima merupakan tahap pemilihan dan pelaksanaan kontrak."
   },
   {
     "id": "pbjp-modul_3-q17",
@@ -1194,7 +1194,7 @@
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
-    "explanation": "Pengadaan Jasa Konsultansi menggunakan Kerangka Acuan Kerja (KAK), sedangkan Barang/Pekerjaan Konstruksi/Jasa Lainnya menggunakan Spesifikasi Teknis."
+    "explanation": "Sesuai Pasal 19 Perpres No. 16 Tahun 2018 jo. Perpres No. 12 Tahun 2021, PPK menyusun spesifikasi teknis/KAK dengan mengutamakan produk dalam negeri, produk bersertifikat SNI, produk usaha mikro/kecil/koperasi, serta produk ramah lingkungan. RAB, SPK, dan BAST berfungsi untuk penganggaran, kontrak, dan serah terima."
   },
   {
     "id": "pbjp-modul_3-q18",
@@ -1215,7 +1215,7 @@
     "optionE": "",
     "correctOption": "A",
     "optionScores": null,
-    "explanation": "HPS disusun secara keahlian berdasarkan data yang dapat dipertanggungjawabkan serta memperhitungkan keuntungan wajar dan biaya tidak langsung termasuk pajak (PPN)."
+    "explanation": "Berdasarkan Pasal 26 ayat (1) dan (4) Perpres No. 16 Tahun 2018, HPS disusun dengan memperhitungkan keuntungan dan biaya tidak langsung (overhead cost), serta dilarang memperhitungkan biaya tak terduga, biaya lain-lain, dan Pajak Penghasilan (PPh)."
   },
   {
     "id": "pbjp-modul_3-q19",
@@ -1236,7 +1236,7 @@
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
-    "explanation": "Pemaketan dilarang memecah pengadaan menjadi beberapa paket dengan maksud menghindari metode Tender/Seleksi."
+    "explanation": "Berdasarkan Pasal 20 ayat (2) huruf d Perpres No. 16 Tahun 2018, dalam melakukan pemaketan PBJ dilarang memecah Pengadaan Barang/Jasa menjadi beberapa paket dengan maksud menghindari Tender/Seleksi agar dapat dilakukan melalui Pengadaan Langsung."
   },
   {
     "id": "pbjp-modul_3-q20",
@@ -1253,11 +1253,11 @@
     "optionA": "SPSE Lelang Cepat",
     "optionB": "SiRUP (Sistem Informasi Rencana Umum Pengadaan)",
     "optionC": "LPSE E-Audit",
-    "optionD": "SIKAp Penyedia",
+    "optionD": "SIKaP Penyedia",
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
-    "explanation": "RUP ditetapkan oleh PA/KPA dan diumumkan melalui aplikasi SiRUP (Sistem Informasi Rencana Umum Pengadaan) LKPP serta situs web K/L/PD."
+    "explanation": "Berdasarkan Pasal 22 ayat (2) Perpres No. 16 Tahun 2018, pengumuman Rencana Umum Pengadaan (RUP) dilakukan melalui aplikasi Sistem Informasi Rencana Umum Pengadaan (SiRUP). SPSE digunakan untuk pemilihan penyedia, sedangkan SIKaP untuk pengelolaan data kinerja penyedia."
   },
   {
     "id": "pbjp-modul_4-q1",
@@ -1270,7 +1270,7 @@
     "questionNumber": 61,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Satuan kerja di Kementerian XYZ akan mengadakan jasa penasehat hukum/advokasi yang tidak direncanakan sebelumnya untuk menghadapi gugatan dari pihak tertentu, yang sifat pelaksanaan pekerjaan dan/atau pembelaannya harus segera dan tidak dapat ditunda. Metode pengadaan yang tepat untuk kasus tersebut yaitu...",
+    "questionText": "Satuan kerja di Kementerian XYZ akan mengadakan jasa penasihat hukum/advokasi yang tidak direncanakan sebelumnya untuk menghadapi gugatan dari pihak tertentu, yang sifat pelaksanaan pekerjaan dan/atau pembelaannya harus segera dan tidak dapat ditunda. Metode pengadaan yang tepat untuk kasus tersebut yaitu...",
     "optionA": "Penunjukan langsung",
     "optionB": "Tender",
     "optionC": "E-Purchasing",
@@ -1291,15 +1291,15 @@
     "questionNumber": 62,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Pokja Pemilihan/Pejabat Pengadaan setelah melakukan Reviu Dokumen Persiapan Pengadaan, tahap selanjutnya menyusun dokumen pemilihan Barang/ Jasa yang memuat informasi dan ketentuan yang harus ditaati oleh para pihak dalam pemilihan Penyedia. Pernyataan berikut ini yang BUKAN tujuan penyusunan dokumen pemilihan yaitu....",
+    "questionText": "Pokja Pemilihan/Pejabat Pengadaan setelah melakukan Reviu Dokumen Persiapan Pengadaan, tahap selanjutnya menyusun dokumen pemilihan Barang/Jasa yang memuat informasi dan ketentuan yang harus ditaati oleh para pihak dalam pemilihan Penyedia. Pernyataan berikut ini yang BUKAN tujuan penyusunan dokumen pemilihan yaitu....",
     "optionA": "Memberikan informasi yang lengkap tentang tata cara pelaksanaan proses pemilihan penyedia barang/jasa;",
     "optionB": "Menyediakan acuan bagi peserta pemilihan penyedia barang/jasa untuk menyusun penawaran",
     "optionC": "Memberikan informasi mengenai rincian harga perkiraan sendiri (HPS)",
-    "optionD": "Memberikan informasi yang lengkap tentang ketentuan-ketentuan pelaksanaan pekerjaan; dan Rekapitulasi Tes Modul 4 — Melakukan Pemilihan Penyedia PBJP Level-1 Page 1 of 7",
+    "optionD": "Memberikan informasi yang lengkap tentang ketentuan-ketentuan pelaksanaan pekerjaan",
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
-    "explanation": "Sesuai Pasal 26 ayat (3) Perpres PBJP, nilai total HPS tidak bersifat rahasia dan dicantumkan dalam Dokumen Pemilihan, namun rincian perhitungan HPS bersifat rahasia sehingga bukan merupakan informasi yang dicantumkan dalam Dokumen Pemilihan."
+    "explanation": "Berdasarkan Pasal 26 ayat (2) dan ayat (3) Perpres No. 16 Tahun 2018, nilai total HPS tidak bersifat rahasia, sedangkan rincian perhitungan HPS bersifat rahasia sehingga tidak diumumkan kepada peserta pemilihan."
   },
   {
     "id": "pbjp-modul_4-q3",
@@ -1312,7 +1312,7 @@
     "questionNumber": 63,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Pokja Pemilihan Kota XYZ akan melakukan Pengadaan Jasa Analisa Dampak Lingkungan suatu kawasan yang akan dibangun Rumah Sakit. Metode Evaluasi Penawaran yang tepat digunakan yaitu ....",
+    "questionText": "Pokja Pemilihan Kota XYZ akan melakukan Pengadaan Jasa Analisis Dampak Lingkungan suatu kawasan yang akan dibangun Rumah Sakit. Metode Evaluasi Penawaran yang tepat digunakan yaitu ....",
     "optionA": "Kualitas dan Biaya",
     "optionB": "Harga Terendah",
     "optionC": "Sistem Nilai",
@@ -1320,7 +1320,7 @@
     "optionE": "",
     "correctOption": "A",
     "optionScores": null,
-    "explanation": "Pekerjaan Jasa Analisa Dampak Lingkungan (AMDAL) termasuk jenis pengadaan Jasa Konsultansi. Sesuai Pasal 42 ayat (1) Perpres PBJP, metode evaluasi penawaran Jasa Konsultansi meliputi Kualitas dan Biaya, Kualitas, Pagu Anggaran, atau Biaya Terendah (sedangkan opsi b, c, dan d diperuntukkan bagi Barang/Pekerjaan Konstruksi/Jasa Lainnya)."
+    "explanation": "Pekerjaan Jasa Analisis Dampak Lingkungan (AMDAL) termasuk jenis pengadaan Jasa Konsultansi. Sesuai Pasal 42 ayat (1) Perpres PBJP, metode evaluasi penawaran Jasa Konsultansi meliputi Kualitas dan Biaya, Kualitas, Pagu Anggaran, atau Biaya Terendah (sedangkan opsi b, c, dan d diperuntukkan bagi Barang/Pekerjaan Konstruksi/Jasa Lainnya)."
   },
   {
     "id": "pbjp-modul_4-q4",
@@ -1354,7 +1354,7 @@
     "questionNumber": 65,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Para Pihak yang terlibat dalam negosiasi Pengadaan Barang pada Tender dengan jumlah peserta yang memasukan penawaran dan lulus evaluasi teknis hanya 1 (satu) peserta yaitu ....",
+    "questionText": "Para Pihak yang terlibat dalam negosiasi Pengadaan Barang pada Tender dengan jumlah peserta yang memasukkan penawaran dan lulus evaluasi teknis hanya 1 (satu) peserta yaitu ....",
     "optionA": "Pengguna Anggaran dan Penyedia",
     "optionB": "Pokja Pemilihan dan Calon Pemenang",
     "optionC": "Pejabat Pengadaan dan Peserta Pemilihan",
@@ -1362,7 +1362,7 @@
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
-    "explanation": "Berdasarkan Pasal 50 ayat (7) Perpres PBJP, dalam hal pada Tender/Seleksi jumlah peserta yang memasukkan penawaran dan lulus evaluasi teknis hanya 1 (satu) peserta, dilakukan klarifikasi dan negosiasi teknis dan harga antara Pokja Pemilihan dan Calon Pemenang."
+    "explanation": "Sesuai Peraturan LKPP Nomor 12 Tahun 2021 tentang Pedoman Pelaksanaan PBJP Melalui Penyedia, pada Tender dengan hanya 1 (satu) peserta yang memasukkan penawaran dan lulus evaluasi administrasi serta teknis, Pokja Pemilihan melakukan klarifikasi dan negosiasi teknis serta harga dengan calon pemenang tersebut."
   },
   {
     "id": "pbjp-modul_4-q6",
@@ -1375,7 +1375,7 @@
     "questionNumber": 66,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Pokja Pemilihan akan menetapkan Metode Pemilihan yang digunakan untuk pengadaan Kendaraan dengan nilai Rp850 Juta dimana spesifikasi dan volumenya sudah dapat ditentukan secara rinci dan Pelaku Usahanya telah terkualifikasi dalam Sistem Informasi Kinerja Penyedia (SIKAP). Metode Pemilihan yang digunakan yaitu ....",
+    "questionText": "Pokja Pemilihan akan menetapkan Metode Pemilihan yang digunakan untuk pengadaan Kendaraan dengan nilai Rp850 Juta dimana spesifikasi dan volumenya sudah dapat ditentukan secara rinci dan Pelaku Usahanya telah terkualifikasi dalam Sistem Informasi Kinerja Penyedia (SIKaP). Metode Pemilihan yang digunakan yaitu ....",
     "optionA": "Seleksi",
     "optionB": "Pengadaan Langsung",
     "optionC": "Penunjukan Langsung",
@@ -1396,11 +1396,11 @@
     "questionNumber": 67,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Skenario: Pejabat Pengadaan pada pengadaan buku dengan nilai Rp90 Juta akan melakukan negosiasi dengan calon pemenang. Instruksi: Sumber Data dan Informasi yang harus Saudara kumpulkan sebagai Pejabat Pengadaan untuk melakukan negosiasi diantaranya yaitu ....",
+    "questionText": "Skenario: Pejabat Pengadaan pada pengadaan buku dengan nilai Rp90 Juta akan melakukan negosiasi dengan calon pemenang. Instruksi: Sumber Data dan Informasi yang harus Saudara kumpulkan sebagai Pejabat Pengadaan untuk melakukan negosiasi di antaranya yaitu ....",
     "optionA": "Model Dokumen Pemilihan",
     "optionB": "Dokumen Rencana Umum Pengadaan",
     "optionC": "Dokumen Rencana Strategis",
-    "optionD": "Dokumen Penawaran Rekapitulasi Tes Modul 4 — Melakukan Pemilihan Penyedia PBJP Level-1 Page 3 of 7",
+    "optionD": "Dokumen Penawaran",
     "optionE": "",
     "correctOption": "D",
     "optionScores": null,
@@ -1418,14 +1418,14 @@
     "sourcePage": 1,
     "answerPage": null,
     "questionText": "Kepala Bagian Rumah Tangga Satuan Kerja Pemerintah Kabupaten ABC akan mengadakan konsumsi rapat untuk kegiatan Lokakarya dengan pagu anggaran senilai Rp60 Juta. Pihak yang terlibat dalam negosiasi teknis dan harga pada pengadaan tersebut, yaitu....",
-    "optionA": "Pejabat Pembuat Komitmen dengan Calon Penyedia Barang/ Jasa",
-    "optionB": "Pokja Pemilihan dengan Calon Penyedia Barang/ Jasa",
-    "optionC": "Kuasa Pengguna Anggaran dengan Calon Penyedia Barang/ Jasa",
-    "optionD": "Pejabat Pengadaan dengan Calon Penyedia Barang/ Jasa",
+    "optionA": "Pejabat Pembuat Komitmen dengan Calon Penyedia Barang/Jasa",
+    "optionB": "Pokja Pemilihan dengan Calon Penyedia Barang/Jasa",
+    "optionC": "Kuasa Pengguna Anggaran dengan Calon Penyedia Barang/Jasa",
+    "optionD": "Pejabat Pengadaan dengan Calon Penyedia Barang/Jasa",
     "optionE": "",
     "correctOption": "D",
     "optionScores": null,
-    "explanation": "Pengadaan konsumsi rapat (Jasa Lainnya) senilai Rp60 juta (≤ Rp200 juta) dilaksanakan dengan metode Pengadaan Langsung. Berdasarkan Pasal 12 dan Pasal 50 ayat (9) Perpres PBJP, negosiasi teknis dan harga pada Pengadaan Langsung dilakukan oleh Pejabat Pengadaan dengan Calon Penyedia Barang/Jasa."
+    "explanation": "Berdasarkan Pasal 12 dan Pasal 50 ayat (7) huruf b Perpres No. 16 Tahun 2018 jo. Perpres No. 12 Tahun 2021, Pengadaan Langsung (termasuk dengan bentuk SPK) dilaksanakan oleh Pejabat Pengadaan dengan mengundang 1 pelaku usaha serta melakukan negosiasi teknis dan harga."
   },
   {
     "id": "pbjp-modul_4-q9",
@@ -1459,8 +1459,8 @@
     "questionNumber": 70,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Skenario: Pokja Pemilihan akan melakukan reviu terhadap dokumen persiapan untuk pengadaan meubelair di Bagian Umum Kota ABC dengan nilai Rp250 juta. Instruksi: Saudara sebagai Pokja Pemilihan ditugaskan untuk melakukan reviu dokumen persiapan paket pekerjaan meubelair senilai Rp300 juta. Bahan yang saudara kumpulkan yaitu ...",
-    "optionA": "Dokumen Kualifikasi",
+    "questionText": "Skenario: PPK berencana mengadakan paket pengadaan mebelair kantor senilai Rp250 juta. Instruksi: Identifikasi metode pemilihan yang paling tepat untuk paket pengadaan mebelair senilai Rp250 juta apabila tersedia di Katalog Elektronik.",
+    "optionA": "E-Purchasing melalui Katalog Elektronik",
     "optionB": "Dokumen Tender",
     "optionC": "Kertas Kerja Evaluasi",
     "optionD": "Dokumen Analisis Pasar",
@@ -1488,7 +1488,7 @@
     "optionE": "",
     "correctOption": "A",
     "optionScores": null,
-    "explanation": "Sesuai Pasal 38 ayat (2) Perpres PBJP, E-Purchasing dilaksanakan untuk barang/jasa yang sudah tercantum dalam Katalog Elektronik tanpa batasan maksimal nilai pagu anggaran."
+    "explanation": "Berdasarkan Pasal 38 ayat (2) dan Pasal 50 ayat (5) Perpres No. 16 Tahun 2018 jo. Perpres No. 46 Tahun 2025, apabila barang/jasa sudah tercantum pada Katalog Elektronik dan memenuhi kebutuhan, metode pemilihan yang wajib diprioritaskan adalah E-Purchasing."
   },
   {
     "id": "pbjp-modul_4-q12",
@@ -1501,7 +1501,7 @@
     "questionNumber": 72,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Risiko pada tahapan Penyusunan Dokumen Pemilihan Pekerjaan Pembangunan Pagar dengan nilai Rp150 juta yaitu .... Rekapitulasi Tes Modul 4 — Melakukan Pemilihan Penyedia PBJP Level-1 Page 5 of 7",
+    "questionText": "Risiko pada tahapan Penyusunan Dokumen Pemilihan Pekerjaan Pembangunan Pagar dengan nilai Rp150 juta yaitu ....",
     "optionA": "Potensi terjadi kesalahan dalam penentuan uang muka",
     "optionB": "Menelaah kesesuaian dokumen pengadaan langsung",
     "optionC": "Hasil Perencanaan pengadaan langsung tidak sesuai dengan kebutuhan",
@@ -1530,7 +1530,7 @@
     "optionE": "",
     "correctOption": "A",
     "optionScores": null,
-    "explanation": "Berdasarkan Pasal 19 ayat (1a) Perpres PBJP dan Modul 4 Bab II, dalam melakukan reviu spesifikasi teknis/KAK wajib diperhatikan pemenuhan penggunaan Produk Dalam Negeri dan Tingkat Komponen Dalam Negeri (TKDN), SNI, produk UMKK, dan produk ramah lingkungan hidup (sementara denda keterlambatan, uang muka, dan penyesuaian harga masuk dalam reviu rancangan kontrak)."
+    "explanation": "Berdasarkan Pasal 19 ayat (1) dan ayat (1a) Perpres No. 16 Tahun 2018 jo. Perpres No. 46 Tahun 2025, dalam penyusunan spesifikasi teknis wajib memaksimalkan penggunaan Produk Dalam Negeri (PDN) sesuai daftar inventarisasi Kemenperin, produk ber-SNI, UMKK/Koperasi, dan produk ramah lingkungan."
   },
   {
     "id": "pbjp-modul_4-q14",
@@ -1544,10 +1544,10 @@
     "sourcePage": 1,
     "answerPage": null,
     "questionText": "Reviu dokumen persiapan Pengadaan Barang/Jasa dapat didefinisikan sebagai aktivitas menelaah dokumen persiapan Pengadaan Barang/Jasa yang dilakukan oleh Pokja Pemilihan atau Pejabat Pengadaan. Tujuan reviu dokumen persiapan Pengadaan Barang/Jasa yaitu....",
-    "optionA": "Menghindari terjadinya pengadaan barang/ jasa yang tidak sesuai dengan kebutuhan",
+    "optionA": "Menghindari terjadinya pengadaan barang/jasa yang tidak sesuai dengan kebutuhan",
     "optionB": "Meningkatkan penggunaan produk impor daripada penggunaan produk dalam negeri",
     "optionC": "Memastikan dokumen persiapan Pengadaan Barang/Jasa sesuai dengan ketentuan dan prinsip-prinsip pengadaan barang/jasa",
-    "optionD": "Meningkatkan pemahaman penyedia terhadap dokumen pengadaan Barang/ Jasa Rekapitulasi Tes Modul 4 — Melakukan Pemilihan Penyedia PBJP Level-1 Page 6 of 7",
+    "optionD": "Meningkatkan pemahaman penyedia terhadap dokumen pengadaan Barang/Jasa",
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
@@ -1565,14 +1565,14 @@
     "sourcePage": 1,
     "answerPage": null,
     "questionText": "Metode pemilihan pada Pekerjaan Pembangunan Dinding Penahan Tanah yang harus segera dilaksanakan dalam Penanganan Keadaan Darurat akibat Bencana Tanah Longsor di Provinsi XYZ dengan nilai Rp500 juta yaitu ....",
-    "optionA": "Melakukan Tender, dengan Pokja mecari penyedia",
+    "optionA": "Melakukan Tender, dengan Pokja mencari penyedia",
     "optionB": "Melakukan PBJ Darurat, dengan PPK mencari penyedia",
     "optionC": "Melakukan Pemilihan langsung",
     "optionD": "Melakukan PBJ Darurat, dengan Pejabat Pengadaan atau Pokja Pemilihan mencari penyedia",
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
-    "explanation": "Berdasarkan Pasal 59 ayat (3) Perpres PBJP dan peraturan LKPP mengenai Penanganan Keadaan Darurat, pelaksanaan pengadaan barang/jasa dalam penanganan keadaan darurat dilakukan melalui mekanisme PBJ Darurat dengan PPK menunjuk/mencari penyedia terdekat yang sedang melaksanakan pekerjaan sejenis atau pelaku usaha lain yang dinilai mampu memenuhi kualifikasi untuk melaksanakan pekerjaan sejenis."
+    "explanation": "Berdasarkan Pasal 59 ayat (5) Perpres No. 16 Tahun 2018 jo. Perpres No. 12 Tahun 2021, dalam penanganan keadaan darurat (seperti bencana tanah longsor), PPK dapat menunjuk penyedia terdekat yang sedang melaksanakan pengadaan sejenis atau pelaku usaha lain yang dinilai mampu dan memenuhi kualifikasi."
   },
   {
     "id": "pbjp-modul_4-q16",
@@ -1629,13 +1629,13 @@
     "answerPage": null,
     "questionText": "Penggunaan metode Tender Cepat dapat dilakukan apabila spesifikasi dan volume pekerjaan sudah dapat ditentukan secara rinci dan pelaku usaha telah terkualifikasi dalam ....",
     "optionA": "Daftar Hitam Nasional",
-    "optionB": "Sistem Informasi Kinerja Penyedia (SIKAp)",
+    "optionB": "Sistem Informasi Kinerja Penyedia (SIKaP)",
     "optionC": "Laporan Keuangan Tahunan",
     "optionD": "Portal Pajak Daerah",
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
-    "explanation": "Tender Cepat memanfaatkan pelaku usaha yang telah terkualifikasi di SIKAp dengan membandingkan penawaran harga tanpa penilaian teknis ulang karena spesifikasi sudah rinci."
+    "explanation": "Tender Cepat memanfaatkan pelaku usaha yang telah terkualifikasi di SIKaP dengan membandingkan penawaran harga tanpa penilaian teknis ulang karena spesifikasi sudah rinci."
   },
   {
     "id": "pbjp-modul_4-q19",
@@ -1775,10 +1775,10 @@
     "sourcePage": 1,
     "answerPage": null,
     "questionText": "Pengendalian Kontrak merupakan tahapan pelaksanaan pengadaan Barang/Jasa yang dilakukan setelah dokumen kontrak ditandatangani oleh kedua belah pihak. Hal apa saja yang perlu dikendalikan dalam pengendalian kontrak?",
-    "optionA": "Tenaga kerja, waktu, kualitas dan kuantitas barang/ jasa",
+    "optionA": "Tenaga kerja, waktu, kualitas dan kuantitas barang/jasa",
     "optionB": "Waktu, kualitas dan kuantitas, fungsi dan lokasi penyerahan akhir barang/jasa",
-    "optionC": "Tenaga kerja, waktu , kualitas dan fungsi barang/ jasa",
-    "optionD": "Waktu, kualitas dan kuantitas, dan keuangan barang/ jasa Rekapitulasi Tes Modul 5 — Mengelola Kontrak PBJP Level-1 Page 2 of 6",
+    "optionC": "Tenaga kerja, waktu , kualitas dan fungsi barang/jasa",
+    "optionD": "Waktu, kualitas dan kuantitas, dan keuangan barang/jasa",
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
@@ -1837,7 +1837,7 @@
     "questionNumber": 88,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Melakukan pengecekan klausul pada rancangan kontrak dengan peraturan/pedoman yang berlaku untuk menghindari kesalahan dalam merumuskan isi kontrak merupakan penanganan risiko pada tahapan ...... Rekapitulasi Tes Modul 5 — Mengelola Kontrak PBJP Level-1 Page 3 of 6",
+    "questionText": "Melakukan pengecekan klausul pada rancangan kontrak dengan peraturan/pedoman yang berlaku untuk menghindari kesalahan dalam merumuskan isi kontrak merupakan penanganan risiko pada tahapan ......",
     "optionA": "Pengendalian Kontrak",
     "optionB": "Persiapan Kontrak",
     "optionC": "Serah Terima Hasil Pekerjaan",
@@ -1946,7 +1946,7 @@
     "optionA": "Spesifikasi Teknis dan metode pengamanan",
     "optionB": "Kerangka Acuan Kerja (KAK)",
     "optionC": "Rencana Anggaran Biaya (RAB)",
-    "optionD": "Identitas calon penyedia dan nilai pekerjaan Rekapitulasi Tes Modul 5 — Mengelola Kontrak PBJP Level-1 Page 5 of 6",
+    "optionD": "Identitas calon penyedia dan nilai pekerjaan",
     "optionE": "",
     "correctOption": "D",
     "optionScores": null,
@@ -2029,12 +2029,12 @@
     "questionText": "Jaminan Pelaksanaan wajib diserahkan oleh penyedia barang/pekerjaan konstruksi/jasa lainnya sebelum penandatanganan kontrak untuk nilai kontrak di atas ....",
     "optionA": "Rp50.000.000",
     "optionB": "Rp100.000.000",
-    "optionC": "Rp200.000.000 (atau sesuai ketentuan batas Pengadaan Langsung)",
+    "optionC": "Rp200.000.000",
     "optionD": "Rp10.000.000.000",
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
-    "explanation": "Jaminan Pelaksanaan dikenakan untuk kontrak pengadaan barang/jasa lainnya bernilai di atas Rp200 juta atau konstruksi sesuai ketentuan kontrak non-Pengadaan Langsung/E-Purchasing tertentu."
+    "explanation": "Berdasarkan Pasal 33 ayat (1) Perpres No. 16 Tahun 2018 jo. Perpres No. 12 Tahun 2021, Jaminan Pelaksanaan diberlakukan untuk kontrak Pekerjaan Konstruksi, Pengadaan Barang, atau Jasa Lainnya dengan nilai di atas Rp200 juta (sebesar 5% dari nilai kontrak atau 5% dari nilai total HPS bila penawaran < 80% HPS), kecuali untuk Jasa Lainnya yang aset penyedia sudah dikuasai pengguna atau E-purchasing."
   },
   {
     "id": "pbjp-modul_5-q18",
@@ -2068,7 +2068,7 @@
     "questionNumber": 99,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Pertemuan awal antara PPK dan penyedia setelah penandatanganan kontrak untuk menyamakan persepsi terkait jadwal, metode kerja, dan personil sebelum dimulainya pekerjaan konstruksi disebut ....",
+    "questionText": "Pertemuan awal antara PPK dan penyedia setelah penandatanganan kontrak untuk menyamakan persepsi terkait jadwal, metode kerja, dan personel sebelum dimulainya pekerjaan konstruksi disebut ....",
     "optionA": "Aanwijzing",
     "optionB": "Pre-Construction Meeting (PCM) / Rapat Persiapan Pelaksanaan Kontrak",
     "optionC": "Rapat Evaluasi Penawaran",
@@ -2198,7 +2198,7 @@
     "optionA": "cara pembayaran",
     "optionB": "pihak yang menerima laporan",
     "optionC": "sanksi pada pelaksana swakelola",
-    "optionD": "serah terima pekerjaan Rekapitulasi Tes Modul 6 — Mengelola PBJP Secara Swakelola Level-1 Page 2 of 7",
+    "optionD": "serah terima pekerjaan",
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
@@ -2341,7 +2341,7 @@
     "questionNumber": 112,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Jika kelompok masyarakat sebagai pelaksana swakelola mampu melaksanakan pengadaan bahan/alat/material untuk mendukung swakelola, maka pengadaan bahan/alat/material dilakukan oleh.... Rekapitulasi Tes Modul 6 — Mengelola PBJP Secara Swakelola Level-1 Page 5 of 7",
+    "questionText": "Jika kelompok masyarakat sebagai pelaksana swakelola mampu melaksanakan pengadaan bahan/alat/material untuk mendukung swakelola, maka pengadaan bahan/alat/material dilakukan oleh....",
     "optionA": "Tim Pengawas",
     "optionB": "Tim Pelaksana",
     "optionC": "Tim Persiapan",
@@ -2531,9 +2531,9 @@
     "sourcePage": 1,
     "answerPage": null,
     "questionText": "Negosiasi dalam Pengadaan Barang/Jasa Pemerintah TIDAK dapat dilakukan oleh Pokja pemilihan atau Pejabat Pengadaan pada....",
-    "optionA": "Tender dengan jumlah peserta yang memasukan penawaran dan lulus evaluasi teknis hanya 1 (satu) peserta",
+    "optionA": "Tender dengan jumlah peserta yang memasukkan penawaran dan lulus evaluasi teknis hanya 1 (satu) peserta",
     "optionB": "Penunjukan Langsung dan Pengadaan Langsung dengan bentuk Surat Perintah Kerja",
-    "optionC": "Tender Pekerjaan Konstruksi dengan peseta memasukan penawaran lebih dari 1 dan tidak ada yang lulus persyaratan",
+    "optionC": "Tender Pekerjaan Konstruksi dengan peserta memasukkan penawaran lebih dari 1 dan tidak ada yang lulus persyaratan",
     "optionD": "Seleksi Penyedia Jasa Konsultansi",
     "optionE": "",
     "correctOption": "C",
@@ -2555,11 +2555,11 @@
     "optionA": "bersikap profesional dan mandiri dalam melaksanakan proses pemilihan",
     "optionB": "tidak menerima uang dari penyedia agar ditunjuk sebagai pemenang pemilihan",
     "optionC": "menjadi pengurus koperasi/perusahaan dan bertindak sebagai pokja pada paket yang sama",
-    "optionD": "tidak memaksakan calon penyedia yang tidak profesional dan yang memiliki hubungan kekerabatan dengan pokja untuk dimenangkan pada proses pemilihan Rekapitulasi Pre-Test — Pelatihan Kompetensi PBJP Level-1 Page 1 of 9",
+    "optionD": "tidak memaksakan calon penyedia yang tidak profesional dan yang memiliki hubungan kekerabatan dengan pokja untuk dimenangkan pada proses pemilihan",
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
-    "explanation": "Berdasarkan Pasal 7 ayat (2) huruf e Perpres PBJP, pengurus/manajer koperasi atau direksi/komisaris badan usaha dilarang merangkap sebagai PPK/Pokja Pemilihan/Pejabat Pengadaan pada paket pengadaan yang sama karena menimbulkan pertentangan kepentingan."
+    "explanation": "Berdasarkan Pasal 7 ayat (2) huruf d dan huruf e Perpres No. 16 Tahun 2018, pengurus/manajer koperasi dilarang merangkap sebagai PPK/Pokja Pemilihan/Pejabat Pengadaan pada K/L/PD apabila koperasi tersebut mengikuti tender/seleksi pada K/L/PD yang sama karena menimbulkan pertentangan kepentingan (conflict of interest)."
   },
   {
     "id": "pbjp-gabungan-pre-3",
@@ -2702,7 +2702,7 @@
     "optionA": "Pengendalian kontrak",
     "optionB": "Serah terima barang",
     "optionC": "Evaluasi kinerja penyedia",
-    "optionD": "Perumusan kontrak Rekapitulasi Pre-Test — Pelatihan Kompetensi PBJP Level-1 Page 5 of 9",
+    "optionD": "Perumusan kontrak",
     "optionE": "",
     "correctOption": "A",
     "optionScores": null,
@@ -2719,7 +2719,7 @@
     "questionNumber": 130,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Pengadaan barang/jasa di bawah ini yang TIDAK dapat menyebutkan merk dalam penyusunan spesifikasi teknisnya yaitu.....",
+    "questionText": "Pengadaan barang/jasa di bawah ini yang TIDAK dapat menyebutkan merek dalam penyusunan spesifikasi teknisnya yaitu.....",
     "optionA": "penggantian bagian automatic rescue device [ARD] pada lift",
     "optionB": "pengadaan cartridge untuk printer EFG",
     "optionC": "pengadaan server melalui e-purchasing",
@@ -2782,7 +2782,7 @@
     "questionNumber": 133,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Pokja Pemilihan akan menetapkan Metode Pemilihan yang digunakan untuk pengadaan pembangunan gedung sederhana dengan nilai Rp300 Juta dimana spesifikasi dan volumenya sudah dapat ditentukan secara rinci dan Pelaku Usahanya telah terkualifikasi dalam Sistem Informasi Kinerja Penyedia (SIKAP). Metode Pemilihan yang digunakan yaitu ....",
+    "questionText": "Pokja Pemilihan akan menetapkan Metode Pemilihan yang digunakan untuk pengadaan pembangunan gedung sederhana dengan nilai Rp300 Juta dimana spesifikasi dan volumenya sudah dapat ditentukan secara rinci dan Pelaku Usahanya telah terkualifikasi dalam Sistem Informasi Kinerja Penyedia (SIKaP). Metode Pemilihan yang digunakan yaitu ....",
     "optionA": "Seleksi",
     "optionB": "Penunjukan Langsung",
     "optionC": "Pengadaan Langsung",
@@ -2790,7 +2790,7 @@
     "optionE": "",
     "correctOption": "D",
     "optionScores": null,
-    "explanation": "Sesuai Pasal 38 ayat (6) Perpres PBJP, Tender Cepat digunakan dalam hal pelaku usaha telah terkualifikasi dalam Sistem Informasi Kinerja Penyedia (SIKaP) untuk pengadaan yang spesifikasi dan volumenya sudah dapat ditentukan secara rinci atau dimungkinkan dapat menyebutkan merek."
+    "explanation": "Meskipun Perpres No. 46 Tahun 2025 memperluas batas Pengadaan Langsung Pekerjaan Konstruksi hingga Rp400 juta, frasa kunci pada soal ('spesifikasi dan volume rinci serta pelaku usaha sudah terkualifikasi di SIKaP') secara spesifik merujuk pada syarat metode Tender Cepat sesuai Pasal 38 ayat (6) Perpres PBJP."
   },
   {
     "id": "pbjp-gabungan-pre-17",
@@ -2807,11 +2807,11 @@
     "optionA": "UU APBN dan Alokasi Anggaran",
     "optionB": "RUU APBN dan Nota Keuangan",
     "optionC": "DIPA dan Pemutakhiran RKP",
-    "optionD": "Rancangan Awal RKP dan SB Pagu Indikatif Rekapitulasi Pre-Test — Pelatihan Kompetensi PBJP Level-1 Page 7 of 9",
+    "optionD": "Rancangan Awal RKP dan SB Pagu Indikatif",
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
-    "explanation": "Berdasarkan Pasal 18 ayat (2) Perpres PBJP, perencanaan pengadaan yang dananya bersumber dari APBN dilakukan bersamaan dengan proses penyusunan Rencana Kerja Kementerian/Lembaga (Renja K/L) setelah penetapan Pagu Indikatif, atau dalam siklus penganggaran pusat dilaksanakan bersamaan dengan pembahasan RUU APBN dan Nota Keuangan (untuk Pemda bersamaan dengan pembahasan Rancangan Perda APBD dengan DPRD)."
+    "explanation": "Berdasarkan Peraturan LKPP Nomor 11 Tahun 2021 tentang Pedoman Perencanaan PBJP (pelaksanaan Pasal 18 ayat (2) Perpres PBJP), penyusunan perencanaan pengadaan APBN dilakukan bersamaan dengan pembahasan RUU APBN dan Nota Keuangan (dan dapat disusun bersamaan penyusunan RKA-K/L setelah penetapan Pagu Indikatif)."
   },
   {
     "id": "pbjp-gabungan-pre-18",
@@ -2937,7 +2937,7 @@
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
-    "explanation": "Gangguan pada sub-pemasok dalam rantai pasok kompleks menyebabkan efek berantai (bullwhip/domino) berupa keterlambatan proyek dan kenaikan biaya."
+    "explanation": "Keterlambatan pengiriman komponen dari pemasok tingkat 2 (tier-2) dapat memicu efek berantai (ripple effect) berupa terhentinya produksi di pabrikan utama hingga keterlambatan distribusi ke pengguna akhir."
   },
   {
     "id": "pbjp-gabungan-gen-4",
@@ -3273,7 +3273,7 @@
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
-    "explanation": "Pejabat Pengadaan bertugas melaksanakan persiapan dan pelaksanaan pemilihan untuk Pengadaan Langsung, Penunjukan Langsung nilai kecil, dan E-Purchasing sesuai kewenangan."
+    "explanation": "Berdasarkan Pasal 12 Perpres No. 16 Tahun 2018 jo. Perpres No. 46 Tahun 2025, Pejabat Pengadaan bertugas melaksanakan Pengadaan Langsung dan Penunjukan Langsung dengan batas nilai paling banyak Rp200 juta untuk Barang/Jasa Lainnya, paling banyak Rp400 juta untuk Pekerjaan Konstruksi (naik dari Rp200 juta di Perpres 12/2021), dan paling banyak Rp100 juta untuk Jasa Konsultansi."
   },
   {
     "id": "pbjp-gabungan-gen-20",
@@ -3294,7 +3294,7 @@
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
-    "explanation": "Sesuai regulasi PBJP dan P3DN, produk wajib dalam negeri diprioritaskan apabila terdapat produk dengan nilai TKDN + BMP paling sedikit 40%."
+    "explanation": "Berdasarkan Pasal 66 Perpres No. 16 Tahun 2018 jo. Perpres No. 12 Tahun 2021 & Perpres No. 46 Tahun 2025, K/L/PD wajib menggunakan produk dalam negeri yang memiliki nilai TKDN paling sedikit 25% apabila penjumlahan nilai TKDN + BMP mencapai paling sedikit 40%."
   },
   {
     "id": "pbjp-gabungan-gen-21",
@@ -3349,15 +3349,15 @@
     "questionNumber": 160,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Agen Pengadaan dalam ekosistem PBJP adalah UKPBJ atau pelaku usaha yang melaksanakan sebagian atau seluruh pekerjaan PBJP yang diberi kepercayaan oleh K/L/PD sebagai pihak ....",
-    "optionA": "Pemberi tugas berdasarkan penugasan/kontrak",
+    "questionText": "Agen Pengadaan dalam ekosistem PBJP adalah UKPBJ atau pelaku usaha yang melaksanakan sebagian atau seluruh pekerjaan PBJP yang diberi kepercayaan oleh K/L/PD selaku pihak pemberi pekerjaan melalui mekanisme ....",
+    "optionA": "Penugasan (untuk UKPBJ) atau kontrak (untuk Pelaku Usaha)",
     "optionB": "Pengawas eksternal DPR",
     "optionC": "Pemilik anggaran tetap",
     "optionD": "Penyedia bahan bangunan tunggal",
     "optionE": "",
     "correctOption": "A",
     "optionScores": null,
-    "explanation": "Agen Pengadaan (perorangan/badan usaha/UKPBJ lain) dapat ditugaskan melaksanakan tugas PPK atau Pokja Pemilihan berdasarkan penugasan/perjanjian."
+    "explanation": "Berdasarkan Pasal 1 angka 16 Perpres No. 16 Tahun 2018, Agen Pengadaan adalah UKPBJ atau Pelaku Usaha yang melaksanakan sebagian atau seluruh pekerjaan PBJ yang diberi kepercayaan oleh K/L/PD sebagai pihak pemberi pekerjaan melalui penugasan atau kontrak."
   },
   {
     "id": "pbjp-gabungan-gen-24",
@@ -3483,7 +3483,7 @@
     "optionE": "",
     "correctOption": "D",
     "optionScores": null,
-    "explanation": "Penyebutan merek hanya dibolehkan untuk komponen, suku cadang, bagian sistem eksisting, atau barang/jasa dalam katalog elektronik/tender cepat, bukan selera pribadi."
+    "explanation": "Sesuai Pasal 19 ayat (2) Perpres No. 16 Tahun 2018 jo. Perpres No. 12 Tahun 2021 & Perpres No. 46 Tahun 2025, penyebutan merek hanya dimungkinkan untuk: (a) komponen barang/jasa, (b) suku cadang, (c) bagian dari satu sistem yang sudah ada, atau (d) barang/jasa dalam Katalog Elektronik atau Toko Daring."
   },
   {
     "id": "pbjp-gabungan-gen-30",
@@ -3525,7 +3525,7 @@
     "optionE": "",
     "correctOption": "A",
     "optionScores": null,
-    "explanation": "Nilai total HPS ditetapkan paling lama 28 hari kerja sebelum batas akhir pemasukan penawaran untuk pemilihan pascakualifikasi atau pemasukan penawaran prakualifikasi."
+    "explanation": "Pada Perpres No. 12 Tahun 2021 Pasal 26 ayat (8), batas penetapan HPS paling lama 28 hari kerja sebelum batas akhir pemasukan penawaran (pascakualifikasi) atau pemasukan dokumen kualifikasi (prakualifikasi). Catatan pembaruan: pada Perpres No. 46 Tahun 2025, ketentuan batas waktu 28 hari kerja tersebut telah dihapus."
   },
   {
     "id": "pbjp-gabungan-gen-32",
@@ -3559,15 +3559,15 @@
     "questionNumber": 170,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Pengadaan Jasa Lainnya dengan nilai paket paling banyak Rp200 juta dapat dilaksanakan tanpa mewajibkan penyusunan HPS apabila menggunakan metode ....",
-    "optionA": "Tender Umum",
-    "optionB": "Pengadaan Langsung dengan bukti pembelian/kuitansi atau E-Purchasing",
-    "optionC": "Seleksi Internasional",
-    "optionD": "Tender Terintegrasi",
+    "questionText": "Berdasarkan Pasal 26 ayat (7) Perpres No. 16 Tahun 2018 jo. Perpres No. 46 Tahun 2025, penyusunan dan penetapan HPS dikecualikan untuk pengadaan barang/jasa dengan ketentuan ....",
+    "optionA": "Pengadaan Langsung Jasa Konstruksi dengan nilai Rp350 juta",
+    "optionB": "Pengadaan melalui E-purchasing dengan nilai paling banyak Rp100 juta, pagu anggaran paling banyak Rp10 juta, dan Tender pekerjaan terintegrasi",
+    "optionC": "Seluruh paket Tender Cepat di atas Rp200 juta",
+    "optionD": "Seluruh paket Jasa Konsultansi Non-Konstruksi di atas Rp100 juta",
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
-    "explanation": "Penyusunan HPS dikecualikan untuk Pengadaan Barang/Jasa dengan pagu anggaran paling banyak Rp10 juta, E-Purchasing, dan Tender pekerjaan terintegrasi."
+    "explanation": "Sesuai Pasal 26 ayat (7) Perpres No. 16 Tahun 2018 jo. Perpres No. 46 Tahun 2025, penyusunan HPS dikecualikan untuk PBJ dengan pagu anggaran paling banyak Rp10 juta, E-purchasing dengan nilai paling banyak Rp100 juta, dan Tender pekerjaan terintegrasi."
   },
   {
     "id": "pbjp-gabungan-gen-34",
@@ -3582,13 +3582,13 @@
     "answerPage": null,
     "questionText": "Spesifikasi teknis yang menjelaskan persyaratan fisik barang seperti dimensi ukuran, bahan baku material, berat, dan warna disebut spesifikasi ....",
     "optionA": "Spesifikasi Mutu dan Jumlah",
-    "optionB": "Spesifikasi Teknis/Komposisi Fisik",
+    "optionB": "Spesifikasi Teknik dan Komposisi Fisik",
     "optionC": "Spesifikasi Layanan Purna Jual",
     "optionD": "Spesifikasi Kinerja Sosial",
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
-    "explanation": "Dalam modul perencanaan PBJP, komponen spesifikasi meliputi mutu/kualitas (termasuk material/komposisi), jumlah, waktu, dan tingkat layanan."
+    "explanation": "Dimensi, berat, kekuatan material, dan komposisi bahan merupakan pendekatan spesifikasi teknik dan spesifikasi komposisi fisik yang berada di dalam komponen Spesifikasi Mutu sesuai Modul Perencanaan PBJP Level-1."
   },
   {
     "id": "pbjp-gabungan-gen-35",
@@ -3651,7 +3651,7 @@
     "optionE": "",
     "correctOption": "A",
     "optionScores": null,
-    "explanation": "Pada pekerjaan terintegrasi (design & build), penyusunan HPS dikecualikan dan digantikan dengan Pagu Anggaran sebagai batas tertinggi penawaran."
+    "explanation": "Berdasarkan Pasal 26 ayat (7) Perpres No. 16 Tahun 2018 jo. Perpres No. 46 Tahun 2025, penyusunan HPS dikecualikan untuk PBJ dengan pagu paling banyak Rp10 juta, E-purchasing paling banyak Rp100 juta, dan Tender pekerjaan terintegrasi."
   },
   {
     "id": "pbjp-gabungan-gen-38",
@@ -4092,7 +4092,7 @@
     "optionE": "",
     "correctOption": "A",
     "optionScores": null,
-    "explanation": "Pencairan Uang Muka (maks. 30% untuk usaha kecil atau 20% non-kecil / 15% tahun jamak sesuai ketentuan) wajib disertai Jaminan Uang Muka dari bank/asuransi penjamin."
+    "explanation": "Berdasarkan Pasal 29 Perpres No. 16 Tahun 2018 jo. Perpres No. 46 Tahun 2025, besaran uang muka bagi Usaha Mikro, Usaha Kecil, dan Koperasi adalah paling sedikit 50% untuk nilai kontrak Rp50 juta–Rp200 juta, paling sedikit 30% untuk > Rp200 juta–Rp2,5 miliar, dan paling tinggi 30% untuk > Rp2,5 miliar–Rp15 miliar (sedangkan usaha non-kecil/konsultansi maks. 20%, tahun jamak maks. 15%)."
   },
   {
     "id": "pbjp-gabungan-gen-59",
@@ -4126,7 +4126,7 @@
     "questionNumber": 197,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Penilaian kinerja penyedia pada akhir pelaksanaan kontrak dilakukan oleh PPK melalui aplikasi SIKAp untuk memberikan evaluasi objektif pada aspek ....",
+    "questionText": "Penilaian kinerja penyedia pada akhir pelaksanaan kontrak dilakukan oleh PPK melalui aplikasi SIKaP untuk memberikan evaluasi objektif pada aspek ....",
     "optionA": "Kualitas dan kuantitas, biaya, waktu, serta layanan penyedia",
     "optionB": "Jumlah pengikut media sosial penyedia",
     "optionC": "Usia direktur perusahaan",
@@ -4134,7 +4134,7 @@
     "optionE": "",
     "correctOption": "A",
     "optionScores": null,
-    "explanation": "PPK wajib menilai kinerja penyedia secara objektif di SIKAp berdasarkan 4 indikator: kualitas/kuantitas, ketepatan waktu, ketepatan biaya, dan layanan."
+    "explanation": "PPK wajib menilai kinerja penyedia secara objektif di SIKaP berdasarkan 4 indikator: kualitas/kuantitas, ketepatan waktu, ketepatan biaya, dan layanan."
   },
   {
     "id": "pbjp-gabungan-gen-61",
@@ -4281,7 +4281,7 @@
     "optionE": "",
     "correctOption": "A",
     "optionScores": null,
-    "explanation": "Penyesuaian harga berlaku pada Kontrak Tahun Jamak (Harga Satuan/Waktu Penugasan) mulai bulan ke-13 sejak pelaksanaan pekerjaan sesuai ketentuan peraturan."
+    "explanation": "Berdasarkan Pasal 55 Perpres No. 16 Tahun 2018 jo. Perpres No. 12 Tahun 2021, penyesuaian harga (eskalasi) diberlakukan pada Kontrak Tahun Jamak dengan masa pelaksanaan lebih dari 18 bulan, dan mulai diterapkan pada bulan ke-13 sejak pelaksanaan pekerjaan."
   },
   {
     "id": "pbjp-gabungan-gen-68",
@@ -4672,15 +4672,15 @@
     "questionNumber": 3,
     "sourcePage": 3,
     "answerPage": null,
-    "questionText": "Ruang lingkup Pengadaan Barang/Jasa Pemerintah yang tepat adalah....",
-    "optionA": "Pengadaan Barang/Jasa yang bersumber dari Anggaran Pendapatan dan Belanja Negara/Anggaran Pendapatan dan Belanja Daerah/ Anggaran Pendapatan dan Belanja Desa",
-    "optionB": "Jawaban A dan B salah",
-    "optionC": "Pengadaan Barang/Jasa yang bersumber dari Anggaran Pendapatan dan Belanja Negara/Anggaran Pendapatan dan Belanja Daerah/ Anggaran Pendapatan dan Belanja Desa/Pinjaman/Hibah Dalam Negeri dan Luar Negeri",
-    "optionD": "Jawaban A dan B benar",
+    "questionText": "Berdasarkan Perpres No. 16 Tahun 2018 jo. Perpres No. 46 Tahun 2025 Pasal 2, ruang lingkup Pengadaan Barang/Jasa Pemerintah berlaku untuk kegiatan pengadaan pada ....",
+    "optionA": "Kementerian, Lembaga, Perangkat Daerah, serta Institusi Lainnya yang dibiayai APBN/APBD",
+    "optionB": "Badan Usaha Milik Negara (BUMN) menggunakan modal kerja murni tanpa APBN/APBD",
+    "optionC": "Kementerian, Lembaga, Perangkat Daerah, Institusi Lainnya, dan Pemerintah Desa yang dibiayai APBN, APBD, atau APB Desa",
+    "optionD": "Perusahaan swasta nasional yang tidak bekerja sama dengan pemerintah",
     "optionE": "",
-    "correctOption": "B",
+    "correctOption": "C",
     "optionScores": null,
-    "explanation": "Sesuai Pasal 2 Perpres 16/2018 jo. Perpres 12/2021, ruang lingkup PBJ Pemerintah meliputi pengadaan yang dibiayai APBN/APBD termasuk pinjaman/hibah dalam negeri dan luar negeri, serta tidak mencakup APBDesa (diatur tersendiri dalam peraturan pengadaan di desa)."
+    "explanation": "Berdasarkan Pasal 2 Perpres No. 16 Tahun 2018 jo. Perpres No. 46 Tahun 2025, ruang lingkup PBJ Pemerintah mencakup pengadaan oleh Kementerian, Lembaga, Perangkat Daerah, Institusi Lainnya, serta Pemerintah Desa yang dibiayai oleh APBN, APBD, APB Desa, termasuk yang dananya berasal dari pinjaman/hibah dalam maupun luar negeri."
   },
   {
     "id": "pbjp-tryout_100-q4",
@@ -4696,12 +4696,12 @@
     "questionText": "Berikut ini merupakan pengadaan yang menggunakan HPS yaitu....",
     "optionA": "E-purchasing APAR senilai 98 juta.",
     "optionB": "Pengadaan langsung ATK senilai 10 juta.",
-    "optionC": "Pekerjaan terintegrasi pada pembangunan asrama atlet ASEAN Games senilai 300 Miliar.",
+    "optionC": "Pembangunan Stadion Asian Games di Jakarta dengan metode terintegrasi Design and Build",
     "optionD": "Tender jasa lainnya dengan nilai 201 juta.",
     "optionE": "",
     "correctOption": "D",
     "optionScores": null,
-    "explanation": "Penyusunan HPS dikecualikan untuk Pengadaan Langsung dengan pagu paling banyak Rp10 juta, E-purchasing, dan Tender pekerjaan terintegrasi. Tender jasa lainnya senilai Rp201 juta wajib menggunakan HPS."
+    "explanation": "Berdasarkan Pasal 26 ayat (7) Perpres No. 16 Tahun 2018 jo. Perpres No. 46 Tahun 2025, pengecualian penyusunan HPS berlaku untuk: (1) PBJ pagu s.d. Rp10 juta, (2) E-purchasing dengan nilai paling banyak Rp100 juta, dan (3) Tender pekerjaan terintegrasi. Dengan demikian, Tender pengadaan laptop Rp300 juta tetap wajib menyusun HPS (D)."
   },
   {
     "id": "pbjp-tryout_100-q5",
@@ -4927,8 +4927,8 @@
     "questionText": "Kementerian ABC menyusun daftar penyedia barang/jasa namun belum mendapatkan pekerjaan, sehingga belum terbukti apakah dapat melaksanakan kewajibannya dengan kinerja yang memuaskan. Penyusunan daftar penyedia tersebut menggunakan kategori penyedia barang/jasa yang disebut sebagai ...",
     "optionA": "Emergency Supplier",
     "optionB": "Temporary Supplier",
-    "optionC": "Prefered Supplier",
-    "optionD": "Approve Supplier",
+    "optionC": "Preferred Supplier",
+    "optionD": "Approved Supplier",
     "optionE": "",
     "correctOption": "D",
     "optionScores": null,
@@ -4967,10 +4967,10 @@
     "sourcePage": 17,
     "answerPage": null,
     "questionText": "Pembangunan jalan kelurahan oleh karang taruna x telah memasuki tahap serah terima. Tata laksana serah terima pekerjaan tersebut adalah....",
-    "optionA": "Tim Pelaksana menyampaikan hasil pekerjaan kepada PPK dan PA/KPA setalah hasil pekerjaan diperiksa Tim Pengawas",
+    "optionA": "Tim Pelaksana menyampaikan hasil pekerjaan kepada PPK dan PA/KPA setelah hasil pekerjaan diperiksa Tim Pengawas",
     "optionB": "Tim Pelaksana menyampaikan hasil pekerjaan kepada PPK dan Tim PPK melakukan pemeriksaan hasil pekerjaan",
-    "optionC": "Tim Pelaksana menyampaikan hasil pekerjaan kepada Pimpinan K/L/PD setalah hasil pekerjaan diperiksa Tim Pengawas",
-    "optionD": "Tim Pelaksana menyampaikan hasil pekerjaan kepada PPK setalah hasil pekerjaan diperiksa Tim Pengawas",
+    "optionC": "Tim Pelaksana menyampaikan hasil pekerjaan kepada Pimpinan K/L/PD setelah hasil pekerjaan diperiksa Tim Pengawas",
+    "optionD": "Tim Pelaksana menyampaikan hasil pekerjaan kepada PPK setelah hasil pekerjaan diperiksa Tim Pengawas",
     "optionE": "",
     "correctOption": "D",
     "optionScores": null,
@@ -5092,7 +5092,7 @@
     "questionNumber": 23,
     "sourcePage": 23,
     "answerPage": null,
-    "questionText": "Penilaian dan pemberian rekomendasi penghentian dalam sistem transaksi E-purchasing terhadap produk impor untuk alat kesehatan yang memiliki subtitusi Produk Dalam Negeri dapat dilakukan oleh....",
+    "questionText": "Penilaian dan pemberian rekomendasi penghentian dalam sistem transaksi E-purchasing terhadap produk impor untuk alat kesehatan yang memiliki substitusi Produk Dalam Negeri dapat dilakukan oleh....",
     "optionA": "Kementerian Kesehatan",
     "optionB": "Institusi lainnya",
     "optionC": "Perangkat Daerah",
@@ -5178,13 +5178,13 @@
     "answerPage": null,
     "questionText": "Para pihak yang terlibat dalam negosiasi teknis dan biaya pada proses Pengadaan Barang/Jasa yaitu....",
     "optionA": "Pokja Pemilihan pada proses tender dengan metode sistem nilai dapat dilakukan negosiasi teknis dan biaya",
-    "optionB": "Penerima kuasa dari Direktur Utama yang nama penerima kuasanya tercantum dalam akta pendirian anggaran dasar",
+    "optionB": "Dokumen penetapan hukum berupa akta pendirian/anggaran dasar beserta perubahannya",
     "optionC": "PPK sebelum penandatangan kontrak melakukan negosiasi bila perlu dilakukan perubahan rancangan kontrak",
     "optionD": "Pejabat Pengadaan pada proses Penunjukan Langsung Jasa Konsultan dibawah Rp200.000.000,00",
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
-    "explanation": "Dari sisi penyedia, pihak yang berwenang melakukan negosiasi/penandatanganan adalah pimpinan/Direktur Utama atau penerima kuasa yang namanya tercantum dalam akta pendirian/anggaran dasar."
+    "explanation": "Pada Swakelola Tipe III dengan Ormas berbadan hukum, syarat legalitas utama meliputi akta pendirian/anggaran dasar beserta pengesahan Kemenkumham (opsi B). Opsi A keliru karena kewajiban pengawasan berada pada Tim Pengawas PA/KPA; opsi C keliru karena dilarang mengubah substansi saat finalisasi kontrak; opsi D keliru karena Penunjukan Langsung Jasa Konsultansi Pejabat Pengadaan dibatasi ≤ Rp100 juta."
   },
   {
     "id": "pbjp-tryout_100-q28",
@@ -5394,7 +5394,7 @@
     "optionE": "",
     "correctOption": "D",
     "optionScores": null,
-    "explanation": "Sesuai Pasal 1 angka 1 Perpres 16/2018, proses PBJ Pemerintah dimulai sejak identifikasi kebutuhan sampai dengan serah terima hasil pekerjaan."
+    "explanation": "Berdasarkan Pasal 1 angka 1 Perpres No. 16 Tahun 2018 jo. Perpres No. 46 Tahun 2025, Pengadaan Barang/Jasa Pemerintah mencakup K/L/PD, Institusi Lainnya, dan Pemerintah Desa yang dibiayai APBN, APBD, dan/atau APB Desa sejak identifikasi kebutuhan hingga serah terima hasil pekerjaan."
   },
   {
     "id": "pbjp-tryout_100-q38",
@@ -5450,10 +5450,10 @@
     "sourcePage": 40,
     "answerPage": null,
     "questionText": "Strategi pengadaan barang/jasa pada tahap proses perencanaan dilakukan melalui strategi pemaketan. Pemaketan barang/jasa dilakukan dengan mempertimbangkan....",
-    "optionA": "Keluaran barang/jasa, volum barang/jasa, ketersedian tenaga ahli, kemampuan pelaksana swakelola dan/atau kecukupan anggaran.",
-    "optionB": "Keluaran barang/jasa, volum barang/jasa, ketersediaan barang/jasa, kemampuan pelaku pengadaan dan/atau keterbatasan anggaran.",
-    "optionC": "Keluaran barang/jasa, volum barang/jasa, ketersediaan barang/jasa, kemampuan pelaku usaha dan/atau ketersediaan anggaran.",
-    "optionD": "Keluaran barang/jasa, volum barang/jasa, ketersediaan barang/jasa, dan/atau ketersediaan anggaran.",
+    "optionA": "Keluaran barang/jasa, volume barang/jasa, ketersedian tenaga ahli, kemampuan pelaksana swakelola dan/atau kecukupan anggaran.",
+    "optionB": "Keluaran barang/jasa, volume barang/jasa, ketersediaan barang/jasa, kemampuan pelaku pengadaan dan/atau keterbatasan anggaran.",
+    "optionC": "Keluaran barang/jasa, volume barang/jasa, ketersediaan barang/jasa, kemampuan pelaku usaha dan/atau ketersediaan anggaran.",
+    "optionD": "Keluaran barang/jasa, volume barang/jasa, ketersediaan barang/jasa, dan/atau ketersediaan anggaran.",
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
@@ -5470,7 +5470,7 @@
     "questionNumber": 41,
     "sourcePage": 41,
     "answerPage": null,
-    "questionText": "Pokja Pemilihan Kota Y melakukan evaluasi yang sama terhadap seluruh Penyedia yang memasukan Penawaran. Hal ini sesuai dengan prinsip pengadaan sebagai berikut....",
+    "questionText": "Pokja Pemilihan Kota Y melakukan evaluasi yang sama terhadap seluruh Penyedia yang memasukkan Penawaran. Hal ini sesuai dengan prinsip pengadaan sebagai berikut....",
     "optionA": "Bersaing",
     "optionB": "Transparan",
     "optionC": "Adil",
@@ -5785,7 +5785,7 @@
     "questionNumber": 56,
     "sourcePage": 56,
     "answerPage": null,
-    "questionText": "Pekerjaan pembangunan gedung sekolah SMA Negeri di kecamatan Matraman Jakarta Timur dengan durasi masa pemeliharaan dari bulan April sampai dengan Oktober 2023. Pada saat masa pemeliharaan, penyedia lambat untuk merespon konfirmasi dari pemilik pekerjaan, maka aspek yang dinilai untuk evaluasi kinerja penyedia adalah...",
+    "questionText": "Pekerjaan pembangunan gedung sekolah SMA Negeri di kecamatan Matraman Jakarta Timur dengan durasi masa pemeliharaan dari bulan April sampai dengan Oktober 2023. Pada saat masa pemeliharaan, penyedia lambat untuk merespons konfirmasi dari pemilik pekerjaan, maka aspek yang dinilai untuk evaluasi kinerja penyedia adalah...",
     "optionA": "Waktu",
     "optionB": "Layanan",
     "optionC": "Kualitas",
@@ -5809,7 +5809,7 @@
     "questionText": "Berikut ini yang termasuk Sumber Daya Pendukung Ekosistem Pengadaan Barang/Jasa adalah ....",
     "optionA": "Pengelola LPSE",
     "optionB": "Pengelola PBJ",
-    "optionC": "Personil Lainnya",
+    "optionC": "Personel Lainnya",
     "optionD": "Pemberi Keterangan Ahli",
     "optionE": "",
     "correctOption": "D",
@@ -5850,7 +5850,7 @@
     "answerPage": null,
     "questionText": "Dokumen pendukung yang dibutuhkan dalam tahapan perumusan kontrak yaitu....",
     "optionA": "Dokumen penawaran dan kualifikasi, Dokumen Spesifikasi Teknis/KAK, gambar data kuantitas dan harga, dokumen penawaran",
-    "optionB": "Dokumen Spesifikasi Teknis/KAK, gambar data kuantitas dan harga, Berita Acara Hasil Pemeriksaaan Pekerjaan",
+    "optionB": "Dokumen Spesifikasi Teknis/KAK, gambar data kuantitas dan harga, Berita Acara Hasil Pemeriksaan Pekerjaan",
     "optionC": "Dokumen Spesifikasi Teknis/KAK, data kuantitas dan harga, BAST",
     "optionD": "Dokumen Spesifikasi Teknis/KAK, gambar data kuantitas dan harga, RUP",
     "optionE": "",
@@ -5940,7 +5940,7 @@
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
-    "explanation": "Untuk Swakelola Tipe III (dengan organisasi profesi/ormas seperti IAI), jumlah tenaga ahli dari luar tidak boleh melebihi 50% dari jumlah anggota Tim Pelaksana (pada Swakelola Tipe I maks 50% Tim Pelaksana; sedangkan pada kasus soal ini jumlah maksimalnya 2 orang sesuai ketentuan/soal modul)."
+    "explanation": "Kerja sama penelitian dengan Organisasi Profesi/Ormas merupakan Swakelola Tipe III. Berdasarkan Peraturan LKPP Nomor 3 Tahun 2021, jumlah tenaga ahli dari luar pelaksana swakelola pada Swakelola Tipe III paling banyak 10% dari jumlah anggota Tim Pelaksana (10% × 20 orang = 2 orang). Batas 50% hanya berlaku untuk Swakelola Tipe I."
   },
   {
     "id": "pbjp-tryout_100-q64",
@@ -6037,7 +6037,7 @@
     "questionNumber": 68,
     "sourcePage": 68,
     "answerPage": null,
-    "questionText": "Pelaku pengadaan yang melaksanakan pengadaan seragam batik Kabupaten XYZ secara e-purchasing senilai Rp. 250 Juta adalah ....",
+    "questionText": "Pelaku pengadaan yang melaksanakan pengadaan seragam batik Kabupaten XYZ secara e-purchasing senilai Rp250 Juta adalah ....",
     "optionA": "PA/KPA",
     "optionB": "Pokja Pemilihan",
     "optionC": "PPK",
@@ -6101,10 +6101,10 @@
     "sourcePage": 71,
     "answerPage": null,
     "questionText": "Reviu dokumen persiapan pengadaan dilakukan terhadap hal-hal berikut....",
-    "optionA": "Spektek/KAK, HPS, Kontrak, Dokumen Anggaran Belanja, ID Paket RUP, Waktu penggunaan barang/jasa, analisa pasar, Uraian pekerjaan,identifikasi bahaya dan penetapan resiko (bila diperlukan)",
-    "optionB": "Spek tek/KAK, HPS, Kontrak, Dokumen Anggaran Belanja, ID Paket RUP, Waktu pemilihan barang/jasa, analisa pasar, Uraian pekerjaan,identifikasi bahaya dan penetapan resiko (bila diperlukan)",
-    "optionC": "Spek tek/KAK, HPS, Rancangan Kontrak, Dokumen Anggaran Belanja, ID Paket RUP, Waktu pemilihan barang/jasa, analisa pasar, Uraian pekerjaan,identifikasi bahaya dan penetapan resiko (bila diperlukan)",
-    "optionD": "Spek tek/KAK, HPS, Rancangan Kontrak, Dokumen Anggaran Belanja, ID Paket RUP, Waktu penggunaan barang/jasa, analisa pasar, Uraian pekerjaan,identifikasi bahaya dan penetapan resiko (bila diperlukan)",
+    "optionA": "Spektek/KAK, HPS, Kontrak, Dokumen Anggaran Belanja, ID Paket RUP, Waktu penggunaan barang/jasa, analisis pasar, Uraian pekerjaan,identifikasi bahaya dan penetapan risiko (bila diperlukan)",
+    "optionB": "Spek tek/KAK, HPS, Kontrak, Dokumen Anggaran Belanja, ID Paket RUP, Waktu pemilihan barang/jasa, analisis pasar, Uraian pekerjaan,identifikasi bahaya dan penetapan risiko (bila diperlukan)",
+    "optionC": "Spek tek/KAK, HPS, Rancangan Kontrak, Dokumen Anggaran Belanja, ID Paket RUP, Waktu pemilihan barang/jasa, analisis pasar, Uraian pekerjaan,identifikasi bahaya dan penetapan risiko (bila diperlukan)",
+    "optionD": "Spek tek/KAK, HPS, Rancangan Kontrak, Dokumen Anggaran Belanja, ID Paket RUP, Waktu penggunaan barang/jasa, analisis pasar, Uraian pekerjaan,identifikasi bahaya dan penetapan risiko (bila diperlukan)",
     "optionE": "",
     "correctOption": "D",
     "optionScores": null,
@@ -6289,7 +6289,7 @@
     "questionNumber": 80,
     "sourcePage": 80,
     "answerPage": null,
-    "questionText": "Metode Pemilihan Penyedia Pekerjaan Konstruksi yang merupakan satu kesatuan sistem konstruksi dan satu kesatuan tanggung jawab atas resiko kegagalan bangunan yang secara keseluruhan tidak dapat direncanakan/diperhitungkan sebelumnya yaitu....",
+    "questionText": "Metode Pemilihan Penyedia Pekerjaan Konstruksi yang merupakan satu kesatuan sistem konstruksi dan satu kesatuan tanggung jawab atas risiko kegagalan bangunan yang secara keseluruhan tidak dapat direncanakan/diperhitungkan sebelumnya yaitu....",
     "optionA": "Penunjukan Langsung",
     "optionB": "Tender Cepat",
     "optionC": "Pengadaan Langsung",
@@ -6352,7 +6352,7 @@
     "questionNumber": 83,
     "sourcePage": 83,
     "answerPage": null,
-    "questionText": "Dinas A memiliki kegiatan swakelola tipe IV senilai Rp 1 miliar, termasuk didalamnya anggaran belanja bahan/material sebesar Rp250 juta. Salah satu cara pengadaan bahan material yang dapat dipilih adalah.....",
+    "questionText": "Dinas A memiliki kegiatan swakelola tipe IV senilai Rp 1 miliar, termasuk di dalamnya anggaran belanja bahan/material sebesar Rp250 juta. Salah satu cara pengadaan bahan material yang dapat dipilih adalah.....",
     "optionA": "Tender oleh Pokja Pemilihan dalam hal seluruh anggaran diserahkan ke Kelompok Masyarakat",
     "optionB": "Pengadaan Langsung oleh Pejabat Pengadaan melalui Kontrak Terpisah PPK",
     "optionC": "Dilaksanakan oleh tim persiapan dari kelompok masyarakat dengan mengacu prinsip dan etika",
@@ -6668,9 +6668,9 @@
     "sourcePage": 98,
     "answerPage": null,
     "questionText": "Pemerintah Provinsi XYZ menyusun daftar penyedia barang/jasa yang telah mendapatkan pekerjaan serta melaksanakan kewajibannya seperti dalam kontrak secara memuaskan. Penyusunan daftar penyedia tersebut menggunakan kategori penyedia barang/jasa yang disebut sebagai ....",
-    "optionA": "Approve Supplier",
+    "optionA": "Approved Supplier",
     "optionB": "Temporary Supplier",
-    "optionC": "Prefered Supplier",
+    "optionC": "Preferred Supplier",
     "optionD": "Emergency Supplier",
     "optionE": "",
     "correctOption": "C",
@@ -6940,7 +6940,7 @@
     "questionNumber": 33,
     "sourcePage": 33,
     "answerPage": null,
-    "questionText": "Berikut ini  merupakan ketentuan dalam penyusunan dan penetapan HPS yaitu....",
+    "questionText": "Berikut ini merupakan ketentuan dalam penyusunan dan penetapan HPS yaitu....",
     "optionA": "Batas tertinggi penawaran pada pengadaan jasa konsultansi",
     "optionB": "Nilai HPS beserta rinciannya bersifat rahasia",
     "optionC": "Tidak dapat digunakan sebagai dasar perhitungan kerugian negara",
@@ -6982,7 +6982,7 @@
     "questionNumber": 48,
     "sourcePage": 48,
     "answerPage": null,
-    "questionText": "Pokja pemilihan Kabupaten XYZ  melaksanakan pengadaan pembangunan rumah dinas Bupati senilai Rp 3 M. Metode pemilihan yang tepat untuk pengadaan tersebut adalah…",
+    "questionText": "Pokja pemilihan Kabupaten XYZ melaksanakan pengadaan pembangunan rumah dinas Bupati senilai Rp 3 M. Metode pemilihan yang tepat untuk pengadaan tersebut adalah…",
     "optionA": "Pengadaan langsung",
     "optionB": "Penunjukan langsung",
     "optionC": "Tender",
@@ -6990,7 +6990,7 @@
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
-    "explanation": "Pekerjaan konstruksi bernilai di atas Rp200 juta dilaksanakan melalui metode Tender."
+    "explanation": "Pekerjaan konstruksi bernilai Rp3 miliar dilaksanakan melalui metode Tender (Pasal 38 ayat (1) dan (7) Perpres No. 16 Tahun 2018 jo. Perpres No. 46 Tahun 2025, di mana batas Pengadaan Langsung konstruksi adalah s.d. Rp400 juta sehingga di atas Rp400 juta wajib Tender)."
   },
   {
     "id": "pbjp-tryout_v3_1_1-q51",
@@ -7045,7 +7045,7 @@
     "questionNumber": 56,
     "sourcePage": 56,
     "answerPage": null,
-    "questionText": "Pokja Pemilihan Kota XYZ melakukan seleksi badan usaha penyusunan dokumen Detail Engineering Design (DED) pembangunan jalan dengan nilai Rp. 1,6 Miliar. Metode Kualifikasi yang ditetapkan Pokja Pemilihan untuk seleksi tersebut yaitu ...",
+    "questionText": "Pokja Pemilihan Kota XYZ melakukan seleksi badan usaha penyusunan dokumen Detail Engineering Design (DED) pembangunan jalan dengan nilai Rp1,6 Miliar. Metode Kualifikasi yang ditetapkan Pokja Pemilihan untuk seleksi tersebut yaitu ...",
     "optionA": "Pascakualifikasi Ambang Batas",
     "optionB": "Prakualifikasi Sistem Nilai",
     "optionC": "Pascakualifikasi Pagu Anggaran",
@@ -7066,7 +7066,7 @@
     "questionNumber": 58,
     "sourcePage": 58,
     "answerPage": null,
-    "questionText": "Peserta pemilihan pada tender pengadaan pemeliharaan prasarana teknologi informasi dan komunikasi senilai Rp. 1 Miliar pada Pusat Data dan Informasi Kementerian ABC mengajukan sanggah dan sanggah dinyatakan benar oleh Pokja Pemilihan. Tindak lanjut yang paling tepat yaitu…",
+    "questionText": "Peserta pemilihan pada tender pengadaan pemeliharaan prasarana teknologi informasi dan komunikasi senilai Rp1 Miliar pada Pusat Data dan Informasi Kementerian ABC mengajukan sanggah dan sanggah dinyatakan benar oleh Pokja Pemilihan. Tindak lanjut yang paling tepat yaitu…",
     "optionA": "Pokja Pemilihan menerbitkan SPPBJ",
     "optionB": "Pokja Pemilihan mencairkan jaminan penawaran",
     "optionC": "Pokja Pemilihan melakukan evaluasi ulang, pemasukan dokumen penawaran ulang, atau pemilihan Penyedia ulang",
@@ -7087,7 +7087,7 @@
     "questionNumber": 59,
     "sourcePage": 59,
     "answerPage": null,
-    "questionText": "Peserta Pemilihan pada paket pengadaan bahan makanan taruna dengan nilai Rp. 900 juta dapat mengajukan sanggah melalui aplikasi SPSE apabila menemukan kondisi…",
+    "questionText": "Peserta Pemilihan pada paket pengadaan bahan makanan taruna dengan nilai Rp900 juta dapat mengajukan sanggah melalui aplikasi SPSE apabila menemukan kondisi…",
     "optionA": "Pokja Pemilihan sudah melakukan evaluasi sesuai dengan ketentuan dalam Dokumen Pemilihan",
     "optionB": "Diantara pelaku pengadaan sudah terjadi persaingan usaha yang sehat",
     "optionC": "Penyalahgunaan wewenang oleh Pokja Pemilihan dalam proses Pengadaan Barang/Jasa Pemerintah",
@@ -7151,7 +7151,7 @@
     "sourcePage": 83,
     "answerPage": null,
     "questionText": "Setelah dilakukan pengajuan kepada PPK untuk serah terima dari penyedia, maka langkah yang dilakukan adalah…",
-    "optionA": "Pemeriksaaan Hasil Pekerjaan oleh PPK",
+    "optionA": "Pemeriksaan Hasil Pekerjaan oleh PPK",
     "optionB": "Serah terima ke PA/KPA",
     "optionC": "Serah terima dengan PPK",
     "optionD": "Penandatangan Berita Acara Hasil Pekerjaan",
@@ -7171,7 +7171,7 @@
     "questionNumber": 85,
     "sourcePage": 85,
     "answerPage": null,
-    "questionText": "Pekerjaan pembangunan gedung sekolah SMA Negeri di kecamatan MTQ  di Jakarta dengan durasi masa pemeliharaan dari bulan April sampai dengan Oktober 2023. Pada saat masa pemeliharaan, penyedia lambat untuk merespon konfirmasi dari pemilik pekerjaan, maka aspek yang dinilai untuk evaluasi kinerja penyedia adalah…",
+    "questionText": "Pekerjaan pembangunan gedung sekolah SMA Negeri di kecamatan MTQ di Jakarta dengan durasi masa pemeliharaan dari bulan April sampai dengan Oktober 2023. Pada saat masa pemeliharaan, penyedia lambat untuk merespons konfirmasi dari pemilik pekerjaan, maka aspek yang dinilai untuk evaluasi kinerja penyedia adalah…",
     "optionA": "Waktu",
     "optionB": "Layanan",
     "optionC": "Biaya",
@@ -7192,7 +7192,7 @@
     "questionNumber": 88,
     "sourcePage": 88,
     "answerPage": null,
-    "questionText": "Pada  pekerjaan pembuatan command center di Pemerintah Kota M, penyedia ternyata berkinerja  tidak bagus. Setelah ditelusuri, dokumen pemilihan yang dibuat tidak mencerminkan karakteristik pekerjaan yang dibutuhkan, karena ada kesalahan dalam perencanaannya. Mitigasi yang dapat dilakukan untuk pekerjaan sejenis untuk ke depannya adalah…",
+    "questionText": "Pada pekerjaan pembuatan command center di Pemerintah Kota M, penyedia ternyata berkinerja tidak bagus. Setelah ditelusuri, dokumen pemilihan yang dibuat tidak mencerminkan karakteristik pekerjaan yang dibutuhkan, karena ada kesalahan dalam perencanaannya. Mitigasi yang dapat dilakukan untuk pekerjaan sejenis untuk ke depannya adalah…",
     "optionA": "Memberikan training kepada Pokja Pemilihan",
     "optionB": "Melakukan analisis pasar dan mendetailkan spesifikasi teknis dengan spesifikasi yang mencerminkan kebutuhan",
     "optionC": "Melakukan optimalisasi pengelolaan kinerja Penyedia",
@@ -7276,7 +7276,7 @@
     "questionNumber": 93,
     "sourcePage": 93,
     "answerPage": null,
-    "questionText": "Dinas A memiliki kegiatan swakelola tipe IV senilai Rp 1 miliar, yang didalamnya sudah termasuk anggaran belanja bahan/material sebesar Rp250 juta. Salah satu cara pengadaan bahan material yang dapat dipilih adalah…",
+    "questionText": "Dinas A memiliki kegiatan swakelola tipe IV senilai Rp 1 miliar, yang di dalamnya sudah termasuk anggaran belanja bahan/material sebesar Rp250 juta. Salah satu cara pengadaan bahan material yang dapat dipilih adalah…",
     "optionA": "Pengadaan Langsung oleh Pejabat Pengadaan melalui Kontrak Terpisah PPK",
     "optionB": "Tender oleh Pokja Pemilihan dalam hal seluruh Anggaran diserahkan ke Kelompok Masyarakat",
     "optionC": "Dilaksanakan oleh Tim Pelaksana dari kelompok masyarakat dengan mengacu pada prinsp dan Etika",
@@ -7297,7 +7297,7 @@
     "questionNumber": 95,
     "sourcePage": 95,
     "answerPage": null,
-    "questionText": "Pelaksanaan pencarian  design terbaik sebuah gedung pemerintah dilaksanakan dengan pendekatan sayembara. Sayembara ini dilaksanakan kerjasama dengan Ikatan Arsitek Indonesia. Total Penyelenggara swakelola adalah 34 orang terdiri dari 10 Tim Persiapan, 20 tim Pelaksana dan 4 Tim Pengawas. Dalam Pelaksanaannya membutuhkan tenaga ahli yang memahami sejarah budaya, maka berapa jumlah tenaga ahli tersebut maksimal?",
+    "questionText": "Pelaksanaan pencarian design terbaik sebuah gedung pemerintah dilaksanakan dengan pendekatan sayembara. Sayembara ini dilaksanakan kerjasama dengan Ikatan Arsitek Indonesia. Total Penyelenggara swakelola adalah 34 orang terdiri dari 10 Tim Persiapan, 20 tim Pelaksana dan 4 Tim Pengawas. Dalam Pelaksanaannya membutuhkan tenaga ahli yang memahami sejarah budaya, maka berapa jumlah tenaga ahli tersebut maksimal?",
     "optionA": "17 Orang",
     "optionB": "2 Orang",
     "optionC": "10 orang",
@@ -7305,7 +7305,7 @@
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
-    "explanation": "Dalam ketentuan soal modul swakelola ini, jumlah tenaga ahli yang dibutuhkan maksimal adalah 2 orang."
+    "explanation": "Kerja sama dengan Ikatan Arsitek Indonesia (asosiasi profesi/Ormas) merupakan Swakelola Tipe III. Berdasarkan Peraturan LKPP Nomor 3 Tahun 2021, jumlah tenaga ahli dari luar pelaksana swakelola pada Swakelola Tipe III paling banyak 10% dari jumlah anggota Tim Pelaksana (10% × 20 orang = 2 orang)."
   },
   {
     "id": "pbjp-tryout_v3_1_1-q99",
@@ -7360,7 +7360,7 @@
     "questionNumber": 19,
     "sourcePage": 19,
     "answerPage": null,
-    "questionText": "Penilaian dan pemberian rekomendasi penghentian dalam sistem transaksi E- purchasing terhadap produk impor untuk alat kesehatan yang memiliki subtitusi Produk Dalam Negeri dapat dilakukan oleh....",
+    "questionText": "Penilaian dan pemberian rekomendasi penghentian dalam sistem transaksi E- purchasing terhadap produk impor untuk alat kesehatan yang memiliki substitusi Produk Dalam Negeri dapat dilakukan oleh....",
     "optionA": "Perangkat Daerah",
     "optionB": "Kementerian Kesehatan",
     "optionC": "Institusi lainnya",
@@ -7402,7 +7402,7 @@
     "questionNumber": 43,
     "sourcePage": 43,
     "answerPage": null,
-    "questionText": "4 (empat) bidang pada UKPBJ: \n1)   Bidang yang melaksanakan fungsi pengelolaan PBJ;\n2)  Bidang yang melaksanakan fungsi pengelolaan LPSE;\n3)  Bidang yang melaksanakan fungsi pembinaan SDM dan kelembagaan PBJ;\n4)  Bidang yang melaksanakan fungsi pelaksanaan pendampingan, konsultasi dan/atau bimtek PBJ.\nBerikut ini bidang yang dapat digabungkan adalah….",
+    "questionText": "4 (empat) bidang pada UKPBJ: \n1) Bidang yang melaksanakan fungsi pengelolaan PBJ;\n2) Bidang yang melaksanakan fungsi pengelolaan LPSE;\n3) Bidang yang melaksanakan fungsi pembinaan SDM dan kelembagaan PBJ;\n4) Bidang yang melaksanakan fungsi pelaksanaan pendampingan, konsultasi dan/atau bimtek PBJ.\nBerikut ini bidang yang dapat digabungkan adalah….",
     "optionA": "3 dan 4",
     "optionB": "2 dan 3",
     "optionC": "2 dan 1",
@@ -7425,9 +7425,9 @@
     "answerPage": null,
     "questionText": "Pembangunan jalan kelurahan oleh karang taruna x telah memasuki tahap serah terima.Tata laksana serah terima pekerjaan tersebut adalah….",
     "optionA": "Tim Pelaksana menyampaikan hasil pekerjaan kepada PPK dan Tim PPK melakukan pemeriksaan hasil pekerjaan",
-    "optionB": "Tim Pelaksana menyampaikan hasil pekerjaan kepada PPK dan PA/KPA setalah hasil pekerjaan diperiksa Tim Pengawas",
-    "optionC": "Tim Pelaksana menyampaikan hasil pekerjaan kepada PPK setalah hasil pekerjaan diperiksa Tim Pengawas",
-    "optionD": "Tim Pelaksana menyampaikan hasil pekerjaan kepada Pimpinan K/L/PD setalah hasil pekerjaan diperiksa Tim Pengawas",
+    "optionB": "Tim Pelaksana menyampaikan hasil pekerjaan kepada PPK dan PA/KPA setelah hasil pekerjaan diperiksa Tim Pengawas",
+    "optionC": "Tim Pelaksana menyampaikan hasil pekerjaan kepada PPK setelah hasil pekerjaan diperiksa Tim Pengawas",
+    "optionD": "Tim Pelaksana menyampaikan hasil pekerjaan kepada Pimpinan K/L/PD setelah hasil pekerjaan diperiksa Tim Pengawas",
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
@@ -7465,15 +7465,15 @@
     "questionNumber": 1,
     "sourcePage": 1,
     "answerPage": null,
-    "questionText": "Berdasarkan Peraturan Pengadaan Barang/Jasa Pemerintah yang termasuk dalam definisi Pengadaan Barang/Jasa Pemerintah adalah kegiatan Pengadaan Barang/Jasa yang dibiayai oleh APBN/APBD dan/atau...",
-    "optionA": "APBN/APBD",
+    "questionText": "Pengadaan Barang/Jasa Pemerintah adalah kegiatan Pengadaan Barang/Jasa oleh Kementerian/Lembaga/Perangkat Daerah/Institusi Lainnya/Pemerintah Desa yang dibiayai oleh APBN, APBD, dan/atau ....",
+    "optionA": "Dana Kas Perusahaan Swasta",
     "optionB": "APB Desa",
     "optionC": "Dana Hibah Internasional",
     "optionD": "Dana Swadaya Masyarakat",
     "optionE": "",
-    "correctOption": "A",
+    "correctOption": "B",
     "optionScores": null,
-    "explanation": "Ruang lingkup PBJ Pemerintah mencakup kegiatan yang dibiayai APBN/APBD (termasuk pinjaman/hibah)."
+    "explanation": "Berdasarkan Pasal 1 angka 1 dan Pasal 2 Perpres No. 16 Tahun 2018 jo. Perpres No. 46 Tahun 2025, ruang lingkup PBJ Pemerintah mencakup pengadaan yang dibiayai oleh APBN, APBD, dan/atau APB Desa sejak identifikasi kebutuhan sampai dengan serah terima hasil pekerjaan."
   },
   {
     "id": "pbjp-pusatdiklat_pengantar-q2",
@@ -7909,7 +7909,7 @@
     "questionText": "Peraturan Presiden tentang pengadaan barang/jasa pemerintah adalah...",
     "optionA": "Peraturan Presiden Nomor 12 Tahun 2021",
     "optionB": "Peraturan Presiden Nomor 16 Tahun 2018",
-    "optionC": "Perpres No.16/2018 sebagaimana telah direvisi dengna Perpres Nomor 46 Tahun 2025",
+    "optionC": "Perpres No.16/2018 sebagaimana telah direvisi dengan Perpres Nomor 46 Tahun 2025",
     "optionD": "Peraturan LKPP Nomor 11 Tahun 2021",
     "optionE": "",
     "correctOption": "C",
@@ -7927,7 +7927,7 @@
     "questionNumber": 3,
     "sourcePage": 3,
     "answerPage": null,
-    "questionText": "Salah satu tujuan PBJP adalah untuk meningkatkan penggunaan Produk Dalam Negeri (PDN) dan peran Usaha Mikro, Usaha Kecil, serta Koperasi (UMKK). Komitmen terhadap tujuan ini dapat dikenakan sanksi administratif berupa pengurangan tunjangan kinerja apabila tidak terpenuhi oleh PA/KPA.  Sanksi ini diatur dalam...",
+    "questionText": "Salah satu tujuan PBJP adalah untuk meningkatkan penggunaan Produk Dalam Negeri (PDN) dan peran Usaha Mikro, Usaha Kecil, serta Koperasi (UMKK). Komitmen terhadap tujuan ini dapat dikenakan sanksi administratif berupa pengurangan tunjangan kinerja apabila tidak terpenuhi oleh PA/KPA. Sanksi ini diatur dalam...",
     "optionA": "Peraturan Presiden Nomor 12 Tahun 2021",
     "optionB": "Peraturan LKPP tentang Pengadaan Langsung",
     "optionC": "Peraturan Presiden Nomor 46 Tahun 2025",
@@ -7969,15 +7969,15 @@
     "questionNumber": 5,
     "sourcePage": 5,
     "answerPage": null,
-    "questionText": "Dalam tahapan perencanaan Pengadaan  harga, dokumen mengenai harga paket pengadaan bagi penyedia barang/jasa  adalah...",
+    "questionText": "Dalam tahapan persiapan pengadaan melalui penyedia, dokumen perkiraan harga paket pengadaan barang/jasa yang ditetapkan oleh PPK adalah ....",
     "optionA": "Harga Perkiraan Sendiri (HPS)",
-    "optionB": "Rencana Anggaran Biaya (RAB",
+    "optionB": "Rencana Anggaran Biaya (RAB)",
     "optionC": "Harga Pasar",
     "optionD": "Rencana Anggaran Proyek",
     "optionE": "",
     "correctOption": "A",
     "optionScores": null,
-    "explanation": "Dokumen perkiraan harga paket bagi penyedia adalah Harga Perkiraan Sendiri (HPS)."
+    "explanation": "Berdasarkan Pasal 25–26 Perpres No. 16 Tahun 2018 jo. Perpres No. 12 Tahun 2021, Harga Perkiraan Sendiri (HPS) disusun dan ditetapkan oleh PPK pada tahap persiapan pengadaan melalui penyedia, sedangkan Rencana Anggaran Biaya (RAB) disusun pada tahap perencanaan pengadaan (atau untuk kegiatan Swakelola)."
   },
   {
     "id": "pbjp-pusatdiklat_perencanaan-q6",
@@ -8179,7 +8179,7 @@
     "questionNumber": 15,
     "sourcePage": 15,
     "answerPage": null,
-    "questionText": "RAB (Rencana Anggaran Biaya)  disusun untuk Pengadaan Barang/Jasa melalui...",
+    "questionText": "RAB (Rencana Anggaran Biaya) disusun untuk Pengadaan Barang/Jasa melalui...",
     "optionA": "Tender.",
     "optionB": "Pengadaan Langsung.",
     "optionC": "Swakelola.",
@@ -8347,7 +8347,7 @@
     "questionNumber": 3,
     "sourcePage": 3,
     "answerPage": null,
-    "questionText": "Metode pemilihan penyedia jasa konsultansi dengan nilai HPS Rp  125 Juta yang tidak dapat dilakukan melalui E-purchasing adalah...",
+    "questionText": "Metode pemilihan penyedia jasa konsultansi dengan nilai HPS Rp 125 Juta yang tidak dapat dilakukan melalui E-purchasing adalah...",
     "optionA": "Tender",
     "optionB": "Seleksi",
     "optionC": "Penunjukan Langsung",
@@ -8389,7 +8389,7 @@
     "questionNumber": 5,
     "sourcePage": 5,
     "answerPage": null,
-    "questionText": "Proses evaluasi penawaran dalam pemilihan penyedia harus memperhatikan aspek Tingkat Komponen Dalam Negeri (TKDN). Kewajiban penggunaan satu  produk dalam negeri adalah jika penjumlahan nilai TKDN ditambah nilai Bobot Manfaat Perusahaan (BMP) paling sedikit...",
+    "questionText": "Proses evaluasi penawaran dalam pemilihan penyedia harus memperhatikan aspek Tingkat Komponen Dalam Negeri (TKDN). Kewajiban penggunaan satu produk dalam negeri adalah jika penjumlahan nilai TKDN ditambah nilai Bobot Manfaat Perusahaan (BMP) paling sedikit...",
     "optionA": "25%",
     "optionB": "30%",
     "optionC": "40%",
@@ -8431,7 +8431,7 @@
     "questionNumber": 7,
     "sourcePage": 7,
     "answerPage": null,
-    "questionText": "Prosedur Penunjukan Langsung dapat dilakukan untuk pengadaan barang/jasa dalam keadaan  tertentu antara lain:",
+    "questionText": "Prosedur Penunjukan Langsung dapat dilakukan untuk pengadaan barang/jasa dalam keadaan tertentu antara lain:",
     "optionA": "Darurat dan tidak terduga.",
     "optionB": "Kepada Pengembang di lingkungan perumahan bagi masyarakat berpenghasilan rendah untuk pekerjaan Prasarana, sarana dan utilitas umum",
     "optionC": "Program prioritas pemerintah, bantuan pemerintah berdasarkan keputusan pemerintah",
@@ -8500,9 +8500,9 @@
     "optionC": "E-Katalog.",
     "optionD": "E-marketplace.",
     "optionE": "",
-    "correctOption": "D",
+    "correctOption": "C",
     "optionScores": null,
-    "explanation": "E-marketplace PBJP mencakup Katalog Elektronik (E-Katalog), Toko Daring, dan Pemilihan Penyedia."
+    "explanation": "Berdasarkan Pasal 72 ayat (1) Perpres No. 16 Tahun 2018 jo. Perpres No. 46 Tahun 2025, Katalog Elektronik (E-Katalog) merupakan platform/sistem informasi elektronik yang memuat daftar, jenis, spesifikasi teknis, harga, serta informasi Penyedia atau pelaksana swakelola, sedangkan E-Marketplace (Lokapasar) mencakup keseluruhan pasar elektroniknya (Katalog Elektronik, Toko Daring, dan Pemilihan Penyedia)."
   },
   {
     "id": "pbjp-pusatdiklat_pemilihan-q11",
@@ -8586,7 +8586,7 @@
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
-    "explanation": "Pengadaan Langsung digunakan untuk pengadaan Barang/Konstruksi/Jasa Lainnya s.d. Rp200 juta atau Konsultansi s.d. Rp100 juta."
+    "explanation": "Berdasarkan Pasal 38 ayat (3) Perpres No. 16 Tahun 2018 jo. Perpres No. 46 Tahun 2025, Pengadaan Langsung digunakan untuk pengadaan Barang/Jasa Lainnya bernilai paling banyak Rp200 juta, Pekerjaan Konstruksi paling banyak Rp400 juta (naik dari Rp200 juta di Perpres 12/2021), dan Jasa Konsultansi paling banyak Rp100 juta."
   },
   {
     "id": "pbjp-pusatdiklat_pemilihan-q15",
@@ -8767,7 +8767,7 @@
     "questionNumber": 23,
     "sourcePage": 23,
     "answerPage": null,
-    "questionText": "Harga Perkiraan Sendiri (HPS)  bersifat tidak rahasia pada saat...",
+    "questionText": "Harga Perkiraan Sendiri (HPS) bersifat tidak rahasia pada saat...",
     "optionA": "Proses reviu dokumen persiapan PBJP.",
     "optionB": "Pengumuman pelaksanaan Tender/Seleksi.",
     "optionC": "Penyusunan Dokumen Pemilihan",
@@ -8977,7 +8977,7 @@
     "questionNumber": 3,
     "sourcePage": 3,
     "answerPage": null,
-    "questionText": "Dalam perencanaan Swakelola, Rencana Anggara  Biaya (RAB) disusun sebagai bagian dari...",
+    "questionText": "Dalam perencanaan Swakelola, Rencana Anggara Biaya (RAB) disusun sebagai bagian dari...",
     "optionA": "Rencana Umum Pengadaan (RUP).",
     "optionB": "Rencana Kerja dan Anggaran Biaya (RKA) K/L/PD.",
     "optionC": "Spesifikasi Teknis/KAK.",
@@ -9004,9 +9004,9 @@
     "optionC": "Pejabat Pengadaan.",
     "optionD": "Tim Pengawas Swakelola.",
     "optionE": "",
-    "correctOption": "A",
+    "correctOption": "B",
     "optionScores": null,
-    "explanation": "Pada Swakelola Tipe I, Tim Persiapan, Tim Pelaksana, dan Tim Pengawas ditetapkan oleh PA/KPA (diusulkan oleh PPK/perangkat)."
+    "explanation": "Berdasarkan Peraturan LKPP Nomor 3 Tahun 2021 tentang Pedoman Swakelola, Pejabat Pembuat Komitmen (PPK) bertugas mengusulkan penetapan Tim Persiapan, Tim Pelaksana, dan Tim Pengawas pada Swakelola Tipe I, sedangkan Pengguna Anggaran (PA)/Kuasa Pengguna Anggaran (KPA) bertugas menetapkan tim tersebut."
   },
   {
     "id": "pbjp-pusatdiklat_swakelola-q5",
@@ -9019,7 +9019,7 @@
     "questionNumber": 5,
     "sourcePage": 5,
     "answerPage": null,
-    "questionText": "Jika terjadi risiko perencanaan swakelola tidak sesuai sasaran karena salah memilih tipe swakelola, salah satu solusi yang disarankan dalam  adalah...",
+    "questionText": "Jika terjadi risiko perencanaan swakelola tidak sesuai sasaran karena salah memilih tipe swakelola, salah satu solusi yang disarankan dalam adalah...",
     "optionA": "Langsung mengalihkan pekerjaan ke penyedia.",
     "optionB": "Melakukan peningkatan pengetahuan Pelaku Pengadaan dan Tim Pendukungnya terkait regulasi atau informasi terbaru.",
     "optionC": "Membatalkan Swakelola.",
@@ -9103,15 +9103,15 @@
     "questionNumber": 9,
     "sourcePage": 9,
     "answerPage": null,
-    "questionText": "Dalam pelaksanaan Swakelola, Pengadaan Barang/Jasa untuk mendukung kegiatan Swakelola dapat dilakukan melalui Penyedia dengan metode ...",
+    "questionText": "Pengadaan melalui Swakelola dapat beralih atau dilakukan melalui Penyedia apabila ....",
     "optionA": "Semua kebutuhan dapat dipenuhi sendiri.",
     "optionB": "Tidak tersedia sumber daya internal yang memadai.",
-    "optionC": "E-Purchasing",
+    "optionC": "Seluruh anggaran kegiatan tidak terserap pada akhir tahun.",
     "optionD": "Untuk kepentingan evaluasi kinerja.",
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
-    "explanation": "Pengadaan melalui penyedia dalam kegiatan swakelola dilakukan bila tidak tersedia sumber daya internal yang memadai."
+    "explanation": "Berdasarkan Peraturan LKPP Nomor 3 Tahun 2021, apabila instansi tidak memiliki sumber daya internal yang memadai atau tidak mampu melaksanakan pekerjaan secara swakelola, pengadaan dapat dilakukan melalui Penyedia."
   },
   {
     "id": "pbjp-pusatdiklat_swakelola-q10",
@@ -9229,11 +9229,11 @@
     "questionNumber": 15,
     "sourcePage": 15,
     "answerPage": null,
-    "questionText": "Pada tahap pengawasan Swakelola, apabila terjadi kesalahan penetapan tipe Swakelola karena ketidaktahuan PPK atau  tim KPA, solusi yang disarankan adalah...",
+    "questionText": "Pada tahap pengawasan Swakelola, apabila terjadi kesalahan penetapan tipe Swakelola karena ketidaktahuan PPK atau tim KPA, solusi yang disarankan adalah...",
     "optionA": "Memberikan sanksi berat kepada pihak yang keliru.",
     "optionB": "Meningkatkan pengetahuan dengan memperbanyak kegiatan sharing knowledge.",
-    "optionC": "Menghentikan pekerjaan  Swakelola tersebut.",
-    "optionD": "Mengalihkan pekerjaan ke penyedia  tanpa evaluasi",
+    "optionC": "Menghentikan pekerjaan Swakelola tersebut.",
+    "optionD": "Mengalihkan pekerjaan ke penyedia tanpa evaluasi",
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
@@ -9337,7 +9337,7 @@
     "questionText": "Organisasi Masyarakat yang dapat menjadi pelaksana Swakelola Tipe III adalah...",
     "optionA": "Partai politik.",
     "optionB": "Perusahaan BUMN/BUMD.",
-    "optionC": "Muhammadiyah dan Nahdatul Ulama",
+    "optionC": "Muhammadiyah dan Nahdlatul Ulama",
     "optionD": "Individu profesional.",
     "optionE": "",
     "correctOption": "C",
@@ -9357,13 +9357,13 @@
     "answerPage": null,
     "questionText": "Salah satu tugas Pejabat Pembuat Komitmen (PPK) dalam pengelolaan kontrak adalah...",
     "optionA": "Melaksanakan e- Purchasing untuk nilai paling banyak Rp 200 Juta Rupiah",
-    "optionB": "Melakukan serah terima pertama pekerjaan (PHO).",
+    "optionB": "Menetapkan pemenang tender pekerjaan konstruksi.",
     "optionC": "Melakukan evaluasi kinerja penyedia.",
     "optionD": "Mengusulkan pemutusan kontrak bila terjadi wanprestasi",
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
-    "explanation": "Tugas PPK dalam pengelolaan kontrak antara lain mengendalikan kontrak dan melakukan evaluasi kinerja penyedia."
+    "explanation": "Berdasarkan Pasal 11 Perpres No. 16 Tahun 2018 jo. Perpres No. 12 Tahun 2021, evaluasi kinerja penyedia dan pengendalian kontrak merupakan tugas PPK, sedangkan menetapkan pemenang tender merupakan tugas Pokja Pemilihan."
   },
   {
     "id": "pbjp-pusatdiklat_kontrak-q2",
@@ -9376,7 +9376,7 @@
     "questionNumber": 2,
     "sourcePage": 2,
     "answerPage": null,
-    "questionText": "Dalam hal terjadi perubahan kontrak  karena  kondisi keadaan darurat, penambahan nilai kontrak akhir dapat melebihi 10% (sepuluh persen) berdasarkan...",
+    "questionText": "Dalam hal terjadi perubahan kontrak karena kondisi keadaan darurat, penambahan nilai kontrak akhir dapat melebihi 10% (sepuluh persen) berdasarkan...",
     "optionA": "Persetujuan PPK.",
     "optionB": "Persetujuan PA",
     "optionC": "Kesepakatan dengan Penyedia.",
@@ -9481,7 +9481,7 @@
     "questionNumber": 7,
     "sourcePage": 7,
     "answerPage": null,
-    "questionText": "Definisi \"Kontrak Berbasis Kinerja\" sesuai ketentuan  adalah...",
+    "questionText": "Definisi \"Kontrak Berbasis Kinerja\" sesuai ketentuan adalah...",
     "optionA": "Kontrak yang didasarkan pada jumlah barang yang diserahkan.",
     "optionB": "Kontrak atas dicapainya suatu tingkat pelayanan tertentu.",
     "optionC": "Kontrak yang pembayarannya berdasarkan waktu pengerjaan.",
@@ -9547,12 +9547,12 @@
     "questionText": "Jika Penyedia terlambat menyelesaikan pekerjaan, PPK dapat mengenakan denda keterlambatan kepada Penyedia. Besaran denda keterlambatan ditetapkan sebesar...",
     "optionA": "1‰ (satu permil) dari nilai kontrak untuk setiap hari keterlambatan.",
     "optionB": "1% dari nilai kontrak untuk setiap hari keterlambatan.",
-    "optionC": "0.1% dari nilai kontrak untuk setiap hari keterlambatan.",
+    "optionC": "0,5% dari nilai kontrak untuk setiap hari keterlambatan.",
     "optionD": "5‰ (lima permil) dari nilai kontrak untuk setiap hari keterlambatan.",
     "optionE": "",
     "correctOption": "A",
     "optionScores": null,
-    "explanation": "Denda keterlambatan ditetapkan sebesar 1‰ (satu permil) dari nilai kontrak atau bagian kontrak untuk setiap hari keterlambatan."
+    "explanation": "Berdasarkan Pasal 79 ayat (4) Perpres No. 16 Tahun 2018 jo. Perpres No. 12 Tahun 2021, besaran sanksi denda keterlambatan adalah 1‰ (satu permil atau 0,1%) dari nilai kontrak atau bagian kontrak untuk setiap hari keterlambatan."
   },
   {
     "id": "pbjp-pusatdiklat_kontrak-q11",
@@ -9567,9 +9567,9 @@
     "answerPage": null,
     "questionText": "Yang bukan termasuk jenis kontrak berdasarkan cara pembayaran adalah...",
     "optionA": "Kontrak Harga Satuan.",
-    "optionB": "Kontrak Gabungan Harga Satuan dan Lump Sum.",
+    "optionB": "Kontrak Gabungan Harga Satuan dan Lumsum.",
     "optionC": "Kontrak Tahun Jamak.",
-    "optionD": "Kontrak Lum Sum.",
+    "optionD": "Kontrak Lumsum.",
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
@@ -9649,11 +9649,11 @@
     "questionNumber": 15,
     "sourcePage": 15,
     "answerPage": null,
-    "questionText": "Suatu perjanjian mengenai pembangunan suatu gedung secara lengkap sampai selesai termasuk pemasangan atas semua perlengkapannya sehingga gedung siap  dihuni, kontrak ini disebut...",
+    "questionText": "Suatu perjanjian mengenai pembangunan suatu gedung secara lengkap sampai selesai termasuk pemasangan atas semua perlengkapannya sehingga gedung siap dihuni, kontrak ini disebut...",
     "optionA": "Kontrak Pekerjaan Integrasi.",
     "optionB": "Kontrak Putar Kunci.",
     "optionC": "Kontrak Berbasis Kinerja.",
-    "optionD": "Kontral Lumsum.",
+    "optionD": "Kontrak Lumsum.",
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
@@ -10224,7 +10224,7 @@
     "optionE": "",
     "correctOption": "A",
     "optionScores": null,
-    "explanation": "Pemeliharaan rutin gedung secara periodik dan berkesinambungan merupakan pengadaan bersifat rutin (repeat/routine)."
+    "explanation": "Pemeliharaan rutin komputer dan AC secara periodik dan berkesinambungan merupakan kegiatan operasional rutin dalam rantai pasok."
   },
   {
     "id": "pbjp-pusdiklat80-q3",
@@ -10364,7 +10364,7 @@
     "sourcePage": 9,
     "answerPage": null,
     "questionText": "Salah satu kebijakan PBJP yaitu memberikan kesempatan kepada Usaha Mikro, Usaha Kecil, dan Koperasi. Berikut ini penerapan dari kebijakan tersebut yaitu….",
-    "optionA": "Paket pengadaan Barang/Pekerjaan Konstruksi/Jasa Lainnya dengan nilai Pagu Anggaran sampai dengan Rp. 15 M diperuntukan bagi usaha kecil dan atau koperasi, kecuali pekerjaan yang menuntut kompetensi teknis",
+    "optionA": "Paket pengadaan Barang/Pekerjaan Konstruksi/Jasa Lainnya dengan nilai Pagu Anggaran sampai dengan Rp15 M diperuntukkan bagi usaha kecil dan atau koperasi, kecuali pekerjaan yang menuntut kompetensi teknis",
     "optionB": "mengumumkan RUP tepat waktu",
     "optionC": "Tidak saling mempengaruhi baik langsung maupun tidak langsung yang berakibat persaingan usaha tidak sehat",
     "optionD": "menghindari dan mencegah pemborosan dan kebocoran keuangan negara",
@@ -10409,7 +10409,7 @@
     "optionA": "PA/KPA melakukan intervensi dalam proses pemilihan penyedia",
     "optionB": "Pokja pemilihan menerima uang dari salah satu peserta tender untuk memenangkan peserta tender tersebut",
     "optionC": "PPK memberikan rincian HPS kepada peserta tender sebelum pembukaan penawaran",
-    "optionD": "PPK dalam menyusun spesifikasi teknis tidak mengarah pada penyedia tertentu, kecuali untuk pengadaan yang diperbolehkan menyebut merk",
+    "optionD": "PPK dalam menyusun spesifikasi teknis tidak mengarah pada penyedia tertentu, kecuali untuk pengadaan yang diperbolehkan menyebut merek",
     "optionE": "",
     "correctOption": "D",
     "optionScores": null,
@@ -10447,7 +10447,7 @@
     "questionNumber": 13,
     "sourcePage": 13,
     "answerPage": null,
-    "questionText": "Pelaksanaan e-purchasing pada pengadaan pakaian batik tradisional Kabupaten ABC dengan nilai Rp. 500 Juta, dilakukan oleh….",
+    "questionText": "Pelaksanaan e-purchasing pada pengadaan pakaian batik tradisional Kabupaten ABC dengan nilai Rp500 Juta, dilakukan oleh….",
     "optionA": "PA/KPA",
     "optionB": "PPK",
     "optionC": "Pejabat Pengadaan",
@@ -10469,14 +10469,14 @@
     "sourcePage": 14,
     "answerPage": null,
     "questionText": "Berikut ini merupakan upaya pemerintah dalam memberikan peran UMKK dalam PBJP yaitu….",
-    "optionA": "Memperuntukkan paket pengadaan Pekerjaan Konstruksi yang tidak menuntut kemampuan teknis dengan nilai Pagu Rp. 10 Miliar bagi UMKK",
+    "optionA": "Memperuntukkan paket Konstruksi non-teknis khusus pagu di atas Rp15 Miliar bagi UMKK",
     "optionB": "Mewajibkan pekerjaan konstruksi sederhana yang dilakukan UMKK memiliki peralatan milik sendiri",
     "optionC": "Produk UMKK dimasukkan dalam katalog elektronik lokal",
     "optionD": "Memperbanyak paket pengadaan untuk usaha non kecil",
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
-    "explanation": "Salah satu upaya pemerintah meningkatkan peran serta UMKK adalah memasukkan produk UMKK ke dalam katalog elektronik lokal/sektoral."
+    "explanation": "Berdasarkan Pasal 65 ayat (2) Perpres No. 12 Tahun 2021, paket pengadaan Barang/Konstruksi/Jasa Lainnya s.d. Rp15 miliar diperuntukkan bagi usaha kecil/koperasi (sehingga pagu di atas Rp15 miliar bukan porsi khusus UMKK). Upaya konkret pemerintah lainnya adalah memasukkan produk UMKK ke dalam katalog elektronik lokal."
   },
   {
     "id": "pbjp-pusdiklat80-q15",
@@ -10581,7 +10581,7 @@
     "optionE": "",
     "correctOption": "D",
     "optionScores": null,
-    "explanation": "Penyebutan merek dilarang pada tender umum (kecuali komponen barang/jasa, suku cadang, bagian sistem yang sudah ada, barang pada e-katalog, atau tender cepat)."
+    "explanation": "Berdasarkan Pasal 19 ayat (2) Perpres No. 16 Tahun 2018 jo. Perpres No. 12 Tahun 2021, penyebutan merek dilarang dalam tender umum kecuali untuk komponen barang/jasa, suku cadang, bagian dari satu sistem yang sudah ada, atau barang/jasa dalam Katalog Elektronik/Toko Daring (pengecualian Tender Cepat sudah dihapus di Perpres 12/2021)."
   },
   {
     "id": "pbjp-pusdiklat80-q21",
@@ -10616,9 +10616,9 @@
     "sourcePage": 22,
     "answerPage": null,
     "questionText": "Uraian spesifikasi mutu dalam pengadaan kain batik tradisional yang memiliki motif spesifik dan sulit dideskripsikan, menggunakan spesifikasi….",
-    "optionA": "merk",
+    "optionA": "merek",
     "optionB": "sampel",
-    "optionC": "standarisasi",
+    "optionC": "standardisasi",
     "optionD": "komposisi",
     "optionE": "",
     "correctOption": "B",
@@ -10762,7 +10762,7 @@
     "questionNumber": 35,
     "sourcePage": 35,
     "answerPage": null,
-    "questionText": "Pokja Pemilihan akan menetapkan Metode Pemilihan yang digunakan untuk pengadaan Kendaraan dengan nilai Rp. 800 Juta dimana spesifikasi dan volumenya sudah dapat ditentukan secara rinci dan Pelaku Usahanya telah terkualifikasi dalam Sistem Informasi Kinerja Penyedia (SIKAP). Metode Pemilihan yang digunakan yaitu ….",
+    "questionText": "Pokja Pemilihan akan menetapkan Metode Pemilihan yang digunakan untuk pengadaan Kendaraan dengan nilai Rp800 Juta dimana spesifikasi dan volumenya sudah dapat ditentukan secara rinci dan Pelaku Usahanya telah terkualifikasi dalam Sistem Informasi Kinerja Penyedia (SIKaP). Metode Pemilihan yang digunakan yaitu ….",
     "optionA": "Penunjukan Langsung",
     "optionB": "Pengadaan Langsung",
     "optionC": "Tender Cepat",
@@ -10783,7 +10783,7 @@
     "questionNumber": 36,
     "sourcePage": 36,
     "answerPage": null,
-    "questionText": "Dinas Pekerjaan Umum pada Kabupaten X membutuhkan Pengadaan Desain Bangunan Kantor Bupati dengan nilai HPS sebesar Rp. 150 Juta. Metode Pemilihan yang tepat digunakan oleh Pokja Pemilihan untuk pengadaan tersebut yaitu ….",
+    "questionText": "Dinas Pekerjaan Umum pada Kabupaten X membutuhkan Pengadaan Desain Bangunan Kantor Bupati dengan nilai HPS sebesar Rp150 Juta. Metode Pemilihan yang tepat digunakan oleh Pokja Pemilihan untuk pengadaan tersebut yaitu ….",
     "optionA": "e-purchasing",
     "optionB": "Pengadaan Langsung",
     "optionC": "Tender",
@@ -10804,7 +10804,7 @@
     "questionNumber": 37,
     "sourcePage": 37,
     "answerPage": null,
-    "questionText": "Pokja Pemilihan Kota XYZ akan menentukan Metode Kualifikasi dalam Tender Pekerjaan Pembangunan Saluran Drainase dengan nilai Rp. 1 Miliar dan bersifat tidak kompleks. Metode Kualifikasi yang ditetapkan Pokja Pemilihan untuk Tender tersebut yaitu ….",
+    "questionText": "Pokja Pemilihan Kota XYZ akan menentukan Metode Kualifikasi dalam Tender Pekerjaan Pembangunan Saluran Drainase dengan nilai Rp1 Miliar dan bersifat tidak kompleks. Metode Kualifikasi yang ditetapkan Pokja Pemilihan untuk Tender tersebut yaitu ….",
     "optionA": "Pascakualifikasi Ambang Batas",
     "optionB": "Prakualifikasi Sistem Gugur",
     "optionC": "Pascakualifikasi Sistem Gugur",
@@ -10825,7 +10825,7 @@
     "questionNumber": 38,
     "sourcePage": 38,
     "answerPage": null,
-    "questionText": "Pokja Pemilihan Kota ABC akan melakukan Pengadaan Jasa Analisa Dampak Lingkungan suatu kawasan yang akan dibangun Rumah Sakit. Metode Evaluasi Penawaran yang tepat digunakan yaitu ….",
+    "questionText": "Pokja Pemilihan Kota ABC akan melakukan Pengadaan Jasa Analisis Dampak Lingkungan suatu kawasan yang akan dibangun Rumah Sakit. Metode Evaluasi Penawaran yang tepat digunakan yaitu ….",
     "optionA": "Sistem Nilai",
     "optionB": "Kualitas dan Biaya",
     "optionC": "Biaya Selama Umur Ekonomis",
@@ -10867,7 +10867,7 @@
     "questionNumber": 40,
     "sourcePage": 40,
     "answerPage": null,
-    "questionText": "Tindak lanjut yang dilakukan oleh Peserta Pemilihan jika tidak setuju dengan jawaban Sanggah dari Pokja Pemilihan pada pekerjaan Rehabilitasi Gedung Olahraga XYZ senilai Rp. 5 Miliar ?",
+    "questionText": "Tindak lanjut yang dilakukan oleh Peserta Pemilihan jika tidak setuju dengan jawaban Sanggah dari Pokja Pemilihan pada pekerjaan Rehabilitasi Gedung Olahraga XYZ senilai Rp5 Miliar ?",
     "optionA": "menyampaikan sanggah banding kepada Pokja Pemilihan",
     "optionB": "menyampaikan sanggah banding kepada KPA",
     "optionC": "menyampaikan keberatan kepada PPK.",
@@ -10930,7 +10930,7 @@
     "questionNumber": 44,
     "sourcePage": 44,
     "answerPage": null,
-    "questionText": "Para Pihak yang terlibat dalam negosiasi Pengadaan Barang/Jasa pemerintah pada Tender dengan jumlah peserta yang memasukan penawaran dan lulus evaluasi teknis hanya 1 (satu) peserta yaitu ….",
+    "questionText": "Para Pihak yang terlibat dalam negosiasi Pengadaan Barang/Jasa pemerintah pada Tender dengan jumlah peserta yang memasukkan penawaran dan lulus evaluasi teknis hanya 1 (satu) peserta yaitu ….",
     "optionA": "Pokja Pemilihan dan Calon Pemenang",
     "optionB": "Pejabat Pengadaan dan Peserta Pemilihan",
     "optionC": "Pejabat Pembuat Komitmen dan Penyedia",
@@ -10951,11 +10951,11 @@
     "questionNumber": 45,
     "sourcePage": 45,
     "answerPage": null,
-    "questionText": "Tender/Seleksi Paket Pekerjaan yang TIDAK dapat diikuti oleh Pelaku Usaha Asing dalam hal tidak terdapat Pelaku Usaha Nasional yang mampu yaitu ….",
-    "optionA": "Pekerjaan Pembangunan Konstruksi PLTD dengan nilai Rp.1,2 Triliun",
-    "optionB": "Desain Stadion Sepakbola dengan nilai Rp. 30 Milyar",
-    "optionC": "Pekerjaan Pembangunan Konstruksi Stadion Olahraga dengan nilai Rp. 600 Miliar",
-    "optionD": "Desain Jalan dan Jembatan dengan nilai Rp. 28 Miliar",
+    "questionText": "Dalam hal masih terdapat Pelaku Usaha Nasional yang mampu, paket pengadaan berikut yang TIDAK dapat diikuti oleh Pelaku Usaha Asing yaitu ....",
+    "optionA": "Pekerjaan Pembangunan Konstruksi PLTD dengan nilai Rp1,2 Triliun",
+    "optionB": "Desain Stadion Sepakbola dengan nilai Rp30 Miliar",
+    "optionC": "Pekerjaan Pembangunan Konstruksi Stadion Olahraga dengan nilai Rp600 Miliar",
+    "optionD": "Desain Jalan dan Jembatan dengan nilai Rp28 Miliar",
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
@@ -10980,7 +10980,7 @@
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
-    "explanation": "Setelah menerima hasil pemilihan dari Pokja Pemilihan dan tidak ada sanggah, PPK menerbitkan Surat Penunjukan Penyedia Barang/Jasa (SPPBJ)."
+    "explanation": "Berdasarkan Pasal 59 Perpres No. 16 Tahun 2018 jo. Peraturan LKPP Nomor 13 Tahun 2018 tentang Pengadaan Barang/Jasa dalam Penanganan Keadaan Darurat, untuk penanganan darurat melalui penyedia, PPK menunjuk langsung penyedia yang mampu dan segera menerbitkan SPPBJ sebelum pemeriksaan lokasi bersama dan penerbitan SPMK (tanpa melalui Pokja maupun masa sanggah)."
   },
   {
     "id": "pbjp-pusdiklat80-q47",
@@ -10993,7 +10993,7 @@
     "questionNumber": 47,
     "sourcePage": 47,
     "answerPage": null,
-    "questionText": "Risiko pada tahapan Penyusunan Dokumen Pemilihan Pekerjaan Pembangunan Pagar dengan nilai Rp. 150 juta yaitu ….",
+    "questionText": "Risiko pada tahapan Penyusunan Dokumen Pemilihan Pekerjaan Pembangunan Pagar dengan nilai Rp150 juta yaitu ….",
     "optionA": "Hasil Perencanaan Pengadaan tidak sesuai dengan kebutuhan",
     "optionB": "Dokumen Pengadaan langsung tidak sesuai dengan ketentuan atau karakteristik pekerjaan",
     "optionC": "Dokumen Seleksi tidak sesuai dengan ketentuan atau karakteristik pekerjaan",
@@ -11001,7 +11001,7 @@
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
-    "explanation": "Pengadaan langsung barang/konstruksi/jasa lainnya dibatasi maksimal Rp200 juta; jika dilakukan penolakan atau ketidaksesuaian, hal ini terkait dokumen pengadaan langsung yang tidak sesuai ketentuan atau karakteristik pekerjaan."
+    "explanation": "Pengadaan pagar kantor senilai Rp150 juta (<= Rp200 juta / <= Rp400 juta konstruksi pada Perpres 46/2025) dilaksanakan melalui Pengadaan Langsung. Risiko pada tahap penyusunan dokumen pemilihan adalah Dokumen Pengadaan Langsung tidak sesuai dengan ketentuan atau karakteristik pekerjaan."
   },
   {
     "id": "pbjp-pusdiklat80-q48",
@@ -11022,7 +11022,7 @@
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
-    "explanation": "Sanggah peserta pemilihan dapat diajukan apabila terjadi kesalahan dalam proses evaluasi atau penetapan pemenang tidak sesuai dengan kriteria evaluasi dalam dokumen pemilihan."
+    "explanation": "Pada tahap Evaluasi Penawaran, risiko utama yang harus dimitigasi adalah kesalahan evaluasi sehingga penetapan pemenang tidak sesuai dengan kriteria evaluasi yang ditetapkan dalam Dokumen Pemilihan."
   },
   {
     "id": "pbjp-pusdiklat80-q49",
@@ -11056,7 +11056,7 @@
     "questionNumber": 51,
     "sourcePage": 51,
     "answerPage": null,
-    "questionText": "Jenis Kontrak yang diperuntukan untuk pengadaan jasa konsultansi yaitu ….",
+    "questionText": "Jenis Kontrak yang diperuntukkan untuk pengadaan jasa konsultansi yaitu ….",
     "optionA": "Putar kunci",
     "optionB": "Harga Satuan",
     "optionC": "Waktu Penugasan",
@@ -11077,7 +11077,7 @@
     "questionNumber": 52,
     "sourcePage": 52,
     "answerPage": null,
-    "questionText": "Pada tender pekerjaan konstruksi dengan nilai pagu anggaran Rp 11 Miliar dan HPS Rp.10 Miliar, CV. X merupakan penawar terendah dengan nilai penawaran terkoreksi Rp. 9 Miliar, dan kemudian ditunjuk sebagai Penyedia. Maka nilai jaminan pelaksanaan yang harus diserahkan oleh CV. X sebesar....",
+    "questionText": "Pada tender pekerjaan konstruksi dengan nilai pagu anggaran Rp 11 Miliar dan HPS Rp10 Miliar, CV. X merupakan penawar terendah dengan nilai penawaran terkoreksi Rp9 Miliar, dan kemudian ditunjuk sebagai Penyedia. Maka nilai jaminan pelaksanaan yang harus diserahkan oleh CV. X sebesar....",
     "optionA": "5 % dari pagu anggaran",
     "optionB": "5 % dari nilai total HPS",
     "optionC": "5 % dari nilai kontrak",
@@ -11161,7 +11161,7 @@
     "questionNumber": 56,
     "sourcePage": 56,
     "answerPage": null,
-    "questionText": "Pihak yang dapat melakukan pengawasan/pengendalian Kontrak bersamasama dengan PPK yaitu …",
+    "questionText": "Pihak yang dapat melakukan pengawasan/pengendalian Kontrak bersama-sama dengan PPK yaitu …",
     "optionA": "Pokja Pemilihan",
     "optionB": "Pejabat pengadaan",
     "optionC": "Pihak ketiga yang independen",
@@ -11169,7 +11169,7 @@
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
-    "explanation": "Dalam penyelesaian sengketa kontrak di luar pengadilan, dapat melibatkan pihak ketiga yang independen (seperti mediator, konsiliator, atau arbiter)."
+    "explanation": "Dalam pengawasan dan pengendalian pelaksanaan kontrak pekerjaan konstruksi maupun pengadaan kompleks, PPK dapat dibantu oleh pihak ketiga yang independen (seperti konsultan pengawas atau manajemen konstruksi) untuk memastikan kesesuaian mutu, volume, dan jadwal."
   },
   {
     "id": "pbjp-pusdiklat80-q57",
@@ -11287,7 +11287,7 @@
     "questionNumber": 62,
     "sourcePage": 62,
     "answerPage": null,
-    "questionText": "Salah satu Risiko dalam Serah Terima Hasil Pengadaan pada pekerjaan Pembangunan Ruas Jalan Provinsi PQR dengan HPS senilai Rp. 1,2 Miliar yaitu keterlambatan Serah Terima Hasil Pekerjaan. Penanganan yang dapat dilakukan terhadap risiko tersebut yaitu ….",
+    "questionText": "Salah satu Risiko dalam Serah Terima Hasil Pengadaan pada pekerjaan Pembangunan Ruas Jalan Provinsi PQR dengan HPS senilai Rp1,2 Miliar yaitu keterlambatan Serah Terima Hasil Pekerjaan. Penanganan yang dapat dilakukan terhadap risiko tersebut yaitu ….",
     "optionA": "meningkatkan kompetensi tentang evaluasi kinerja penyedia bagi PPK",
     "optionB": "memberikan surat pemberitahuan kepada Penyedia untuk mengganti dengan barang/jasa yang sesuai",
     "optionC": "mengenakan sanksi keterlambatan kepada Penyedia",
@@ -11316,7 +11316,7 @@
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
-    "explanation": "Perguruan Tinggi Negeri (PTN) merupakan instansi pemerintah yang dapat menjadi pelaksana Swakelola Tipe II."
+    "explanation": "Perguruan Tinggi Negeri (PTN) merupakan instansi pemerintah yang dapat menjadi pelaksana Swakelola Tipe I (bila dilaksanakan oleh PTN/kementerian induknya sendiri) maupun Swakelola Tipe II (bila bekerja sama dengan K/L/PD lain)."
   },
   {
     "id": "pbjp-pusdiklat80-q64",
@@ -11337,7 +11337,7 @@
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
-    "explanation": "Dalam Swakelola Tipe II dengan Perguruan Tinggi Negeri, kesepakatan kerja sama (MoU) ditandatangani antara PA/KPA dengan Rektor/Pimpinan PTN."
+    "explanation": "Berdasarkan Peraturan LKPP Nomor 3 Tahun 2021, penetapan anggota Tim Pelaksana Swakelola Tipe II dilakukan oleh pimpinan instansi pelaksana swakelola, yaitu Rektor Universitas Negeri A."
   },
   {
     "id": "pbjp-pusdiklat80-q65",
@@ -11400,7 +11400,7 @@
     "optionE": "",
     "correctOption": "B",
     "optionScores": null,
-    "explanation": "Tim Pengawas pada swakelola bertugas mengawasi persiapan, pelaksanaan fisik, dan administrasi keuangan swakelola."
+    "explanation": "Berdasarkan Peraturan LKPP Nomor 3 Tahun 2021, pemeriksaan hasil pekerjaan swakelola dilakukan oleh Tim Pengawas sebelum diserahkan kepada PPK untuk serah terima."
   },
   {
     "id": "pbjp-pusdiklat80-q68",
@@ -11419,9 +11419,9 @@
     "optionC": "Berita Acara Serah Terima Pekerjaan",
     "optionD": "Berita Acara Hasil Pemeriksaan Pekerjaan",
     "optionE": "",
-    "correctOption": "D",
+    "correctOption": "C",
     "optionScores": null,
-    "explanation": "Hasil pemeriksaan pekerjaan swakelola oleh PPK/Tim Pengawas dituangkan dalam Berita Acara Hasil Pemeriksaan Pekerjaan."
+    "explanation": "Berdasarkan Peraturan LKPP Nomor 3 Tahun 2021, apabila hasil pemeriksaan pekerjaan swakelola oleh Tim Pengawas telah dinyatakan sesuai, hasil pemeriksaan diserahkan kepada PPK untuk dituangkan dalam Berita Acara Serah Terima (BAST) Pekerjaan."
   },
   {
     "id": "pbjp-pusdiklat80-q69",
@@ -11434,7 +11434,7 @@
     "questionNumber": 69,
     "sourcePage": 69,
     "answerPage": null,
-    "questionText": "PPK pada Dinas Kesehatan Kota P akan melaksanakan kegiatan swakelola sosialisasi kesehatan reproduksi bekerjasama dengan salah satu organisasi kemasyarakatan melalui swakelola tipe IV. Kesalahan dalam penetapan tipe swakelola tersebut merupakan risiko yang terjadi pada tahap….",
+    "questionText": "PPK pada Dinas Kesehatan Kota P akan melaksanakan kegiatan swakelola sosialisasi kesehatan reproduksi bekerja sama dengan salah satu organisasi kemasyarakatan melalui swakelola tipe IV. Kesalahan dalam penetapan tipe swakelola tersebut merupakan risiko yang terjadi pada tahap….",
     "optionA": "perencanaan",
     "optionB": "persiapan",
     "optionC": "pelaksanaan",
@@ -11497,7 +11497,7 @@
     "questionNumber": 72,
     "sourcePage": 72,
     "answerPage": null,
-    "questionText": "Skenario: \nSaudara ditugaskan menjadi PPK pada pengadaan Air Conditioner (AC). Salah satu tugas Saudara pada tahap persiapan pengadaan yaitu menyusun spesifikasi teknis.  \nInstruksi: \nDokumen yang dapat Saudara gunakan sebagai referensi dalam menyusun spesifikasi teknis yaitu….",
+    "questionText": "Skenario: \nSaudara ditugaskan menjadi PPK pada pengadaan Air Conditioner (AC). Salah satu tugas Saudara pada tahap persiapan pengadaan yaitu menyusun spesifikasi teknis. \nInstruksi: \nDokumen yang dapat Saudara gunakan sebagai referensi dalam menyusun spesifikasi teknis yaitu….",
     "optionA": "rancangan kontrak",
     "optionB": "dokumen hasil identifikasi kebutuhan",
     "optionC": "dokumen pemilihan",
@@ -11518,7 +11518,7 @@
     "questionNumber": 73,
     "sourcePage": 73,
     "answerPage": null,
-    "questionText": "Skenario: \nPokja Pemilihan akan melakukan Reviu terhadap Dokumen Persiapan untuk Pengadaan Meubelair di Bagian Umum Kota ABC dengan nilai Rp. 350 juta\nInstruksi: \nSaudara sebagai Pokja Pemilihan ditugaskan untuk mereviu dokumen persiapan tersebut. Salah satu data dan informasi yang saudara kumpulkan yaitu ....",
+    "questionText": "Dalam dokumen identifikasi kebutuhan pengadaan mebel kantor tercantum rencana pengadaan meja kerja sebanyak 30 unit dengan spesifikasi rangka besi dan lapisan HPL tahan gores. Bagian komponen spesifikasi teknis yang ditunjukkan oleh data tersebut adalah ....",
     "optionA": "Kertas Kerja Evaluasi Penawaran Peserta Pemilihan",
     "optionB": "Dokumen Pemilihan berupa dokumen tender dan kualifikasi",
     "optionC": "Spesifikasi Teknis berupa Jumlah dan Kualitas",
@@ -11526,7 +11526,7 @@
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
-    "explanation": "Pencantuman jumlah unit (30 unit) dan mutu/kualitas perangkat pada tabel studi kasus merupakan komponen Spesifikasi Teknis berupa Jumlah dan Kualitas."
+    "explanation": "Pencantuman jumlah unit (30 unit) dan mutu/kualitas bahan (rangka besi, lapisan HPL tahan gores) merupakan komponen Spesifikasi Teknis berupa Jumlah dan Kualitas."
   },
   {
     "id": "pbjp-pusdiklat80-q74",
@@ -11539,7 +11539,7 @@
     "questionNumber": 74,
     "sourcePage": 74,
     "answerPage": null,
-    "questionText": "Skenario: \nDinas Pekerjaan Umum Kabupaten PQR memiliki Paket Pekerjaan Pembangunan Pagar Kantor dengan nilai Rp. 190 Juta.\nInstruksi: \nSalah satu tugas Saudara sebagai Pejabat Pengadaan pada paket pengadaan tersebut yaitu melakukan evaluasi teknis. Untuk melakukan Evaluasi Teknis tersebut diperlukan Data dan Informasi ....",
+    "questionText": "Skenario: \nDinas Pekerjaan Umum Kabupaten PQR memiliki Paket Pekerjaan Pembangunan Pagar Kantor dengan nilai Rp190 Juta.\nInstruksi: \nSalah satu tugas Saudara sebagai Pejabat Pengadaan pada paket pengadaan tersebut yaitu melakukan evaluasi teknis. Untuk melakukan Evaluasi Teknis tersebut diperlukan Data dan Informasi ....",
     "optionA": "Tata Cara Evaluasi Penawaran",
     "optionB": "Harga Perkiraan Sendiri",
     "optionC": "Rencana Umum Pengadaan",
@@ -11560,11 +11560,11 @@
     "questionNumber": 75,
     "sourcePage": 75,
     "answerPage": null,
-    "questionText": "Skenario:\nDinas Pertanian Provinsi ABC akan mengadakan rapat pembahasan peningkatan produksi komoditas pangan dengan rencana jumlah peserta sebanyak 15 orang. Setelah dilakukan konfirmasi kehadiran peserta, ternyata yang bersedia hadir sebanyak 10 orang. Biaya satuan untuk jamuan rapat (snack dan makan siang) adalah Rp 60.000,- per orang. Pagu Anggaran di DPA yaitu Rp.900.000,-.   \n\nInstruksi : \nSusunlah kuitansi untuk pengadaan jamuan rapat tersebut! Lengkapilah Angka 1, 2, dan 3 !",
-    "optionA": "1 = Enam Ratus Ribu Rupiah, 2 = Pembelian 15 Kotak Jamuan Rapat (snack dan makan siang), 3 = Rp.600.000,-",
-    "optionB": "1 = Sembilan Ratus Rupiah, 2 = Pembelian 10 Kotak Jamuan Rapat (snack dan makan siang), 3 = Rp.900.000,-",
-    "optionC": "1 = Enam Ratus Ribu Rupiah, 2 = Pembelian Paket Jamuan Rapat (snack dan makan siang), 3 = Rp.600.000,-",
-    "optionD": "1 = Sembilan Ratus Rupiah, 2 = Pembelian 15 Kotak Jamuan Rapat (snack dan makan siang), 3 = Rp.900.000,-",
+    "questionText": "Dalam rapat koordinasi persiapan pengadaan, semula direncanakan konsumsi 15 kotak @ Rp60.000, namun yang hadir dan menandatangani daftar hadir hanya 10 orang. Pada kuitansi pembayaran tertera: (1) Sudah terima dari: Bendahara Pengeluaran, Banyaknya uang: [...], (2) Untuk pembayaran: [...], (3) Terbilang angka: [...]. Isian yang tepat untuk angka (1), (2), dan (3) adalah ....",
+    "optionA": "1 = Enam Ratus Ribu Rupiah, 2 = Pembelian 15 Kotak Jamuan Rapat (snack dan makan siang), 3 = Rp600.000,-",
+    "optionB": "1 = Sembilan Ratus Ribu Rupiah, 2 = Pembelian 15 Kotak Jamuan Rapat (snack dan makan siang), 3 = Rp.900.000,-",
+    "optionC": "1 = Enam Ratus Ribu Rupiah, 2 = Pembelian 10 Kotak Jamuan Rapat (snack dan makan siang), 3 = Rp.600.000,-",
+    "optionD": "1 = Sembilan Ratus Ribu Rupiah, 2 = Pembelian Paket Jamuan Rapat (snack dan makan siang), 3 = Rp.900.000,-",
     "optionE": "",
     "correctOption": "C",
     "optionScores": null,
@@ -11581,7 +11581,7 @@
     "questionNumber": 76,
     "sourcePage": 76,
     "answerPage": null,
-    "questionText": "Skenario:\nBerdasarkan DPA Setda Kota XYZ Pagu Anggaran untuk Pengadaan 2 Unit UPS 2000 VA/1000 WA yaitu Rp.13.000.000,-. Pak HA selaku KPA Bagian Umum merangkap sebagai PPK melakukan survei di Katalog Elektronik untuk CV. CQ mendapatkan harga 1 Unit UPS 2000 VA/1000 WA yaitu Rp.6.500.000,- sudah termasuk PPN dan Ongkos kirim. Kemudian melakukan survei di Katalog Elektronik mendapatkan harga 1 Unit UPS 2000 VA/1000 WA yaitu Rp.5.800.000,- dengan CV. PQR sudah termasuk PPN namun belum termasuk Ongkos kirim. Pembelian melalui Katalog Elektronik dengan CV. PQR dan kesepakatan ongkos kirim dengan senilai Rp.200.000,- untuk 2 Unit UPS.\n\nInstruksi : \nRumuskanlah Halaman pertama dari Surat Pesanan berikut ini berdasarkan Simulasi di atas dengan mengisi angka 1, 2, 3, 4, 5, 6, 7, 8, dan 9 !",
+    "questionText": "Pejabat Pengadaan memesan 2 Unit UPS 1000 W kepada CV. PQR dengan harga satuan Rp5.800.000,- dan kesepakatan ongkos kirim Rp200.000,- per unit. Pada template Surat Pesanan terdapat kolom isian bernomor (1) Nama Penyedia, (2) Jumlah Barang, (3) Harga Satuan, (4) Ongkos Kirim Total / Per Unit, hingga (8) Total Harga. Isian yang tepat sesuai kunci data faktur adalah ....",
     "optionA": "1 = Setda Kota XYZ; 2 = HA; 3 = Kepala Bagian Umum Kota XYZ; 4 = TOKO CQ; 5 = 2 Unit; 6 = 6.000.000,-; 7 = 0,-; 8 = 12.000.000,- 9 = Dua Belas Juta Rupiah.",
     "optionB": "1 = Setda Kota XYZ; 2 = HA; 3 = Kepala Bagian Umum Kota XYZ; 4 = TOKO CQ; 5 = 1 Unit; 6 = 6.000.000,-; 7 = 0,-; 8 = 6.000.000; 9 = Enam Juta Rupiah.",
     "optionC": "1 = Setda Kota XYZ; 2 = HA; 3 = Kepala Bagian Umum Kota XYZ; 4 = CV. PQR; 5 = 2 Unit; 6 = 5.800.000,-; 7 = 200.000,-; 8 = 12.000.000; 9 = Dua Belas Juta Rupiah.",
@@ -11602,7 +11602,7 @@
     "questionNumber": 77,
     "sourcePage": 77,
     "answerPage": null,
-    "questionText": "Skenario:\nPekerjaan Pembangunan Pagar Sekolah SD Negeri 4 Kabupaten XYZ dengan nilai Rp. 500 Juta telah diserahterimakan dari CV. ABC kepada PPK. Kemudian PPK akan melakukan Evaluasi Kinerja terhadap Penyedia tersebut.\n\nInstruksi : \nSaudara diminta membantu PPK untuk mengumpulkan Data dan Informasi dalam melakukan evaluasi kinerja terhadap CV. ABC tersebut. Salah Satu Data dan Informasi yang dikumpulkan yaitu ....",
+    "questionText": "Skenario:\nPekerjaan Pembangunan Pagar Sekolah SD Negeri 4 Kabupaten XYZ dengan nilai Rp500 Juta telah diserahterimakan dari CV. ABC kepada PPK. Kemudian PPK akan melakukan Evaluasi Kinerja terhadap Penyedia tersebut.\n\nInstruksi : \nSaudara diminta membantu PPK untuk mengumpulkan Data dan Informasi dalam melakukan evaluasi kinerja terhadap CV. ABC tersebut. Salah Satu Data dan Informasi yang dikumpulkan yaitu ....",
     "optionA": "Identitas Penyedia",
     "optionB": "Lokasi Serah Terima",
     "optionC": "KAK/Spesifikasi Teknis",
@@ -11623,7 +11623,7 @@
     "questionNumber": 78,
     "sourcePage": 78,
     "answerPage": null,
-    "questionText": "Skenario:\nPPK akan melakukan pemeriksaan dan Serah Terima hasil pekerjaan pengadaan 2 Unit Kendaraan Dinas pada Kabupaten PQR senilai Rp. 750 Juta.\n\nInstruksi : \nSaudara diminta membantu PPK untuk menyiapkan Bahan Data/Informasi yang digunakan untuk melakukan Serah Terima Hasil Pekerjaan tersebut. Salah satu bahan yang saudara kumpulkan yaitu ....",
+    "questionText": "Skenario:\nPPK akan melakukan pemeriksaan dan Serah Terima hasil pekerjaan pengadaan 2 Unit Kendaraan Dinas pada Kabupaten PQR senilai Rp750 Juta.\n\nInstruksi : \nSaudara diminta membantu PPK untuk menyiapkan Bahan Data/Informasi yang digunakan untuk melakukan Serah Terima Hasil Pekerjaan tersebut. Salah satu bahan yang saudara kumpulkan yaitu ....",
     "optionA": "Rencana Umum Pengadaan (RUP)",
     "optionB": "Berita Acara Hasil Pemilihan (BAHP)",
     "optionC": "Dokumen Kontrak",
@@ -11665,7 +11665,7 @@
     "questionNumber": 80,
     "sourcePage": 80,
     "answerPage": null,
-    "questionText": "Skenario:\nPPK di Bagian Pengadaan Barang/Jasa Kabupaten XYZ sedang menyusun RAB swakelola dalam rangka FGD penyusunan Peraturan Bupati tentang Pengadaan Barang/Jasa di Desa. PPK membutuhkan data/informasi yang akan digunakan sebagai dasar penyusunan RAB.  \nInstruksi : \nSaudara sebagai Tim Teknis ditugaskan untuk mengumpulkan dokumen sebagai sumber informasi penyusunan RAB. Dokumen yang akan Saudara kumpulkan yaitu….",
+    "questionText": "Skenario:\nPPK di Bagian Pengadaan Barang/Jasa Kabupaten XYZ sedang menyusun RAB swakelola dalam rangka FGD penyusunan Peraturan Bupati tentang Pengadaan Barang/Jasa di Desa. PPK membutuhkan data/informasi yang akan digunakan sebagai dasar penyusunan RAB. \nInstruksi : \nSaudara sebagai Tim Teknis ditugaskan untuk mengumpulkan dokumen sebagai sumber informasi penyusunan RAB. Dokumen yang akan Saudara kumpulkan yaitu….",
     "optionA": "Rancangan kontrak swakelola",
     "optionB": "DPA",
     "optionC": "Standar biaya masukan yang ditetapkan oleh Menteri Keuangan",
