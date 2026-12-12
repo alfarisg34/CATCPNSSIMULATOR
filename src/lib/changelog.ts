@@ -24,6 +24,20 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.13.1",
+    date: "2026-12-12",
+    type: "PATCH",
+    title: "Koreksi Kunci Jawaban Soal Negosiasi Kontrak PBJP (Kokoh Jaya)",
+    items: [
+      {
+        tag: "FIX",
+        title: "Pembaruan Kunci Jawaban & Pembahasan Soal Negosiasi Meubelair",
+        description:
+          "Memperbarui kunci jawaban soal pbjp-tryout_100-q92 (PPK Provinsi Kokoh Jaya melakukan negosiasi pengadaan Meubelair) pada bank soal PBJP dan database ke opsi B (untuk mengeksplorasi kondisi yang tidak biasa atau kompleks yang muncul) sesuai kunci resmi E-Learning LKPP.",
+      },
+    ],
+  },
+  {
     version: "1.13.0",
     date: "2026-12-12",
     type: "MINOR",
