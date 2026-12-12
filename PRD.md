@@ -74,3 +74,6 @@
 
 ### 3.6 Changelog (`/changelog`)
 - Halaman khusus `ADMIN` (peserta biasa diarahkan kembali ke `/`) untuk memantau *Release Notes & Log Versi* dengan Semantic Versioning (`X.Y.Z`), lengkap dengan aturan wajib pembaruan sebelum `git push`.
+
+### 3.7 Dukungan Mobile PWA (Installable App)
+- Aplikasi mendukung instalasi sebagai **Progressive Web App (PWA)** di Android & iOS melalui `/manifest.webmanifest`, ikon `192x192` / `512x512` / `maskable` / `apple-touch-icon`, dan Service Worker `public/sw.js`.

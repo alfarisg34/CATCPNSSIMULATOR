@@ -24,6 +24,26 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.12.0",
+    date: "2026-12-12",
+    type: "MINOR",
+    title: "Dukungan Instalasi Mobile (PWA), Perbaikan Filter UI /materi & Penyeragaman Menu",
+    items: [
+      {
+        tag: "FEAT",
+        title: "Dukungan Progressive Web App (PWA) untuk Instalasi di Mobile",
+        description:
+          "Menambahkan Web App Manifest (src/app/manifest.ts -> /manifest.webmanifest), ikon aplikasi 192x192, 512x512, maskable, dan Apple Touch Icon (public/icons/*), Service Worker aman-sesi (public/sw.js), serta komponen PwaRegister dan viewport themeColor di RootLayout agar aplikasi dapat di-install langsung di Android (Chrome) dan iOS (Safari).",
+      },
+      {
+        tag: "UX",
+        title: "Perbaikan Tata Letak Filter Kategori /materi & Penyeragaman Label Menu",
+        description:
+          "Merapikan tata letak filter kategori di /materi menjadi segmented control sejajar dengan indikator warna dan jumlah modul (konsisten dengan /simulasi), serta menyeragamkan label menu sidebar peserta menjadi Materi Belajar dan Simulasi CAT untuk seluruh akun.",
+      },
+    ],
+  },
+  {
     version: "1.11.1",
     date: "2026-12-11",
     type: "PATCH",

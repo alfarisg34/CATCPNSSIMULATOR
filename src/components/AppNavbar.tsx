@@ -217,21 +217,8 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
       ]
     : [
         { href: "/", label: "Dashboard", icon: LayoutDashboard },
-        {
-          href: "/materi",
-          label:
-            !hasCpns && hasPbjp
-              ? "Materi PBJP"
-              : hasCpns && hasPbjp
-                ? "Materi Belajar"
-                : "Materi SKD",
-          icon: BookOpen,
-        },
-        {
-          href: "/simulasi",
-          label: !hasCpns && hasPbjp ? "Simulasi PBJP" : "Simulasi CAT",
-          icon: ClipboardCheck,
-        },
+        { href: "/materi", label: "Materi Belajar", icon: BookOpen },
+        { href: "/simulasi", label: "Simulasi CAT", icon: ClipboardCheck },
         ...(hasCpns
           ? [{ href: "/cek-pg", label: "Cek Passing Grade", icon: Calculator }]
           : []),

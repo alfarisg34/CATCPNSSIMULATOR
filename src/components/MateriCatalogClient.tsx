@@ -137,9 +137,61 @@ export function MateriCatalogClient({
     window.history.replaceState(null, "", url);
   }
 
+  const catCounts: Record<"ALL" | SkdCategory, number> = {
+    ALL: levelOneModules.length,
+    TWK: 0,
+    TIU: 0,
+    TKP: 0,
+    PBJP: 0,
+  };
+  for (const m of levelOneModules) {
+    catCounts[m.category]++;
+  }
+
+  const filterOptions = [
+    {
+      key: "ALL" as const,
+      label: "Semua Materi",
+      active: "bg-blue-800 text-white shadow-xs",
+      dot: "bg-slate-400",
+    },
+    ...(hasCpnsAccess
+      ? ([
+          {
+            key: "TWK" as const,
+            label: "TWK",
+            active: "bg-red-600 text-white shadow-xs",
+            dot: "bg-red-500",
+          },
+          {
+            key: "TIU" as const,
+            label: "TIU",
+            active: "bg-blue-700 text-white shadow-xs",
+            dot: "bg-blue-500",
+          },
+          {
+            key: "TKP" as const,
+            label: "TKP",
+            active: "bg-emerald-600 text-white shadow-xs",
+            dot: "bg-emerald-500",
+          },
+        ] as const)
+      : []),
+    ...(levelOneModules.some((m) => m.category === "PBJP")
+      ? ([
+          {
+            key: "PBJP" as const,
+            label: "PBJP",
+            active: "bg-indigo-700 text-white shadow-xs",
+            dot: "bg-indigo-500",
+          },
+        ] as const)
+      : []),
+  ];
+
   return (
     <>
-      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+      <div className="space-y-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">
             {!hasCpnsAccess && hasPbjpAccess
@@ -148,38 +200,41 @@ export function MateriCatalogClient({
                 ? "Modul Materi CPNS & PBJP"
                 : "Modul Materi SKD CPNS 2026"}
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-slate-600 max-w-2xl">
             {!hasCpnsAccess && hasPbjpAccess
               ? "Pelajari modul Pengadaan Barang/Jasa Pemerintah (PBJP) Level-1 beserta contoh soal dan pembahasan di setiap modul."
               : "Pelajari rangkuman materi resmi beserta contoh soal dan pembahasan di setiap modul."}
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          {(
-            [
-              "ALL",
-              ...(hasCpnsAccess
-                ? (["TWK", "TIU", "TKP"] as const)
-                : []),
-              ...(levelOneModules.some((m) => m.category === "PBJP")
-                ? (["PBJP"] as const)
-                : []),
-            ] as const
-          ).map((cat) => {
-            const isSelected = activeCat === cat;
+        {/* Filter Kategori Materi (Segmented Control — Sejajar & Konsisten dengan /simulasi) */}
+        <div className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xs">
+          {filterOptions.map((item) => {
+            const isSelected = activeCat === item.key;
             return (
               <button
-                key={cat}
+                key={item.key}
                 type="button"
-                onClick={() => selectCat(cat)}
-                className={`rounded-xl px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                onClick={() => selectCat(item.key)}
+                className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                   isSelected
-                    ? "bg-blue-800 text-white shadow-xs"
-                    : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
+                    ? item.active
+                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                 }`}
               >
-                {cat === "ALL" ? "Semua Materi" : cat}
+                {!isSelected && (
+                  <span className={`h-2 w-2 rounded-full ${item.dot}`} />
+                )}
+                <span>{item.label}</span>
+                <span
+                  className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none ${
+                    isSelected
+                      ? "bg-white/20 text-white"
+                      : "bg-slate-100 text-slate-600"
+                  }`}
+                >
+                  {catCounts[item.key]}
+                </span>
               </button>
             );
           })}

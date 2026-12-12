@@ -95,6 +95,8 @@
    - Pembaruan reviu melalui `PATCH /api/admin/bank-soal/review` menyimpan ke PostgreSQL dan langsung memperbarui indeks cache melalui `applyReviewToBankCache()`.
    - Penyuntingan butir soal melalui `PATCH /api/admin/bank-soal/edit` menyimpan ke `PdfQuestionOverride`, otomatis menyinkronkan butir `SimulationQuestion` (Paket Soal) & `ExampleQuestion` (Modul) yang terhubung, serta memperbarui cache melalui `applyEditToBankCache()`.
    - Hak akses program (`User.hasCpnsAccess`, `User.hasPbjpAccess`, dan `UserProgramAccess` via model `Program`) ditegakkan di server (`/`, `/materi`, `/materi/[slug]`, `/simulasi`, `/simulasi/ujian/[attemptId]`, `/cek-pg`, dan `POST /api/simulations/[id]/start`) melalui `src/lib/simulation-access.ts`, disertai penyesuaian UI dinamis per program di seluruh halaman peserta.
+3. **PWA & Instalasi Mobile (`manifest.ts`, `public/sw.js`, `PwaRegister.tsx`):**
+   - `/manifest.webmanifest` menyediakan metadata instalasi (`display: "standalone"`) dan ikon `public/icons/*`, sementara `public/sw.js` hanya men-cache aset statis (`/_next/static/`, `/icons/`) agar autentikasi dan timer ujian tetap real-time.
    - `src/lib/prisma.ts` membungkus `PrismaClient` dengan `$extends` auto-retry (1x jeda 600ms) untuk error koneksi sementara Neon serverless.
 
 ---
