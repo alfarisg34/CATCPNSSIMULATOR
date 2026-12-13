@@ -13,6 +13,8 @@ function isTransientConnectionError(err: unknown): boolean {
   );
 }
 
+const RETRY_DELAYS_MS = [800, 1500, 2500];
+
 function createPrismaClient() {
   const base = new PrismaClient({
     log: process.env.NODE_ENV === "development" ? ["error", "warn"] : ["error"],
@@ -22,13 +24,19 @@ function createPrismaClient() {
     query: {
       $allModels: {
         async $allOperations({ args, query }) {
-          try {
-            return await query(args);
-          } catch (err) {
-            if (!isTransientConnectionError(err)) throw err;
-            await new Promise((r) => setTimeout(r, 600));
-            return await query(args);
+          let lastErr: unknown;
+          for (let attempt = 0; attempt <= RETRY_DELAYS_MS.length; attempt++) {
+            try {
+              return await query(args);
+            } catch (err) {
+              lastErr = err;
+              if (!isTransientConnectionError(err) || attempt === RETRY_DELAYS_MS.length) {
+                throw err;
+              }
+              await new Promise((r) => setTimeout(r, RETRY_DELAYS_MS[attempt]));
+            }
           }
+          throw lastErr;
         },
       },
     },

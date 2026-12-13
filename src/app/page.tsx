@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Clock,
-  Lock,
   TrendingUp,
   XCircle,
 } from "lucide-react";
@@ -238,7 +237,7 @@ export default async function DashboardPage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Link
               href="/materi?kategori=TWK"
               className="group rounded-xl border border-slate-200 bg-white p-5 hover:border-blue-300 hover:shadow-sm transition-all"
@@ -309,30 +308,6 @@ export default async function DashboardPage() {
                 PG Umum: ≥ 166 (45 Soal)
               </div>
             </Link>
-
-            <div className="rounded-xl border border-dashed border-slate-300 bg-slate-100/70 p-5 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="rounded-lg bg-slate-200 px-2.5 py-1 text-xs font-bold text-slate-700">
-                    SKB
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold text-amber-800">
-                    <Lock className="h-3 w-3" />
-                    COMING SOON
-                  </span>
-                </div>
-                <h3 className="mt-3 font-bold text-slate-700">
-                  Seleksi Kompetensi Bidang
-                </h3>
-                <p className="mt-1 text-xs text-slate-500">
-                  Modul SKB CAT BKN & SKB Non-CAT sesuai formasi jabatan sedang
-                  dalam tahap penyusunan.
-                </p>
-              </div>
-              <div className="mt-4 text-[11px] font-semibold text-slate-500">
-                Segera Hadir 2026
-              </div>
-            </div>
           </div>
         </section>
         )}

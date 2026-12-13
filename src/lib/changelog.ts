@@ -24,6 +24,26 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.13.2",
+    date: "2026-12-13",
+    type: "PATCH",
+    title: "Peningkatan Retry Koneksi Neon PostgreSQL & Penyederhanaan Dashboard",
+    items: [
+      {
+        tag: "INFRA",
+        title: "Retry Bertahap untuk Cold-Start Neon PostgreSQL",
+        description:
+          "Memperkuat penanganan error koneksi transient di src/lib/prisma.ts menjadi 3x percobaan ulang bertahap (800 ms, 1500 ms, 2500 ms) agar proses bangun database Neon dari status suspend tidak memicu error P1001 pada request pertama.",
+      },
+      {
+        tag: "UX",
+        title: "Penghapusan Kartu SKB Coming Soon di Dashboard",
+        description:
+          "Menghapus kartu placeholder SKB (Seleksi Kompetensi Bidang — Segera Hadir 2026) pada halaman dashboard peserta dan menyesuaikan grid kartu materi SKD menjadi 3 kolom (TWK, TIU, TKP).",
+      },
+    ],
+  },
+  {
     version: "1.13.1",
     date: "2026-12-12",
     type: "PATCH",
