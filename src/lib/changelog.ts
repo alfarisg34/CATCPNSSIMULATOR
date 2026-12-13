@@ -24,6 +24,26 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.13.3",
+    date: "2026-12-13",
+    type: "PATCH",
+    title: "Perbaikan Pembahasan Soal HPS & Sinkronisasi Kunci Konflik PBJP",
+    items: [
+      {
+        tag: "FIX",
+        title: "Koreksi Pembahasan Soal Pengecualian HPS (pbjp-tryout_100-q4)",
+        description:
+          "Memperbaiki narasi pembahasan soal pengecualian penyusunan HPS pada bank soal PBJP dan database agar merujuk tepat ke opsi D (Tender jasa lainnya senilai Rp201 juta), bukan pengadaan laptop Rp300 juta.",
+      },
+      {
+        tag: "CONTENT",
+        title: "Penyelesaian 3 Konflik Kunci Jawaban pada Paket Simulasi PBJP",
+        description:
+          "Menyelaraskan 3 soal yang memiliki kunci berbeda antar paket simulasi PBJP di database PostgreSQL (Jaminan pengadaan barang pada Versi 3.1.2, Tim Pelaksana Swakelola Tipe II pada Versi 3.1.1, serta Konsolidasi tahap persiapan pengadaan oleh PPK pada paket Pusdiklat 80 Soal).",
+      },
+    ],
+  },
+  {
     version: "1.13.2",
     date: "2026-12-13",
     type: "PATCH",
