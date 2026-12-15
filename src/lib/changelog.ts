@@ -24,6 +24,32 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.14.0",
+    date: "2026-12-15",
+    type: "MINOR",
+    title: "Penambahan 4 Paket Tryout/Post-Test PBJP, KKM 65% & Jumlah Benar di Hasil Simulasi",
+    items: [
+      {
+        tag: "CONTENT",
+        title: "4 Paket Soal PBJP Baru & Penambahan Bank Soal (Total 734 Soal)",
+        description:
+          "Menambahkan paket Post-Test Pelatihan Kompetensi PBJP Level-1 (20 Soal), Tryout PBJP Level-1 Versi 3.1 (Set 1) (80 Soal), serta Tryout PBJP Level-1 Paket A & Paket B (masing-masing 80 Soal) lengkap dengan gambar tabel/kuitansi/surat pesanan studi kasus di public/soal-images/.",
+      },
+      {
+        tag: "FEAT",
+        title: "Penyesuaian KKM Program PBJP Menjadi 65%",
+        description:
+          "Menyesuaikan ambang batas kelulusan (passingGradeTotal) seluruh 22+ paket program PBJP menjadi 65% sesuai skala jumlah soal pada database serta memperbarui fallback logika kelulusan di src/lib/grade-attempt.ts, halaman katalog, hasil simulasi, dan dashboard.",
+      },
+      {
+        tag: "UX",
+        title: "Tampilan Jumlah Soal Benar per Total Soal di Halaman Hasil",
+        description:
+          "Menampilkan jumlah jawaban benar per total soal pada kotak Total Skor dan kartu masing-masing subtes di /simulasi/hasil/[attemptId], serta menyelaraskan badge status kelulusan PBJP dengan ambang batas 65%.",
+      },
+    ],
+  },
+  {
     version: "1.13.3",
     date: "2026-12-13",
     type: "PATCH",

@@ -81,6 +81,41 @@ export default async function SimulationResultPage({
     (r) => r.rule.id !== "umum" && r.passed
   ).length;
 
+  const allQuestions = attempt.simulation.questions;
+  function countCorrect(
+    qs: typeof allQuestions,
+    isTkp = false
+  ): number {
+    let n = 0;
+    for (const q of qs) {
+      const a = answerMap.get(q.id);
+      if (!a || !a.selectedOption) continue;
+      if (isTkp) {
+        const scores = q.optionScores as Record<string, number> | null;
+        if (scores && scores[a.selectedOption] === 5) n++;
+      } else if (q.correctOption && a.selectedOption === q.correctOption) {
+        n++;
+      }
+    }
+    return n;
+  }
+
+  const pbjpPg =
+    attempt.simulation.passingGradeTotal ??
+    Math.round(pbjpQuestions.length * 5 * 0.65);
+
+  const isPbjpOnly = pbjpQuestions.length > 0 && !isFullSkdPackage;
+  const effectivePassed = isPbjpOnly
+    ? (attempt.totalScore ?? 0) >= pbjpPg
+    : attempt.passed;
+
+  const totalNonTkpQuestions = [
+    ...twkQuestions,
+    ...tiuQuestions,
+    ...pbjpQuestions,
+  ];
+  const totalNonTkpCorrect = countCorrect(totalNonTkpQuestions, false);
+
   const subtests = [
     {
       key: "TWK",
@@ -89,6 +124,8 @@ export default async function SimulationResultPage({
       pg: attempt.simulation.passingGradeTwk,
       max: twkQuestions.length * 5,
       count: twkQuestions.length,
+      correctCount: countCorrect(twkQuestions, false),
+      correctLabel: "Benar",
     },
     {
       key: "TIU",
@@ -97,6 +134,8 @@ export default async function SimulationResultPage({
       pg: attempt.simulation.passingGradeTiu,
       max: tiuQuestions.length * 5,
       count: tiuQuestions.length,
+      correctCount: countCorrect(tiuQuestions, false),
+      correctLabel: "Benar",
     },
     {
       key: "TKP",
@@ -105,16 +144,18 @@ export default async function SimulationResultPage({
       pg: attempt.simulation.passingGradeTkp,
       max: tkpQuestions.length * 5,
       count: tkpQuestions.length,
+      correctCount: countCorrect(tkpQuestions, true),
+      correctLabel: "Poin 5",
     },
     {
       key: "PBJP",
       label: "Kompetensi PBJP Level-1",
       score: attempt.totalScore ?? 0,
-      pg:
-        attempt.simulation.passingGradeTotal ??
-        Math.round(pbjpQuestions.length * 5 * 0.8),
+      pg: pbjpPg,
       max: pbjpQuestions.length * 5,
       count: pbjpQuestions.length,
+      correctCount: countCorrect(pbjpQuestions, false),
+      correctLabel: "Benar",
     },
   ].filter((s) => s.count > 0);
 
@@ -153,7 +194,7 @@ export default async function SimulationResultPage({
                 {attempt.simulation.title}
               </h1>
               <div className="mt-3 flex flex-wrap items-center gap-3">
-                {attempt.passed ? (
+                {effectivePassed ? (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3.5 py-1.5 text-xs font-bold text-emerald-800">
                     <CheckCircle2 className="h-4 w-4" />
                     MEMENUHI AMBANG BATAS UMUM (LULUS PASSING GRADE)
@@ -181,6 +222,11 @@ export default async function SimulationResultPage({
                 <div className="text-3xl font-extrabold">
                   {attempt.totalScore ?? 0}
                 </div>
+                {totalNonTkpQuestions.length > 0 && (
+                  <div className="mt-0.5 text-xs font-medium text-blue-200">
+                    Benar: <strong className="text-white">{totalNonTkpCorrect}</strong> / {totalNonTkpQuestions.length} soal
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -223,9 +269,17 @@ export default async function SimulationResultPage({
                       style={{ width: `${pct}%` }}
                     />
                   </div>
-                  <div className="mt-2 text-[11px] font-medium text-slate-600">
-                    Ambang Batas (PG): <strong>{sub.pg}</strong> ({sub.count}{" "}
-                    soal)
+                  <div className="mt-2 flex items-center justify-between gap-2 text-[11px] font-medium text-slate-600">
+                    <span>
+                      Ambang Batas (PG): <strong>{sub.pg}</strong> ({sub.count}{" "}
+                      soal)
+                    </span>
+                    <span className="text-slate-700">
+                      {sub.correctLabel}:{" "}
+                      <strong>
+                        {sub.correctCount} / {sub.count}
+                      </strong>
+                    </span>
                   </div>
                 </div>
               );

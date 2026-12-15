@@ -318,7 +318,7 @@ export function SimulasiCatalogClient({
                   <span className="rounded-lg bg-indigo-50 px-2.5 py-1 text-indigo-700">
                     PBJP: {sim.pbjpCount} (PG{" "}
                     {sim.passingGradeTotal ??
-                      Math.round(sim.pbjpCount * 5 * 0.8)}
+                      Math.round(sim.pbjpCount * 5 * 0.65)}
                     )
                   </span>
                 )}

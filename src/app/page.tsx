@@ -210,7 +210,7 @@ export default async function DashboardPage() {
             </div>
             <div className="mt-1 text-xs text-slate-500">
               {!hasCpns && hasPbjp
-                ? "Ambang Batas Kelulusan: 80%"
+                ? "Ambang Batas Kelulusan: 65%"
                 : "Maksimal SKD Resmi: 550"}
             </div>
           </div>

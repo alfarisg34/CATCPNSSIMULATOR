@@ -55,7 +55,7 @@ export async function finalizeAttempt(attemptId: string) {
   const passed = isPbjp
     ? totalScore >=
       (attempt.simulation.passingGradeTotal ??
-        Math.round(attempt.simulation.questions.length * 5 * 0.8))
+        Math.round(attempt.simulation.questions.length * 5 * 0.65))
     : twkScore >= attempt.simulation.passingGradeTwk &&
       tiuScore >= attempt.simulation.passingGradeTiu &&
       tkpScore >= attempt.simulation.passingGradeTkp;
