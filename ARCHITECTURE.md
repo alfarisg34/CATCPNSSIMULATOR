@@ -30,13 +30,13 @@
 │   │   ├── page.tsx               # Dashboard Peserta (Admin redirect ke /admin/akun)
 │   │   ├── login/page.tsx         # Halaman Login + notifikasi session_replaced
 │   │   ├── materi/                # Daftar Bab, layout sidebar materi, detail /materi/[slug]
-│   │   ├── simulasi/              # Daftar simulasi, ujian CAT, dan hasil evaluasi
+│   │   ├── simulasi/              # Daftar simulasi, ujian CAT (loading.tsx + resume on mount), dan hasil evaluasi
 │   │   ├── cek-pg/                # Kalkulator Passing Grade
 │   │   ├── profil/                # Pengaturan profil & ubah password
 │   │   ├── changelog/             # Halaman Release Notes & Log Versi
 │   │   ├── admin/                 # Root redirect + /akun, /program, /log, /modul, /paket-soal, /soal
 │   │   └── api/                   # Route Handlers (auth, profile, attempts, modules, admin, bank-soal)
-│   ├── components/                # Client & shared UI components (AdminAkunClient, AdminProgramClient, AdminLogClient, dll.)
+│   ├── components/                # Client & shared UI components (AdminAkunClient, DashboardAttemptsHistory, AdminSoalEditClient, dll.)
 │   └── lib/
 │       ├── activity-log.ts        # Pencatatan UserActivityLog & lastActiveAt
 │       ├── programs.ts            # Inisialisasi default & query daftar Program
@@ -93,7 +93,7 @@
 2. **Bank Soal Server-Side, Reviu, Edit & Multi-Program (`/admin/soal`):**
    - `src/lib/bank-soal-server.ts` mem-build indeks terpisah per program (`CPNS`: soal PDF dengan taksonomi `subCategory`/`subSubCategory`; `PBJP`: 556 soal unik PBJP) beserta status pemakaian DB, `PdfQuestionReview`, dan `PdfQuestionOverride` sekali di memori, lalu menyajikannya terpaginasi via `GET /api/admin/bank-soal?program=...`.
    - Pembaruan reviu melalui `PATCH /api/admin/bank-soal/review` menyimpan ke PostgreSQL dan langsung memperbarui indeks cache melalui `applyReviewToBankCache()`.
-   - Penyuntingan butir soal melalui `PATCH /api/admin/bank-soal/edit` menyimpan ke `PdfQuestionOverride`, otomatis menyinkronkan butir `SimulationQuestion` (Paket Soal) & `ExampleQuestion` (Modul) yang terhubung, serta memperbarui cache melalui `applyEditToBankCache()`.
+   - Penyuntingan dan penghapusan butir soal melalui `PATCH` & `DELETE /api/admin/bank-soal/edit` menyimpan ke `PdfQuestionOverride` (termasuk penanda hapus persisten), otomatis menyinkronkan/menghapus butir `SimulationQuestion` (Paket Soal) & `ExampleQuestion` (Modul) yang terhubung, serta memperbarui cache melalui `applyEditToBankCache()` dan `applyDeleteToBankCache()`.
    - Hak akses program (`User.hasCpnsAccess`, `User.hasPbjpAccess`, dan `UserProgramAccess` via model `Program`) ditegakkan di server (`/`, `/materi`, `/materi/[slug]`, `/simulasi`, `/simulasi/ujian/[attemptId]`, `/cek-pg`, dan `POST /api/simulations/[id]/start`) melalui `src/lib/simulation-access.ts`, disertai penyesuaian UI dinamis per program di seluruh halaman peserta.
 3. **PWA & Instalasi Mobile (`manifest.ts`, `public/sw.js`, `PwaRegister.tsx`):**
    - `/manifest.webmanifest` menyediakan metadata instalasi (`display: "standalone"`) dan ikon `public/icons/*`, sementara `public/sw.js` hanya men-cache aset statis (`/_next/static/`, `/icons/`) agar autentikasi dan timer ujian tetap real-time.

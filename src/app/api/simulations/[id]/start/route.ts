@@ -65,34 +65,34 @@ export async function POST(
     if (timer.isExpired) {
       await finalizeAttempt(existing.id);
     } else if (!forceNew) {
-      if (existing.pausedAt) {
-        await prisma.simulationAttempt.update({
-          where: { id: existing.id },
-          data: {
-            pausedAt: null,
-            lastResumedAt: new Date(),
-          },
-        });
-      }
+      // Biarkan status paused tetap terjaga saat transisi halaman;
+      // timer akan dilanjutkan oleh /api/attempts/[id]/resume setelah halaman ujian siap.
       return NextResponse.json({ attemptId: existing.id });
     } else {
       await finalizeAttempt(existing.id);
     }
   }
 
+  const hasTimer = simulation.durationMinutes > 0;
   const created = await prisma.simulationAttempt.create({
     data: {
       userId: user.userId,
       simulationId: simulation.id,
       status: "IN_PROGRESS",
+      ...(hasTimer
+        ? {
+            pausedAt: new Date(),
+            remainingSeconds: simulation.durationMinutes * 60,
+          }
+        : {}),
     },
   });
 
-  await recordUserActivity({
+  recordUserActivity({
     userId: user.userId,
     type: "SIMULATION_START",
     detail: simulation.title,
-  });
+  }).catch(() => {});
 
   return NextResponse.json({ attemptId: created.id });
 }

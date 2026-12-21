@@ -23,8 +23,10 @@ import {
   Save,
   Search,
   Sparkles,
+  Trash2,
   X,
 } from "lucide-react";
+import { ConfirmActionModal } from "@/components/ConfirmActionModal";
 import type {
   BankCategory,
   BankSourceBook,
@@ -161,6 +163,12 @@ export function AdminBankSoalClient({
   const [editSuccessMap, setEditSuccessMap] = useState<Record<string, string>>(
     {}
   );
+
+  // Hapus Soal Modal
+  const [deletingItem, setDeletingItem] =
+    useState<PdfBankQuestionWithUsage | null>(null);
+  const [deletingLoading, setDeletingLoading] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
 
   const isFirstRender = useRef(true);
   const abortRef = useRef<AbortController | null>(null);
@@ -392,6 +400,63 @@ export function AdminBankSoalClient({
       setEditError("Terjadi kesalahan jaringan saat menyimpan perubahan soal.");
     } finally {
       setSavingEdit(false);
+    }
+  }
+
+  async function handleConfirmDelete() {
+    if (!deletingItem || deletingLoading) return;
+    const targetId = deletingItem.id;
+    setDeletingLoading(true);
+    setDeleteError("");
+    try {
+      const res = await fetch("/api/admin/bank-soal/edit", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ questionId: targetId }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setDeleteError(json?.error || "Gagal menghapus soal.");
+        return;
+      }
+
+      const nextSummary = json.summary as BankSoalSummary | undefined;
+      const shouldStepBack = data.items.length <= 1 && page > 1;
+      const nextPage = shouldStepBack ? page - 1 : page;
+
+      setDeletingItem(null);
+
+      const qs = new URLSearchParams({
+        program,
+        status: statusFilter,
+        category: categoryFilter,
+        subCategory: subCategoryFilter,
+        source: sourceFilter,
+        target: targetFilter,
+        review: reviewFilter,
+        q: search,
+        page: String(nextPage),
+      });
+      const refreshRes = await fetch(`/api/admin/bank-soal?${qs.toString()}`, {
+        cache: "no-store",
+      });
+      if (refreshRes.ok) {
+        const fresh = (await refreshRes.json()) as BankSoalPageResult;
+        setData(fresh);
+        if (shouldStepBack) setPage(nextPage);
+      } else {
+        setData((prev) => ({
+          ...prev,
+          summary: nextSummary ?? prev.summary,
+          totalFiltered: Math.max(0, prev.totalFiltered - 1),
+          items: prev.items.filter((item) => item.id !== targetId),
+        }));
+        if (shouldStepBack) setPage(nextPage);
+      }
+    } catch {
+      setDeleteError("Terjadi kesalahan jaringan saat menghapus soal.");
+    } finally {
+      setDeletingLoading(false);
     }
   }
 
@@ -938,9 +1003,9 @@ export function AdminBankSoalClient({
                 key={q.id}
                 className={`rounded-2xl border bg-white p-5 shadow-xs space-y-4 ${cardHighlight}`}
               >
-                {/* Header Badges & Quick Flag */}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                  <div className="flex flex-wrap items-center gap-2">
+                {/* Header Badges & Action Icons (Ujung Kanan) */}
+                <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+                  <div className="flex flex-1 min-w-0 flex-wrap items-center gap-2">
                     <span className="inline-flex h-6 min-w-[2rem] items-center justify-center rounded-md bg-slate-900 px-2 text-xs font-bold text-white">
                       #{globalNo}
                     </span>
@@ -986,10 +1051,6 @@ export function AdminBankSoalClient({
                         )}
                       </div>
                     )}
-                  </div>
-
-                  {/* Usage Badges + Edit + Flag Button */}
-                  <div className="flex flex-wrap items-center gap-1.5">
                     {q.usages.length === 0 ? (
                       <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
                         <Clock className="h-3 w-3" />
@@ -1016,15 +1077,18 @@ export function AdminBankSoalClient({
                         </Link>
                       ))
                     )}
+                  </div>
 
+                  {/* Icon-only Actions pinned to top-right */}
+                  <div className="flex shrink-0 items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => openEditModal(q)}
-                      title="Edit teks pertanyaan, opsi jawaban, kunci, dan pembahasan"
-                      className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-white px-2.5 py-0.5 text-[11px] font-bold text-blue-700 hover:border-blue-400 hover:bg-blue-50 transition cursor-pointer"
+                      title="Edit Soal"
+                      aria-label="Edit Soal"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-blue-200 bg-white text-blue-700 hover:border-blue-400 hover:bg-blue-50 transition cursor-pointer"
                     >
-                      <Pencil className="h-3 w-3" />
-                      Edit Soal
+                      <Pencil className="h-3.5 w-3.5" />
                     </button>
 
                     <button
@@ -1036,7 +1100,8 @@ export function AdminBankSoalClient({
                         }))
                       }
                       title="Buka/tutup panel reviu admin"
-                      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold transition cursor-pointer ${
+                      aria-label="Reviu Soal"
+                      className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition cursor-pointer ${
                         openReviewMap[q.id]
                           ? "border-amber-500 bg-amber-500 text-white"
                           : revStatus === "NEEDS_FIX"
@@ -1046,8 +1111,7 @@ export function AdminBankSoalClient({
                               : "border-slate-200 bg-white text-slate-700 hover:border-amber-300 hover:bg-amber-50"
                       }`}
                     >
-                      <MessageSquareText className="h-3 w-3" />
-                      Reviu
+                      <MessageSquareText className="h-3.5 w-3.5" />
                     </button>
 
                     <button
@@ -1061,16 +1125,30 @@ export function AdminBankSoalClient({
                           ? "Hapus penandaan soal"
                           : "Tandai soal ini untuk reviu"
                       }
-                      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold transition cursor-pointer disabled:opacity-50 ${
+                      aria-label={isFlagged ? "Hapus penandaan soal" : "Tandai soal"}
+                      className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition cursor-pointer disabled:opacity-50 ${
                         isFlagged
                           ? "border-amber-400 bg-amber-100 text-amber-900"
                           : "border-slate-200 bg-white text-slate-600 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-800"
                       }`}
                     >
                       <Flag
-                        className={`h-3 w-3 ${isFlagged ? "fill-amber-500 text-amber-600" : ""}`}
+                        className={`h-3.5 w-3.5 ${isFlagged ? "fill-amber-500 text-amber-600" : ""}`}
                       />
-                      {isFlagged ? "Ditandai" : "Tandai"}
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled={deletingLoading}
+                      onClick={() => {
+                        setDeleteError("");
+                        setDeletingItem(q);
+                      }}
+                      title="Hapus soal dari bank soal"
+                      aria-label="Hapus soal"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-red-200 bg-white text-red-600 hover:border-red-300 hover:bg-red-50 transition cursor-pointer disabled:opacity-50"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 </div>
@@ -1597,6 +1675,33 @@ export function AdminBankSoalClient({
           </div>
         </div>
       )}
+
+      <ConfirmActionModal
+        open={Boolean(deletingItem)}
+        title="Hapus Butir Soal?"
+        tone="danger"
+        confirmLabel="Hapus Soal"
+        loading={deletingLoading}
+        description={
+          deletingItem
+            ? `${
+                deletingItem.usages.length > 0
+                  ? `Perhatian: Soal ini juga terhubung ke ${deletingItem.usages
+                      .map((u) => u.title)
+                      .join(", ")} dan akan ikut dihapus dari paket/modul tersebut. `
+                  : ""
+              }Soal (${deletingItem.category} · No. ${deletingItem.questionNumber}): "${deletingItem.questionText.slice(0, 120)}${deletingItem.questionText.length > 120 ? "..." : ""}"${
+                deleteError ? ` — Error: ${deleteError}` : ""
+              }`
+            : ""
+        }
+        onCancel={() => {
+          if (deletingLoading) return;
+          setDeleteError("");
+          setDeletingItem(null);
+        }}
+        onConfirm={handleConfirmDelete}
+      />
     </div>
   );
 }

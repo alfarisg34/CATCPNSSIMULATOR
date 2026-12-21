@@ -12,6 +12,8 @@ import {
   type PdfQuestionReviewData,
 } from "@/lib/pdf-question-bank";
 
+export const DELETED_BANK_QUESTION_MARKER = "__BANK_SOAL_DELETED__";
+
 export { invalidateBankSoalCache };
 
 export type BankReviewFilter =
@@ -252,6 +254,35 @@ export function applyEditToBankCache(
   return null;
 }
 
+export function applyDeleteToBankCache(
+  questionId: string,
+  removedSimQuestions = 0,
+  removedModQuestions = 0
+): BankSoalSummary | null {
+  for (const cache of [g.__cpnsMatchedBankCache, g.__pbjpMatchedBankCache]) {
+    if (!cache) continue;
+    const idx = cache.questions.findIndex((q) => q.id === questionId);
+    if (idx >= 0) {
+      cache.questions.splice(idx, 1);
+      cache.searchIndex.splice(idx, 1);
+      cache.summary = buildSummary(cache.questions);
+      cache.dbStats = {
+        ...cache.dbStats,
+        simulationQuestionsCount: Math.max(
+          0,
+          cache.dbStats.simulationQuestionsCount - removedSimQuestions
+        ),
+        moduleQuestionsCount: Math.max(
+          0,
+          cache.dbStats.moduleQuestionsCount - removedModQuestions
+        ),
+      };
+      return cache.summary;
+    }
+  }
+  return null;
+}
+
 async function getMatchedBank(program: TrackProgram = "CPNS"): Promise<MatchedCacheEntry> {
   const now = Date.now();
   const cached =
@@ -318,7 +349,12 @@ async function getMatchedBank(program: TrackProgram = "CPNS"): Promise<MatchedCa
 
   const overrideMap = new Map(overrides.map((o) => [o.questionId, o]));
 
-  const effectivePdfQuestions: PdfBankQuestion[] = pdfQuestions.map((pq) => {
+  const effectivePdfQuestions: PdfBankQuestion[] = pdfQuestions
+    .filter(
+      (pq) =>
+        overrideMap.get(pq.id)?.explanation !== DELETED_BANK_QUESTION_MARKER
+    )
+    .map((pq) => {
     const ov = overrideMap.get(pq.id);
     if (!ov) return pq;
     const validCorrect =

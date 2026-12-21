@@ -11,7 +11,9 @@ import {
   type PdfQuestionReviewData,
 } from "@/lib/pdf-question-bank";
 import {
+  applyDeleteToBankCache,
   applyEditToBankCache,
+  DELETED_BANK_QUESTION_MARKER,
   invalidateBankSoalCache,
   queryBankSoalPage,
 } from "@/lib/bank-soal-server";
@@ -21,133 +23,31 @@ const VALID_CATEGORIES: BankCategory[] = ["TWK", "TIU", "TKP", "PBJP"];
 const VALID_OPTIONS = ["A", "B", "C", "D", "E"] as const;
 type OptionLetter = (typeof VALID_OPTIONS)[number];
 
-function parseOptionScores(
-  raw: unknown
-): Record<OptionLetter, number> | null {
-  if (!raw || typeof raw !== "object") return null;
-  const src = raw as Record<string, unknown>;
-  const result = {} as Record<OptionLetter, number>;
-  for (const key of VALID_OPTIONS) {
-    const val = Number(src[key]);
-    if (!Number.isInteger(val) || val < 1 || val > 5) {
-      return null;
-    }
-    result[key] = val;
-  }
-  return result;
-}
-
-export async function PATCH(req: NextRequest) {
-  const session = await getSessionUser();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-  if (session.role !== "ADMIN") {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-  }
-
-  let body: {
-    questionId?: string;
-    category?: string;
-    subCategory?: string | null;
-    subSubCategory?: string | null;
-    questionText?: string;
-    optionA?: string;
-    optionB?: string;
-    optionC?: string;
-    optionD?: string;
-    optionE?: string;
-    correctOption?: string | null;
-    optionScores?: Record<string, number> | null;
-    explanation?: string;
-    markReviewedOk?: boolean;
-  };
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: "Payload tidak valid." }, { status: 400 });
-  }
-
-  const questionId =
-    typeof body.questionId === "string" ? body.questionId.trim() : "";
-  if (!questionId) {
-    return NextResponse.json(
-      { error: "questionId wajib diisi." },
-      { status: 400 }
-    );
-  }
-
+function findBankQuestionById(questionId: string): {
+  originalQuestion: PdfBankQuestion;
+  questionProgram: "CPNS" | "PBJP";
+} | null {
   const cpnsList = Array.isArray(pdfQuestionBankRaw)
     ? (pdfQuestionBankRaw as PdfBankQuestion[])
     : [];
+  const cpnsMatch = cpnsList.find((q) => q.id === questionId);
+  if (cpnsMatch) {
+    return { originalQuestion: cpnsMatch, questionProgram: "CPNS" };
+  }
   const pbjpList = Array.isArray(pbjpQuestionBankRaw)
     ? (pbjpQuestionBankRaw as PdfBankQuestion[])
     : [];
-  const originalQuestion =
-    cpnsList.find((q) => q.id === questionId) ??
-    pbjpList.find((q) => q.id === questionId);
-  const questionProgram = pbjpList.some((q) => q.id === questionId)
-    ? "PBJP"
-    : "CPNS";
-  if (!originalQuestion) {
-    return NextResponse.json(
-      { error: "Soal tidak ditemukan di Bank Soal PDF." },
-      { status: 404 }
-    );
+  const pbjpMatch = pbjpList.find((q) => q.id === questionId);
+  if (pbjpMatch) {
+    return { originalQuestion: pbjpMatch, questionProgram: "PBJP" };
   }
+  return null;
+}
 
-  const category = body.category as BankCategory;
-  if (!VALID_CATEGORIES.includes(category)) {
-    return NextResponse.json(
-      { error: "Kategori soal harus TWK, TIU, atau TKP." },
-      { status: 400 }
-    );
-  }
-
-  const questionText =
-    typeof body.questionText === "string" ? body.questionText.trim() : "";
-  const optionA = typeof body.optionA === "string" ? body.optionA.trim() : "";
-  const optionB = typeof body.optionB === "string" ? body.optionB.trim() : "";
-  const optionC = typeof body.optionC === "string" ? body.optionC.trim() : "";
-  const optionD = typeof body.optionD === "string" ? body.optionD.trim() : "";
-  const optionE = typeof body.optionE === "string" ? body.optionE.trim() : "";
-  const explanation =
-    typeof body.explanation === "string" ? body.explanation.trim() : "";
-
-  if (!questionText || !optionA || !optionB || !optionC || !optionD || (category !== "PBJP" && !optionE)) {
-    return NextResponse.json(
-      { error: "Pertanyaan dan pilihan jawaban wajib diisi." },
-      { status: 400 }
-    );
-  }
-
-  let correctOption: OptionLetter | null = null;
-  let optionScores: Record<OptionLetter, number> | null = null;
-
-  if (category === "TKP") {
-    optionScores = parseOptionScores(body.optionScores);
-    if (!optionScores) {
-      return NextResponse.json(
-        { error: "Bobot skor TKP untuk opsi A–E harus berupa angka 1 sampai 5." },
-        { status: 400 }
-      );
-    }
-  } else {
-    const opt =
-      typeof body.correctOption === "string"
-        ? body.correctOption.trim().toUpperCase()
-        : "";
-    if (!VALID_OPTIONS.includes(opt as OptionLetter)) {
-      return NextResponse.json(
-        { error: "Kunci jawaban untuk TWK/TIU wajib dipilih (A–E)." },
-        { status: 400 }
-      );
-    }
-    correctOption = opt as OptionLetter;
-  }
-
-  // Locate any live ExampleQuestion / SimulationQuestion rows currently linked
-  // to either the original PDF text or an existing override.
+async function findLinkedDbQuestions(
+  originalQuestion: PdfBankQuestion,
+  questionId: string
+) {
   const [existingOverride, moduleQuestions, simulationQuestions] =
     await Promise.all([
       prisma.pdfQuestionOverride.findUnique({ where: { questionId } }),
@@ -206,8 +106,132 @@ export async function PATCH(req: NextRequest) {
     }
   }
 
-  const simulationQuestionIds = Array.from(simQuestionIdSet);
-  const exampleQuestionIds = Array.from(modQuestionIdSet);
+  return {
+    existingOverride,
+    simulationQuestionIds: Array.from(simQuestionIdSet),
+    exampleQuestionIds: Array.from(modQuestionIdSet),
+  };
+}
+
+function parseOptionScores(
+  raw: unknown
+): Record<OptionLetter, number> | null {
+  if (!raw || typeof raw !== "object") return null;
+  const src = raw as Record<string, unknown>;
+  const result = {} as Record<OptionLetter, number>;
+  for (const key of VALID_OPTIONS) {
+    const val = Number(src[key]);
+    if (!Number.isInteger(val) || val < 1 || val > 5) {
+      return null;
+    }
+    result[key] = val;
+  }
+  return result;
+}
+
+export async function PATCH(req: NextRequest) {
+  const session = await getSessionUser();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  if (session.role !== "ADMIN") {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+
+  let body: {
+    questionId?: string;
+    category?: string;
+    subCategory?: string | null;
+    subSubCategory?: string | null;
+    questionText?: string;
+    optionA?: string;
+    optionB?: string;
+    optionC?: string;
+    optionD?: string;
+    optionE?: string;
+    correctOption?: string | null;
+    optionScores?: Record<string, number> | null;
+    explanation?: string;
+    markReviewedOk?: boolean;
+  };
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Payload tidak valid." }, { status: 400 });
+  }
+
+  const questionId =
+    typeof body.questionId === "string" ? body.questionId.trim() : "";
+  if (!questionId) {
+    return NextResponse.json(
+      { error: "questionId wajib diisi." },
+      { status: 400 }
+    );
+  }
+
+  const found = findBankQuestionById(questionId);
+  if (!found) {
+    return NextResponse.json(
+      { error: "Soal tidak ditemukan di Bank Soal PDF." },
+      { status: 404 }
+    );
+  }
+  const { originalQuestion, questionProgram } = found;
+
+  const category = body.category as BankCategory;
+  if (!VALID_CATEGORIES.includes(category)) {
+    return NextResponse.json(
+      { error: "Kategori soal harus TWK, TIU, atau TKP." },
+      { status: 400 }
+    );
+  }
+
+  const questionText =
+    typeof body.questionText === "string" ? body.questionText.trim() : "";
+  const optionA = typeof body.optionA === "string" ? body.optionA.trim() : "";
+  const optionB = typeof body.optionB === "string" ? body.optionB.trim() : "";
+  const optionC = typeof body.optionC === "string" ? body.optionC.trim() : "";
+  const optionD = typeof body.optionD === "string" ? body.optionD.trim() : "";
+  const optionE = typeof body.optionE === "string" ? body.optionE.trim() : "";
+  const explanation =
+    typeof body.explanation === "string" ? body.explanation.trim() : "";
+
+  if (!questionText || !optionA || !optionB || !optionC || !optionD || (category !== "PBJP" && !optionE)) {
+    return NextResponse.json(
+      { error: "Pertanyaan dan pilihan jawaban wajib diisi." },
+      { status: 400 }
+    );
+  }
+
+  let correctOption: OptionLetter | null = null;
+  let optionScores: Record<OptionLetter, number> | null = null;
+
+  if (category === "TKP") {
+    optionScores = parseOptionScores(body.optionScores);
+    if (!optionScores) {
+      return NextResponse.json(
+        { error: "Bobot skor TKP untuk opsi A–E harus berupa angka 1 sampai 5." },
+        { status: 400 }
+      );
+    }
+  } else {
+    const opt =
+      typeof body.correctOption === "string"
+        ? body.correctOption.trim().toUpperCase()
+        : "";
+    if (!VALID_OPTIONS.includes(opt as OptionLetter)) {
+      return NextResponse.json(
+        { error: "Kunci jawaban untuk TWK/TIU wajib dipilih (A–E)." },
+        { status: 400 }
+      );
+    }
+    correctOption = opt as OptionLetter;
+  }
+
+  // Locate any live ExampleQuestion / SimulationQuestion rows currently linked
+  // to either the original PDF text or an existing override.
+  const { existingOverride, simulationQuestionIds, exampleQuestionIds } =
+    await findLinkedDbQuestions(originalQuestion, questionId);
 
   const subCategory =
     typeof body.subCategory === "string" && body.subCategory.trim()
@@ -375,6 +399,130 @@ export async function PATCH(req: NextRequest) {
     question: responseQuestion,
     summary: responseSummary,
     updatedCounts: {
+      simulationQuestions: simulationQuestionIds.length,
+      exampleQuestions: exampleQuestionIds.length,
+    },
+  });
+}
+
+export async function DELETE(req: NextRequest) {
+  const session = await getSessionUser();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  if (session.role !== "ADMIN") {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+
+  let questionId = req.nextUrl.searchParams.get("questionId")?.trim() ?? "";
+  if (!questionId) {
+    try {
+      const body = (await req.json()) as { questionId?: string };
+      if (typeof body?.questionId === "string") {
+        questionId = body.questionId.trim();
+      }
+    } catch {
+      // Ignore empty body when query param was omitted
+    }
+  }
+
+  if (!questionId) {
+    return NextResponse.json(
+      { error: "questionId wajib diisi." },
+      { status: 400 }
+    );
+  }
+
+  const found = findBankQuestionById(questionId);
+  if (!found) {
+    return NextResponse.json(
+      { error: "Soal tidak ditemukan di Bank Soal PDF." },
+      { status: 404 }
+    );
+  }
+  const { originalQuestion, questionProgram } = found;
+
+  const { existingOverride, simulationQuestionIds, exampleQuestionIds } =
+    await findLinkedDbQuestions(originalQuestion, questionId);
+
+  const baseCategory = existingOverride?.category ?? originalQuestion.category;
+  const baseScores =
+    existingOverride?.optionScores ??
+    originalQuestion.optionScores ??
+    Prisma.JsonNull;
+
+  await prisma.$transaction(async (tx) => {
+    await tx.pdfQuestionOverride.upsert({
+      where: { questionId },
+      create: {
+        questionId,
+        category: baseCategory,
+        subCategory:
+          existingOverride?.subCategory ?? originalQuestion.subCategory ?? null,
+        subSubCategory:
+          existingOverride?.subSubCategory ??
+          originalQuestion.subSubCategory ??
+          null,
+        questionText:
+          existingOverride?.questionText ?? originalQuestion.questionText,
+        optionA: existingOverride?.optionA ?? originalQuestion.optionA,
+        optionB: existingOverride?.optionB ?? originalQuestion.optionB,
+        optionC: existingOverride?.optionC ?? originalQuestion.optionC,
+        optionD: existingOverride?.optionD ?? originalQuestion.optionD,
+        optionE: existingOverride?.optionE ?? originalQuestion.optionE,
+        correctOption:
+          existingOverride?.correctOption ??
+          originalQuestion.correctOption ??
+          null,
+        optionScores: baseScores,
+        explanation: DELETED_BANK_QUESTION_MARKER,
+        updatedBy: session.username,
+      },
+      update: {
+        explanation: DELETED_BANK_QUESTION_MARKER,
+        updatedBy: session.username,
+      },
+    });
+
+    await tx.pdfQuestionReview.deleteMany({ where: { questionId } });
+
+    if (simulationQuestionIds.length > 0) {
+      await tx.simulationQuestion.deleteMany({
+        where: { id: { in: simulationQuestionIds } },
+      });
+    }
+
+    if (exampleQuestionIds.length > 0) {
+      await tx.exampleQuestion.deleteMany({
+        where: { id: { in: exampleQuestionIds } },
+      });
+    }
+  });
+
+  if (exampleQuestionIds.length > 0) {
+    invalidateModuleCatalogCache();
+  }
+
+  let summary = applyDeleteToBankCache(
+    questionId,
+    simulationQuestionIds.length,
+    exampleQuestionIds.length
+  );
+  if (!summary) {
+    invalidateBankSoalCache();
+    const fresh = await queryBankSoalPage({
+      program: questionProgram,
+      page: 1,
+      pageSize: 1,
+    });
+    summary = fresh.summary;
+  }
+
+  return NextResponse.json({
+    ok: true,
+    questionId,
+    summary,
+    deletedCounts: {
       simulationQuestions: simulationQuestionIds.length,
       exampleQuestions: exampleQuestionIds.length,
     },

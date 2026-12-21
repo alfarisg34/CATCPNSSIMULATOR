@@ -59,7 +59,8 @@
 - Evaluasi skor otomatis berdasarkan bobot resmi:
   - TWK & TIU: Benar `+5`, Salah/Kosong `0`.
   - TKP: Skala `1–5` per opsi, Kosong `0`.
-- Menampilkan riwayat pengerjaan, skor terendah/tertinggi sepanjang masa, rincian pembahasan per soal, serta panel **Evaluasi Kelulusan per Jalur Kebutuhan (KepmenPANRB No. 674 Tahun 2026)** pada hasil paket SKD lengkap.
+- Mendukung riwayat pengerjaan dengan filter status (**Semua**, **Sudah Lulus**, **Sedang Berlangsung**, **Belum Lulus**) dan paginasi 5/10 per halaman di dashboard, skor terendah/tertinggi sepanjang masa, rincian pembahasan per soal, serta panel **Evaluasi Kelulusan per Jalur Kebutuhan (KepmenPANRB No. 674 Tahun 2026)** pada hasil paket SKD lengkap.
+- Penghitungan timer simulasi baru dimulai saat komponen ujian selesai dimuat (`resume` saat mount) agar waktu peserta tidak berkurang selama proses loading perpindahan halaman.
 
 ### 3.4 Cek Passing Grade (`/cek-pg`)
 - Halaman khusus `ADMIN` dan peserta yang memiliki akses program **CPNS** (akun non-CPNS otomatis diarahkan ke `/`, dan menu disembunyikan di navbar).
@@ -67,10 +68,10 @@
 
 ### 3.5 Panel Admin Terpadu
 - **Program (`/admin/program`):** CRUD program belajar (`CPNS`, `PBJP`, dan program baru), status aktif/default, serta sinkronisasi dinamis sub-menu dropdown sidebar admin.
-- **Akun (`/admin/akun`):** CRUD akun (`USER`/`ADMIN`), filter peran, pengaturan akses program terpusat, validasi username unik *case-insensitive*, pembuatan akun dengan password default, reset password dan hapus akun dengan modal konfirmasi ketik ulang (`username` / `"HAPUS"`).
+- **Akun (`/admin/akun`):** CRUD akun (`USER`/`ADMIN`), modal Tambah Akun dengan validasi username unik *case-insensitive* dan password default, filter peran, pengaturan akses program terpusat, menu aksi titik tiga (`⋮`) untuk **Salin Info Login** dan **Reset Password**, serta hapus akun dengan modal konfirmasi ketik ulang (`username` / `"HAPUS"`).
 - **Modul (`/admin/modul`):** Dropdown dinamis per program aktif (CPNS & PBJP) untuk CRUD modul (Bab/Sub-Bab/Sub-Sub-Bab), editor PDF materi belajar dengan unggahan file ke PostgreSQL, dukungan tampilan PDF sub-modul pada Bab induk, serta CRUD butir latihan.
-- **Paket Soal (`/admin/paket-soal`):** Dropdown dinamis per program aktif untuk CRUD paket simulasi (judul, deskripsi, durasi, passing grade, status Terbit/Draft) dan CRUD butir soal di dalamnya. Tersedia paket standar & paket fokus CPNS (TWK/TIU/TKP) serta paket **PBJP Level-1** (paket modul, gabungan 100 soal, tryout 100 soal Pusat Diklat Nasional, tryout 80 soal Pusdiklat Pemerintahan RI, dan paket latihan lainnya).
-- **Soal / Bank Soal (`/admin/soal`):** Dropdown dinamis per program aktif (**Soal CPNS** dengan taksonomi `subCategory` & `subSubCategory` serta **Soal PBJP** 556 soal unik), tampilan kartu ringkas dengan toggle Pilihan Ganda, Pembahasan, dan Reviu Admin, lengkap dengan status Sudah/Belum Digunakan beserta tautan ke Modul atau Paket Soal terkait, fitur **Penandaan & Keterangan Reviu Soal**, serta fitur **Edit Soal Langsung** yang otomatis tersinkronisasi ke `SimulationQuestion` & `ExampleQuestion` terkait.
+- **Paket Soal (`/admin/paket-soal`):** Dropdown dinamis per program aktif untuk CRUD paket simulasi (judul, deskripsi, durasi, passing grade dinamis sesuai kategori soal, status Terbit/Draft) dan modal CRUD butir soal yang seragam dengan Bank Soal lengkap dengan toggle *Pilihan Ganda & Jawaban Benar* serta *Pembahasan* dan filter kategori dinamis per paket. Tersedia paket standar & paket fokus CPNS (TWK/TIU/TKP) serta paket **PBJP Level-1** (paket modul, gabungan 100 soal, tryout 100 soal Pusat Diklat Nasional, tryout 80 soal Pusdiklat Pemerintahan RI, dan paket latihan lainnya).
+- **Soal / Bank Soal (`/admin/soal`):** Dropdown dinamis per program aktif (**Soal CPNS** dengan taksonomi `subCategory` & `subSubCategory` serta **Soal PBJP** 556 soal unik), tampilan kartu ringkas dengan toggle Pilihan Ganda, Pembahasan, dan Reviu Admin, tombol aksi ikon di ujung kanan (**Edit**, **Reviu**, **Tandai**, dan **Hapus** beserta modal konfirmasi hapus yang tersinkronisasi ke Modul/Paket Soal terkait), serta fitur **Edit Soal Langsung** yang otomatis tersinkronisasi ke `SimulationQuestion` & `ExampleQuestion` terkait.
 
 ### 3.6 Changelog (`/changelog`)
 - Halaman khusus `ADMIN` (peserta biasa diarahkan kembali ke `/`) untuk memantau *Release Notes & Log Versi* dengan Semantic Versioning (`X.Y.Z`), lengkap dengan aturan wajib pembaruan sebelum `git push`.

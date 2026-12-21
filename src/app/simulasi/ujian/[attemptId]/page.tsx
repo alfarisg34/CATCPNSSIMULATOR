@@ -69,9 +69,11 @@ export default async function CatExamPage({
     redirect(`/simulasi/hasil/${attempt.id}`);
   }
 
+  const serverNowMs = Date.now();
   const timerState = computeAttemptTimerState(
     attempt,
-    attempt.simulation.durationMinutes
+    attempt.simulation.durationMinutes,
+    serverNowMs
   );
 
   if (timerState.isExpired) {
@@ -79,25 +81,16 @@ export default async function CatExamPage({
     redirect(`/simulasi/hasil/${attempt.id}`);
   }
 
-  let expiresAtMs = timerState.expiresAtMs;
-  if (timerState.hasTimer && attempt.pausedAt) {
-    const now = new Date();
-    await prisma.simulationAttempt.update({
-      where: { id: attempt.id },
-      data: {
-        pausedAt: null,
-        lastResumedAt: now,
-      },
-    });
-    expiresAtMs = now.getTime() + (timerState.remainingSeconds ?? 0) * 1000;
-  }
-
   return (
     <CatExamClient
       attemptId={attempt.id}
       simulationTitle={attempt.simulation.title}
       program={attempt.simulation.program}
-      expiresAtMs={expiresAtMs}
+      hasTimer={timerState.hasTimer}
+      initialRemainingSeconds={timerState.remainingSeconds}
+      initiallyPaused={timerState.isPaused}
+      expiresAtMs={timerState.expiresAtMs}
+      serverNowMs={serverNowMs}
       questions={attempt.simulation.questions}
       initialAnswers={attempt.answers}
     />

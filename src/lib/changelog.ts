@@ -24,6 +24,44 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.15.0",
+    date: "2026-12-22",
+    type: "MINOR",
+    title: "Timer Mulai Presisi, Hapus Soal Bank PDF, Filter Riwayat Dashboard & Penyempurnaan UI Admin",
+    items: [
+      {
+        tag: "FIX",
+        title: "Sinkronisasi Timer Simulasi Saat Halaman Ujian Selesai Dimuat",
+        description:
+          "Membekukan penghitungan waktu pada POST /api/simulations/[id]/start hingga komponen ujian CAT (CatExamClient) benar-benar selesai di-mount lalu mengaktifkannya melalui POST /api/attempts/[attemptId]/resume, disertai skeleton loading di /simulasi/ujian/[attemptId] agar sisa waktu peserta tidak terpotong selama proses transisi.",
+      },
+      {
+        tag: "FEAT",
+        title: "Hapus Soal Bank PDF & Sinkronisasi ke Paket/Modul",
+        description:
+          "Menambahkan ikon hapus (Trash2) beserta modal konfirmasi di /admin/soal dan handler DELETE /api/admin/bank-soal/edit yang menandai soal terhapus secara persisten di PostgreSQL (PdfQuestionOverride), menghapus data reviu serta butir terkait di Paket Soal/Modul, dan memperbarui cache memori via applyDeleteToBankCache().",
+      },
+      {
+        tag: "FEAT",
+        title: "Filter Status & Paginasi Riwayat Simulasi di Dashboard Peserta",
+        description:
+          "Menambahkan komponen DashboardAttemptsHistory dengan filter status (Semua, Sudah Lulus, Sedang Berlangsung, Belum Lulus) serta pilihan tampilan 5 atau 10 riwayat per halaman dan menghapus batas 10 data pada query riwayat di dashboard.",
+      },
+      {
+        tag: "UX",
+        title: "Menu Titik Tiga Akun Admin & Modal Tambah Akun",
+        description:
+          "Memindahkan aksi Reset Password ke dalam menu titik tiga (⋮) di /admin/akun bersama tombol baru Salin Info Login (URL, Username, Password default), serta mengubah form Tambah Akun menjadi modal dialog.",
+      },
+      {
+        tag: "UX",
+        title: "Modal Edit Soal, Dropdown Jawaban/Pembahasan & Filter Kategori Dinamis di Paket Soal",
+        description:
+          "Mengubah form tambah/edit soal di /admin/paket-soal/[id] menjadi modal seragam dengan Bank Soal, menambahkan toggle Pilihan Ganda & Jawaban Benar serta Pembahasan pada setiap kartu soal, menyesuaikan opsi filter/PG/kategori secara dinamis sesuai isi paket, dan merapikan tombol Edit/Reviu/Tandai/Hapus di /admin/soal menjadi ikon di ujung kanan.",
+      },
+    ],
+  },
+  {
     version: "1.14.0",
     date: "2026-12-15",
     type: "MINOR",

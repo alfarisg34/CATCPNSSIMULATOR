@@ -39,7 +39,11 @@ interface CatExamClientProps {
   attemptId: string;
   simulationTitle: string;
   program?: string;
+  hasTimer?: boolean;
+  initialRemainingSeconds?: number | null;
+  initiallyPaused?: boolean;
   expiresAtMs: number | null;
+  serverNowMs?: number;
   questions: ExamQuestionItem[];
   initialAnswers: InitialAnswerState[];
 }
@@ -56,10 +60,15 @@ export function CatExamClient({
   attemptId,
   simulationTitle,
   program = "CPNS",
+  hasTimer: hasTimerProp,
+  initialRemainingSeconds,
+  initiallyPaused = false,
   expiresAtMs,
+  serverNowMs,
   questions,
   initialAnswers,
 }: CatExamClientProps) {
+  const hasTimer = hasTimerProp ?? expiresAtMs !== null;
   const router = useRouter();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<
@@ -78,11 +87,23 @@ export function CatExamClient({
     return map;
   });
 
-  const [secondsLeft, setSecondsLeft] = useState(() =>
-    expiresAtMs !== null
-      ? Math.max(0, Math.floor((expiresAtMs - Date.now()) / 1000))
-      : 0
+  const clockOffsetRef = useRef(
+    serverNowMs !== undefined ? serverNowMs - Date.now() : 0
   );
+  const [activeExpiresAtMs, setActiveExpiresAtMs] = useState<number | null>(
+    () => (initiallyPaused ? null : expiresAtMs)
+  );
+  const [secondsLeft, setSecondsLeft] = useState(() => {
+    if (!hasTimer) return 0;
+    if (initialRemainingSeconds !== null && initialRemainingSeconds !== undefined) {
+      return Math.max(0, initialRemainingSeconds);
+    }
+    if (expiresAtMs !== null) {
+      const serverNow = Date.now() + clockOffsetRef.current;
+      return Math.max(0, Math.floor((expiresAtMs - serverNow) / 1000));
+    }
+    return 0;
+  });
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [showExitConfirmModal, setShowExitConfirmModal] = useState(false);
   const [exiting, setExiting] = useState(false);
@@ -112,13 +133,48 @@ export function CatExamClient({
     }
   }, [attemptId, router, submitting]);
 
-  // Live countdown timer (only when simulation has a timer)
+  // Resume / mulai timer hanya setelah halaman ujian selesai di-mount di browser
   useEffect(() => {
-    if (expiresAtMs === null) return;
+    if (!hasTimer || !initiallyPaused) return;
+    let cancelled = false;
+    fetch(`/api/attempts/${attemptId}/resume`, { method: "POST" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !data) return;
+        if (data.finalized) {
+          router.push(`/simulasi/hasil/${attemptId}`);
+          router.refresh();
+          return;
+        }
+        if (typeof data.serverNowMs === "number") {
+          clockOffsetRef.current = data.serverNowMs - Date.now();
+        }
+        if (typeof data.remainingSeconds === "number") {
+          setSecondsLeft(Math.max(0, data.remainingSeconds));
+        }
+        if (typeof data.expiresAtMs === "number") {
+          setActiveExpiresAtMs(data.expiresAtMs);
+        }
+      })
+      .catch(() => {
+        // Fallback ke hitungan lokal jika offline/gagal resume
+        if (!cancelled && initialRemainingSeconds !== null && initialRemainingSeconds !== undefined) {
+          setActiveExpiresAtMs(Date.now() + initialRemainingSeconds * 1000);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [attemptId, hasTimer, initialRemainingSeconds, initiallyPaused, router]);
+
+  // Live countdown timer (only when simulation has a timer and already started/resumed)
+  useEffect(() => {
+    if (!hasTimer || activeExpiresAtMs === null) return;
     const interval = setInterval(() => {
+      const serverNow = Date.now() + clockOffsetRef.current;
       const remaining = Math.max(
         0,
-        Math.floor((expiresAtMs - Date.now()) / 1000)
+        Math.floor((activeExpiresAtMs - serverNow) / 1000)
       );
       setSecondsLeft(remaining);
       if (remaining <= 0 && !autoSubmittedRef.current) {
@@ -128,10 +184,10 @@ export function CatExamClient({
       }
     }, 1000);
     return () => clearInterval(interval);
-  }, [expiresAtMs, submitExam]);
+  }, [activeExpiresAtMs, hasTimer, submitExam]);
 
   function handleExitExam() {
-    if (expiresAtMs !== null) {
+    if (hasTimer) {
       setShowExitConfirmModal(true);
       return;
     }
@@ -230,7 +286,7 @@ export function CatExamClient({
     };
   }, [answers, questions]);
 
-  const isLowTime = expiresAtMs !== null && secondsLeft <= 300; // < 5 menit
+  const isLowTime = hasTimer && secondsLeft <= 300; // < 5 menit
 
   const options = [
     { key: "A", text: currentQuestion.optionA },
@@ -270,7 +326,7 @@ export function CatExamClient({
               </span>
             )}
 
-            {expiresAtMs !== null ? (
+            {hasTimer ? (
               <div
                 className={`flex items-center gap-2 rounded-xl px-3.5 py-2 font-mono text-sm font-bold border ${
                   isLowTime

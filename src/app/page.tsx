@@ -8,8 +8,8 @@ import {
   ClipboardCheck,
   Clock,
   TrendingUp,
-  XCircle,
 } from "lucide-react";
+import { DashboardAttemptsHistory } from "@/components/DashboardAttemptsHistory";
 import { getSessionUser } from "@/lib/auth";
 import { getCachedModuleCatalog } from "@/lib/module-catalog";
 import {
@@ -68,7 +68,6 @@ export default async function DashboardPage() {
         simulation: { select: { title: true } },
       },
       orderBy: { startedAt: "desc" },
-      take: 10,
     }),
   ]);
 
@@ -439,93 +438,19 @@ export default async function DashboardPage() {
 
         {/* Riwayat Ujian Terakhir */}
         {visibleAttempts.length > 0 && (
-          <section className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-            <div className="border-b border-slate-200 px-5 py-4 flex items-center justify-between">
-              <h2 className="text-base font-bold text-slate-900">
-                Riwayat Simulasi Terakhir
-              </h2>
-              {hasCpns && (
-                <Link
-                  href="/cek-pg"
-                  className="text-xs font-semibold text-blue-700 hover:underline"
-                >
-                  Cek Aturan Passing Grade
-                </Link>
-              )}
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 text-slate-600 uppercase">
-                  <tr>
-                    <th className="px-5 py-3 font-semibold">Paket Simulasi</th>
-                    {hasCpns && (
-                      <>
-                        <th className="px-4 py-3 font-semibold">TWK</th>
-                        <th className="px-4 py-3 font-semibold">TIU</th>
-                        <th className="px-4 py-3 font-semibold">TKP</th>
-                      </>
-                    )}
-                    <th className="px-4 py-3 font-semibold">Total</th>
-                    <th className="px-4 py-3 font-semibold">Status PG</th>
-                    <th className="px-5 py-3 font-semibold text-right">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {visibleAttempts.map((a) => (
-                    <tr key={a.id} className="hover:bg-slate-50/60">
-                      <td className="px-5 py-3.5 font-medium text-slate-900">
-                        {a.simulation.title}
-                      </td>
-                      {hasCpns && (
-                        <>
-                          <td className="px-4 py-3.5">{a.twkScore ?? "-"}</td>
-                          <td className="px-4 py-3.5">{a.tiuScore ?? "-"}</td>
-                          <td className="px-4 py-3.5">{a.tkpScore ?? "-"}</td>
-                        </>
-                      )}
-                      <td className="px-4 py-3.5 font-bold text-slate-900">
-                        {a.totalScore ?? "-"}
-                      </td>
-                      <td className="px-4 py-3.5">
-                        {a.status === "IN_PROGRESS" ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 font-semibold text-amber-800">
-                            Sedang Berlangsung
-                          </span>
-                        ) : a.passed ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 font-semibold text-emerald-800">
-                            <CheckCircle2 className="h-3.5 w-3.5" />
-                            Lulus PG
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-red-100 px-2.5 py-0.5 font-semibold text-red-700">
-                            <XCircle className="h-3.5 w-3.5" />
-                            Belum Lulus PG
-                          </span>
-                        )}
-                      </td>
-                      <td className="px-5 py-3.5 text-right">
-                        {a.status === "IN_PROGRESS" ? (
-                          <Link
-                            href={`/simulasi/ujian/${a.id}`}
-                            className="font-semibold text-blue-700 hover:underline"
-                          >
-                            Lanjutkan
-                          </Link>
-                        ) : (
-                          <Link
-                            href={`/simulasi/hasil/${a.id}`}
-                            className="font-semibold text-blue-700 hover:underline"
-                          >
-                            Lihat Pembahasan
-                          </Link>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
+          <DashboardAttemptsHistory
+            hasCpns={hasCpns}
+            attempts={visibleAttempts.map((a) => ({
+              id: a.id,
+              simulationTitle: a.simulation.title,
+              status: a.status,
+              twkScore: a.twkScore,
+              tiuScore: a.tiuScore,
+              tkpScore: a.tkpScore,
+              totalScore: a.totalScore,
+              passed: a.passed,
+            }))}
+          />
         )}
       </main>
     </div>
