@@ -14,7 +14,7 @@ Aplikasi web **Simulasi CAT (Computer Assisted Test) Tes CPNS 2026** menggunakan
   - **SKB**: Ditandai *Coming Soon*.
   - Setiap modul dilengkapi contoh soal interaktif, tombol **Hapus Pilihan**, dan pembahasan.
 - **Simulasi Tes CAT**:
-  - 6 Paket Simulasi (termasuk Simulasi Resmi BKN 110 soal / 100 menit, Tryout Fokus TWK/TIU/TKP, HOTS Campuran, dan Evaluasi Kilat).
+  - 71 Paket Simulasi (terbagi ke tab **Tryout & Paket Lengkap** seperti Simulasi Resmi BKN 110 soal / 100 menit, Fokus TWK/TIU/TKP, HOTS Campuran, Evaluasi Kilat, Tryout PBJP 80–100 soal, serta tab **Fokus Modul / Bab** per Bab TWK/TIU, Modul 1–6 PBJP, dan sub-bab TIU Numerikal terbaru).
   - Timer hitung mundur real-time (auto-submit saat waktu habis).
   - Navigasi antar nomor soal (tombol Sebelumnya/Selanjutnya & grid nomor soal).
   - Pilihan radio button, tombol **Hapus Pilihan**, dan tombol **Tandai Soal (Ragu-ragu)**.

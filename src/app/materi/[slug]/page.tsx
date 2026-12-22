@@ -4,19 +4,26 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  ClipboardCheck,
   Clock,
   ExternalLink,
   Layers,
+  Target,
 } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { getCachedModuleCatalog } from "@/lib/module-catalog";
-import { filterVisibleModules } from "@/lib/simulation-access";
+import {
+  buildVisibleSimulationsWhere,
+  filterVisibleModules,
+} from "@/lib/simulation-access";
+import { resolveSimulationsForModule } from "@/lib/module-simulations";
 import { prisma } from "@/lib/prisma";
 import { formatStudyDuration } from "@/lib/study-time";
 import materiPdfsMap from "@/lib/materi-pdfs.json";
 import { ExampleQuizSection } from "@/components/ExampleQuizSection";
 import { ModuleProgressToggle } from "@/components/ModuleProgressToggle";
 import { PdfViewerFrame } from "@/components/PdfViewerFrame";
+import { StartSimulationButton } from "@/components/StartSimulationButton";
 
 export default async function ModuleDetailPage({
   params,
@@ -68,15 +75,94 @@ export default async function ModuleDetailPage({
 
   if (!mod || !catalog.some((m) => m.id === mod.id)) notFound();
 
-  const progress = await prisma.moduleProgress.findUnique({
-    where: {
-      userId_moduleId: {
-        userId: user.userId,
-        moduleId: mod.id,
+  const [progress, linkedSimsRaw] = await Promise.all([
+    prisma.moduleProgress.findUnique({
+      where: {
+        userId_moduleId: {
+          userId: user.userId,
+          moduleId: mod.id,
+        },
       },
-    },
-    select: { moduleId: true },
+      select: { moduleId: true },
+    }),
+    (() => {
+      const linkInfo = resolveSimulationsForModule({
+        slug: mod.slug,
+        parentSlug: mod.parent?.slug ?? null,
+        rootSlug: mod.parent?.parent?.slug ?? null,
+      });
+      if (linkInfo.simulationSlugs.length === 0) {
+        return Promise.resolve([]);
+      }
+      return prisma.simulation.findMany({
+        where: {
+          AND: [
+            buildVisibleSimulationsWhere(
+              user.userId,
+              user.role,
+              user.hasCpnsAccess,
+              user.hasPbjpAccess,
+              user.allowedProgramCodes
+            ),
+            { slug: { in: linkInfo.simulationSlugs } },
+          ],
+        },
+        select: {
+          id: true,
+          slug: true,
+          title: true,
+          description: true,
+          program: true,
+          durationMinutes: true,
+          passingGradeTwk: true,
+          passingGradeTiu: true,
+          passingGradeTkp: true,
+          passingGradeTotal: true,
+          _count: { select: { questions: true } },
+        },
+        orderBy: { createdAt: "asc" },
+      });
+    })(),
+  ]);
+
+  const linkMeta = resolveSimulationsForModule({
+    slug: mod.slug,
+    parentSlug: mod.parent?.slug ?? null,
+    rootSlug: mod.parent?.parent?.slug ?? null,
   });
+
+  const linkedSimIds = linkedSimsRaw.map((s) => s.id);
+  const [linkedInProgress, linkedCompletedStats] =
+    linkedSimIds.length > 0
+      ? await Promise.all([
+          prisma.simulationAttempt.findMany({
+            where: {
+              userId: user.userId,
+              simulationId: { in: linkedSimIds },
+              status: "IN_PROGRESS",
+            },
+            select: { simulationId: true },
+          }),
+          prisma.simulationAttempt.groupBy({
+            by: ["simulationId"],
+            where: {
+              userId: user.userId,
+              simulationId: { in: linkedSimIds },
+              status: "COMPLETED",
+            },
+            _max: { totalScore: true },
+            _count: { _all: true },
+          }),
+        ])
+      : [[], []];
+
+  const inProgressSimSet = new Set(linkedInProgress.map((a) => a.simulationId));
+  const simStatMap = new Map(
+    linkedCompletedStats.map((s) => [
+      s.simulationId,
+      { maxScore: s._max.totalScore, attemptCount: s._count._all },
+    ])
+  );
 
   const subtreeMap = new Map(catalog.map((m) => [m.id, m.subtreeMinutes]));
   const allSiblings = catalog
@@ -276,6 +362,105 @@ export default async function ModuleDetailPage({
           </div>
         );
       })()}
+
+      {/* Simulasi CAT Fokus Modul / Bab */}
+      {linkedSimsRaw.length > 0 && (
+        <section className="rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50/70 via-white to-slate-50 p-5 sm:p-6 shadow-xs space-y-4">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 px-2.5 py-0.5 text-[11px] font-bold text-blue-800">
+                <Target className="h-3.5 w-3.5" />
+                UJI PEMAHAMAN MODE CAT
+              </div>
+              <h2 className="text-lg font-bold text-slate-900">
+                {linkMeta.isFromParent
+                  ? `Simulasi CAT Fokus Bab: ${linkMeta.linkedModuleTitle}`
+                  : `Simulasi CAT Fokus — ${mod.title}`}
+              </h2>
+              <p className="text-xs text-slate-600">
+                {linkMeta.isFromParent
+                  ? `Kerjakan paket simulasi CAT resmi untuk menguji penguasaan Bab ${linkMeta.linkedModuleTitle} dengan timer & analisis skor.`
+                  : "Kerjakan paket simulasi CAT khusus topik ini lengkap dengan batas waktu, navigasi soal, dan evaluasi skor."}
+              </p>
+            </div>
+            <Link
+              href="/simulasi?tab=fokus"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-900 hover:underline"
+            >
+              Semua Simulasi Fokus
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3">
+            {linkedSimsRaw.map((sim) => {
+              const st = simStatMap.get(sim.id);
+              const qCount = sim._count.questions;
+              const pgLabel =
+                sim.program === "PBJP" || sim.passingGradeTotal !== null
+                  ? `PG ${sim.passingGradeTotal ?? Math.round(qCount * 5 * 0.65)}`
+                  : [
+                      sim.passingGradeTwk > 0 ? `PG TWK ${sim.passingGradeTwk}` : null,
+                      sim.passingGradeTiu > 0 ? `PG TIU ${sim.passingGradeTiu}` : null,
+                      sim.passingGradeTkp > 0 ? `PG TKP ${sim.passingGradeTkp}` : null,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ");
+
+              return (
+                <div
+                  key={sim.id}
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-xs"
+                >
+                  <div className="space-y-1.5 min-w-0">
+                    <div className="text-sm font-bold text-slate-900">
+                      {sim.title}
+                    </div>
+                    <p className="text-xs text-slate-600 line-clamp-2">
+                      {sim.description}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2 pt-0.5 text-[11px] font-semibold">
+                      <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-slate-700">
+                        <ClipboardCheck className="h-3.5 w-3.5 text-blue-700" />
+                        {qCount} Soal
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-slate-700">
+                        <Clock className="h-3.5 w-3.5 text-blue-700" />
+                        {sim.durationMinutes > 0
+                          ? `${sim.durationMinutes} Menit`
+                          : "Tanpa Waktu"}
+                      </span>
+                      {pgLabel && (
+                        <span className="rounded-md bg-blue-50 px-2 py-0.5 text-blue-700">
+                          {pgLabel}
+                        </span>
+                      )}
+                      {st && st.attemptCount > 0 && (
+                        <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-emerald-700">
+                          Terbaik: {st.maxScore ?? 0} ({st.attemptCount}x)
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <div className="shrink-0">
+                    <StartSimulationButton
+                      simulationId={sim.id}
+                      hasInProgress={inProgressSimSet.has(sim.id)}
+                      label={
+                        inProgressSimSet.has(sim.id)
+                          ? undefined
+                          : st && st.attemptCount > 0
+                            ? "Ulangi Simulasi"
+                            : "Mulai Simulasi"
+                      }
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* Interactive Example Questions */}
       <section className="space-y-4">

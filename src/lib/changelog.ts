@@ -24,6 +24,38 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.18.0",
+    date: "2026-12-22",
+    type: "MINOR",
+    title: "3 Modul TIU Numerikal Terbaru 2026, Simulasi CAT Fokus Bab/Modul & Pembersihan Typo Menyeluruh",
+    items: [
+      {
+        tag: "CONTENT",
+        title: "3 Modul Materi TIU SKD 2024–2026 Baru Lengkap dengan PDF & Aset SVG",
+        description:
+          "Menambahkan 3 sub-bab baru di bawah Penalaran Numerikal & Deret (total 126 modul di DB): Deret Aritmatika (Model Tabel & Suku ke-n) (tiu-num-deret-aritmatika + PDF 6 halaman + 10 tabel SVG), Kesetaraan Operasi & Trik Perkalian (tiu-num-kesetaraan-operasi + PDF 6 halaman + 10 soal terverifikasi), dan Pembagian Setara & Trik Keterbagian (tiu-num-pembagian-setara + PDF 6 halaman + 10 soal terverifikasi).",
+      },
+      {
+        tag: "FEAT",
+        title: "Integrasi Simulasi CAT Fokus per Modul/Bab & 21 Paket Fokus Baru (Total 71 Paket)",
+        description:
+          "Menambahkan 15 paket Simulasi CAT Fokus Bab CPNS (12 Bab TWK & 3 Bab TIU), 6 paket Simulasi CAT fokus khusus untuk 3 sub-bab TIU baru (masing-masing 2 paket × 15 soal beserta 30 tabel SVG baru untuk Deret Aritmatika), serta backfill subCategory pada 295 soal paket fokus PBJP. Halaman /materi/[slug] kini menautkan Simulasi CAT Fokus langsung di dalam modul via src/lib/module-simulations.ts.",
+      },
+      {
+        tag: "UX",
+        title: "Pemisahan Tab Tryout & Paket Lengkap vs Fokus Modul/Bab di /simulasi",
+        description:
+          "Memisahkan katalog /simulasi menjadi tab Tryout & Paket Lengkap (34 paket) dan tab Fokus Modul / Bab (37 paket) lengkap dengan filter dropdown Bab / Modul serta tautan Materi Terkait pada kartu paket.",
+      },
+      {
+        tag: "FIX",
+        title: "Perbaikan Soal Berhitung Cepat & Audit Typo Bank Soal Menyeluruh",
+        description:
+          "Mengganti 3 soal salah tempat/OCR rusak dan merapikan 2 soal pada modul tiu-num-berhitung-cepat, serta menjalankan audit pembersihan typo menyeluruh via scripts/fix-all-question-typos.mjs di seluruh ExampleQuestion, SimulationQuestion, curriculum.json, dan src/lib/pdf-question-bank.json.",
+      },
+    ],
+  },
+  {
     version: "1.17.0",
     date: "2026-12-22",
     type: "MINOR",

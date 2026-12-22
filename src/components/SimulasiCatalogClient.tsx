@@ -1,18 +1,24 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ClipboardCheck, Clock, ArrowUpRight, ArrowDownRight } from "lucide-react";
+import { BookOpen, ClipboardCheck, Clock, ArrowUpRight, ArrowDownRight, Layers } from "lucide-react";
 import { StartSimulationButton } from "@/components/StartSimulationButton";
 
+export type SimCatalogTab = "TRYOUT" | "FOKUS";
 export type SimCategoryTag = "TWK" | "TIU" | "TKP" | "PBJP" | "CAMPURAN";
 
 export interface SimulasiCardData {
   id: string;
+  slug: string;
   title: string;
   description: string;
   program: string;
   durationMinutes: number;
   isOfficialFormat: boolean;
+  isModuleFocus: boolean;
+  linkedModuleSlug: string | null;
+  linkedModuleTitle: string | null;
   passingGradeTwk: number;
   passingGradeTiu: number;
   passingGradeTkp: number;
@@ -104,39 +110,95 @@ function InProgressStatusBadge({
 export function SimulasiCatalogClient({
   simulations,
   initialFilter,
+  initialTab = "TRYOUT",
+  initialBab = "ALL",
   hasCpnsAccess = true,
   hasPbjpAccess = false,
 }: {
   simulations: SimulasiCardData[];
   initialFilter: "ALL" | SimCategoryTag;
+  initialTab?: SimCatalogTab;
+  initialBab?: string;
   hasCpnsAccess?: boolean;
   hasPbjpAccess?: boolean;
 }) {
+  const [activeTab, setActiveTab] = useState<SimCatalogTab>(initialTab);
   const [activeFilter, setActiveFilter] = useState<"ALL" | SimCategoryTag>(
     initialFilter
   );
+  const [activeBab, setActiveBab] = useState<string>(initialBab);
+
+  const tryoutCount = simulations.filter((s) => !s.isModuleFocus).length;
+  const fokusCount = simulations.filter((s) => s.isModuleFocus).length;
+
+  const tabSims = simulations.filter((s) =>
+    activeTab === "FOKUS" ? s.isModuleFocus : !s.isModuleFocus
+  );
 
   const catCounts: Record<"ALL" | SimCategoryTag, number> = {
-    ALL: simulations.length,
+    ALL: tabSims.length,
     TWK: 0,
     TIU: 0,
     TKP: 0,
     PBJP: 0,
     CAMPURAN: 0,
   };
-  for (const s of simulations) {
+  for (const s of tabSims) {
     catCounts[s.simTag]++;
   }
 
-  const visibleSims =
-    activeFilter === "ALL"
-      ? simulations
-      : simulations.filter((s) => s.simTag === activeFilter);
+  const babOptionsMap = new Map<string, string>();
+  if (activeTab === "FOKUS") {
+    for (const s of tabSims) {
+      if (activeFilter !== "ALL" && s.simTag !== activeFilter) continue;
+      if (s.linkedModuleSlug && s.linkedModuleTitle) {
+        babOptionsMap.set(s.linkedModuleSlug, s.linkedModuleTitle);
+      }
+    }
+  }
+  const babOptions = Array.from(babOptionsMap.entries()).map(([slug, title]) => ({
+    slug,
+    title,
+  }));
+
+  const effectiveBab =
+    activeTab === "FOKUS" &&
+    activeBab !== "ALL" &&
+    babOptionsMap.has(activeBab)
+      ? activeBab
+      : "ALL";
+
+  const visibleSims = tabSims.filter((s) => {
+    if (activeFilter !== "ALL" && s.simTag !== activeFilter) return false;
+    if (effectiveBab !== "ALL" && s.linkedModuleSlug !== effectiveBab) return false;
+    return true;
+  });
+
+  function syncUrl(nextTab: SimCatalogTab, nextCat: "ALL" | SimCategoryTag, nextBab: string) {
+    const params = new URLSearchParams();
+    if (nextTab === "FOKUS") params.set("tab", "fokus");
+    if (nextCat !== "ALL") params.set("kategori", nextCat);
+    if (nextTab === "FOKUS" && nextBab !== "ALL") params.set("bab", nextBab);
+    const qs = params.toString();
+    window.history.replaceState(null, "", qs ? `/simulasi?${qs}` : "/simulasi");
+  }
+
+  function handleSelectTab(nextTab: SimCatalogTab) {
+    setActiveTab(nextTab);
+    setActiveFilter("ALL");
+    setActiveBab("ALL");
+    syncUrl(nextTab, "ALL", "ALL");
+  }
 
   function handleSelectFilter(key: "ALL" | SimCategoryTag) {
     setActiveFilter(key);
-    const url = key === "ALL" ? "/simulasi" : `/simulasi?kategori=${key}`;
-    window.history.replaceState(null, "", url);
+    setActiveBab("ALL");
+    syncUrl(activeTab, key, "ALL");
+  }
+
+  function handleSelectBab(babSlug: string) {
+    setActiveBab(babSlug);
+    syncUrl(activeTab, activeFilter, babSlug);
   }
 
   return (
@@ -157,7 +219,54 @@ export function SimulasiCatalogClient({
           </p>
         </div>
 
-        {/* Filter Kategori Paket (Segmented Control — Instan Client-Side) */}
+        {/* Tab Utama: Tryout Lengkap vs Fokus Modul / Bab */}
+        <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
+          <button
+            type="button"
+            onClick={() => handleSelectTab("TRYOUT")}
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
+              activeTab === "TRYOUT"
+                ? "bg-slate-900 text-white shadow-xs"
+                : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
+            }`}
+          >
+            <ClipboardCheck className="h-4 w-4" />
+            <span>Tryout &amp; Paket Lengkap</span>
+            <span
+              className={`rounded-full px-1.5 py-0.5 text-[10px] leading-none ${
+                activeTab === "TRYOUT"
+                  ? "bg-white/20 text-white"
+                  : "bg-slate-100 text-slate-600"
+              }`}
+            >
+              {tryoutCount}
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSelectTab("FOKUS")}
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
+              activeTab === "FOKUS"
+                ? "bg-blue-800 text-white shadow-xs"
+                : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
+            }`}
+          >
+            <Layers className="h-4 w-4" />
+            <span>Fokus Modul / Bab</span>
+            <span
+              className={`rounded-full px-1.5 py-0.5 text-[10px] leading-none ${
+                activeTab === "FOKUS"
+                  ? "bg-white/20 text-white"
+                  : "bg-slate-100 text-slate-600"
+              }`}
+            >
+              {fokusCount}
+            </span>
+          </button>
+        </div>
+
+        {/* Filter Kategori Paket & Sub-Filter Bab */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xs">
           {(
             [
@@ -248,6 +357,28 @@ export function SimulasiCatalogClient({
             );
           })}
         </div>
+
+        {activeTab === "FOKUS" && babOptions.length > 0 && (
+          <div className="flex items-center gap-2">
+            <label htmlFor="sim-bab-filter" className="text-xs font-semibold text-slate-600">
+              Bab / Modul:
+            </label>
+            <select
+              id="sim-bab-filter"
+              value={effectiveBab}
+              onChange={(e) => handleSelectBab(e.target.value)}
+              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-xs focus:border-blue-500 focus:outline-none"
+            >
+              <option value="ALL">Semua Bab / Modul ({babOptions.length})</option>
+              {babOptions.map((b) => (
+                <option key={b.slug} value={b.slug}>
+                  {b.title}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+        </div>
       </div>
 
       {/* Simulation Cards */}
@@ -290,6 +421,17 @@ export function SimulasiCatalogClient({
               <h2 className="mt-3 text-lg font-bold text-slate-900">
                 {sim.title}
               </h2>
+              {sim.linkedModuleSlug && sim.linkedModuleTitle && (
+                <div className="mt-1.5">
+                  <Link
+                    href={`/materi/${sim.linkedModuleSlug}`}
+                    className="inline-flex items-center gap-1 rounded-md bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700 hover:bg-blue-100 transition"
+                  >
+                    <BookOpen className="h-3 w-3" />
+                    Materi Terkait: {sim.linkedModuleTitle}
+                  </Link>
+                </div>
+              )}
               <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
                 {sim.description}
               </p>

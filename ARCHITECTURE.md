@@ -21,7 +21,7 @@
 │       └── kepmenpanrb-2026-modules.ts # 4 modul kisi-kisi resmi 2026 + 65 soal latihan SVG/TKP
 ├── public/
 │   ├── logo.png                   # Logo aplikasi
-│   └── materi-pdfs/               # 101 PDF materi CPNS + subfolder pbjp/ (6 PDF Modul PBJP Level-1)
+│   └── materi-pdfs/               # PDF materi CPNS (termasuk 3 PDF modul TIU Numerikal 2026 baru) & subfolder pbjp/ (6 PDF Modul PBJP Level-1)
 ├── scripts/
 │   ├── split_materi_pdfs.py       # Pemotong PDF + generator manifest & statistik halaman
 │   └── check-changelog-before-push.mjs # Validator changelog sebelum git push
@@ -44,6 +44,7 @@
 │       ├── ensure-seeded.ts       # Penjamin seeder dengan guard memori global
 │       ├── login-rate-limit.ts    # Proteksi brute-force login (maks. 5 attempt / 15 menit)
 │       ├── module-catalog.ts      # Cache katalog modul (unstable_cache + invalidasi tag)
+│       ├── module-simulations.ts  # Pemetaan relasi Modul ↔ Simulasi CAT Fokus & pengelompokan tab /simulasi
 │       ├── prisma.ts              # Singleton PrismaClient
 │       ├── study-time.ts          # Kalkulasi & format durasi belajar
 │       ├── changelog.ts           # Sumber data rilis SemVer X.Y.Z
@@ -92,7 +93,7 @@
    - `ensureDatabaseSeeded()` menggunakan penanda in-memory (`globalThis.__cpnsSeededVerified`) serta dynamic import data seed agar tidak menjalankan query pengecekan penuh berulang kali.
 2. **Bank Soal Server-Side, Reviu, Edit & Multi-Program (`/admin/soal`):**
    - `src/lib/bank-soal-server.ts` mem-build indeks terpisah per program (`CPNS`: **2.693** soal PDF di `src/lib/pdf-question-bank.json` termasuk sumber `1000 Soal SKD CPNS 2025` hasil ekstraksi & deduplikasi 3 lapis, serta soal `ExampleQuestion` modul materi berawalan `modul-*` dengan taksonomi `subCategory`/`subSubCategory`; `PBJP`: soal unik PBJP) beserta status pemakaian DB, `imageUrl`, `PdfQuestionReview`, dan `PdfQuestionOverride` sekali di memori, lalu menyajikannya terpaginasi berikut `facetCounts` dinamis via `GET /api/admin/bank-soal?program=...`.
-   - Kurasi dan distribusi soal ke 117 modul CPNS (`prisma/seed-data/curriculum.json` + `curated-*.json` + 35 aset SVG di `public/soal-images/figural/`) dikelola melalui `scripts/assign-module-questions.mjs`, `scripts/generate-figural-svgs.mjs`, dan `scripts/merge-curated-shortages.mjs`.
+   - Kurasi dan distribusi soal ke 120 modul CPNS (`prisma/seed-data/curriculum.json` + `curated-*.json`, 35 aset SVG di `public/soal-images/figural/`, dan 40 tabel SVG di `public/soal-images/deret-aritmatika/`) dikelola melalui `scripts/assign-module-questions.mjs`, `scripts/generate-figural-svgs.mjs`, `scripts/merge-curated-shortages.mjs`, serta skrip seed modul/simulasi TIU Numerikal dan `scripts/seed-fokus-bab-simulations.mjs`.
    - Pembaruan reviu melalui `PATCH /api/admin/bank-soal/review` menyimpan ke PostgreSQL dan langsung memperbarui indeks cache melalui `applyReviewToBankCache()`.
    - Penyuntingan dan penghapusan butir soal melalui `PATCH` & `DELETE /api/admin/bank-soal/edit` menyimpan ke `PdfQuestionOverride` (untuk soal PDF) atau langsung ke `ExampleQuestion` (untuk entri `modul-*`), otomatis menyinkronkan/menghapus butir `SimulationQuestion` & `ExampleQuestion` yang terhubung, menginvalidasi cache modul, serta memperbarui cache melalui `applyEditToBankCache()` dan `applyDeleteToBankCache()`.
    - Hak akses program (`User.hasCpnsAccess`, `User.hasPbjpAccess`, dan `UserProgramAccess` via model `Program`) ditegakkan di server (`/`, `/materi`, `/materi/[slug]`, `/simulasi`, `/simulasi/ujian/[attemptId]`, `/cek-pg`, dan `POST /api/simulations/[id]/start`) melalui `src/lib/simulation-access.ts`, disertai penyesuaian UI dinamis per program di seluruh halaman peserta.

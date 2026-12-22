@@ -144,6 +144,9 @@ export const CPNS_TAXONOMY: Record<"TWK" | "TIU" | "TKP", TaxonomyNode[]> = {
         "Matematika Geometri",
         "Soal Cerita Matematika",
         "Perbandingan Kuantitatif",
+        "Deret Aritmatika (Model Tabel & Suku ke-n)",
+        "Kesetaraan Operasi & Trik Perkalian",
+        "Pembagian Setara & Trik Keterbagian",
       ],
     },
     {

@@ -47,14 +47,16 @@
   - Dihitung dari jumlah halaman PDF, jumlah sumber, dan jumlah latihan soal.
   - Level Bab menjumlahkan estimasi waktu seluruh sub-bab di bawahnya + latihan soal Bab.
   - Durasi `>= 60` menit ditampilkan dalam format jam dan menit (`X jam Y menit` / `Xj Ym`).
-- **Materi & Ringkasan Resmi 2026 & PBJP Level-1:**
-  - Dilengkapi 4 modul kisi-kisi resmi **KepmenPANRB Nomor 674 Tahun 2026** beserta 65 soal latihan tambahan: *Penalaran Induktif* (20 soal), *Perbandingan Kuantitatif* (20 soal), *Penalaran Matriks* (20 soal dengan diagram matriks SVG 3×3), dan *Anti Radikalisme* (5 soal TKP).
+- **Materi & Ringkasan Resmi 2026, Update TIU Numerikal & PBJP Level-1:**
+  - Dilengkapi 4 modul kisi-kisi resmi **KepmenPANRB Nomor 674 Tahun 2026** beserta 65 soal latihan tambahan (*Penalaran Induktif*, *Perbandingan Kuantitatif*, *Penalaran Matriks* dengan diagram matriks SVG 3×3, *Anti Radikalisme*) serta **3 modul pola terbaru TIU 2024–2026** di bawah *Penalaran Numerikal & Deret* (*Deret Aritmatika Model Tabel*, *Kesetaraan Operasi & Trik Perkalian*, dan *Pembagian Setara & Trik Keterbagian*, masing-masing disertai PDF 6 halaman dan 10 soal terverifikasi).
+  - Halaman modul (`/materi/[slug]`) menautkan seksi **Uji Pemahaman Mode CAT (Simulasi CAT Fokus)** langsung ke paket Simulasi CAT terkait Bab/Modul tersebut.
   - Katalog modul TWK menampilkan penanda klasifikasi (**Empat Konsensus**, **Kisi-Kisi Inti 2026**, dan **Pengayaan**).
   - Mendukung program khusus **Pelatihan PBJP Level-1** (6 Modul PDF + 20 soal latihan unik per modul) yang dibatasi aksesnya secara eksklusif untuk akun tertentu (`ModuleAccess`).
 - **Paginasi Latihan Soal:**
   - 1 soal per halaman dengan navigasi `<< First`, `< Prev`, nomor halaman, `Next >`, `Last >>` di **atas** dan **bawah** soal.
 
 ### 3.3 Simulasi CAT (`/simulasi`, `/simulasi/ujian/[attemptId]`, `/simulasi/hasil/[attemptId]`)
+- Katalog `/simulasi` memisahkan dua tab utama: **Tryout & Paket Lengkap** (`34` paket) dan **Fokus Modul / Bab** (`37` paket untuk Bab TWK/TIU, sub-bab TIU Numerikal terbaru, serta Modul 1–6 PBJP) lengkap dengan dropdown filter **Bab / Modul** dan tautan balik ke materi terkait.
 - Mendukung mode **berbatas waktu** (sesuai durasi paket, standar 100 menit) dan **bebas waktu (untimed)**, termasuk tombol **Keluar** dari ujian (dengan double validasi konfirmasi pada paket berbatas waktu) serta tampilan **Sisa Soal** dan countdown **Sisa Waktu** pada kartu `/simulasi`.
 - Evaluasi skor otomatis berdasarkan bobot resmi:
   - TWK & TIU: Benar `+5`, Salah/Kosong `0`.

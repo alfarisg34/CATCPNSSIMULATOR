@@ -43,7 +43,7 @@ Menyimpan penghitung percobaan login gagal dan status penguncian (*brute-force p
 - `updatedAt` (`DateTime`)
 
 ### 3.2 `Module`
-Menyimpan struktur kurikulum materi 3 tingkat (Bab → Sub-Bab → Sub-Sub-Bab).
+Menyimpan struktur kurikulum materi 3 tingkat (Bab → Sub-Bab → Sub-Sub-Bab, total `126` modul: `120` CPNS + `6` PBJP).
 - `id` (`String`, PK, `cuid()`)
 - `slug` (`String`, unique)
 - `title` (`String`)
@@ -69,12 +69,12 @@ Mencatat status penyelesaian modul per pengguna.
 - Unique constraint: `@@unique([userId, moduleId])`
 
 ### 3.4 `ExampleQuestion`
-Bank soal latihan per modul (**20 soal gabungan proporsional** di 19 modul induk Bab/`Aspek-Aspek TKP`, **5 soal unik** di 94 modul level terkecil termasuk 16 Aspek TKP, serta **20 soal** di 3 sub-bab Kisi-Kisi 2026 dan 6 modul PBJP).
+Bank soal latihan per modul (**20 soal gabungan proporsional** di 19 modul induk Bab/`Aspek-Aspek TKP`, **5 soal unik** di 94 modul level terkecil termasuk 16 Aspek TKP, **10 soal** di 3 sub-bab TIU Numerikal 2026 baru, serta **20 soal** di 3 sub-bab Kisi-Kisi 2026 dan 6 modul PBJP).
 - `id` (`String`, PK)
 - `moduleId` (`String`, FK → `Module`, `onDelete: Cascade`)
 - `subCategory` (`String?`), `subSubCategory` (`String?`)
 - `questionText`, `optionA`..`optionE`, `explanation` (`@db.Text`)
-- `imageUrl` (`String?`, mendukung path aset lokal `/soal-images/figural/*.svg` maupun data URI SVG)
+- `imageUrl` (`String?`, mendukung path aset lokal `/soal-images/figural/*.svg`, `/soal-images/deret-aritmatika/*.svg`, maupun data URI SVG)
 - `correctOption` (`String?`, `null` untuk TKP)
 - `optionScores` (`Json?`, bobot `1–5` untuk TKP)
 - `order` (`Int`)

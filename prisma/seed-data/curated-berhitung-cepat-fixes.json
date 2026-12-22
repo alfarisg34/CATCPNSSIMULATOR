@@ -1,0 +1,45 @@
+{
+  "order1Patch": {
+    "questionText": "Jumlah 5 buah bilangan yang membentuk barisan aritmetika adalah 75. Jika hasil kali bilangan terkecil dan terbesar adalah 161, maka selisih dari bilangan terbesar dan terkecil adalah ....",
+    "explanation": "Karena ada 5 bilangan berurutan membentuk barisan aritmetika dengan jumlah 75, suku tengah (bilangan ke-3) adalah 75 / 5 = 15. Misalkan kelima bilangan tersebut adalah (15 − 2b), (15 − b), 15, (15 + b), (15 + 2b). Hasil kali bilangan terkecil dan terbesar = (15 − 2b)(15 + 2b) = 225 − 4b² = 161 → 4b² = 64 → b² = 16 → b = 4. Jadi bilangan terkecil = 15 − 8 = 7 dan terbesar = 15 + 8 = 23, sehingga selisihnya = 23 − 7 = 16."
+  },
+  "order2New": {
+    "subCategory": "Penalaran Numerikal & Deret",
+    "subSubCategory": "Berhitung Cepat",
+    "questionText": "Nilai dari 6,655² − 3,345² + 756,2 adalah ....",
+    "optionA": "789,3",
+    "optionB": "679,3",
+    "optionC": "885,4",
+    "optionD": "837,0",
+    "optionE": "998,7",
+    "correctOption": "A",
+    "explanation": "Gunakan identitas selisih dua kuadrat a² − b² = (a + b)(a − b): (6,655 + 3,345)(6,655 − 3,345) + 756,2 = (10)(3,31) + 756,2 = 33,1 + 756,2 = 789,3."
+  },
+  "order3New": {
+    "subCategory": "Penalaran Numerikal & Deret",
+    "subSubCategory": "Berhitung Cepat",
+    "questionText": "Hasil dari (2 + 4 + 6 + ... + 198 + 200) − (4 + 6 + 8 + ... + 196 + 198) adalah ....",
+    "optionA": "198",
+    "optionB": "200",
+    "optionC": "202",
+    "optionD": "204",
+    "optionE": "206",
+    "correctOption": "C",
+    "explanation": "Perhatikan bahwa suku-suku (4 + 6 + 8 + ... + 198) muncul pada kedua kelompok pengurangan sehingga saling meniadakan. Sisa bilangan pada kelompok pertama yang tidak tereliminasi hanyalah angka pertama (2) dan angka terakhir (200), maka hasilnya = 2 + 200 = 202."
+  },
+  "order4New": {
+    "subCategory": "Penalaran Numerikal & Deret",
+    "subSubCategory": "Berhitung Cepat",
+    "questionText": "Hasil dari 0,375 × 240 + 66,67% × 150 adalah ....",
+    "optionA": "175",
+    "optionB": "180",
+    "optionC": "185",
+    "optionD": "190",
+    "optionE": "195",
+    "correctOption": "D",
+    "explanation": "Ubah desimal dan persentase ke pecahan istimewa: 0,375 = 3/8 dan 66,67% = 2/3. Maka (3/8 × 240) + (2/3 × 150) = (3 × 30) + (2 × 50) = 90 + 100 = 190."
+  },
+  "order5Patch": {
+    "explanation": "Tiga bilangan prima terbesar berbeda yang masing-masing besarnya tidak lebih dari 53 adalah 53, 47, dan 43. Jumlahnya = 53 + 47 + 43 = 143."
+  }
+}

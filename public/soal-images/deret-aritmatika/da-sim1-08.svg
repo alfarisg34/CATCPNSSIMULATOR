@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 184" width="352" height="184">
+  <rect x="0" y="0" width="352" height="184" rx="12" fill="#ffffff"/>
+  <rect x="16" y="14" width="320" height="156" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="16" y="14" width="160" height="42" fill="#1e3a8a" stroke="#1e40af" stroke-width="1"/>
+  <rect x="176" y="14" width="160" height="42" fill="#1e3a8a" stroke="#1e40af" stroke-width="1"/>
+  <text x="96" y="40" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Suku ke-</text>
+  <text x="256" y="40" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Nilai</text>
+  <rect x="16" y="56" width="160" height="38" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="176" y="56" width="160" height="38" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="96" y="80" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#0f172a">4</text>
+  <text x="256" y="80" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#0f172a">30</text>
+  <rect x="16" y="94" width="160" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="176" y="94" width="160" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="96" y="118" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#0f172a">8</text>
+  <text x="256" y="118" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#0f172a">54</text>
+  <rect x="16" y="132" width="160" height="38" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="176" y="132" width="160" height="38" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="96" y="156" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#0f172a">12</text>
+  <text x="256" y="156" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#0f172a">78</text>
+</svg>

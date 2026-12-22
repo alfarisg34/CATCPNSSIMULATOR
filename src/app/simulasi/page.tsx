@@ -6,7 +6,9 @@ import { prisma } from "@/lib/prisma";
 import { buildVisibleSimulationsWhere } from "@/lib/simulation-access";
 import { computeAttemptTimerState } from "@/lib/attempt-timer";
 import { AppNavbar } from "@/components/AppNavbar";
+import { getSimulationModuleFocus } from "@/lib/module-simulations";
 import {
+  SimCatalogTab,
   SimCategoryTag,
   SimulasiCardData,
   SimulasiCatalogClient,
@@ -28,12 +30,14 @@ function getSimulationTag(
 export default async function SimulasiListPage({
   searchParams,
 }: {
-  searchParams: Promise<{ kategori?: string }>;
+  searchParams: Promise<{ kategori?: string; tab?: string; bab?: string }>;
 }) {
   const user = await getSessionUser();
   if (!user) redirect("/login");
 
-  const { kategori } = await searchParams;
+  const { kategori, tab, bab } = await searchParams;
+  const activeTab: SimCatalogTab = tab === "fokus" ? "FOKUS" : "TRYOUT";
+  const initialBab = typeof bab === "string" && bab.trim() ? bab.trim() : "ALL";
   const activeFilter: "ALL" | SimCategoryTag =
     kategori === "TWK" ||
     kategori === "TIU" ||
@@ -60,6 +64,7 @@ export default async function SimulasiListPage({
       ),
       select: {
         id: true,
+        slug: true,
         title: true,
         description: true,
         program: true,
@@ -196,13 +201,18 @@ export default async function SimulasiListPage({
       ? computeAttemptTimerState(inProg, sim.durationMinutes, nowMs)
       : null;
     const isActiveInProgress = Boolean(inProg) && !timerState?.isExpired;
+    const focusInfo = getSimulationModuleFocus(sim.slug);
     return {
       id: sim.id,
+      slug: sim.slug,
       title: sim.title,
       description: sim.description,
       program: sim.program,
       durationMinutes: sim.durationMinutes,
       isOfficialFormat: sim.isOfficialFormat,
+      isModuleFocus: focusInfo.isModuleFocus,
+      linkedModuleSlug: focusInfo.moduleSlug,
+      linkedModuleTitle: focusInfo.moduleTitle,
       passingGradeTwk: sim.passingGradeTwk,
       passingGradeTiu: sim.passingGradeTiu,
       passingGradeTkp: sim.passingGradeTkp,
@@ -261,6 +271,8 @@ export default async function SimulasiListPage({
         <SimulasiCatalogClient
           simulations={cardsData}
           initialFilter={activeFilter}
+          initialTab={activeTab}
+          initialBab={initialBab}
           hasCpnsAccess={hasCpns}
           hasPbjpAccess={hasPbjp}
         />
