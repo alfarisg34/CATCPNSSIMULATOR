@@ -14,6 +14,7 @@ import {
   Send,
 } from "lucide-react";
 import { SkdCategory } from "@prisma/client";
+import { MathText } from "./MathText";
 
 export interface ExamQuestionItem {
   id: string;
@@ -402,7 +403,7 @@ export function CatExamClient({
 
           {/* Question Text */}
           <div className="mt-5 text-sm sm:text-base text-slate-900 leading-relaxed whitespace-pre-line">
-            {currentQuestion.questionText}
+            <MathText text={currentQuestion.questionText} />
           </div>
 
           {/* Question Image (Figural / Visual) */}
@@ -441,7 +442,7 @@ export function CatExamClient({
                     <strong className="mr-2 font-bold text-slate-900">
                       {opt.key}.
                     </strong>
-                    {opt.text}
+                    <MathText text={opt.text} />
                   </span>
                 </label>
               );

@@ -24,6 +24,44 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.16.0",
+    date: "2026-12-22",
+    type: "MINOR",
+    title: "Format Matematika Proper (MathText), Integrasi Soal Modul di Bank Soal & Filter Dinamis",
+    items: [
+      {
+        tag: "FEAT",
+        title: "Integrasi Soal Modul Materi ke Bank Soal Admin (/admin/soal)",
+        description:
+          "Menampilkan seluruh soal ExampleQuestion dari modul materi yang belum terpetakan ke PDF sebagai sumber Modul Materi (ID modul-*, badge Modul) di /admin/soal lengkap dengan gambar soal (imageUrl), pemetaan taksonomi subCategory/subSubCategory melalui CPNS_TAXONOMY & classifyCpnsQuestion, serta dukungan Reviu, Edit, dan Hapus langsung pada tabel ExampleQuestion via PATCH/DELETE /api/admin/bank-soal/edit.",
+      },
+      {
+        tag: "FEAT",
+        title: "Filter Sub-Sub Kategori & Hitungan Filter Dinamis (Facet Counts)",
+        description:
+          "Menambahkan dropdown filter subSubCategory di /admin/soal dan GET /api/admin/bank-soal, serta menghitung facetCounts di queryBankSoalPage() agar angka pada tab Status, dropdown Sumber, Lokasi Penggunaan (Modul/Paket Soal), dan Status Reviu berubah dinamis mengikuti filter yang sedang aktif.",
+      },
+      {
+        tag: "UX",
+        title: "Komponen MathText untuk Penulisan Pecahan, Kuadrat & Simbol Matematika",
+        description:
+          "Menambahkan komponen src/components/MathText.tsx yang merender pangkat/eksponen (cm², x³), pecahan tersusun vertikal (2 1/2), akar, dan simbol matematika secara proper pada CatExamClient, ExampleQuizSection, MarkdownContent, halaman hasil simulasi, preview AdminModulEditClient, AdminSoalEditClient, serta AdminBankSoalClient (sementara textarea edit tetap teks mentah).",
+      },
+      {
+        tag: "UX",
+        title: "Perapian Kartu Ringkasan Kategori Bank Soal",
+        description:
+          "Memperbarui kartu Kategori TWK / TIU / TKP di /admin/soal dengan lebar badge seragam, format angka ribuan (toLocaleString), tabular-nums, serta whitespace-nowrap agar baris TWK tidak terpotong ke dua baris.",
+      },
+      {
+        tag: "CONTENT",
+        title: "Penandaan Soal Geometri Visual Tanpa Gambar untuk Reviu",
+        description:
+          "Menandai 10 butir soal Tes Geometri Visual di Bank Soal PDF yang tidak memiliki lampiran gambar dengan status NEEDS_FIX dan isFlagged pada PdfQuestionReview untuk ditindaklanjuti.",
+      },
+    ],
+  },
+  {
     version: "1.15.0",
     date: "2026-12-22",
     type: "MINOR",

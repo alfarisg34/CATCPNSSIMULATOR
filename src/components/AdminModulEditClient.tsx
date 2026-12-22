@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChangeEvent, FormEvent, useState } from "react";
 import { PdfViewerFrame } from "@/components/PdfViewerFrame";
+import { MathText } from "@/components/MathText";
 import {
   ArrowDown,
   ArrowLeft,
@@ -981,7 +982,7 @@ export function AdminModulEditClient({
                   {q.correctOption ? ` · Kunci: ${q.correctOption}` : ""}
                 </div>
                 <p className="text-slate-900 font-medium leading-relaxed">
-                  {q.questionText}
+                  <MathText text={q.questionText} />
                 </p>
               </div>
               <div className="flex items-center gap-1.5 shrink-0">

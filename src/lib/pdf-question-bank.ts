@@ -4,7 +4,8 @@ export type BankSourceBook =
   | "Grasindo"
   | "Garuda Eduka"
   | "Pelatihan PBJP Level-1"
-  | "Pusdiklat Pemerintahan RI — Tryout PBJP Level-1";
+  | "Pusdiklat Pemerintahan RI — Tryout PBJP Level-1"
+  | "Modul Materi";
 
 export interface PdfBankQuestion {
   id: string;
@@ -17,6 +18,7 @@ export interface PdfBankQuestion {
   sourcePage: number;
   answerPage: number | null;
   questionText: string;
+  imageUrl?: string | null;
   optionA: string;
   optionB: string;
   optionC: string;

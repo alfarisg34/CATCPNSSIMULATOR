@@ -26,6 +26,7 @@ export async function GET(req: NextRequest) {
   const statusRaw = sp.get("status");
   const catRaw = sp.get("category");
   const subCategoryRaw = sp.get("subCategory")?.trim() || "ALL";
+  const subSubCategoryRaw = sp.get("subSubCategory")?.trim() || "ALL";
   const sourceRaw = sp.get("source");
   const targetRaw = sp.get("target");
   const reviewRaw = sp.get("review") as BankReviewFilter | null;
@@ -44,11 +45,14 @@ export async function GET(req: NextRequest) {
         ? (catRaw as BankCategory)
         : "ALL",
     subCategory: subCategoryRaw,
+    subSubCategory: subSubCategoryRaw,
     source:
       sourceRaw === "Bintang Wahyu" ||
       sourceRaw === "Grasindo" ||
       sourceRaw === "Garuda Eduka" ||
-      sourceRaw === "Pelatihan PBJP Level-1"
+      sourceRaw === "Pelatihan PBJP Level-1" ||
+      sourceRaw === "Pusdiklat Pemerintahan RI — Tryout PBJP Level-1" ||
+      sourceRaw === "Modul Materi"
         ? (sourceRaw as BankSourceBook)
         : "ALL",
     target:

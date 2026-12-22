@@ -10,7 +10,9 @@ import {
   type PdfBankQuestion,
   type PdfBankQuestionWithUsage,
   type PdfQuestionReviewData,
+  type PdfQuestionUsage,
 } from "@/lib/pdf-question-bank";
+import { classifyCpnsQuestion, CPNS_TAXONOMY } from "@/lib/cpns-taxonomy";
 
 export const DELETED_BANK_QUESTION_MARKER = "__BANK_SOAL_DELETED__";
 
@@ -53,12 +55,33 @@ export interface BankSoalQueryParams {
   status?: "ALL" | "USED" | "UNUSED";
   category?: "ALL" | BankCategory;
   subCategory?: string;
+  subSubCategory?: string;
   source?: "ALL" | BankSourceBook;
   target?: "ALL" | "MODUL" | "PAKET_SOAL";
   review?: BankReviewFilter;
   search?: string;
   page?: number;
   pageSize?: number;
+}
+
+export interface BankSoalFacetCounts {
+  status: {
+    total: number;
+    used: number;
+    unused: number;
+  };
+  target: {
+    usedInModul: number;
+    usedInPaket: number;
+  };
+  byBook: Record<BankSourceBook, number>;
+  review: {
+    flagged: number;
+    needsFix: number;
+    reviewedOk: number;
+    withNote: number;
+    unreviewed: number;
+  };
 }
 
 export interface BankSoalPageResult {
@@ -68,6 +91,7 @@ export interface BankSoalPageResult {
   pageSize: number;
   totalPages: number;
   summary: BankSoalSummary;
+  facetCounts: BankSoalFacetCounts;
   dbStats: BankSoalDbStats;
 }
 
@@ -129,6 +153,7 @@ function buildSummary(questions: PdfBankQuestionWithUsage[]): BankSoalSummary {
     "Garuda Eduka": { total: 0, used: 0 },
     "Pelatihan PBJP Level-1": { total: 0, used: 0 },
     "Pusdiklat Pemerintahan RI — Tryout PBJP Level-1": { total: 0, used: 0 },
+    "Modul Materi": { total: 0, used: 0 },
   };
 
   for (const q of questions) {
@@ -283,6 +308,123 @@ export function applyDeleteToBankCache(
   return null;
 }
 
+interface ModuleQuestionRow {
+  id: string;
+  order: number;
+  subCategory: string | null;
+  subSubCategory: string | null;
+  questionText: string;
+  imageUrl: string | null;
+  optionA: string;
+  optionB: string;
+  optionC: string;
+  optionD: string;
+  optionE: string;
+  correctOption: string | null;
+  optionScores: unknown;
+  explanation: string;
+  module: {
+    id: string;
+    title: string;
+    category: "TWK" | "TIU" | "TKP" | "PBJP";
+    level: number;
+    parent: { title: string } | null;
+  };
+}
+
+function resolveModuleQuestionTaxonomy(
+  eq: ModuleQuestionRow,
+  program: TrackProgram
+): { subCategory: string | null; subSubCategory: string | null } {
+  if (program === "PBJP" || eq.module.category === "PBJP") {
+    return {
+      subCategory: eq.subCategory ?? eq.module.title,
+      subSubCategory: eq.subSubCategory ?? null,
+    };
+  }
+
+  if (eq.subCategory && eq.subSubCategory) {
+    return {
+      subCategory: eq.subCategory,
+      subSubCategory: eq.subSubCategory,
+    };
+  }
+
+  const nodes = CPNS_TAXONOMY[eq.module.category] ?? [];
+  const parentTitle = eq.module.parent?.title ?? null;
+  const modTitle = eq.module.title;
+
+  if (parentTitle) {
+    const parentNode = nodes.find((n) => n.subCategory === parentTitle);
+    if (parentNode) {
+      const subCat = eq.subCategory ?? parentNode.subCategory;
+      if (parentNode.subSubCategories.includes(modTitle)) {
+        return {
+          subCategory: subCat,
+          subSubCategory: eq.subSubCategory ?? modTitle,
+        };
+      }
+      const classified = classifyCpnsQuestion({
+        category: eq.module.category,
+        sectionTitle: parentTitle,
+        subtopic: modTitle,
+        questionText: eq.questionText,
+        explanation: eq.explanation,
+        imageUrl: eq.imageUrl,
+      });
+      return {
+        subCategory: subCat,
+        subSubCategory:
+          eq.subSubCategory ??
+          (classified.subCategory === parentNode.subCategory
+            ? classified.subSubCategory
+            : modTitle),
+      };
+    }
+  }
+
+  const directNode = nodes.find((n) => n.subCategory === modTitle);
+  if (directNode) {
+    const classified = classifyCpnsQuestion({
+      category: eq.module.category,
+      sectionTitle: modTitle,
+      subtopic: modTitle,
+      questionText: eq.questionText,
+      explanation: eq.explanation,
+      imageUrl: eq.imageUrl,
+    });
+    return {
+      subCategory: eq.subCategory ?? directNode.subCategory,
+      subSubCategory:
+        eq.subSubCategory ??
+        (classified.subCategory === directNode.subCategory
+          ? classified.subSubCategory
+          : directNode.subSubCategories[0] ?? null),
+    };
+  }
+
+  const ownerNode = nodes.find((n) => n.subSubCategories.includes(modTitle));
+  if (ownerNode) {
+    return {
+      subCategory: eq.subCategory ?? ownerNode.subCategory,
+      subSubCategory: eq.subSubCategory ?? modTitle,
+    };
+  }
+
+  const fallback = classifyCpnsQuestion({
+    category: eq.module.category,
+    sectionTitle: parentTitle ?? modTitle,
+    subtopic: modTitle,
+    questionText: eq.questionText,
+    explanation: eq.explanation,
+    imageUrl: eq.imageUrl,
+  });
+  return {
+    subCategory: eq.subCategory ?? fallback.subCategory,
+    subSubCategory: eq.subSubCategory ?? fallback.subSubCategory,
+  };
+}
+
 async function getMatchedBank(program: TrackProgram = "CPNS"): Promise<MatchedCacheEntry> {
   const now = Date.now();
   const cached =
@@ -300,14 +442,33 @@ async function getMatchedBank(program: TrackProgram = "CPNS"): Promise<MatchedCa
     await Promise.all([
       prisma.exampleQuestion.findMany({
         where: { module: { program } },
+        orderBy: [{ module: { order: "asc" } }, { order: "asc" }],
         select: {
           id: true,
+          order: true,
+          subCategory: true,
+          subSubCategory: true,
           questionText: true,
+          imageUrl: true,
+          optionA: true,
+          optionB: true,
+          optionC: true,
+          optionD: true,
+          optionE: true,
+          correctOption: true,
+          optionScores: true,
+          explanation: true,
           module: {
             select: {
               id: true,
               title: true,
               category: true,
+              level: true,
+              parent: {
+                select: {
+                  title: true,
+                },
+              },
             },
           },
         },
@@ -318,6 +479,7 @@ async function getMatchedBank(program: TrackProgram = "CPNS"): Promise<MatchedCa
           id: true,
           category: true,
           questionText: true,
+          imageUrl: true,
           simulation: {
             select: {
               id: true,
@@ -387,7 +549,13 @@ async function getMatchedBank(program: TrackProgram = "CPNS"): Promise<MatchedCa
     };
   });
 
-  const matched = matchPdfQuestionsWithDb(
+  const moduleQuestionById = new Map(moduleQuestions.map((q) => [q.id, q]));
+  const simulationQuestionById = new Map(
+    simulationQuestions.map((q) => [q.id, q])
+  );
+  const matchedExampleIds = new Set<string>();
+
+  const matchedPdf: PdfBankQuestionWithUsage[] = matchPdfQuestionsWithDb(
     effectivePdfQuestions,
     moduleQuestions.map((q) => ({
       id: q.id,
@@ -405,14 +573,91 @@ async function getMatchedBank(program: TrackProgram = "CPNS"): Promise<MatchedCa
     }))
   ).map((item) => {
     const ov = overrideMap.get(item.id);
+    let resolvedImage = item.imageUrl ?? null;
+    for (const u of item.usages) {
+      if (u.kind === "MODUL" && u.questionIds) {
+        for (const qId of u.questionIds) {
+          matchedExampleIds.add(qId);
+          if (!resolvedImage) {
+            resolvedImage = moduleQuestionById.get(qId)?.imageUrl ?? null;
+          }
+        }
+      } else if (!resolvedImage && u.kind === "PAKET_SOAL" && u.questionIds) {
+        for (const qId of u.questionIds) {
+          resolvedImage = simulationQuestionById.get(qId)?.imageUrl ?? null;
+          if (resolvedImage) break;
+        }
+      }
+    }
     return {
       ...item,
+      imageUrl: resolvedImage,
       review: reviewMap.get(item.id) ?? null,
       isEdited: Boolean(ov),
       editedBy: ov?.updatedBy ?? null,
       editedAt: ov ? ov.updatedAt.toISOString() : null,
     };
   });
+
+  const unmatchedModuleItems: PdfBankQuestionWithUsage[] = [];
+  for (const eq of moduleQuestions) {
+    if (matchedExampleIds.has(eq.id)) continue;
+    const { subCategory, subSubCategory } = resolveModuleQuestionTaxonomy(
+      eq as ModuleQuestionRow,
+      program
+    );
+    const validCorrect =
+      eq.correctOption === "A" ||
+      eq.correctOption === "B" ||
+      eq.correctOption === "C" ||
+      eq.correctOption === "D" ||
+      eq.correctOption === "E"
+        ? eq.correctOption
+        : null;
+    const scores =
+      eq.optionScores &&
+      typeof eq.optionScores === "object" &&
+      !Array.isArray(eq.optionScores)
+        ? (eq.optionScores as Record<"A" | "B" | "C" | "D" | "E", number>)
+        : null;
+    const qId = `modul-${eq.id}`;
+    const sectionTitle = eq.module.parent?.title
+      ? `${eq.module.parent.title} — ${eq.module.title}`
+      : eq.module.title;
+    const usage: PdfQuestionUsage = {
+      kind: "MODUL",
+      targetId: eq.module.id,
+      title: eq.module.title,
+      href: `/admin/modul/${eq.module.id}`,
+      questionIds: [eq.id],
+    };
+
+    unmatchedModuleItems.push({
+      id: qId,
+      sourceBook: "Modul Materi",
+      sectionTitle,
+      category: eq.module.category,
+      subCategory,
+      subSubCategory,
+      questionNumber: eq.order || 1,
+      sourcePage: 0,
+      answerPage: null,
+      questionText: eq.questionText,
+      imageUrl: eq.imageUrl ?? null,
+      optionA: eq.optionA,
+      optionB: eq.optionB,
+      optionC: eq.optionC,
+      optionD: eq.optionD,
+      optionE: eq.optionE,
+      correctOption: eq.module.category === "TKP" ? null : validCorrect,
+      optionScores: eq.module.category === "TKP" ? scores : null,
+      explanation: eq.explanation,
+      usages: [usage],
+      review: reviewMap.get(qId) ?? null,
+    });
+  }
+
+  const matched = [...matchedPdf, ...unmatchedModuleItems];
 
   const searchIndex = matched.map(buildSearchRow);
 
@@ -437,6 +682,23 @@ async function getMatchedBank(program: TrackProgram = "CPNS"): Promise<MatchedCa
   return entry;
 }
 
+function matchesReviewFilter(
+  rev: PdfQuestionReviewData | null,
+  review: BankReviewFilter
+): boolean {
+  if (review === "ALL") return true;
+  if (review === "FLAGGED") return Boolean(rev?.isFlagged);
+  if (review === "NEEDS_FIX") return rev?.status === "NEEDS_FIX";
+  if (review === "REVIEWED_OK") return rev?.status === "REVIEWED_OK";
+  if (review === "WITH_NOTE") {
+    return Boolean(rev?.note && rev.note.trim().length > 0);
+  }
+  if (review === "UNREVIEWED") {
+    return !rev || rev.status === "UNREVIEWED";
+  }
+  return true;
+}
+
 export async function queryBankSoalPage(
   params: BankSoalQueryParams = {}
 ): Promise<BankSoalPageResult> {
@@ -445,6 +707,7 @@ export async function queryBankSoalPage(
     status = "ALL",
     category = "ALL",
     subCategory = "ALL",
+    subSubCategory = "ALL",
     source = "ALL",
     target = "ALL",
     review = "ALL",
@@ -456,42 +719,82 @@ export async function queryBankSoalPage(
   const entry = await getMatchedBank(program);
   const qLower = search.trim().toLowerCase();
 
+  const facetCounts: BankSoalFacetCounts = {
+    status: { total: 0, used: 0, unused: 0 },
+    target: { usedInModul: 0, usedInPaket: 0 },
+    byBook: {
+      "Bintang Wahyu": 0,
+      Grasindo: 0,
+      "Garuda Eduka": 0,
+      "Pelatihan PBJP Level-1": 0,
+      "Pusdiklat Pemerintahan RI — Tryout PBJP Level-1": 0,
+      "Modul Materi": 0,
+    },
+    review: {
+      flagged: 0,
+      needsFix: 0,
+      reviewedOk: 0,
+      withNote: 0,
+      unreviewed: 0,
+    },
+  };
+
   const filtered: PdfBankQuestionWithUsage[] = [];
   for (let i = 0; i < entry.questions.length; i++) {
     const item = entry.questions[i];
-    const isUsed = item.usages.length > 0;
-    if (status === "USED" && !isUsed) continue;
-    if (status === "UNUSED" && isUsed) continue;
     if (category !== "ALL" && item.category !== category) continue;
     if (subCategory !== "ALL" && item.subCategory !== subCategory) continue;
-    if (source !== "ALL" && item.sourceBook !== source) continue;
-    if (target === "MODUL" && !item.usages.some((u) => u.kind === "MODUL")) {
+    if (subSubCategory !== "ALL" && item.subSubCategory !== subSubCategory) {
       continue;
     }
-    if (
-      target === "PAKET_SOAL" &&
-      !item.usages.some((u) => u.kind === "PAKET_SOAL")
-    ) {
-      continue;
-    }
-
-    const rev = item.review;
-    if (review === "FLAGGED" && !rev?.isFlagged) continue;
-    if (review === "NEEDS_FIX" && rev?.status !== "NEEDS_FIX") continue;
-    if (review === "REVIEWED_OK" && rev?.status !== "REVIEWED_OK") continue;
-    if (review === "WITH_NOTE" && !(rev?.note && rev.note.trim().length > 0)) {
-      continue;
-    }
-    if (
-      review === "UNREVIEWED" &&
-      rev &&
-      rev.status !== "UNREVIEWED"
-    ) {
-      continue;
-    }
-
     if (qLower && !entry.searchIndex[i].includes(qLower)) continue;
-    filtered.push(item);
+
+    const isUsed = item.usages.length > 0;
+    const inMod = item.usages.some((u) => u.kind === "MODUL");
+    const inPkg = item.usages.some((u) => u.kind === "PAKET_SOAL");
+    const rev = item.review;
+
+    const mStatus =
+      status === "ALL" || (status === "USED" ? isUsed : !isUsed);
+    const mSource = source === "ALL" || item.sourceBook === source;
+    const mTarget = target === "ALL" || (target === "MODUL" ? inMod : inPkg);
+    const mReview = matchesReviewFilter(rev, review);
+
+    const failCount =
+      (mStatus ? 0 : 1) +
+      (mSource ? 0 : 1) +
+      (mTarget ? 0 : 1) +
+      (mReview ? 0 : 1);
+
+    if (failCount === 0) {
+      filtered.push(item);
+    }
+
+    if (failCount === 0 || (failCount === 1 && !mStatus)) {
+      facetCounts.status.total++;
+      if (isUsed) facetCounts.status.used++;
+      else facetCounts.status.unused++;
+    }
+
+    if (failCount === 0 || (failCount === 1 && !mSource)) {
+      facetCounts.byBook[item.sourceBook] =
+        (facetCounts.byBook[item.sourceBook] ?? 0) + 1;
+    }
+
+    if (failCount === 0 || (failCount === 1 && !mTarget)) {
+      if (inMod) facetCounts.target.usedInModul++;
+      if (inPkg) facetCounts.target.usedInPaket++;
+    }
+
+    if (failCount === 0 || (failCount === 1 && !mReview)) {
+      if (rev?.isFlagged) facetCounts.review.flagged++;
+      if (rev?.note && rev.note.trim().length > 0) {
+        facetCounts.review.withNote++;
+      }
+      if (rev?.status === "NEEDS_FIX") facetCounts.review.needsFix++;
+      else if (rev?.status === "REVIEWED_OK") facetCounts.review.reviewedOk++;
+      else facetCounts.review.unreviewed++;
+    }
   }
 
   const totalFiltered = filtered.length;
@@ -506,6 +809,7 @@ export async function queryBankSoalPage(
     pageSize,
     totalPages,
     summary: entry.summary,
+    facetCounts,
     dbStats: entry.dbStats,
   };
 }

@@ -12,6 +12,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { SkdCategory } from "@prisma/client";
+import { MathText } from "./MathText";
 
 interface ExampleQuestionItem {
   id: string;
@@ -187,7 +188,7 @@ export function ExampleQuizSection({
             </div>
 
             <p className="text-sm font-medium text-slate-900 leading-relaxed">
-              {q.questionText}
+              <MathText text={q.questionText} />
             </p>
 
             {q.imageUrl && (
@@ -243,7 +244,7 @@ export function ExampleQuizSection({
                     <div className="flex-1 flex items-start justify-between gap-2">
                       <span className="text-slate-800">
                         <strong className="mr-1.5">{opt.key}.</strong>
-                        {opt.text}
+                        <MathText text={opt.text} />
                       </span>
                       {isRevealed && category === "TKP" && tkpPoint !== undefined && (
                         <span
@@ -302,7 +303,7 @@ export function ExampleQuizSection({
                 <div className="font-bold text-emerald-900 mb-1">
                   Pembahasan:
                 </div>
-                {q.explanation}
+                <MathText text={q.explanation} />
               </div>
             )}
           </div>

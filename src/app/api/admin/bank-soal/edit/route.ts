@@ -169,15 +169,6 @@ export async function PATCH(req: NextRequest) {
     );
   }
 
-  const found = findBankQuestionById(questionId);
-  if (!found) {
-    return NextResponse.json(
-      { error: "Soal tidak ditemukan di Bank Soal PDF." },
-      { status: 404 }
-    );
-  }
-  const { originalQuestion, questionProgram } = found;
-
   const category = body.category as BankCategory;
   if (!VALID_CATEGORIES.includes(category)) {
     return NextResponse.json(
@@ -228,6 +219,140 @@ export async function PATCH(req: NextRequest) {
     correctOption = opt as OptionLetter;
   }
 
+  const scoreJsonValue =
+    optionScores !== null ? optionScores : Prisma.JsonNull;
+
+  if (questionId.startsWith("modul-")) {
+    const eqId = questionId.slice("modul-".length).trim();
+    const existingEq = eqId
+      ? await prisma.exampleQuestion.findUnique({
+          where: { id: eqId },
+          include: {
+            module: { select: { program: true, category: true } },
+          },
+        })
+      : null;
+    if (!existingEq) {
+      return NextResponse.json(
+        { error: "Soal modul tidak ditemukan di database." },
+        { status: 404 }
+      );
+    }
+
+    const eqCategory = existingEq.module.category;
+    const eqProgram = existingEq.module.program === "PBJP" ? "PBJP" : "CPNS";
+    const subCategory =
+      typeof body.subCategory === "string" && body.subCategory.trim()
+        ? body.subCategory.trim()
+        : existingEq.subCategory ?? null;
+    const subSubCategory =
+      typeof body.subSubCategory === "string" && body.subSubCategory.trim()
+        ? body.subSubCategory.trim()
+        : existingEq.subSubCategory ?? null;
+
+    const savedReview = await prisma.$transaction(async (tx) => {
+      await tx.exampleQuestion.update({
+        where: { id: eqId },
+        data: {
+          subCategory,
+          subSubCategory,
+          questionText,
+          optionA,
+          optionB,
+          optionC,
+          optionD,
+          optionE,
+          correctOption: eqCategory === "TKP" ? null : correctOption,
+          optionScores: eqCategory === "TKP" ? scoreJsonValue : Prisma.JsonNull,
+          explanation,
+        },
+      });
+
+      let rev: PdfQuestionReviewData | undefined;
+      if (body.markReviewedOk === true) {
+        const upsertedRev = await tx.pdfQuestionReview.upsert({
+          where: { questionId },
+          create: {
+            questionId,
+            isFlagged: false,
+            status: "REVIEWED_OK",
+            note: "",
+            updatedBy: session.username,
+          },
+          update: {
+            isFlagged: false,
+            status: "REVIEWED_OK",
+            updatedBy: session.username,
+          },
+        });
+        rev = {
+          isFlagged: upsertedRev.isFlagged,
+          status: upsertedRev.status,
+          note: upsertedRev.note,
+          updatedBy: upsertedRev.updatedBy ?? null,
+          updatedAt: upsertedRev.updatedAt.toISOString(),
+        };
+      }
+      return rev;
+    });
+
+    invalidateModuleCatalogCache();
+
+    const cachedResult = applyEditToBankCache(
+      questionId,
+      {
+        category: eqCategory,
+        subCategory,
+        subSubCategory,
+        questionText,
+        optionA,
+        optionB,
+        optionC,
+        optionD,
+        optionE,
+        correctOption: eqCategory === "TKP" ? null : correctOption,
+        optionScores: eqCategory === "TKP" ? optionScores : null,
+        explanation,
+        editedBy: session.username,
+        editedAt: new Date().toISOString(),
+      },
+      savedReview
+    );
+
+    let responseQuestion = cachedResult?.question ?? null;
+    let responseSummary = cachedResult?.summary ?? null;
+    if (!responseQuestion || !responseSummary) {
+      invalidateBankSoalCache();
+      const fresh = await queryBankSoalPage({
+        program: eqProgram,
+        search: questionText.slice(0, 48),
+        page: 1,
+        pageSize: 50,
+      });
+      responseSummary = fresh.summary;
+      responseQuestion = fresh.items.find((it) => it.id === questionId) ?? null;
+    }
+
+    return NextResponse.json({
+      ok: true,
+      question: responseQuestion,
+      summary: responseSummary,
+      updatedCounts: {
+        simulationQuestions: 0,
+        exampleQuestions: 1,
+      },
+    });
+  }
+
+  const found = findBankQuestionById(questionId);
+  if (!found) {
+    return NextResponse.json(
+      { error: "Soal tidak ditemukan di Bank Soal PDF." },
+      { status: 404 }
+    );
+  }
+  const { originalQuestion, questionProgram } = found;
+
   // Locate any live ExampleQuestion / SimulationQuestion rows currently linked
   // to either the original PDF text or an existing override.
   const { existingOverride, simulationQuestionIds, exampleQuestionIds } =
@@ -243,9 +368,6 @@ export async function PATCH(req: NextRequest) {
       : existingOverride?.subSubCategory ??
         originalQuestion.subSubCategory ??
         null;
-
-  const scoreJsonValue =
-    optionScores !== null ? optionScores : Prisma.JsonNull;
 
   const { savedOverride, savedReview } = await prisma.$transaction(
     async (tx) => {
@@ -431,6 +553,50 @@ export async function DELETE(req: NextRequest) {
       { error: "questionId wajib diisi." },
       { status: 400 }
     );
+  }
+
+  if (questionId.startsWith("modul-")) {
+    const eqId = questionId.slice("modul-".length).trim();
+    const existingEq = eqId
+      ? await prisma.exampleQuestion.findUnique({
+          where: { id: eqId },
+          include: { module: { select: { program: true } } },
+        })
+      : null;
+    if (!existingEq) {
+      return NextResponse.json(
+        { error: "Soal modul tidak ditemukan di database." },
+        { status: 404 }
+      );
+    }
+
+    await prisma.$transaction(async (tx) => {
+      await tx.pdfQuestionReview.deleteMany({ where: { questionId } });
+      await tx.exampleQuestion.delete({ where: { id: eqId } });
+    });
+
+    invalidateModuleCatalogCache();
+
+    let summary = applyDeleteToBankCache(questionId, 0, 1);
+    if (!summary) {
+      invalidateBankSoalCache();
+      const fresh = await queryBankSoalPage({
+        program: existingEq.module.program === "PBJP" ? "PBJP" : "CPNS",
+        page: 1,
+        pageSize: 1,
+      });
+      summary = fresh.summary;
+    }
+
+    return NextResponse.json({
+      ok: true,
+      questionId,
+      summary,
+      deletedCounts: {
+        simulationQuestions: 0,
+        exampleQuestions: 1,
+      },
+    });
   }
 
   const found = findBankQuestionById(questionId);

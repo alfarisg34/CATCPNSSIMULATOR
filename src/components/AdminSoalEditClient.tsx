@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { ArrowLeft, CheckCircle2, ChevronDown, Globe, Loader2, Lock, Pencil, Plus, Save, Search, Trash2, X } from "lucide-react";
 import { CPNS_TAXONOMY } from "@/lib/cpns-taxonomy";
+import { MathText } from "@/components/MathText";
 
 type SkdCat = "TWK" | "TIU" | "TKP" | "PBJP";
 
@@ -882,7 +883,7 @@ export function AdminSoalEditClient({
                       </div>
                     )}
                     <p className="text-slate-900 font-medium leading-relaxed whitespace-pre-line">
-                      {q.questionText}
+                      <MathText text={q.questionText} />
                     </p>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
@@ -999,7 +1000,9 @@ export function AdminSoalEditClient({
                                 {opt.key}
                               </span>
                               <span className="leading-relaxed">
-                                {opt.text || (
+                                {opt.text ? (
+                                  <MathText text={opt.text} />
+                                ) : (
                                   <em className="text-slate-400">(kosong)</em>
                                 )}
                               </span>
@@ -1029,7 +1032,11 @@ export function AdminSoalEditClient({
                       Pembahasan
                     </p>
                     <p className="text-xs leading-relaxed text-slate-700 whitespace-pre-line">
-                      {q.explanation || "Pembahasan tidak tersedia."}
+                      {q.explanation ? (
+                        <MathText text={q.explanation} />
+                      ) : (
+                        "Pembahasan tidak tersedia."
+                      )}
                     </p>
                   </div>
                 )}

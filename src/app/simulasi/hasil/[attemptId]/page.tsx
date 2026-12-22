@@ -15,6 +15,7 @@ import {
   scoreQuestion,
 } from "@/lib/scoring";
 import { AppNavbar } from "@/components/AppNavbar";
+import { MathText } from "@/components/MathText";
 import { StartSimulationButton } from "@/components/StartSimulationButton";
 
 export default async function SimulationResultPage({
@@ -401,7 +402,7 @@ export default async function SimulationResultPage({
                   </div>
 
                   <p className="text-sm font-medium text-slate-900 leading-relaxed whitespace-pre-line">
-                    {q.questionText}
+                    <MathText text={q.questionText} />
                   </p>
 
                   {q.imageUrl && (
@@ -446,7 +447,7 @@ export default async function SimulationResultPage({
                         >
                           <span>
                             <strong className="mr-1.5">{opt.key}.</strong>
-                            {opt.text}
+                            <MathText text={opt.text} />
                             {isUserChoice && (
                               <span className="ml-2 rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold text-white">
                                 Jawaban Anda
@@ -465,7 +466,7 @@ export default async function SimulationResultPage({
 
                   <div className="mt-4 rounded-xl border border-blue-100 bg-blue-50/50 p-3.5 text-xs text-slate-700 leading-relaxed">
                     <strong className="text-blue-900">Pembahasan: </strong>
-                    {q.explanation}
+                    <MathText text={q.explanation} />
                   </div>
                 </div>
               );

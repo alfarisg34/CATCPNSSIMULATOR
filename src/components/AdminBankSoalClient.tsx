@@ -27,6 +27,7 @@ import {
   X,
 } from "lucide-react";
 import { ConfirmActionModal } from "@/components/ConfirmActionModal";
+import { MathText } from "@/components/MathText";
 import type {
   BankCategory,
   BankSourceBook,
@@ -60,6 +61,7 @@ const SOURCE_BADGE: Record<BankSourceBook, string> = {
   "Pelatihan PBJP Level-1": "bg-indigo-50 text-indigo-800 border-indigo-200",
   "Pusdiklat Pemerintahan RI — Tryout PBJP Level-1":
     "bg-violet-50 text-violet-800 border-violet-200",
+  "Modul Materi": "bg-emerald-50 text-emerald-800 border-emerald-200",
 };
 
 const REVIEW_STATUS_META: Record<
@@ -107,6 +109,8 @@ export function AdminBankSoalClient({
     "ALL"
   );
   const [subCategoryFilter, setSubCategoryFilter] = useState<string>("ALL");
+  const [subSubCategoryFilter, setSubSubCategoryFilter] =
+    useState<string>("ALL");
   const [sourceFilter, setSourceFilter] = useState<"ALL" | BankSourceBook>(
     "ALL"
   );
@@ -192,6 +196,7 @@ export function AdminBankSoalClient({
           status: statusFilter,
           category: categoryFilter,
           subCategory: subCategoryFilter,
+          subSubCategory: subSubCategoryFilter,
           source: sourceFilter,
           target: targetFilter,
           review: reviewFilter,
@@ -222,6 +227,7 @@ export function AdminBankSoalClient({
     statusFilter,
     categoryFilter,
     subCategoryFilter,
+    subSubCategoryFilter,
     sourceFilter,
     targetFilter,
     reviewFilter,
@@ -229,9 +235,33 @@ export function AdminBankSoalClient({
     page,
   ]);
 
-  const { summary, dbStats, items, totalFiltered, pageSize, totalPages } = data;
+  const {
+    summary,
+    facetCounts,
+    dbStats,
+    items,
+    totalFiltered,
+    pageSize,
+    totalPages,
+  } = data;
   const safePage = Math.min(page, totalPages);
   const startIdx = (safePage - 1) * pageSize;
+
+  const activeTaxonomyNodes =
+    categoryFilter === "TWK" ||
+    categoryFilter === "TIU" ||
+    categoryFilter === "TKP"
+      ? CPNS_TAXONOMY[categoryFilter]
+      : [...CPNS_TAXONOMY.TWK, ...CPNS_TAXONOMY.TIU, ...CPNS_TAXONOMY.TKP];
+
+  const subSubCategoryOptions = Array.from(
+    new Set(
+      (subCategoryFilter !== "ALL"
+        ? activeTaxonomyNodes.filter((n) => n.subCategory === subCategoryFilter)
+        : activeTaxonomyNodes
+      ).flatMap((n) => n.subSubCategories)
+    )
+  );
 
   function resetPageAnd(fn: () => void) {
     fn();
@@ -431,6 +461,7 @@ export function AdminBankSoalClient({
         status: statusFilter,
         category: categoryFilter,
         subCategory: subCategoryFilter,
+        subSubCategory: subSubCategoryFilter,
         source: sourceFilter,
         target: targetFilter,
         review: reviewFilter,
@@ -476,7 +507,7 @@ export function AdminBankSoalClient({
             </span>{" "}
             dari{" "}
             <span className="font-bold text-slate-900">{totalFiltered}</span>{" "}
-            soal PDF
+            soal
           </span>
           {fetching && (
             <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-700" />
@@ -557,19 +588,21 @@ export function AdminBankSoalClient({
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">
-              Total Soal di PDF
+              Total Bank Soal
             </span>
             <FileText className="h-4 w-4 text-blue-700" />
           </div>
-          <p className="text-2xl font-extrabold text-slate-900">
+          <p className="text-2xl font-extrabold text-slate-900 tabular-nums">
             {summary.total.toLocaleString("id-ID")}
           </p>
-          <div className="flex flex-wrap gap-1.5 pt-1 text-[11px] text-slate-500">
-            <span>BW: {summary.byBook["Bintang Wahyu"].total}</span>
+          <div className="flex flex-wrap gap-x-1.5 gap-y-0.5 pt-1 text-[11px] text-slate-500 tabular-nums">
+            <span>BW: {summary.byBook["Bintang Wahyu"].total.toLocaleString("id-ID")}</span>
             <span>·</span>
-            <span>GR: {summary.byBook.Grasindo.total}</span>
+            <span>GR: {summary.byBook.Grasindo.total.toLocaleString("id-ID")}</span>
             <span>·</span>
-            <span>GE: {summary.byBook["Garuda Eduka"].total}</span>
+            <span>GE: {summary.byBook["Garuda Eduka"].total.toLocaleString("id-ID")}</span>
+            <span>·</span>
+            <span>Modul: {(summary.byBook["Modul Materi"]?.total ?? 0).toLocaleString("id-ID")}</span>
           </div>
         </div>
 
@@ -581,10 +614,10 @@ export function AdminBankSoalClient({
             <CheckCircle2 className="h-4 w-4 text-emerald-700" />
           </div>
           <div className="flex items-baseline gap-2">
-            <p className="text-2xl font-extrabold text-emerald-900">
+            <p className="text-2xl font-extrabold text-emerald-900 tabular-nums">
               {summary.used.toLocaleString("id-ID")}
             </p>
-            <span className="text-xs font-semibold text-emerald-700">
+            <span className="text-xs font-semibold text-emerald-700 tabular-nums">
               (
               {summary.total > 0
                 ? Math.round((summary.used / summary.total) * 100)
@@ -592,9 +625,9 @@ export function AdminBankSoalClient({
               %)
             </span>
           </div>
-          <p className="text-[11px] text-emerald-800/80">
-            Modul: <strong>{summary.usedInModul}</strong> · Paket Soal:{" "}
-            <strong>{summary.usedInPaket}</strong>
+          <p className="text-[11px] text-emerald-800/80 tabular-nums">
+            Modul: <strong>{summary.usedInModul.toLocaleString("id-ID")}</strong> · Paket Soal:{" "}
+            <strong>{summary.usedInPaket.toLocaleString("id-ID")}</strong>
           </p>
         </div>
 
@@ -606,10 +639,10 @@ export function AdminBankSoalClient({
             <Clock className="h-4 w-4 text-amber-700" />
           </div>
           <div className="flex items-baseline gap-2">
-            <p className="text-2xl font-extrabold text-amber-900">
+            <p className="text-2xl font-extrabold text-amber-900 tabular-nums">
               {summary.unused.toLocaleString("id-ID")}
             </p>
-            <span className="text-xs font-semibold text-amber-700">
+            <span className="text-xs font-semibold text-amber-700 tabular-nums">
               (
               {summary.total > 0
                 ? Math.round((summary.unused / summary.total) * 100)
@@ -622,29 +655,35 @@ export function AdminBankSoalClient({
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-2">
-          <div className="flex items-center justify-between">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-slate-500">
-              {program === "PBJP" ? "Kategori PBJP" : "Tag TWK / TIU / TKP (PDF)"}
+              {program === "PBJP" ? "Kategori PBJP" : "Kategori TWK / TIU / TKP"}
             </span>
-            <Sparkles className="h-4 w-4 text-slate-600" />
+            <Sparkles className="h-4 w-4 shrink-0 text-slate-600" />
           </div>
-          <div className="space-y-1.5 pt-0.5 text-xs">
+          <div className="space-y-2 pt-0.5">
             {(program === "PBJP"
               ? (["PBJP"] as BankCategory[])
               : (["TWK", "TIU", "TKP"] as BankCategory[])
             ).map((cat) => (
-              <div key={cat} className="flex items-center justify-between">
+              <div
+                key={cat}
+                className="flex items-center justify-between gap-2"
+              >
                 <span
-                  className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-bold ${CATEGORY_BADGE[cat]}`}
+                  className={`inline-flex min-w-[3rem] shrink-0 items-center justify-center rounded-md border px-2 py-0.5 text-[11px] font-bold ${CATEGORY_BADGE[cat]}`}
                 >
                   {cat}
                 </span>
-                <span className="text-slate-600">
-                  <strong className="text-emerald-700">
-                    {summary.byCat[cat].used}
+                <span className="text-[11px] text-slate-500 tabular-nums whitespace-nowrap">
+                  <strong className="font-bold text-emerald-700">
+                    {summary.byCat[cat].used.toLocaleString("id-ID")}
                   </strong>{" "}
-                  terpakai / <strong>{summary.byCat[cat].total}</strong> total
+                  terpakai <span className="text-slate-300">/</span>{" "}
+                  <strong className="font-semibold text-slate-700">
+                    {summary.byCat[cat].total.toLocaleString("id-ID")}
+                  </strong>
                 </span>
               </div>
             ))}
@@ -767,11 +806,14 @@ export function AdminBankSoalClient({
           <div className="inline-flex flex-wrap items-center gap-1 rounded-xl bg-slate-100 p-1">
             {(
               [
-                { key: "ALL", label: `Semua (${summary.total})` },
-                { key: "USED", label: `Sudah Digunakan (${summary.used})` },
+                { key: "ALL", label: `Semua (${facetCounts.status.total})` },
+                {
+                  key: "USED",
+                  label: `Sudah Digunakan (${facetCounts.status.used})`,
+                },
                 {
                   key: "UNUSED",
-                  label: `Belum Digunakan (${summary.unused})`,
+                  label: `Belum Digunakan (${facetCounts.status.unused})`,
                 },
               ] as const
             ).map((opt) => (
@@ -820,6 +862,7 @@ export function AdminBankSoalClient({
                     resetPageAnd(() => {
                       setCategoryFilter(cat);
                       setSubCategoryFilter("ALL");
+                      setSubSubCategoryFilter("ALL");
                     })
                   }
                   className={`rounded-lg border px-2.5 py-1 text-xs font-bold transition cursor-pointer ${
@@ -845,23 +888,35 @@ export function AdminBankSoalClient({
             <select
               value={subCategoryFilter}
               onChange={(e) =>
-                resetPageAnd(() => setSubCategoryFilter(e.target.value))
+                resetPageAnd(() => {
+                  setSubCategoryFilter(e.target.value);
+                  setSubSubCategoryFilter("ALL");
+                })
               }
               className="max-w-[230px] rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 focus:border-blue-500 focus:outline-none"
             >
               <option value="ALL">Semua Sub Kategori</option>
-              {(categoryFilter === "TWK" ||
-              categoryFilter === "TIU" ||
-              categoryFilter === "TKP"
-                ? CPNS_TAXONOMY[categoryFilter]
-                : [
-                    ...CPNS_TAXONOMY.TWK,
-                    ...CPNS_TAXONOMY.TIU,
-                    ...CPNS_TAXONOMY.TKP,
-                  ]
-              ).map((node) => (
+              {activeTaxonomyNodes.map((node) => (
                 <option key={node.subCategory} value={node.subCategory}>
                   {node.subCategory}
+                </option>
+              ))}
+            </select>
+          )}
+
+          {/* Sub-Sub Category Select (CPNS only) */}
+          {program === "CPNS" && (
+            <select
+              value={subSubCategoryFilter}
+              onChange={(e) =>
+                resetPageAnd(() => setSubSubCategoryFilter(e.target.value))
+              }
+              className="max-w-[250px] rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 focus:border-blue-500 focus:outline-none"
+            >
+              <option value="ALL">Semua Sub-Sub Kategori</option>
+              {subSubCategoryOptions.map((subSub) => (
+                <option key={subSub} value={subSub}>
+                  {subSub}
                 </option>
               ))}
             </select>
@@ -878,15 +933,18 @@ export function AdminBankSoalClient({
               }
               className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 focus:border-blue-500 focus:outline-none"
             >
-              <option value="ALL">Semua Sumber PDF (3 Buku)</option>
+              <option value="ALL">Semua Sumber (PDF & Modul)</option>
               <option value="Bintang Wahyu">
-                Bintang Wahyu ({summary.byBook["Bintang Wahyu"].total})
+                Bintang Wahyu ({facetCounts.byBook["Bintang Wahyu"]})
               </option>
               <option value="Grasindo">
-                Grasindo ({summary.byBook.Grasindo.total})
+                Grasindo ({facetCounts.byBook.Grasindo})
               </option>
               <option value="Garuda Eduka">
-                Garuda Eduka ({summary.byBook["Garuda Eduka"].total})
+                Garuda Eduka ({facetCounts.byBook["Garuda Eduka"]})
+              </option>
+              <option value="Modul Materi">
+                Modul Materi ({facetCounts.byBook["Modul Materi"] ?? 0})
               </option>
             </select>
           )}
@@ -905,10 +963,10 @@ export function AdminBankSoalClient({
           >
             <option value="ALL">Semua Lokasi Penggunaan</option>
             <option value="MODUL">
-              Sudah Digunakan di Modul ({summary.usedInModul})
+              Sudah Digunakan di Modul ({facetCounts.target.usedInModul})
             </option>
             <option value="PAKET_SOAL">
-              Sudah Digunakan di Paket Soal ({summary.usedInPaket})
+              Sudah Digunakan di Paket Soal ({facetCounts.target.usedInPaket})
             </option>
           </select>
 
@@ -924,19 +982,19 @@ export function AdminBankSoalClient({
           >
             <option value="ALL">Semua Status Reviu</option>
             <option value="FLAGGED">
-              Ditandai ({summary.review.flagged})
+              Ditandai ({facetCounts.review.flagged})
             </option>
             <option value="NEEDS_FIX">
-              Perlu Perbaikan ({summary.review.needsFix})
+              Perlu Perbaikan ({facetCounts.review.needsFix})
             </option>
             <option value="REVIEWED_OK">
-              Sudah Oke ({summary.review.reviewedOk})
+              Sudah Oke ({facetCounts.review.reviewedOk})
             </option>
             <option value="WITH_NOTE">
-              Ada Keterangan ({summary.review.withNote})
+              Ada Keterangan ({facetCounts.review.withNote})
             </option>
             <option value="UNREVIEWED">
-              Belum Direviu ({summary.review.unreviewed})
+              Belum Direviu ({facetCounts.review.unreviewed})
             </option>
           </select>
         </div>
@@ -949,7 +1007,7 @@ export function AdminBankSoalClient({
       {items.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
           <p className="text-sm font-semibold text-slate-700">
-            Tidak ada soal PDF yang sesuai dengan filter.
+            Tidak ada soal yang sesuai dengan filter.
           </p>
           <p className="mt-1 text-xs text-slate-500">
             Coba ubah filter status, kategori, sumber buku, filter reviu, atau kata kunci pencarian.
@@ -1033,9 +1091,9 @@ export function AdminBankSoalClient({
                       </span>
                     )}
                     <span className="text-xs font-medium text-slate-500">
-                      {q.sectionTitle} · No. {q.questionNumber} (Hal.{" "}
-                      {q.sourcePage}
-                      {q.answerPage ? ` · Pemb. Hal. ${q.answerPage}` : ""})
+                      {q.sourceBook === "Modul Materi"
+                        ? `${q.sectionTitle} · No. ${q.questionNumber}`
+                        : `${q.sectionTitle} · No. ${q.questionNumber} (Hal. ${q.sourcePage}${q.answerPage ? ` · Pemb. Hal. ${q.answerPage}` : ""})`}
                     </span>
                     {(q.subCategory || q.subSubCategory) && (
                       <div className="flex flex-wrap items-center gap-1">
@@ -1159,8 +1217,18 @@ export function AdminBankSoalClient({
                     Pertanyaan
                   </p>
                   <p className="text-sm font-medium leading-relaxed text-slate-900 whitespace-pre-line">
-                    {q.questionText}
+                    <MathText text={q.questionText} />
                   </p>
+                  {q.imageUrl && (
+                    <div className="pt-2">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={q.imageUrl}
+                        alt={`Gambar soal ${q.id}`}
+                        className="max-h-72 rounded-xl border border-slate-200 bg-white object-contain p-2"
+                      />
+                    </div>
+                  )}
                 </div>
 
                 {/* Toggle Bar: Pilihan Ganda & Pembahasan */}
@@ -1255,7 +1323,9 @@ export function AdminBankSoalClient({
                                 {opt.key}
                               </span>
                               <span className="leading-relaxed">
-                                {opt.text || (
+                                {opt.text ? (
+                                  <MathText text={opt.text} />
+                                ) : (
                                   <em className="text-slate-400">
                                     (opsi tidak terbaca)
                                   </em>
@@ -1287,8 +1357,11 @@ export function AdminBankSoalClient({
                       Pembahasan
                     </p>
                     <p className="text-xs leading-relaxed text-slate-700 whitespace-pre-line">
-                      {q.explanation ||
-                        "Pembahasan tidak tersedia di halaman terkait."}
+                      {q.explanation ? (
+                        <MathText text={q.explanation} />
+                      ) : (
+                        "Pembahasan tidak tersedia di halaman terkait."
+                      )}
                     </p>
                   </div>
                 )}

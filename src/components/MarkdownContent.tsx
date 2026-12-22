@@ -1,4 +1,5 @@
 import React from "react";
+import { MathText } from "./MathText";
 
 function formatInline(text: string): React.ReactNode[] {
   const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
@@ -6,18 +7,18 @@ function formatInline(text: string): React.ReactNode[] {
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
         <strong key={i} className="font-semibold text-slate-900">
-          {part.slice(2, -2)}
+          <MathText text={part.slice(2, -2)} />
         </strong>
       );
     }
     if (part.startsWith("*") && part.endsWith("*")) {
       return (
         <em key={i} className="italic">
-          {part.slice(1, -1)}
+          <MathText text={part.slice(1, -1)} />
         </em>
       );
     }
-    return part;
+    return <MathText key={i} text={part} />;
   });
 }
 
