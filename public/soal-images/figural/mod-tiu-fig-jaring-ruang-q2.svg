@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="290" viewBox="0 0 680 290">
+  <rect width="680" height="290" rx="12" fill="#f8fafc"/>
+  <rect x="230" y="14" width="220" height="132" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <polygon points="340,34 295,108 365,116" fill="#eff6ff" stroke="#0f172a" stroke-width="2"/>
+      <polygon points="340,34 365,116 392,90" fill="#dbeafe" stroke="#0f172a" stroke-width="2"/>
+      <line x1="295" y1="108" x2="322" y2="82" stroke="#0f172a" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="322" y1="82" x2="392" y2="90" stroke="#0f172a" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="340" y1="34" x2="322" y2="82" stroke="#0f172a" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <text x="340" y="138" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">Limas Segiempat Beraturan</text>
+<rect x="23" y="162" width="114" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <text x="35" y="183" font-family="sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">A</text>
+      <rect x="68" y="214" width="24" height="24" fill="#dbeafe" stroke="#0f172a" stroke-width="1.7"/><polygon points="68,214 92,214 80,192" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+       <polygon points="92,214 92,238 114,226" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+       <polygon points="68,238 92,238 80,260" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+  <rect x="153" y="162" width="114" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <text x="165" y="183" font-family="sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">B</text>
+      <rect x="198" y="214" width="24" height="24" fill="#dbeafe" stroke="#0f172a" stroke-width="1.7"/><polygon points="198,214 222,214 210,192" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+       <polygon points="222,214 222,238 244,226" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+       <polygon points="198,214 198,238 176,226" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+       <polygon points="198,214 210,192 184,196" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+  <rect x="283" y="162" width="114" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <text x="295" y="183" font-family="sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">C</text>
+      <rect x="322" y="216" width="20" height="20" fill="#dbeafe" stroke="#0f172a" stroke-width="1.7"/>
+      <polygon points="342,216 362,216 352,198" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+      <polygon points="342,236 362,236 352,254" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+      <polygon points="322,216 342,216 332,198" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+  <rect x="413" y="162" width="114" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <text x="425" y="183" font-family="sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">D</text>
+      <rect x="458" y="214" width="24" height="24" fill="#dbeafe" stroke="#0f172a" stroke-width="1.7"/><polygon points="458,214 482,214 470,192" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+       <polygon points="482,214 482,238 504,226" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+       <polygon points="458,238 482,238 470,260" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+       <polygon points="458,214 458,238 436,226" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+  <rect x="543" y="162" width="114" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <text x="555" y="183" font-family="sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">E</text>
+      <circle cx="600" cy="226" r="14" fill="#dbeafe" stroke="#0f172a" stroke-width="1.7"/>
+      <rect x="586" y="240" width="28" height="16" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+</svg>

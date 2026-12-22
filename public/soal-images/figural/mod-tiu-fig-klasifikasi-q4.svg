@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="168" viewBox="0 0 680 168">
+  <rect width="680" height="168" rx="12" fill="#f8fafc"/>
+  <rect x="23" y="28" width="114" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <text x="35" y="49" font-family="sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">A</text>
+      <g transform="translate(80,92) rotate(0)">
+        <rect x="-26" y="-26" width="52" height="52" rx="6" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+        <circle cx="-18" cy="-18" r="5" fill="#1d4ed8"/>
+        <g transform="translate(0,-18) rotate(90)">
+    <line x1="0" y1="9.9" x2="0" y2="-9.9" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+    <polygon points="0,-12.100000000000001 -6,-5.5 6,-5.5" fill="#0f172a"/>
+  </g>
+      </g>
+  <rect x="153" y="28" width="114" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <text x="165" y="49" font-family="sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">B</text>
+      <g transform="translate(210,92) rotate(90)">
+        <rect x="-26" y="-26" width="52" height="52" rx="6" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+        <circle cx="-18" cy="-18" r="5" fill="#1d4ed8"/>
+        <g transform="translate(0,-18) rotate(90)">
+    <line x1="0" y1="9.9" x2="0" y2="-9.9" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+    <polygon points="0,-12.100000000000001 -6,-5.5 6,-5.5" fill="#0f172a"/>
+  </g>
+      </g>
+  <rect x="283" y="28" width="114" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <text x="295" y="49" font-family="sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">C</text>
+      <g transform="translate(340,92) rotate(180)">
+        <rect x="-26" y="-26" width="52" height="52" rx="6" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+        <circle cx="-18" cy="-18" r="5" fill="#1d4ed8"/>
+        <g transform="translate(0,-18) rotate(90)">
+    <line x1="0" y1="9.9" x2="0" y2="-9.9" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+    <polygon points="0,-12.100000000000001 -6,-5.5 6,-5.5" fill="#0f172a"/>
+  </g>
+      </g>
+  <rect x="413" y="28" width="114" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <text x="425" y="49" font-family="sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">D</text>
+      <g transform="translate(470,92) rotate(270)">
+        <rect x="-26" y="-26" width="52" height="52" rx="6" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+        <circle cx="-18" cy="-18" r="5" fill="#1d4ed8"/>
+        <g transform="translate(0,-18) rotate(90)">
+    <line x1="0" y1="9.9" x2="0" y2="-9.9" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+    <polygon points="0,-12.100000000000001 -6,-5.5 6,-5.5" fill="#0f172a"/>
+  </g>
+      </g>
+  <rect x="543" y="28" width="114" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <text x="555" y="49" font-family="sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">E</text>
+      <g transform="translate(600,92) rotate(0)">
+        <rect x="-26" y="-26" width="52" height="52" rx="6" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+        <circle cx="-18" cy="-18" r="5" fill="#1d4ed8"/>
+        <g transform="translate(0,-18) rotate(-90)">
+    <line x1="0" y1="9.9" x2="0" y2="-9.9" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+    <polygon points="0,-12.100000000000001 -6,-5.5 6,-5.5" fill="#0f172a"/>
+  </g>
+      </g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="168" viewBox="0 0 680 168">
+  <rect width="680" height="168" rx="12" fill="#f8fafc"/>
+  <rect x="23" y="28" width="114" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <text x="35" y="49" font-family="sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">A</text>
+      <circle cx="70" cy="92" r="17" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+          <circle cx="90" cy="92" r="17" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+  <rect x="153" y="28" width="114" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <text x="165" y="49" font-family="sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">B</text>
+      <rect x="178" y="74" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+          <circle cx="228" cy="96" r="14" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+  <rect x="283" y="28" width="114" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <text x="295" y="49" font-family="sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">C</text>
+      <rect x="316" y="74" width="30" height="30" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+          <polygon points="350.0,76.0 367.3,106.0 332.7,106.0" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+  <rect x="413" y="28" width="114" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <text x="425" y="49" font-family="sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">D</text>
+      <polygon points="477.6,107.6 446.4,107.6 446.4,76.4 477.6,76.4" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+          <circle cx="482" cy="92" r="16" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+  <rect x="543" y="28" width="114" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <text x="555" y="49" font-family="sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">E</text>
+      <polygon points="592.0,72.0 612.9,87.2 604.9,111.8 579.1,111.8 571.1,87.2" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+        <rect x="598" y="76" width="28" height="28" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+</svg>

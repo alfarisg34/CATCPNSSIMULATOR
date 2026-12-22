@@ -50,6 +50,7 @@ export async function GET(req: NextRequest) {
       sourceRaw === "Bintang Wahyu" ||
       sourceRaw === "Grasindo" ||
       sourceRaw === "Garuda Eduka" ||
+      sourceRaw === "1000 Soal SKD CPNS 2025" ||
       sourceRaw === "Pelatihan PBJP Level-1" ||
       sourceRaw === "Pusdiklat Pemerintahan RI — Tryout PBJP Level-1" ||
       sourceRaw === "Modul Materi"

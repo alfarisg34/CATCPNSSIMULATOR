@@ -143,6 +143,19 @@ export function ExampleQuizSection({
     );
   }
 
+  if (questions.length === 0) {
+    return (
+      <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-6 py-8 text-center">
+        <p className="text-sm font-semibold text-slate-700">
+          Contoh soal untuk sub-materi ini sedang dalam tahap kurasi.
+        </p>
+        <p className="mt-1 text-xs text-slate-500">
+          Silakan pelajari materi di atas atau lanjutkan ke bab induk maupun modul lainnya.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div ref={topRef} className="space-y-5">
       {renderPagination(false)}

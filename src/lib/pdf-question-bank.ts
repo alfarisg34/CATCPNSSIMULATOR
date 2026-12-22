@@ -3,6 +3,7 @@ export type BankSourceBook =
   | "Bintang Wahyu"
   | "Grasindo"
   | "Garuda Eduka"
+  | "1000 Soal SKD CPNS 2025"
   | "Pelatihan PBJP Level-1"
   | "Pusdiklat Pemerintahan RI — Tryout PBJP Level-1"
   | "Modul Materi";

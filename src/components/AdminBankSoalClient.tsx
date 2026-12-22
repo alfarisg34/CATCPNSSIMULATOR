@@ -58,6 +58,7 @@ const SOURCE_BADGE: Record<BankSourceBook, string> = {
   "Bintang Wahyu": "bg-amber-50 text-amber-800 border-amber-200",
   Grasindo: "bg-indigo-50 text-indigo-800 border-indigo-200",
   "Garuda Eduka": "bg-cyan-50 text-cyan-800 border-cyan-200",
+  "1000 Soal SKD CPNS 2025": "bg-teal-50 text-teal-800 border-teal-200",
   "Pelatihan PBJP Level-1": "bg-indigo-50 text-indigo-800 border-indigo-200",
   "Pusdiklat Pemerintahan RI — Tryout PBJP Level-1":
     "bg-violet-50 text-violet-800 border-violet-200",
@@ -602,6 +603,8 @@ export function AdminBankSoalClient({
             <span>·</span>
             <span>GE: {summary.byBook["Garuda Eduka"].total.toLocaleString("id-ID")}</span>
             <span>·</span>
+            <span>SKD25: {(summary.byBook["1000 Soal SKD CPNS 2025"]?.total ?? 0).toLocaleString("id-ID")}</span>
+            <span>·</span>
             <span>Modul: {(summary.byBook["Modul Materi"]?.total ?? 0).toLocaleString("id-ID")}</span>
           </div>
         </div>
@@ -942,6 +945,9 @@ export function AdminBankSoalClient({
               </option>
               <option value="Garuda Eduka">
                 Garuda Eduka ({facetCounts.byBook["Garuda Eduka"]})
+              </option>
+              <option value="1000 Soal SKD CPNS 2025">
+                1000 Soal SKD CPNS 2025 ({facetCounts.byBook["1000 Soal SKD CPNS 2025"] ?? 0})
               </option>
               <option value="Modul Materi">
                 Modul Materi ({facetCounts.byBook["Modul Materi"] ?? 0})

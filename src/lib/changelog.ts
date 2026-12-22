@@ -24,6 +24,38 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.17.0",
+    date: "2026-12-22",
+    type: "MINOR",
+    title: "Integrasi Bank Soal SKD 2025, Pembersihan Duplikat Contoh Soal Modul & 35 Aset Figural SVG",
+    items: [
+      {
+        tag: "CONTENT",
+        title: "Ekstraksi & Deduplikasi 3 Lapis Buku 1000 Soal SKD CPNS 2025 (+137 Soal Unik)",
+        description:
+          "Menambahkan 137 butir soal bersih unik hasil OCR halaman & dekode tabel skor TKP (24 TWK, 23 TIU, 90 TKP) sebagai sumber 1000 Soal SKD CPNS 2025 di src/lib/pdf-question-bank.json (total 2.693 soal), lengkap dengan badge, ringkasan, dan opsi filter di /admin/soal serta /api/admin/bank-soal.",
+      },
+      {
+        tag: "FIX",
+        title: "Penghapusan Total Duplikat & Soal Template pada 113 Modul Belajar CPNS",
+        description:
+          "Mengganti seluruh soal template berulang ([Latihan ... #N] / [Studi Kasus ... #N]) pada 94 modul daun (target 5 soal unik/modul) dan 19 modul induk (20 soal gabungan proporsional dari modul di bawahnya) melalui scripts/assign-module-questions.mjs dengan hasil 0 duplikat internal, 0 duplikat antar modul daun, dan 0 template tersisa.",
+      },
+      {
+        tag: "FEAT",
+        title: "Kurasi 166 Soal Penutup Kekurangan & 35 Gambar Figural SVG Terverifikasi",
+        description:
+          "Melengkapi seluruh 38 modul daun dan 2 bab induk yang sebelumnya masih kekurangan stok bank soal menggunakan 166 soal terkurasi (TWK, TKP, TIU teks, dan 35 soal Figural beserta 35 aset SVG di public/soal-images/figural/ untuk Klasifikasi, Seri, Analogi, Irama, Geometri Visual, Jaring Kubus, dan Jaring Bangun Ruang) hingga 100% modul terisi penuh.",
+      },
+      {
+        tag: "UX",
+        title: "Empty-State Informatif pada Latihan Contoh Soal Modul",
+        description:
+          "Menambahkan tampilan kondisi kosong yang rapi di src/components/ExampleQuizSection.tsx apabila suatu modul belum memiliki butir soal latihan.",
+      },
+    ],
+  },
+  {
     version: "1.16.0",
     date: "2026-12-22",
     type: "MINOR",

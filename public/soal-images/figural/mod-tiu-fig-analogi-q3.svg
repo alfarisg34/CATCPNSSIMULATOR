@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="290" viewBox="0 0 680 290">
+  <rect width="680" height="290" rx="12" fill="#f8fafc"/>
+  <rect x="20" y="20" width="124" height="106" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <polygon points="82.0,45.0 106.2,87.0 57.8,87.0" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+        
+      <text x="163" y="79" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#1d4ed8">→</text>
+      <rect x="182" y="20" width="124" height="106" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <polygon points="244.0,45.0 272.0,73.0 244.0,101.0 216.0,73.0" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+        <line x1="244" y1="45" x2="244" y2="101" stroke="#1d4ed8" stroke-width="2.2"/>
+      <text x="340" y="80" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#0f172a">::</text>
+      <rect x="374" y="20" width="124" height="106" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <polygon points="436.0,45.0 462.6,64.3 452.5,95.7 419.5,95.7 409.4,64.3" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+        
+      <text x="517" y="79" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#1d4ed8">→</text>
+      <rect x="536" y="20" width="124" height="106" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="598" y="82" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="#1d4ed8">?</text>
+<rect x="23" y="158" width="114" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <text x="35" y="179" font-family="sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">A</text>
+      <polygon points="80.0,194.0 106.6,213.3 96.5,244.7 63.5,244.7 53.4,213.3" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+        <line x1="80" y1="194" x2="80" y2="250" stroke="#1d4ed8" stroke-width="2.2"/>
+  <rect x="153" y="158" width="114" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <text x="165" y="179" font-family="sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">B</text>
+      <polygon points="210.0,194.0 234.2,208.0 234.2,236.0 210.0,250.0 185.8,236.0 185.8,208.0" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+        
+  <rect x="283" y="158" width="114" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <text x="295" y="179" font-family="sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">C</text>
+      <polygon points="340.0,194.0 361.9,204.5 367.3,228.2 352.1,247.2 327.9,247.2 312.7,228.2 318.1,204.5" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+        <line x1="340" y1="194" x2="340" y2="250" stroke="#1d4ed8" stroke-width="2.2"/>
+  <rect x="413" y="158" width="114" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <text x="425" y="179" font-family="sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">D</text>
+      <polygon points="470.0,194.0 494.2,208.0 494.2,236.0 470.0,250.0 445.8,236.0 445.8,208.0" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+        <line x1="470" y1="194" x2="470" y2="250" stroke="#1d4ed8" stroke-width="2.2"/>
+  <rect x="543" y="158" width="114" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <text x="555" y="179" font-family="sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">E</text>
+      <polygon points="600.0,194.0 628.0,222.0 600.0,250.0 572.0,222.0" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+        <line x1="600" y1="194" x2="600" y2="250" stroke="#1d4ed8" stroke-width="2.2"/>
+</svg>
