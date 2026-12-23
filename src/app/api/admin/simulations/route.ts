@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { invalidateSimulationCatalogCache } from "@/lib/simulation-catalog";
 
 export async function POST(req: NextRequest) {
   const user = await getSessionUser();
@@ -70,5 +71,6 @@ export async function POST(req: NextRequest) {
     },
   });
 
+  invalidateSimulationCatalogCache();
   return NextResponse.json({ simulation }, { status: 201 });
 }

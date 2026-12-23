@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { invalidateBankSoalCache } from "@/lib/pdf-question-bank";
+import { invalidateSimulationCatalogCache } from "@/lib/simulation-catalog";
 import { prisma } from "@/lib/prisma";
 import { SkdCategory } from "@prisma/client";
 
@@ -66,5 +67,6 @@ export async function POST(
   });
 
   invalidateBankSoalCache();
+  invalidateSimulationCatalogCache();
   return NextResponse.json({ question }, { status: 201 });
 }

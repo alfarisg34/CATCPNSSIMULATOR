@@ -59,6 +59,7 @@ Menyimpan struktur kurikulum materi 3 tingkat (Bab → Sub-Bab → Sub-Sub-Bab, 
 - `isRestricted` (`Boolean`, default `false`)
 - `createdAt` (`DateTime`)
 - Relasi: `parent`, `children`, `exampleQuestions` (`ExampleQuestion[]`), `progresses` (`ModuleProgress[]`), `allowedUsers` (`ModuleAccess[]`)
+- Index: `@@index([parentId])`, `@@index([level, category, order])`
 
 ### 3.3 `ModuleProgress`
 Mencatat status penyelesaian modul per pengguna.
@@ -78,6 +79,7 @@ Bank soal latihan per modul (**20 soal gabungan proporsional** di 19 modul induk
 - `correctOption` (`String?`, `null` untuk TKP)
 - `optionScores` (`Json?`, bobot `1–5` untuk TKP)
 - `order` (`Int`)
+- Index: `@@index([moduleId, order])`
 
 ### 3.5 `Simulation`
 Paket ujian simulasi CAT.
@@ -100,10 +102,11 @@ Butir soal di dalam sebuah paket `Simulation`.
 - `category` (`SkdCategory`), `subtopic` (`String?`)
 - `questionText`, `imageUrl?`, `optionA`..`optionE`, `correctOption?`, `optionScores?`, `explanation`, `order`
 - Relasi: `answers` (`AttemptAnswer[]`)
+- Index: `@@index([simulationId, order])`, `@@index([simulationId, category])`
 
 ### 3.7 `SimulationAttempt` & `AttemptAnswer`
 Mencatat sesi pengerjaan simulasi oleh peserta dan jawaban per butir soal.
-- `SimulationAttempt`: `userId`, `simulationId`, `status`, `startedAt`, `completedAt?`, `twkScore?`, `tiuScore?`, `tkpScore?`, `totalScore?`, `passed?`.
+- `SimulationAttempt`: `userId`, `simulationId`, `status`, `startedAt`, `completedAt?`, `twkScore?`, `tiuScore?`, `tkpScore?`, `totalScore?`, `passed?` (Index: `@@index([userId, status, startedAt])`, `@@index([userId, simulationId, status])`).
 - `AttemptAnswer`: `attemptId`, `questionId`, `selectedOption?`, `isCorrect?`, `scoreEarned` (unique `[attemptId, questionId]`).
 
 ### 3.8 `UploadedPdf`
@@ -130,8 +133,8 @@ Menyimpan hasil penyuntingan langsung butir soal Bank Soal PDF dari `/admin/soal
 
 ### 3.11 `SimulationAccess` & `ModuleAccess`
 Mengatur hak akses eksklusif per akun peserta (`User`) apabila `Simulation.isRestricted = true` atau `Module.isRestricted = true`.
-- `SimulationAccess`: `id`, `simulationId` (FK → `Simulation`), `userId` (FK → `User`), `@@unique([simulationId, userId])`.
-- `ModuleAccess`: `id`, `moduleId` (FK → `Module`), `userId` (FK → `User`), `@@unique([moduleId, userId])`.
+- `SimulationAccess`: `id`, `simulationId` (FK → `Simulation`), `userId` (FK → `User`), `@@unique([simulationId, userId])`, `@@index([userId])`.
+- `ModuleAccess`: `id`, `moduleId` (FK → `Module`), `userId` (FK → `User`), `@@unique([moduleId, userId])`, `@@index([userId])`.
 
 ### 3.12 `UserActivityLog`
 Mencatat riwayat aktivitas pengguna untuk pemantauan di `/admin/log`.

@@ -38,7 +38,7 @@ Antarmuka **CAT CPNS 2026** mengusung gaya **Clean Academic & Professional Gover
 1. **Sidebar Navigasi Kiri (`AppNavbar.tsx`) & Landing Page (`LandingPage.tsx`):**
    - Landing page publik di `/` menampilkan header sticky dengan menu anchor beranimasi *smooth scroll* + indikator aktif (*scroll-spy*), hero CTA menuju `/login` & WhatsApp Admin (`082288128811`), serta kartu menuju Live Uji Coba `/uji-coba`.
    - Navigasi aplikasi setelah login bersifat responsif: drawer pada mobile (`md:hidden`) dan sidebar tetap di desktop (`md:w-64`, dapat diciutkan menjadi `md:w-20` dengan state tersimpan di `localStorage`).
-   - Memisahkan tampilan menu **Peserta** (`Dashboard` di `/dashboard`, `Materi SKD`, `Simulasi CAT`, `Cek Passing Grade`, `Profil`) dan **Admin** (`Akun`, dropdown `Modul` [CPNS/PBJP], dropdown `Paket Soal` [CPNS/PBJP], dropdown `Soal` [CPNS/PBJP], `Changelog`, `Profil`).
+   - Memisahkan tampilan menu **Peserta** (`Dashboard` di `/dashboard`, `Materi SKD`, `Simulasi CAT`, `Cek Passing Grade`, `Profil`) dan **Admin** (`Akun`, dropdown `Modul` [CPNS/PBJP], dropdown `Paket Soal` [CPNS/PBJP], dropdown `Soal` [CPNS/PBJP], `Changelog`, `Profil`), serta dilengkapi skeleton transisi (`PageLoadingSkeleton.tsx` via `loading.tsx`) pada rute utama peserta.
 2. **Sidebar Kurikulum Materi (`MateriSidebar.tsx`):**
    - Pohon navigasi 3 tingkat dengan toggle expand/collapse per kategori (`TWK`, `TIU`, `TKP`), Bab, dan `Aspek-Aspek TKP`.
    - Menampilkan estimasi durasi belajar ringkas (`~21m`, `~1j 20m`) dan indikator selesai.

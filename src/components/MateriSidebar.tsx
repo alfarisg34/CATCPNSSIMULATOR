@@ -113,6 +113,7 @@ export function MateriSidebar({ modules, completedIds }: MateriSidebarProps) {
       <div className="flex items-center justify-between px-1 pb-2 border-b border-slate-100">
         <Link
           href="/materi"
+          prefetch={false}
           onClick={() => setMobileOpen(false)}
           className="inline-flex items-center gap-2 text-xs font-bold text-slate-900 hover:text-blue-800"
         >
@@ -198,6 +199,7 @@ export function MateriSidebar({ modules, completedIds }: MateriSidebarProps) {
                           )}
                           <Link
                             href={`/materi/${bab.slug}`}
+                            prefetch={false}
                             onClick={() => setMobileOpen(false)}
                             className={`flex-1 flex items-center justify-between gap-1.5 rounded-lg px-2 py-1.5 text-xs transition-colors ${
                               babActive
@@ -245,6 +247,7 @@ export function MateriSidebar({ modules, completedIds }: MateriSidebarProps) {
                                     )}
                                     <Link
                                       href={`/materi/${sub.slug}`}
+                                      prefetch={false}
                                       onClick={() => setMobileOpen(false)}
                                       className={`flex-1 flex items-center justify-between gap-1.5 rounded-lg px-2 py-1.5 text-[11px] transition-colors ${
                                         subActive
@@ -276,6 +279,7 @@ export function MateriSidebar({ modules, completedIds }: MateriSidebarProps) {
                                           <Link
                                             key={ss.id}
                                             href={`/materi/${ss.slug}`}
+                                            prefetch={false}
                                             onClick={() => setMobileOpen(false)}
                                             className={`flex items-center justify-between gap-1 rounded-lg px-2 py-1 text-[11px] transition-colors ${
                                               ssActive

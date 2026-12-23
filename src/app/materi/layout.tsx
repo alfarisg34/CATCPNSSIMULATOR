@@ -1,7 +1,9 @@
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
-import { getCachedModuleCatalog } from "@/lib/module-catalog";
+import {
+  getCachedModuleCatalog,
+  getUserCompletedModuleIds,
+} from "@/lib/module-catalog";
 import { filterVisibleModules } from "@/lib/simulation-access";
 import { AppNavbar } from "@/components/AppNavbar";
 import { MateriSidebar } from "@/components/MateriSidebar";
@@ -14,12 +16,9 @@ export default async function MateriLayout({
   const user = await getSessionUser();
   if (!user) redirect("/login");
 
-  const [allCatalog, progresses] = await Promise.all([
+  const [allCatalog, completedIds] = await Promise.all([
     getCachedModuleCatalog(),
-    prisma.moduleProgress.findMany({
-      where: { userId: user.userId },
-      select: { moduleId: true },
-    }),
+    getUserCompletedModuleIds(user.userId),
   ]);
 
   const catalog = filterVisibleModules(allCatalog, user.userId, user.role, user.hasCpnsAccess, user.hasPbjpAccess, user.allowedProgramCodes);
@@ -33,8 +32,6 @@ export default async function MateriLayout({
     parentId: m.parentId,
     estimatedMinutes: m.subtreeMinutes,
   }));
-
-  const completedIds = progresses.map((p) => p.moduleId);
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-slate-50">

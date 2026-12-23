@@ -11,11 +11,15 @@ import {
   Target,
 } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
-import { getCachedModuleCatalog } from "@/lib/module-catalog";
 import {
-  buildVisibleSimulationsWhere,
-  filterVisibleModules,
-} from "@/lib/simulation-access";
+  getCachedModuleCatalog,
+  getCachedModuleDetail,
+} from "@/lib/module-catalog";
+import { filterVisibleModules } from "@/lib/simulation-access";
+import {
+  filterVisibleSimulations,
+  getCachedSimulationCatalog,
+} from "@/lib/simulation-catalog";
 import { resolveSimulationsForModule } from "@/lib/module-simulations";
 import { prisma } from "@/lib/prisma";
 import { formatStudyDuration } from "@/lib/study-time";
@@ -30,52 +34,50 @@ export default async function ModuleDetailPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const user = await getSessionUser();
-  if (!user) redirect("/login");
-
   const { slug } = await params;
 
-  const [allCatalog, mod] = await Promise.all([
+  const [user, allCatalog, mod, allSimulations] = await Promise.all([
+    getSessionUser(),
     getCachedModuleCatalog(),
-    prisma.module.findUnique({
-      where: { slug },
-      select: {
-        id: true,
-        slug: true,
-        title: true,
-        category: true,
-        level: true,
-        description: true,
-        content: true,
-        materialPdfUrls: true,
-        parent: {
-          select: {
-            slug: true,
-            title: true,
-            parent: { select: { slug: true, title: true } },
-          },
-        },
-        children: {
-          orderBy: { order: "asc" },
-          select: {
-            id: true,
-            slug: true,
-            title: true,
-            _count: { select: { exampleQuestions: true } },
-          },
-        },
-        exampleQuestions: {
-          orderBy: { order: "asc" },
-        },
-      },
-    }),
+    getCachedModuleDetail(slug),
+    getCachedSimulationCatalog(),
   ]);
 
-  const catalog = filterVisibleModules(allCatalog, user.userId, user.role, user.hasCpnsAccess, user.hasPbjpAccess, user.allowedProgramCodes);
+  if (!user) redirect("/login");
+
+  const catalog = filterVisibleModules(
+    allCatalog,
+    user.userId,
+    user.role,
+    user.hasCpnsAccess,
+    user.hasPbjpAccess,
+    user.allowedProgramCodes
+  );
 
   if (!mod || !catalog.some((m) => m.id === mod.id)) notFound();
 
-  const [progress, linkedSimsRaw] = await Promise.all([
+  const linkMeta = resolveSimulationsForModule({
+    slug: mod.slug,
+    parentSlug: mod.parent?.slug ?? null,
+    rootSlug: mod.parent?.parent?.slug ?? null,
+  });
+
+  const visibleSims = filterVisibleSimulations(
+    allSimulations,
+    user.userId,
+    user.role,
+    user.hasCpnsAccess,
+    user.hasPbjpAccess,
+    user.allowedProgramCodes
+  );
+  const targetSlugSet = new Set(linkMeta.simulationSlugs);
+  const linkedSimsRaw =
+    targetSlugSet.size > 0
+      ? visibleSims.filter((s) => targetSlugSet.has(s.slug))
+      : [];
+  const linkedSimIds = linkedSimsRaw.map((s) => s.id);
+
+  const [progress, linkedInProgress, linkedCompletedStats] = await Promise.all([
     prisma.moduleProgress.findUnique({
       where: {
         userId_moduleId: {
@@ -85,76 +87,29 @@ export default async function ModuleDetailPage({
       },
       select: { moduleId: true },
     }),
-    (() => {
-      const linkInfo = resolveSimulationsForModule({
-        slug: mod.slug,
-        parentSlug: mod.parent?.slug ?? null,
-        rootSlug: mod.parent?.parent?.slug ?? null,
-      });
-      if (linkInfo.simulationSlugs.length === 0) {
-        return Promise.resolve([]);
-      }
-      return prisma.simulation.findMany({
-        where: {
-          AND: [
-            buildVisibleSimulationsWhere(
-              user.userId,
-              user.role,
-              user.hasCpnsAccess,
-              user.hasPbjpAccess,
-              user.allowedProgramCodes
-            ),
-            { slug: { in: linkInfo.simulationSlugs } },
-          ],
-        },
-        select: {
-          id: true,
-          slug: true,
-          title: true,
-          description: true,
-          program: true,
-          durationMinutes: true,
-          passingGradeTwk: true,
-          passingGradeTiu: true,
-          passingGradeTkp: true,
-          passingGradeTotal: true,
-          _count: { select: { questions: true } },
-        },
-        orderBy: { createdAt: "asc" },
-      });
-    })(),
-  ]);
-
-  const linkMeta = resolveSimulationsForModule({
-    slug: mod.slug,
-    parentSlug: mod.parent?.slug ?? null,
-    rootSlug: mod.parent?.parent?.slug ?? null,
-  });
-
-  const linkedSimIds = linkedSimsRaw.map((s) => s.id);
-  const [linkedInProgress, linkedCompletedStats] =
     linkedSimIds.length > 0
-      ? await Promise.all([
-          prisma.simulationAttempt.findMany({
-            where: {
-              userId: user.userId,
-              simulationId: { in: linkedSimIds },
-              status: "IN_PROGRESS",
-            },
-            select: { simulationId: true },
-          }),
-          prisma.simulationAttempt.groupBy({
-            by: ["simulationId"],
-            where: {
-              userId: user.userId,
-              simulationId: { in: linkedSimIds },
-              status: "COMPLETED",
-            },
-            _max: { totalScore: true },
-            _count: { _all: true },
-          }),
-        ])
-      : [[], []];
+      ? prisma.simulationAttempt.findMany({
+          where: {
+            userId: user.userId,
+            simulationId: { in: linkedSimIds },
+            status: "IN_PROGRESS",
+          },
+          select: { simulationId: true },
+        })
+      : Promise.resolve([]),
+    linkedSimIds.length > 0
+      ? prisma.simulationAttempt.groupBy({
+          by: ["simulationId"],
+          where: {
+            userId: user.userId,
+            simulationId: { in: linkedSimIds },
+            status: "COMPLETED",
+          },
+          _max: { totalScore: true },
+          _count: { _all: true },
+        })
+      : Promise.resolve([]),
+  ]);
 
   const inProgressSimSet = new Set(linkedInProgress.map((a) => a.simulationId));
   const simStatMap = new Map(
@@ -183,7 +138,7 @@ export default async function ModuleDetailPage({
       <div>
         {/* Breadcrumb */}
         <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-slate-500">
-          <Link href="/materi" className="text-blue-700 hover:underline">
+          <Link href="/materi" prefetch={false} className="text-blue-700 hover:underline">
             Materi SKD
           </Link>
           {mod.parent?.parent && (
@@ -191,6 +146,7 @@ export default async function ModuleDetailPage({
               <span>/</span>
               <Link
                 href={`/materi/${mod.parent.parent.slug}`}
+                prefetch={false}
                 className="text-blue-700 hover:underline"
               >
                 {mod.parent.parent.title}
@@ -202,6 +158,7 @@ export default async function ModuleDetailPage({
               <span>/</span>
               <Link
                 href={`/materi/${mod.parent.slug}`}
+                prefetch={false}
                 className="text-blue-700 hover:underline"
               >
                 {mod.parent.title}
@@ -255,6 +212,7 @@ export default async function ModuleDetailPage({
                 <Link
                   key={child.id}
                   href={`/materi/${child.slug}`}
+                  prefetch={false}
                   className="group flex items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 hover:border-blue-300 hover:bg-blue-50/40 transition-all"
                 >
                   <div className="min-w-0">
@@ -395,7 +353,7 @@ export default async function ModuleDetailPage({
           <div className="grid grid-cols-1 gap-3">
             {linkedSimsRaw.map((sim) => {
               const st = simStatMap.get(sim.id);
-              const qCount = sim._count.questions;
+              const qCount = sim.totalQuestions;
               const pgLabel =
                 sim.program === "PBJP" || sim.passingGradeTotal !== null
                   ? `PG ${sim.passingGradeTotal ?? Math.round(qCount * 5 * 0.65)}`
@@ -484,6 +442,7 @@ export default async function ModuleDetailPage({
         {prevMod ? (
           <Link
             href={`/materi/${prevMod.slug}`}
+            prefetch={false}
             className="w-full sm:w-auto inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -495,6 +454,7 @@ export default async function ModuleDetailPage({
         {nextMod && (
           <Link
             href={`/materi/${nextMod.slug}`}
+            prefetch={false}
             className="w-full sm:w-auto inline-flex items-center justify-end gap-2 rounded-xl bg-blue-800 px-4 py-2.5 text-xs font-semibold text-white hover:bg-blue-900"
           >
             Berikutnya: {nextMod.title}

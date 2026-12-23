@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { revalidateTag, unstable_cache } from "next/cache";
 import { SkdCategory } from "@prisma/client";
 import { invalidateBankSoalCache } from "@/lib/pdf-question-bank";
@@ -99,3 +100,103 @@ export function invalidateModuleCatalogCache() {
     // ignore outside request lifecycle
   }
 }
+
+export interface CachedModuleDetail {
+  id: string;
+  slug: string;
+  title: string;
+  category: SkdCategory;
+  level: number;
+  description: string;
+  content: string;
+  materialPdfUrls: unknown;
+  parent: {
+    slug: string;
+    title: string;
+    parent: { slug: string; title: string } | null;
+  } | null;
+  children: Array<{
+    id: string;
+    slug: string;
+    title: string;
+    _count: { exampleQuestions: number };
+  }>;
+  exampleQuestions: Array<{
+    id: string;
+    questionText: string;
+    imageUrl: string | null;
+    optionA: string;
+    optionB: string;
+    optionC: string;
+    optionD: string;
+    optionE: string;
+    correctOption: string | null;
+    optionScores: unknown;
+    explanation: string;
+  }>;
+}
+
+export const getCachedModuleDetail = unstable_cache(
+  async (slug: string): Promise<CachedModuleDetail | null> => {
+    return prisma.module.findUnique({
+      where: { slug },
+      select: {
+        id: true,
+        slug: true,
+        title: true,
+        category: true,
+        level: true,
+        description: true,
+        content: true,
+        materialPdfUrls: true,
+        parent: {
+          select: {
+            slug: true,
+            title: true,
+            parent: { select: { slug: true, title: true } },
+          },
+        },
+        children: {
+          orderBy: { order: "asc" },
+          select: {
+            id: true,
+            slug: true,
+            title: true,
+            _count: { select: { exampleQuestions: true } },
+          },
+        },
+        exampleQuestions: {
+          orderBy: { order: "asc" },
+          select: {
+            id: true,
+            questionText: true,
+            imageUrl: true,
+            optionA: true,
+            optionB: true,
+            optionC: true,
+            optionD: true,
+            optionE: true,
+            correctOption: true,
+            optionScores: true,
+            explanation: true,
+          },
+        },
+      },
+    });
+  },
+  ["module-detail-v1"],
+  {
+    revalidate: 3600,
+    tags: [MODULES_CATALOG_TAG],
+  }
+);
+
+export const getUserCompletedModuleIds = cache(
+  async (userId: string): Promise<string[]> => {
+    const progresses = await prisma.moduleProgress.findMany({
+      where: { userId },
+      select: { moduleId: true },
+    });
+    return progresses.map((p) => p.moduleId);
+  }
+);

@@ -12,16 +12,21 @@ import {
 import { DashboardAttemptsHistory } from "@/components/DashboardAttemptsHistory";
 import { getSessionUser } from "@/lib/auth";
 import { getCachedModuleCatalog } from "@/lib/module-catalog";
+import { filterVisibleModules } from "@/lib/simulation-access";
 import {
-  buildVisibleSimulationsWhere,
-  filterVisibleModules,
-} from "@/lib/simulation-access";
+  filterVisibleSimulations,
+  getCachedSimulationCatalog,
+} from "@/lib/simulation-catalog";
 import { prisma } from "@/lib/prisma";
 import { AppNavbar } from "@/components/AppNavbar";
 import { StartSimulationButton } from "@/components/StartSimulationButton";
 
 export default async function DashboardPage() {
-  const user = await getSessionUser();
+  const [user, allModules, allSimulations] = await Promise.all([
+    getSessionUser(),
+    getCachedModuleCatalog(),
+    getCachedSimulationCatalog(),
+  ]);
   if (!user) {
     redirect("/login");
   }
@@ -29,47 +34,30 @@ export default async function DashboardPage() {
     redirect("/admin/akun");
   }
 
-  const [allModules, simulations, attempts] = await Promise.all([
-    getCachedModuleCatalog(),
-    prisma.simulation.findMany({
-      where: buildVisibleSimulationsWhere(
-        user.userId,
-        user.role,
-        user.hasCpnsAccess,
-        user.hasPbjpAccess,
-        user.allowedProgramCodes
-      ),
-      select: {
-        id: true,
-        title: true,
-        description: true,
-        program: true,
-        durationMinutes: true,
-        isOfficialFormat: true,
-        passingGradeTwk: true,
-        passingGradeTiu: true,
-        passingGradeTkp: true,
-        _count: { select: { questions: true } },
-      },
-      orderBy: [{ isOfficialFormat: "desc" }, { createdAt: "asc" }],
-    }),
-    prisma.simulationAttempt.findMany({
-      where: { userId: user.userId },
-      select: {
-        id: true,
-        simulationId: true,
-        status: true,
-        startedAt: true,
-        twkScore: true,
-        tiuScore: true,
-        tkpScore: true,
-        totalScore: true,
-        passed: true,
-        simulation: { select: { title: true } },
-      },
-      orderBy: { startedAt: "desc" },
-    }),
-  ]);
+  const attempts = await prisma.simulationAttempt.findMany({
+    where: { userId: user.userId },
+    select: {
+      id: true,
+      simulationId: true,
+      status: true,
+      startedAt: true,
+      twkScore: true,
+      tiuScore: true,
+      tkpScore: true,
+      totalScore: true,
+      passed: true,
+    },
+    orderBy: { startedAt: "desc" },
+  });
+
+  const simulations = filterVisibleSimulations(
+    allSimulations,
+    user.userId,
+    user.role,
+    user.hasCpnsAccess,
+    user.hasPbjpAccess,
+    user.allowedProgramCodes
+  ).sort((a, b) => Number(b.isOfficialFormat) - Number(a.isOfficialFormat));
 
   const modules = filterVisibleModules(
     allModules,
@@ -80,8 +68,8 @@ export default async function DashboardPage() {
     user.allowedProgramCodes
   );
 
-  const visibleSimIds = new Set(simulations.map((s) => s.id));
-  const visibleAttempts = attempts.filter((a) => visibleSimIds.has(a.simulationId));
+  const simMap = new Map(simulations.map((s) => [s.id, s]));
+  const visibleAttempts = attempts.filter((a) => simMap.has(a.simulationId));
 
   const completedAttempts = visibleAttempts.filter(
     (a) => a.status === "COMPLETED"
@@ -423,7 +411,7 @@ export default async function DashboardPage() {
 
                   <div className="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
                     <span className="text-xs font-semibold text-slate-600">
-                      {sim._count.questions} Soal
+                      {sim.totalQuestions} Soal
                     </span>
                     <StartSimulationButton
                       simulationId={sim.id}
@@ -442,7 +430,7 @@ export default async function DashboardPage() {
             hasCpns={hasCpns}
             attempts={visibleAttempts.map((a) => ({
               id: a.id,
-              simulationTitle: a.simulation.title,
+              simulationTitle: simMap.get(a.simulationId)?.title ?? "Simulasi",
               status: a.status,
               twkScore: a.twkScore,
               tiuScore: a.tiuScore,

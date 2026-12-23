@@ -2,8 +2,10 @@ import { redirect } from "next/navigation";
 import { BookOpen, Lock } from "lucide-react";
 import { SkdCategory } from "@prisma/client";
 import { getSessionUser } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
-import { getCachedModuleCatalog } from "@/lib/module-catalog";
+import {
+  getCachedModuleCatalog,
+  getUserCompletedModuleIds,
+} from "@/lib/module-catalog";
 import { filterVisibleModules } from "@/lib/simulation-access";
 import { MateriCatalogClient } from "@/components/MateriCatalogClient";
 
@@ -24,17 +26,13 @@ export default async function MateriPage({
       ? (kategori as SkdCategory)
       : "ALL";
 
-  const [allCatalog, progresses] = await Promise.all([
+  const [allCatalog, completedIds] = await Promise.all([
     getCachedModuleCatalog(),
-    prisma.moduleProgress.findMany({
-      where: { userId: user.userId },
-      select: { moduleId: true },
-    }),
+    getUserCompletedModuleIds(user.userId),
   ]);
 
   const catalog = filterVisibleModules(allCatalog, user.userId, user.role, user.hasCpnsAccess, user.hasPbjpAccess, user.allowedProgramCodes);
 
-  const completedIds = progresses.map((p) => p.moduleId);
   const completedSet = new Set(completedIds);
 
   let totalMinutes = 0;

@@ -79,7 +79,9 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
 
   useEffect(() => {
     let cancelled = false;
+    let lastCheckedAt = Date.now();
     async function verifyActiveSession() {
+      lastCheckedAt = Date.now();
       try {
         const res = await fetch("/api/auth/me", { cache: "no-store" });
         if (!cancelled && res.status === 401) {
@@ -91,10 +93,12 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
     }
 
     const onFocus = () => {
-      verifyActiveSession();
+      if (Date.now() - lastCheckedAt >= 15000) {
+        verifyActiveSession();
+      }
     };
     window.addEventListener("focus", onFocus);
-    const intervalId = window.setInterval(verifyActiveSession, 30000);
+    const intervalId = window.setInterval(verifyActiveSession, 60000);
 
     return () => {
       cancelled = true;

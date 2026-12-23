@@ -61,7 +61,10 @@ export async function POST(req: NextRequest) {
     const ip = extractClientIp(req);
     const keys = buildRateLimitKeys(ip, username);
 
-    const currentLimit = await getLoginRateLimitStatus(keys);
+    const [currentLimit, initialUser] = await Promise.all([
+      getLoginRateLimitStatus(keys),
+      prisma.user.findUnique({ where: { username } }),
+    ]);
     if (currentLimit.isLocked) {
       return NextResponse.json(
         {
@@ -82,11 +85,13 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    await ensureSeeded();
-
-    const user = await prisma.user.findUnique({
-      where: { username },
-    });
+    let user = initialUser;
+    if (!user) {
+      await ensureSeeded();
+      user = await prisma.user.findUnique({
+        where: { username },
+      });
+    }
 
     const valid = user
       ? await verifyPassword(password, user.passwordHash)
@@ -126,7 +131,9 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    await clearLoginRateLimit(keys);
+    if (currentLimit.attemptsUsed > 0) {
+      await clearLoginRateLimit(keys);
+    }
 
     const sessionId = randomUUID();
     const now = new Date();

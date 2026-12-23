@@ -18,6 +18,7 @@ import {
   queryBankSoalPage,
 } from "@/lib/bank-soal-server";
 import { invalidateModuleCatalogCache } from "@/lib/module-catalog";
+import { invalidateSimulationCatalogCache } from "@/lib/simulation-catalog";
 
 const VALID_CATEGORIES: BankCategory[] = ["TWK", "TIU", "TKP", "PBJP"];
 const VALID_OPTIONS = ["A", "B", "C", "D", "E"] as const;
@@ -478,6 +479,9 @@ export async function PATCH(req: NextRequest) {
   if (exampleQuestionIds.length > 0) {
     invalidateModuleCatalogCache();
   }
+  if (simulationQuestionIds.length > 0) {
+    invalidateSimulationCatalogCache();
+  }
 
   const cachedResult = applyEditToBankCache(
     questionId,
@@ -667,6 +671,9 @@ export async function DELETE(req: NextRequest) {
 
   if (exampleQuestionIds.length > 0) {
     invalidateModuleCatalogCache();
+  }
+  if (simulationQuestionIds.length > 0) {
+    invalidateSimulationCatalogCache();
   }
 
   let summary = applyDeleteToBankCache(

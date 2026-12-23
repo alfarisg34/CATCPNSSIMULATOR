@@ -125,8 +125,7 @@ export default function LoginPage() {
         setLoading(false);
         return;
       }
-      router.push("/dashboard");
-      router.refresh();
+      router.replace("/dashboard");
     } catch {
       setError("Terjadi kesalahan jaringan. Silakan coba lagi.");
       setLoading(false);

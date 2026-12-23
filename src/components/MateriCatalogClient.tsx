@@ -294,7 +294,7 @@ export function MateriCatalogClient({
                   : "border-slate-200 hover:border-blue-300"
               }`}
             >
-              <Link href={`/materi/${mod.slug}`} className="block">
+              <Link href={`/materi/${mod.slug}`} prefetch={false} className="block">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span
@@ -331,6 +331,7 @@ export function MateriCatalogClient({
                 />
                 <Link
                   href={`/materi/${mod.slug}`}
+                  prefetch={false}
                   className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline"
                 >
                   <HelpCircle className="h-3.5 w-3.5" />

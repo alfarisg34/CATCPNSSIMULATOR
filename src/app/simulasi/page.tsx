@@ -3,7 +3,10 @@ import { redirect } from "next/navigation";
 import { CheckCircle2, History, ShieldAlert, XCircle } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { buildVisibleSimulationsWhere } from "@/lib/simulation-access";
+import {
+  filterVisibleSimulations,
+  getCachedSimulationCatalog,
+} from "@/lib/simulation-catalog";
 import { computeAttemptTimerState } from "@/lib/attempt-timer";
 import { AppNavbar } from "@/components/AppNavbar";
 import { getSimulationModuleFocus } from "@/lib/module-simulations";
@@ -32,10 +35,14 @@ export default async function SimulasiListPage({
 }: {
   searchParams: Promise<{ kategori?: string; tab?: string; bab?: string }>;
 }) {
-  const user = await getSessionUser();
+  const [user, allSimulations, resolvedSearchParams] = await Promise.all([
+    getSessionUser(),
+    getCachedSimulationCatalog(),
+    searchParams,
+  ]);
   if (!user) redirect("/login");
 
-  const { kategori, tab, bab } = await searchParams;
+  const { kategori, tab, bab } = resolvedSearchParams;
   const activeTab: SimCatalogTab = tab === "fokus" ? "FOKUS" : "TRYOUT";
   const initialBab = typeof bab === "string" && bab.trim() ? bab.trim() : "ALL";
   const activeFilter: "ALL" | SimCategoryTag =
@@ -47,42 +54,7 @@ export default async function SimulasiListPage({
       ? (kategori as SimCategoryTag)
       : "ALL";
 
-  const [
-    rawSimulations,
-    questionCategoryCounts,
-    inProgressAttempts,
-    allTimeStats,
-    userAttempts,
-  ] = await Promise.all([
-    prisma.simulation.findMany({
-      where: buildVisibleSimulationsWhere(
-        user.userId,
-        user.role,
-        user.hasCpnsAccess,
-        user.hasPbjpAccess,
-        user.allowedProgramCodes
-      ),
-      select: {
-        id: true,
-        slug: true,
-        title: true,
-        description: true,
-        program: true,
-        durationMinutes: true,
-        isOfficialFormat: true,
-        passingGradeTwk: true,
-        passingGradeTiu: true,
-        passingGradeTkp: true,
-        passingGradeTotal: true,
-        createdAt: true,
-        _count: { select: { questions: true } },
-      },
-      orderBy: { createdAt: "asc" },
-    }),
-    prisma.simulationQuestion.groupBy({
-      by: ["simulationId", "category"],
-      _count: { _all: true },
-    }),
+  const [inProgressAttempts, allTimeStats, userAttempts] = await Promise.all([
     prisma.simulationAttempt.findMany({
       where: { userId: user.userId, status: "IN_PROGRESS" },
       select: {
@@ -119,27 +91,21 @@ export default async function SimulasiListPage({
         tkpScore: true,
         totalScore: true,
         passed: true,
-        simulation: { select: { title: true } },
       },
       orderBy: { startedAt: "desc" },
       take: 50,
     }),
   ]);
 
-  const catCountMap = new Map<
-    string,
-    { TWK: number; TIU: number; TKP: number; PBJP: number }
-  >();
-  for (const row of questionCategoryCounts) {
-    const cur = catCountMap.get(row.simulationId) ?? {
-      TWK: 0,
-      TIU: 0,
-      TKP: 0,
-      PBJP: 0,
-    };
-    cur[row.category] = row._count._all;
-    catCountMap.set(row.simulationId, cur);
-  }
+  const rawSimulations = filterVisibleSimulations(
+    allSimulations,
+    user.userId,
+    user.role,
+    user.hasCpnsAccess,
+    user.hasPbjpAccess,
+    user.allowedProgramCodes
+  );
+  const simTitleMap = new Map(allSimulations.map((s) => [s.id, s.title]));
 
   const getPriority = (sim: (typeof rawSimulations)[number]) => {
     if (sim.durationMinutes <= 0) return 0;
@@ -182,19 +148,9 @@ export default async function SimulasiListPage({
       },
     ])
   );
-  const completedSimSet = new Set(
-    userAttempts
-      .filter((a) => a.status === "COMPLETED")
-      .map((a) => a.simulationId)
-  );
+  const completedSimSet = new Set(allTimeStats.map((s) => s.simulationId));
 
   const cardsData: SimulasiCardData[] = allSortedSimulations.map((sim) => {
-    const counts = catCountMap.get(sim.id) ?? {
-      TWK: 0,
-      TIU: 0,
-      TKP: 0,
-      PBJP: 0,
-    };
     const pkgStat = statsMap.get(sim.id);
     const inProg = inProgressMap.get(sim.id);
     const timerState = inProg
@@ -217,16 +173,21 @@ export default async function SimulasiListPage({
       passingGradeTiu: sim.passingGradeTiu,
       passingGradeTkp: sim.passingGradeTkp,
       passingGradeTotal: sim.passingGradeTotal,
-      totalQuestions: sim._count.questions,
-      twkCount: counts.TWK,
-      tiuCount: counts.TIU,
-      tkpCount: counts.TKP,
-      pbjpCount: counts.PBJP,
-      simTag: getSimulationTag(counts.TWK, counts.TIU, counts.TKP, counts.PBJP),
+      totalQuestions: sim.totalQuestions,
+      twkCount: sim.twkCount,
+      tiuCount: sim.tiuCount,
+      tkpCount: sim.tkpCount,
+      pbjpCount: sim.pbjpCount,
+      simTag: getSimulationTag(
+        sim.twkCount,
+        sim.tiuCount,
+        sim.tkpCount,
+        sim.pbjpCount
+      ),
       hasInProgress: isActiveInProgress,
       remainingQuestions:
         isActiveInProgress && inProg
-          ? Math.max(0, sim._count.questions - inProg.answeredCount)
+          ? Math.max(0, sim.totalQuestions - inProg.answeredCount)
           : null,
       inProgressExpiresAtMs:
         isActiveInProgress && timerState && !timerState.isPaused
@@ -341,7 +302,7 @@ export default async function SimulasiListPage({
                           {timestamp} WIB
                         </td>
                         <td className="px-4 py-3.5 font-medium text-slate-900">
-                          {a.simulation.title}
+                          {simTitleMap.get(a.simulationId) ?? "Simulasi"}
                         </td>
                         {hasCpns && (
                           <>

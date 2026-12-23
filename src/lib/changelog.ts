@@ -24,6 +24,38 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.19.1",
+    date: "2026-12-23",
+    type: "PATCH",
+    title: "Optimasi Performa Produksi Vercel, Caching Modul & Simulasi, serta Skeleton Loading",
+    items: [
+      {
+        tag: "INFRA",
+        title: "Penyelarasan Region Vercel ke Singapura (sin1) & Penambahan Index Prisma",
+        description:
+          "Menambahkan vercel.json dengan regions: ['sin1'] agar Serverless Function berjalan dekat dengan Neon PostgreSQL (ap-southeast-1), serta menambahkan index komposit pada prisma/schema.prisma (Module, ExampleQuestion, SimulationQuestion, SimulationAttempt, SimulationAccess, ModuleAccess) untuk mempercepat query filter.",
+      },
+      {
+        tag: "INFRA",
+        title: "Server-Side Caching Detail Modul & Katalog Simulasi",
+        description:
+          "Menambahkan getCachedModuleDetail & getUserCompletedModuleIds di src/lib/module-catalog.ts serta getCachedSimulationCatalog di src/lib/simulation-catalog.ts dengan invalidasi otomatis di seluruh API mutasi admin, memangkas waterfall query DB pada /dashboard, /materi, /materi/[slug], dan /simulasi.",
+      },
+      {
+        tag: "UX",
+        title: "Skeleton Loading Instan & Pengurangan Prefetch Berlebih",
+        description:
+          "Menambahkan PageLoadingSkeleton.tsx dan loading.tsx pada /dashboard, /materi, /materi/[slug], /simulasi, /cek-pg, dan /profil untuk transisi antar menu/modul yang responsif, serta menetapkan prefetch={false} pada tautan modul di MateriSidebar, MateriCatalogClient, dan halaman detail modul guna mencegah lonjakan request ?_rsc bersamaan.",
+      },
+      {
+        tag: "FIX",
+        title: "Efisiensi Alur Login & Polling Sesi Aktif",
+        description:
+          "Memparalelkan pengecekan rate-limit dengan pencarian akun di /api/auth/login (hanya menjalankan ensureSeeded() jika user belum ada dan clearLoginRateLimit() bila ada percobaan gagal), menghapus router.refresh() ganda saat redirect login, serta menyesuaikan polling /api/auth/me di AppNavbar menjadi tiap 60 detik dengan throttle fokus 15 detik.",
+      },
+    ],
+  },
+  {
     version: "1.19.0",
     date: "2026-12-23",
     type: "MINOR",

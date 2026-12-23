@@ -13,6 +13,7 @@
 
 ## 2. Struktur Direktori Utama
 ```text
+├── vercel.json                        # Konfigurasi region Vercel Serverless Function (sin1 / Singapura)
 ├── prisma/
 │   ├── schema.prisma              # Skema database PostgreSQL
 │   ├── seed.ts                    # Seeder utama (users, modules, simulations)
@@ -45,8 +46,9 @@
 │       ├── auth.ts                # JWT sign/verify, bcrypt, getSessionUser() (cached per-request)
 │       ├── ensure-seeded.ts       # Penjamin seeder dengan guard memori global
 │       ├── login-rate-limit.ts    # Proteksi brute-force login (maks. 5 attempt / 15 menit)
-│       ├── module-catalog.ts      # Cache katalog modul (unstable_cache + invalidasi tag)
+│       ├── module-catalog.ts      # Cache katalog modul, detail modul per slug (unstable_cache), & progres user (React cache)
 │       ├── module-simulations.ts  # Pemetaan relasi Modul ↔ Simulasi CAT Fokus & pengelompokan tab /simulasi
+│       ├── simulation-catalog.ts  # Cache katalog simulasi terbit & jumlah soal per kategori (unstable_cache + tag)
 │       ├── prisma.ts              # Singleton PrismaClient
 │       ├── study-time.ts          # Kalkulasi & format durasi belajar
 │       ├── uji-coba-questions.json# 20 soal campuran terbaik (6 TWK, 7 TIU, 7 TKP) untuk Live Uji Coba CAT
@@ -73,7 +75,7 @@
    - Mengambil `username`, `name`, `role`, dan `activeSessionId` terbaru langsung dari database.
    - Mengembalikan `null` jika `dbUser.activeSessionId !== verified.sessionId`.
 3. **Deteksi Client (`AppNavbar.tsx`):**
-   - Memeriksa `/api/auth/me` saat tab difokuskan dan setiap 15 detik; jika `401`, mengarahkan ke `/login?reason=session_replaced`.
+   - Memeriksa `/api/auth/me` saat tab difokuskan (dengan throttle 15 detik) dan setiap 60 detik; jika `401`, mengarahkan ke `/login?reason=session_replaced`.
 4. **`POST /api/auth/logout`:**
    - Menghapus `activeSessionId` di database hanya jika cocok dengan `sessionId` sesi yang sedang logout, lalu menghapus cookie.
 
@@ -90,10 +92,11 @@
 ---
 
 ## 5. Optimasi Performa, Caching & Bank Soal Server
-1. **Per-Request & Katalog Cache (`auth.ts`, `module-catalog.ts`, `ensure-seeded.ts`):**
-   - `getSessionUser()` dibungkus `React.cache()` agar validasi sesi di `layout` dan `page` pada request yang sama hanya mengeksekusi 1 query PostgreSQL.
-   - `getCachedModuleCatalog()` menggunakan `unstable_cache` (tag `modules-catalog`) dan otomatis diinvalidasi (`revalidateTag` / `invalidateModuleCatalogCache()`) setiap kali admin mengubah modul atau soal di `/api/admin/modules*`.
-   - `ensureDatabaseSeeded()` menggunakan penanda in-memory (`globalThis.__cpnsSeededVerified`) serta dynamic import data seed agar tidak menjalankan query pengecekan penuh berulang kali.
+1. **Per-Request & Katalog Cache (`auth.ts`, `module-catalog.ts`, `simulation-catalog.ts`, `ensure-seeded.ts`, `vercel.json`):**
+   - `vercel.json` menetapkan `regions: ["sin1"]` (Singapura) agar Serverless Function sejajar dengan region Neon DB (`ap-southeast-1`), dilengkapi skeleton streaming (`loading.tsx` + `PageLoadingSkeleton.tsx`) di `/dashboard`, `/materi`, `/materi/[slug]`, `/simulasi`, `/cek-pg`, dan `/profil` serta `prefetch={false}` pada tautan modul di `MateriSidebar` dan kartu materi.
+   - `getSessionUser()` dan `getUserCompletedModuleIds()` dibungkus `React.cache()` agar validasi sesi dan progres pada `layout` dan `page` dalam request yang sama hanya mengeksekusi 1 query PostgreSQL.
+   - `getCachedModuleCatalog()`, `getCachedModuleDetail(slug)`, dan `getCachedSimulationCatalog()` menggunakan `unstable_cache` (tag `modules-catalog` & `simulations-catalog`) dan otomatis diinvalidasi (`revalidateTag`) setiap kali admin mengubah modul, paket simulasi, atau soal.
+   - `ensureDatabaseSeeded()` menggunakan penanda in-memory (`globalThis.__cpnsSeededVerified`) dan di `/api/auth/login` hanya dipanggil apabila user belum ditemukan di database, sembari memparalelkan pemeriksaan rate-limit login.
 2. **Bank Soal Server-Side, Reviu, Edit & Multi-Program (`/admin/soal`):**
    - `src/lib/bank-soal-server.ts` mem-build indeks terpisah per program (`CPNS`: **2.693** soal PDF di `src/lib/pdf-question-bank.json` termasuk sumber `1000 Soal SKD CPNS 2025` hasil ekstraksi & deduplikasi 3 lapis, serta soal `ExampleQuestion` modul materi berawalan `modul-*` dengan taksonomi `subCategory`/`subSubCategory`; `PBJP`: soal unik PBJP) beserta status pemakaian DB, `imageUrl`, `PdfQuestionReview`, dan `PdfQuestionOverride` sekali di memori, lalu menyajikannya terpaginasi berikut `facetCounts` dinamis via `GET /api/admin/bank-soal?program=...`.
    - Kurasi dan distribusi soal ke 120 modul CPNS (`prisma/seed-data/curriculum.json` + `curated-*.json`, 35 aset SVG di `public/soal-images/figural/`, dan 40 tabel SVG di `public/soal-images/deret-aritmatika/`) dikelola melalui `scripts/assign-module-questions.mjs`, `scripts/generate-figural-svgs.mjs`, `scripts/merge-curated-shortages.mjs`, serta skrip seed modul/simulasi TIU Numerikal dan `scripts/seed-fokus-bab-simulations.mjs`.

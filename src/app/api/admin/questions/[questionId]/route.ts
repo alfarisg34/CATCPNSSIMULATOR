@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { SkdCategory } from "@prisma/client";
 import { getSessionUser } from "@/lib/auth";
 import { invalidateBankSoalCache } from "@/lib/pdf-question-bank";
+import { invalidateSimulationCatalogCache } from "@/lib/simulation-catalog";
 import { prisma } from "@/lib/prisma";
 
 export async function PATCH(
@@ -82,6 +83,7 @@ export async function PATCH(
   });
 
   invalidateBankSoalCache();
+  invalidateSimulationCatalogCache();
   return NextResponse.json({ question: updated });
 }
 
@@ -100,5 +102,6 @@ export async function DELETE(
   });
 
   invalidateBankSoalCache();
+  invalidateSimulationCatalogCache();
   return NextResponse.json({ ok: true });
 }

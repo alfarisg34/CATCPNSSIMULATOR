@@ -127,6 +127,9 @@ model Module {
   exampleQuestions ExampleQuestion[]
   progresses       ModuleProgress[]
   allowedUsers     ModuleAccess[]
+
+  @@index([parentId])
+  @@index([level, category, order])
 }
 
 model UploadedPdf {
@@ -166,6 +169,8 @@ model ExampleQuestion {
   optionScores  Json?
   explanation   String   @db.Text
   order         Int      @default(0)
+
+  @@index([moduleId, order])
 }
 
 model Simulation {
@@ -208,6 +213,9 @@ model SimulationQuestion {
   explanation   String          @db.Text
   order         Int             @default(0)
   answers       AttemptAnswer[]
+
+  @@index([simulationId, order])
+  @@index([simulationId, category])
 }
 
 model SimulationAttempt {
@@ -228,6 +236,9 @@ model SimulationAttempt {
   totalScore   Int?
   passed       Boolean?
   answers      AttemptAnswer[]
+
+  @@index([userId, status, startedAt])
+  @@index([userId, simulationId, status])
 }
 
 model AttemptAnswer {
@@ -279,6 +290,7 @@ model SimulationAccess {
   createdAt    DateTime   @default(now())
 
   @@unique([simulationId, userId])
+  @@index([userId])
 }
 
 model ModuleAccess {
@@ -290,4 +302,5 @@ model ModuleAccess {
   createdAt DateTime @default(now())
 
   @@unique([moduleId, userId])
+  @@index([userId])
 }
