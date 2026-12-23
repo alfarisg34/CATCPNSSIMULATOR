@@ -70,7 +70,7 @@ Mencatat status penyelesaian modul per pengguna.
 - Unique constraint: `@@unique([userId, moduleId])`
 
 ### 3.4 `ExampleQuestion`
-Bank soal latihan per modul (**20 soal gabungan proporsional** di 19 modul induk Bab/`Aspek-Aspek TKP`, **5 soal unik** di 94 modul level terkecil termasuk 16 Aspek TKP, **10 soal** di 3 sub-bab TIU Numerikal 2026 baru, serta **20 soal** di 3 sub-bab Kisi-Kisi 2026 dan 6 modul PBJP).
+Bank soal latihan per modul (**1.095 butir soal** terverifikasi: **20 soal gabungan proporsional** di 19 modul induk Bab/`Aspek-Aspek TKP`, **5 soal unik** di 94 modul level terkecil termasuk 16 Aspek TKP, **10 soal** di 3 sub-bab TIU Numerikal 2026 baru, serta **20 soal** di 3 sub-bab Kisi-Kisi 2026 dan 6 modul PBJP).
 - `id` (`String`, PK)
 - `moduleId` (`String`, FK → `Module`, `onDelete: Cascade`)
 - `subCategory` (`String?`), `subSubCategory` (`String?`)
@@ -96,7 +96,7 @@ Paket ujian simulasi CAT.
 - Relasi: `questions` (`SimulationQuestion[]`), `attempts` (`SimulationAttempt[]`), `allowedUsers` (`SimulationAccess[]`)
 
 ### 3.6 `SimulationQuestion`
-Butir soal di dalam sebuah paket `Simulation`.
+Butir soal di dalam sebuah paket `Simulation` (total **2.842 butir soal** teraudit selaras dengan pembahasan, kunci jawaban, dan bobot skor).
 - `id` (`String`, PK)
 - `simulationId` (`String`, FK → `Simulation`, `onDelete: Cascade`)
 - `category` (`SkdCategory`), `subtopic` (`String?`)

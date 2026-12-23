@@ -24,6 +24,26 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.21.1",
+    date: "2026-12-23",
+    type: "PATCH",
+    title: "Audit Menyeluruh & Perbaikan 194 Soal, Kunci Jawaban, dan Pembahasan Modul maupun Simulasi",
+    items: [
+      {
+        tag: "FIX",
+        title: "Sinkronisasi Pembahasan & Kunci Jawaban pada 61 Soal Modul serta 133 Soal Simulasi",
+        description:
+          "Memeriksa seluruh 1.095 soal modul (ExampleQuestion) dan 2.842 soal paket simulasi (SimulationQuestion) di PostgreSQL serta memperbaiki total 194 baris bermasalah secara in-place (menjaga integritas AttemptAnswer), termasuk pembahasan yang melenceng/tergeser nomor akibat ekstraksi OCR PDF (seperti soal Bhinneka Tunggal Ika inklusif & Ibu Kota Papua Barat) serta kunci jawaban yang bertentangan dengan isi pembahasannya (seperti soal Dekrit Presiden 5 Juli 1959 & Pancasila ideologi terbuka).",
+      },
+      {
+        tag: "CONTENT",
+        title: "Pembersihan Soal Tergabung, Stimulus Hilang, TKP Nyasar di TIU, & Sinkronisasi Bank JSON",
+        description:
+          "Memulihkan narasi stimulus yang terpotong, memisahkan soal yang tergandeng di pertanyaan/opsi, membetulkan 3 salinan skor TKP agar selaras dengan poin 5, mengganti 2 soal TKP yang keliru masuk ke modul/simulasi TIU, memperbaiki perhitungan numerik/silogisme dan artefak OCR, serta menyinkronkan perbaikan ke prisma/seed-data/curriculum.json dan src/lib/pdf-question-bank.json.",
+      },
+    ],
+  },
+  {
     version: "1.21.0",
     date: "2026-12-23",
     type: "MINOR",
