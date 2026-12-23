@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 export default async function AdminProgramPage() {
   const user = await getSessionUser();
   if (!user) redirect("/login");
-  if (user.role !== "ADMIN") redirect("/");
+  if (user.role !== "ADMIN") redirect("/dashboard");
 
   await ensureDefaultPrograms();
 

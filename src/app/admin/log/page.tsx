@@ -21,7 +21,7 @@ function emptyWindow(): WindowStats {
 export default async function AdminLogPage() {
   const user = await getSessionUser();
   if (!user) redirect("/login");
-  if (user.role !== "ADMIN") redirect("/");
+  if (user.role !== "ADMIN") redirect("/dashboard");
 
   const now = new Date();
   const d3 = new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000);

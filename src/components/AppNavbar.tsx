@@ -216,7 +216,7 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
         { href: "/profil", label: "Profil", icon: UserCog },
       ]
     : [
-        { href: "/", label: "Dashboard", icon: LayoutDashboard },
+        { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
         { href: "/materi", label: "Materi Belajar", icon: BookOpen },
         { href: "/simulasi", label: "Simulasi CAT", icon: ClipboardCheck },
         ...(hasCpns
@@ -234,7 +234,7 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
 
   const brandBlock = (isCollapsed = false) => (
     <Link
-      href={isAdminView ? "/admin/akun" : "/"}
+      href={isAdminView ? "/admin/akun" : "/dashboard"}
       onClick={() => setMobileOpen(false)}
       title={brandTitle}
       className={`flex items-center gap-2.5 ${isCollapsed ? "justify-center" : ""}`}
@@ -262,8 +262,8 @@ export function AppNavbar({ user, adminOnly = false }: AppNavbarProps) {
       {navItems.map((item) => {
         const Icon = item.icon;
         const active =
-          item.href === "/"
-            ? pathname === "/"
+          item.href === "/dashboard"
+            ? pathname === "/dashboard"
             : pathname.startsWith(item.href);
 
         if (item.children && !isCollapsed) {

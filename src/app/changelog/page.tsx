@@ -7,7 +7,7 @@ import { ChangelogTimelineClient } from "@/components/ChangelogTimelineClient";
 export default async function ChangelogPage() {
   const user = await getSessionUser();
   if (!user) redirect("/login");
-  if (user.role !== "ADMIN") redirect("/");
+  if (user.role !== "ADMIN") redirect("/dashboard");
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-slate-50">

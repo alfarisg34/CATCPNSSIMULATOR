@@ -9,7 +9,7 @@ import { AdminAkunClient } from "@/components/AdminAkunClient";
 export default async function AdminAkunPage() {
   const user = await getSessionUser();
   if (!user) redirect("/login");
-  if (user.role !== "ADMIN") redirect("/");
+  if (user.role !== "ADMIN") redirect("/dashboard");
 
   const [users, programs, totalPbjpModules, totalPbjpSimulations] =
     await Promise.all([

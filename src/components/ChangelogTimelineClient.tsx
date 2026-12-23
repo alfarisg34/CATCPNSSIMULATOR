@@ -217,7 +217,7 @@ export function ChangelogTimelineClient({
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
           <Link
-            href={isAdmin ? "/admin/akun" : "/"}
+            href={isAdmin ? "/admin/akun" : "/dashboard"}
             className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-xs font-bold text-blue-900 hover:bg-blue-50 transition"
           >
             {isAdmin ? "Buka Panel Akun" : "Buka Dashboard"}

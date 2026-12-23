@@ -25,8 +25,8 @@
 
 ### 3.1 Autentikasi & Keamanan Sesi
 - **Login & Role-Based Redirect:**
-  - `USER` diarahkan ke Dashboard (`/`).
-  - `ADMIN` diarahkan ke `/admin/akun`.
+  - Pengunjung halaman utama (`/`) melihat **Landing Page Produk CPNS 2026** beserta akses menuju **Uji Coba Live CAT** (`/uji-coba`) dan `/login`.
+  - Setelah login, `USER` diarahkan ke Dashboard (`/dashboard`), sedangkan `ADMIN` diarahkan ke `/admin/akun`.
 - **Single Active Session (Anti Multi-Login):**
   - Satu akun hanya dapat memiliki **1 sesi aktif** dalam satu waktu (`User.activeSessionId`).
   - Login di perangkat/browser baru otomatis menggantikan `activeSessionId` dan memutus sesi lama (redirect ke `/login?reason=session_replaced`).
@@ -55,7 +55,8 @@
 - **Paginasi Latihan Soal:**
   - 1 soal per halaman dengan navigasi `<< First`, `< Prev`, nomor halaman, `Next >`, `Last >>` di **atas** dan **bawah** soal.
 
-### 3.3 Simulasi CAT (`/simulasi`, `/simulasi/ujian/[attemptId]`, `/simulasi/hasil/[attemptId]`)
+### 3.3 Simulasi CAT & Uji Coba Publik (`/uji-coba`, `/simulasi`, `/simulasi/ujian/[attemptId]`, `/simulasi/hasil/[attemptId]`)
+- Pengunjung publik dapat mencoba langsung **Live CAT Uji Coba** di `/uji-coba` dengan 20 soal campuran variatif (6 TWK, 7 TIU, 7 TKP), timer hitung mundur 20 menit, evaluasi skor proporsional, serta pembahasan lengkap tanpa login.
 - Katalog `/simulasi` memisahkan dua tab utama: **Tryout & Paket Lengkap** (`34` paket) dan **Fokus Modul / Bab** (`37` paket untuk Bab TWK/TIU, sub-bab TIU Numerikal terbaru, serta Modul 1–6 PBJP) lengkap dengan dropdown filter **Bab / Modul** dan tautan balik ke materi terkait.
 - Mendukung mode **berbatas waktu** (sesuai durasi paket, standar 100 menit) dan **bebas waktu (untimed)**, termasuk tombol **Keluar** dari ujian (dengan double validasi konfirmasi pada paket berbatas waktu) serta tampilan **Sisa Soal** dan countdown **Sisa Waktu** pada kartu `/simulasi`.
 - Evaluasi skor otomatis berdasarkan bobot resmi:

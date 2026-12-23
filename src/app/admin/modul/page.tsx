@@ -14,7 +14,7 @@ export default async function AdminModulPage({
 }) {
   const user = await getSessionUser();
   if (!user) redirect("/login");
-  if (user.role !== "ADMIN") redirect("/");
+  if (user.role !== "ADMIN") redirect("/dashboard");
 
   const { program } = await searchParams;
   const activeProgram =

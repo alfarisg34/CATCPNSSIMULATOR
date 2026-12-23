@@ -15,7 +15,7 @@ export default async function AdminEditAkunPage({
 }) {
   const session = await getSessionUser();
   if (!session) redirect("/login");
-  if (session.role !== "ADMIN") redirect("/");
+  if (session.role !== "ADMIN") redirect("/dashboard");
 
   const { userId } = await params;
   const [targetUser, programs] = await Promise.all([

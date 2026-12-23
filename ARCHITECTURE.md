@@ -27,8 +27,10 @@
 │   └── check-changelog-before-push.mjs # Validator changelog sebelum git push
 ├── src/
 │   ├── app/
-│   │   ├── page.tsx               # Dashboard Peserta (Admin redirect ke /admin/akun)
-│   │   ├── login/page.tsx         # Halaman Login + notifikasi session_replaced
+│   │   ├── page.tsx               # Landing Page Produk CPNS 2026 (publik + status sesi)
+│   │   ├── dashboard/page.tsx     # Dashboard Peserta (Admin redirect ke /admin/akun)
+│   │   ├── uji-coba/page.tsx      # Uji Coba Live CAT 20 soal campuran tanpa login
+│   │   ├── login/page.tsx         # Halaman Login + notifikasi session_replaced + link WA Admin
 │   │   ├── materi/                # Daftar Bab, layout sidebar materi, detail /materi/[slug]
 │   │   ├── simulasi/              # Daftar simulasi, ujian CAT (loading.tsx + resume on mount), dan hasil evaluasi
 │   │   ├── cek-pg/                # Kalkulator Passing Grade
@@ -36,7 +38,7 @@
 │   │   ├── changelog/             # Halaman Release Notes & Log Versi
 │   │   ├── admin/                 # Root redirect + /akun, /program, /log, /modul, /paket-soal, /soal
 │   │   └── api/                   # Route Handlers (auth, profile, attempts, modules, admin, bank-soal)
-│   ├── components/                # Client & shared UI components (AdminAkunClient, DashboardAttemptsHistory, AdminSoalEditClient, MathText, dll.)
+│   ├── components/                # Client & shared UI components (LandingPage, DemoCatExamClient, AdminAkunClient, DashboardAttemptsHistory, MathText, dll.)
 │   └── lib/
 │       ├── activity-log.ts        # Pencatatan UserActivityLog & lastActiveAt
 │       ├── programs.ts            # Inisialisasi default & query daftar Program
@@ -47,6 +49,7 @@
 │       ├── module-simulations.ts  # Pemetaan relasi Modul ↔ Simulasi CAT Fokus & pengelompokan tab /simulasi
 │       ├── prisma.ts              # Singleton PrismaClient
 │       ├── study-time.ts          # Kalkulasi & format durasi belajar
+│       ├── uji-coba-questions.json# 20 soal campuran terbaik (6 TWK, 7 TIU, 7 TKP) untuk Live Uji Coba CAT
 │       ├── changelog.ts           # Sumber data rilis SemVer X.Y.Z
 │       ├── bank-soal-server.ts    # Indeks & cache server-side Bank Soal PDF + data reviu DB
 │       ├── pdf-question-bank.ts   # Pencocokan Bank Soal PDF vs Modul & Paket Soal DB

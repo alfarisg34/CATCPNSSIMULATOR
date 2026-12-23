@@ -35,9 +35,10 @@ Antarmuka **CAT CPNS 2026** mengusung gaya **Clean Academic & Professional Gover
 ---
 
 ## 4. Layout & Komponen Utama
-1. **Sidebar Navigasi Kiri (`AppNavbar.tsx`):**
-   - Responsif: drawer pada mobile (`md:hidden`) dan sidebar tetap di desktop (`md:w-64`, dapat diciutkan menjadi `md:w-20` dengan state tersimpan di `localStorage`).
-   - Memisahkan tampilan menu **Peserta** (`Dashboard`, `Materi SKD`, `Simulasi CAT`, `Cek Passing Grade`, `Profil`) dan **Admin** (`Akun`, dropdown `Modul` [CPNS/PBJP], dropdown `Paket Soal` [CPNS/PBJP], dropdown `Soal` [CPNS/PBJP], `Changelog`, `Profil`).
+1. **Sidebar Navigasi Kiri (`AppNavbar.tsx`) & Landing Page (`LandingPage.tsx`):**
+   - Landing page publik di `/` menampilkan header sticky dengan menu anchor beranimasi *smooth scroll* + indikator aktif (*scroll-spy*), hero CTA menuju `/login` & WhatsApp Admin (`082288128811`), serta kartu menuju Live Uji Coba `/uji-coba`.
+   - Navigasi aplikasi setelah login bersifat responsif: drawer pada mobile (`md:hidden`) dan sidebar tetap di desktop (`md:w-64`, dapat diciutkan menjadi `md:w-20` dengan state tersimpan di `localStorage`).
+   - Memisahkan tampilan menu **Peserta** (`Dashboard` di `/dashboard`, `Materi SKD`, `Simulasi CAT`, `Cek Passing Grade`, `Profil`) dan **Admin** (`Akun`, dropdown `Modul` [CPNS/PBJP], dropdown `Paket Soal` [CPNS/PBJP], dropdown `Soal` [CPNS/PBJP], `Changelog`, `Profil`).
 2. **Sidebar Kurikulum Materi (`MateriSidebar.tsx`):**
    - Pohon navigasi 3 tingkat dengan toggle expand/collapse per kategori (`TWK`, `TIU`, `TKP`), Bab, dan `Aspek-Aspek TKP`.
    - Menampilkan estimasi durasi belajar ringkas (`~21m`, `~1j 20m`) dan indikator selesai.
@@ -46,7 +47,7 @@ Antarmuka **CAT CPNS 2026** mengusung gaya **Clean Academic & Professional Gover
    - Multi-sumber ditumpuk vertikal (`space-y-6`) dengan label netral (`Materi Belajar — Sumber 1`, `Sumber 2`).
 4. **Latihan Soal & Rendering Matematika (`ExampleQuizSection.tsx`, `MathText.tsx`):**
    - 1 soal per halaman dengan navigasi `<< First`, `< Prev`, nomor halaman, `Next >`, `Last >>` di **atas** dan **bawah** soal, opsi radio interaktif, tombol cek pembahasan, penanda benar/salah atau skor TKP `1–5`, dukungan gambar figural SVG (`public/soal-images/figural/`), serta empty-state informatif jika suatu modul belum memiliki soal.
-   - Komponen `MathText` merender eksponen/pangkat (`cm²`, `x³`), pecahan vertikal, akar, dan simbol matematika secara rapi di halaman latihan modul, ujian CAT, hasil simulasi, materi Markdown, dan Bank Soal.
+   - Komponen `MathText` merender eksponen/pangkat (`cm²`, `x³`), subscript indeks (`U_12`, `Uₙ`, `S_15`), pecahan vertikal (termasuk spasi & pembilang/penyebut berkurung seperti `15 / 3` dan `(23 − 14) / (7 − 4)`), akar, dan simbol matematika secara rapi di halaman latihan modul, ujian CAT, hasil simulasi, Live Uji Coba, materi Markdown, dan Bank Soal.
 5. **Changelog Timeline (`ChangelogTimelineClient.tsx`):**
    - Garis waktu vertikal dengan pill versi di sisi kiri, header rilis (`Version X.Y.Z`, tanggal, badge `MAJOR`/`MINOR`/`PATCH`), kartu perubahan berkategori (`FEAT`, `UI / UX`, `SECURITY`, `FIX`, `INFRA`, `MATERI`), serta tombol ekspansi versi lama.
 6. **Bank Soal, Paket Soal, & Manajemen Akun Admin (`AdminBankSoalClient.tsx`, `AdminSoalEditClient.tsx`, `AdminAkunClient.tsx`):**

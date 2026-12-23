@@ -12,7 +12,7 @@ export default async function CekPassingGradePage() {
   const user = await getSessionUser();
   if (!user) redirect("/login");
   if (user.role !== "ADMIN" && !user.allowedProgramCodes.includes("CPNS")) {
-    redirect("/");
+    redirect("/dashboard");
   }
 
   return (

@@ -24,6 +24,38 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.19.0",
+    date: "2026-12-23",
+    type: "MINOR",
+    title: "Landing Page Produk (/), Live Uji Coba CAT 20 Soal, Upgrade MathText & Perbaikan Bank Soal TKP",
+    items: [
+      {
+        tag: "FEAT",
+        title: "Landing Page Produk CPNS 2026 di Halaman Utama (/) & Dashboard di /dashboard",
+        description:
+          "Menghadirkan landing page publik di / (src/components/LandingPage.tsx) khusus CPNS 2026 dengan navbar sticky beranimasi smooth scroll + scroll-spy tombol aktif, statistik dinamis CPNS, pratinjau antarmuka CAT, cakupan TWK/TIU/TKP, FAQ, CTA Login, serta tombol WhatsApp Hubungi Admin (082288128811). Dashboard peserta dan tautan navigasi terkait dipindahkan ke /dashboard.",
+      },
+      {
+        tag: "FEAT",
+        title: "Uji Coba Live CAT Gratis Tanpa Login (/uji-coba)",
+        description:
+          "Menambahkan menu & section Uji Coba di landing page serta rute /uji-coba (DemoCatExamClient.tsx) berisi 20 soal campuran terbaik dan variatif (6 TWK, 7 TIU termasuk Deret Aritmatika Tabel, Kesetaraan Operasi, Pembagian Setara, & Matriks SVG, serta 7 TKP lintas aspek) lengkap dengan timer 20 menit, grid navigasi, evaluasi ambang batas proporsional, dan pembahasan rinci.",
+      },
+      {
+        tag: "UX",
+        title: "Peningkatan Rendering Subscript & Pecahan Berkurung di MathText",
+        description:
+          "Memperbarui src/components/MathText.tsx agar notasi indeks suku pada teks biasa (U_12, U_n, S_15, maupun U₁₂) otomatis dirender sebagai subscript rapi, serta mendukung pecahan berspasi/berkurung seperti 15 / 3 dan (23 − 14) / (7 − 4) menjadi pecahan bertumpuk vertikal.",
+      },
+      {
+        tag: "FIX",
+        title: "Perbaikan Bobot Skor TKP & Pembersihan Teks Sampul Buku di Bank Soal",
+        description:
+          "Memperbaiki bobot TKP dan typo 'apresiasi' pada soal penyelesaian tugas sebelum tenggat waktu (C=5, E=4, B=3, D=2, A=1), menghapus sisa teks promosi sampul buku Grasindo dari 6 soal modul dan 2 soal simulasi melalui scripts/fix-tkp-and-blurbs.mjs, serta menyempurnakan ke-20 butir soal pada src/lib/uji-coba-questions.json.",
+      },
+    ],
+  },
+  {
     version: "1.18.0",
     date: "2026-12-22",
     type: "MINOR",

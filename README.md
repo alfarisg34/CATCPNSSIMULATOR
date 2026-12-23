@@ -3,6 +3,9 @@
 Aplikasi web **Simulasi CAT (Computer Assisted Test) Tes CPNS 2026** menggunakan **Next.js 16**, **Tailwind CSS**, **Prisma ORM**, dan **Neon PostgreSQL** (siap deploy di **Vercel**).
 
 ## Fitur Utama
+- **Landing Page & Uji Coba Live CAT (`/`, `/uji-coba`)**:
+  - Halaman utama menampilkan landing page produk khusus **CPNS 2026** (statistik live, cakupan TWK/TIU/TKP, navigasi *smooth scroll* + *scroll-spy*, CTA **Masuk Akun** & **Hubungi Admin via WhatsApp**).
+  - Fitur **Uji Coba** (`/uji-coba`) memungkinkan pengunjung mencoba langsung sistem CAT berwaktu (20 menit) dengan **20 soal campuran terbaik & variatif** (6 TWK, 7 TIU, 7 TKP) beserta skor dan pembahasan tanpa login.
 - **Autentikasi & Role**:
   - Peserta (`USER`): `nenisrahmawulandari` / `nenis123`
   - Administrator (`ADMIN`): `admin` / `admin123`

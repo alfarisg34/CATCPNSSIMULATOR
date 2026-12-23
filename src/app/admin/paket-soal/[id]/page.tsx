@@ -13,7 +13,7 @@ export default async function AdminEditPaketSoalPage({
 }) {
   const session = await getSessionUser();
   if (!session) redirect("/login");
-  if (session.role !== "ADMIN") redirect("/");
+  if (session.role !== "ADMIN") redirect("/dashboard");
 
   const { id } = await params;
 

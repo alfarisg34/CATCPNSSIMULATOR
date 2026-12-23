@@ -7,9 +7,14 @@ import {
   BookOpen,
   CheckCircle2,
   Lock,
+  MessageCircle,
   ShieldAlert,
   User,
 } from "lucide-react";
+
+const WA_ADMIN_HREF =
+  "https://wa.me/6282288128811?text=" +
+  encodeURIComponent("Halo min, Saya ingin nanya nanya soal CAT CPNS 2026.");
 
 function formatCountdown(totalSeconds: number): string {
   const safe = Math.max(0, totalSeconds);
@@ -120,7 +125,7 @@ export default function LoginPage() {
         setLoading(false);
         return;
       }
-      router.push("/");
+      router.push("/dashboard");
       router.refresh();
     } catch {
       setError("Terjadi kesalahan jaringan. Silakan coba lagi.");
@@ -305,6 +310,18 @@ export default function LoginPage() {
                   ? "Memverifikasi..."
                   : "Masuk Sekarang"}
             </button>
+
+            <div className="pt-2 border-t border-slate-100 text-center">
+              <a
+                href={WA_ADMIN_HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-800 hover:underline"
+              >
+                <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+                Anda belum memiliki akun? Hubungi Admin (082288128811)
+              </a>
+            </div>
           </form>
         </div>
       </div>

@@ -32,7 +32,7 @@ export default async function AdminEditModulPage({
 }) {
   const session = await getSessionUser();
   if (!session) redirect("/login");
-  if (session.role !== "ADMIN") redirect("/");
+  if (session.role !== "ADMIN") redirect("/dashboard");
 
   const { moduleId } = await params;
 

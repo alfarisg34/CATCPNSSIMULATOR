@@ -8,7 +8,7 @@ import { AdminModulCreateClient } from "@/components/AdminModulCreateClient";
 export default async function AdminTambahModulPage() {
   const session = await getSessionUser();
   if (!session) redirect("/login");
-  if (session.role !== "ADMIN") redirect("/");
+  if (session.role !== "ADMIN") redirect("/dashboard");
 
   const allModules = await prisma.module.findMany({
     select: { id: true, title: true, category: true, level: true },
