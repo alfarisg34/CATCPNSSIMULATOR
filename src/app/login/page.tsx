@@ -158,7 +158,7 @@ export default function LoginPage() {
                   Modul Materi Lengkap + Contoh Soal Interaktif
                 </div>
                 <div className="text-xs text-blue-200">
-                  Mencakup seluruh kisi-kisi TWK, TIU, dan TKP (SKB Coming Soon).
+                  Mencakup seluruh kisi-kisi TWK, TIU, dan TKP lengkap dengan materi PDF terstruktur.
                 </div>
               </div>
             </div>

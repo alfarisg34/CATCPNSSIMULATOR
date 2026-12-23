@@ -203,7 +203,7 @@ export default async function DashboardPage() {
           </div>
         </section>
 
-        {/* Materi SKD + SKB Coming Soon (Khusus akun dengan akses CPNS) */}
+        {/* Materi SKD (Khusus akun dengan akses CPNS) */}
         {hasCpns && (
         <section className="space-y-4">
           <div className="flex items-center justify-between">

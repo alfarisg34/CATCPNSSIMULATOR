@@ -24,6 +24,26 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.20.1",
+    date: "2026-12-23",
+    type: "PATCH",
+    title: "Pemasangan Vercel Web Analytics & Penghapusan Banner Modul SKB di Semua Halaman",
+    items: [
+      {
+        tag: "INFRA",
+        title: "Integrasi @vercel/analytics untuk Pelacakan Pengunjung & Page Views",
+        description:
+          "Menambahkan paket @vercel/analytics ke dependencies serta merender komponen <Analytics /> dari '@vercel/analytics/next' di src/app/layout.tsx agar data pengunjung, page views, dan bounce rate otomatis tercatat di dashboard Vercel saat dideploy.",
+      },
+      {
+        tag: "UX",
+        title: "Penghapusan Penuh Banner & Referensi Modul SKB Coming Soon",
+        description:
+          "Menghapus banner 'Modul Materi SKB (Seleksi Kompetensi Bidang) COMING SOON' dari halaman katalog materi (src/app/materi/page.tsx), membersihkan teks '(SKB Coming Soon)' di halaman login (src/app/login/page.tsx), dan merapikan komentar di dashboard agar seluruh UI terfokus pada materi SKD & PBJP.",
+      },
+    ],
+  },
+  {
     version: "1.20.0",
     date: "2026-12-23",
     type: "MINOR",

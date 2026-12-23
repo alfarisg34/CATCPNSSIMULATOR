@@ -1,5 +1,4 @@
 import { redirect } from "next/navigation";
-import { BookOpen, Lock } from "lucide-react";
 import { SkdCategory } from "@prisma/client";
 import { getSessionUser } from "@/lib/auth";
 import {
@@ -74,38 +73,6 @@ export default async function MateriPage({
         hasCpnsAccess={hasCpnsAccess}
         hasPbjpAccess={hasPbjpAccess}
       />
-
-      {/* SKB Coming Soon Banner (Khusus Program CPNS) */}
-      {hasCpnsAccess && (
-      <section
-        id="skb"
-        className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 sm:p-8"
-      >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
-              <BookOpen className="h-6 w-6" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-lg font-bold text-slate-900">
-                  Modul Materi SKB (Seleksi Kompetensi Bidang)
-                </h2>
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
-                  <Lock className="h-3 w-3" />
-                  COMING SOON
-                </span>
-              </div>
-              <p className="mt-1 text-sm text-slate-600 max-w-2xl">
-                Materi Seleksi Kompetensi Bidang (SKB CAT BKN dan SKB Non-CAT
-                sesuai rumpun jabatan fungsional &amp; pelaksana) sedang dalam
-                tahap penyusunan dan akan tersedia setelah tahapan SKD.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      )}
     </main>
   );
 }

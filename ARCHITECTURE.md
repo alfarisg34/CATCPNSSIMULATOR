@@ -7,6 +7,7 @@
 - **Database & ORM:** PostgreSQL (Neon) + Prisma ORM `^6.19.3`
 - **Authentication:** Stateless JWT (`jose` HS256) di HTTP-only cookie (`cpns_cat_session`) + validasi state sesi aktif di PostgreSQL (`User.activeSessionId`)
 - **Password Hashing:** `bcryptjs` (`^3.0.3`)
+- **Analytics:** Vercel Web Analytics (`@vercel/analytics/next` terpasang di `src/app/layout.tsx`)
 - **PDF Processing & Generation (Offline Scripts):** Python `playwright` + `pymupdf` (`scripts/generate_tkp_pdfs.py`, `scripts/generate_tiu_pdfs.py`, `scripts/generate_twk_pdfs.py`) untuk 120 modul SKD modern berilustrasi SVG + `scripts/split_materi_pdfs.py` (utilitas pemotongan historis).
 
 ---
