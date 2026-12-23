@@ -40,15 +40,15 @@
   - Level 1: **Bab** (daftar sub-bab, **PDF Pengantar/Master Bab terkurasi** sesuai KepmenPANRB No. 674/2026, + **20 soal gabungan proporsional** dari modul di bawahnya tanpa duplikasi).
   - Level 2: **Sub-Bab** (PDF materi modern terstruktur berilustrasi SVG per sub-bab + **5 soal latihan unik** pada sub-bab reguler atau **20 soal** pada sub-bab Kisi-Kisi 2026, dilengkapi **35 soal Figural SVG** untuk 7 sub-bab gambar; khusus `Aspek-Aspek TKP` berisi PDF ringkasan induk, daftar **16 Aspek TKP**, + **20 soal gabungan proporsional**).
   - Level 3: **Sub-Sub-Bab** (**16 Aspek TKP**, masing-masing memiliki PDF materi modern lengkap dengan rubrik skor 5-4-3-2-1 & ilustrasi + **5 soal latihan unik** tanpa duplikasi).
-- **PDF Materi Viewer (120 Modul SKD Terkurasi):**
-  - Seluruh **120 modul SKD CPNS** (`65` TWK, `35` TIU, `20` TKP) di semua level kini memiliki **1 PDF resmi terstandarisasi** (`/materi-pdfs/<slug>.pdf`) yang menggantikan scan buku lama, lengkap dengan ilustrasi/diagram vektor SVG, tabel perbandingan, kotak jebakan BKN, dan studi kasus HOTS terbaru (`KepmenPANRB No. 674/2026` & `EYD Edisi V`).
+- **PDF Materi Viewer (122 Modul SKD Terkurasi):**
+  - Seluruh **122 modul SKD CPNS** (`65` TWK, `37` TIU, `20` TKP) di semua level kini memiliki **1 PDF resmi terstandarisasi** (`/materi-pdfs/<slug>.pdf`) yang menggantikan scan buku lama, lengkap dengan ilustrasi/diagram vektor SVG, tabel perbandingan, kotak jebakan BKN, dan studi kasus HOTS terbaru (`KepmenPANRB No. 674/2026` & `EYD Edisi V`).
   - Halaman modul Level 1 dan Level 2–3 menampilkan PDF viewer langsung di halaman materi secara seragam.
 - **Estimasi Waktu Belajar:**
   - Dihitung dari jumlah halaman PDF, jumlah sumber, dan jumlah latihan soal.
   - Level Bab menjumlahkan estimasi waktu seluruh sub-bab di bawahnya + latihan soal Bab.
   - Durasi `>= 60` menit ditampilkan dalam format jam dan menit (`X jam Y menit` / `Xj Ym`).
 - **Materi & Ringkasan Resmi 2026, Update TIU Numerikal & PBJP Level-1:**
-  - Dilengkapi 4 modul kisi-kisi resmi **KepmenPANRB Nomor 674 Tahun 2026** beserta 65 soal latihan tambahan (*Penalaran Induktif*, *Perbandingan Kuantitatif*, *Penalaran Matriks* dengan diagram matriks SVG 3×3, *Anti Radikalisme*) serta **3 modul pola terbaru TIU 2024–2026** di bawah *Penalaran Numerikal & Deret* (*Deret Aritmatika Model Tabel*, *Kesetaraan Operasi & Trik Perkalian*, dan *Pembagian Setara & Trik Keterbagian*, masing-masing disertai PDF 6 halaman dan 10 soal terverifikasi).
+  - Dilengkapi 4 modul kisi-kisi resmi **KepmenPANRB Nomor 674 Tahun 2026** beserta 65 soal latihan tambahan (*Penalaran Induktif*, *Perbandingan Kuantitatif*, *Penalaran Matriks* dengan diagram matriks SVG 3×3, *Anti Radikalisme*) serta **5 modul pengayaan pola terbaru TIU** di bawah *Penalaran Numerikal & Deret* (**Barisan & Deret Aritmatika (Standar & Model Tabel)** dengan 20 soal, *Kesetaraan Operasi & Trik Perkalian*, *Pembagian Setara & Trik Keterbagian*, *Pola Bilangan dalam Tabel* 2×2, dan *Tabel Barisan Bilangan* 3×3 lengkap dengan PDF & ilustrasi SVG).
   - Halaman modul (`/materi/[slug]`) menautkan seksi **Uji Pemahaman Mode CAT (Simulasi CAT Fokus)** langsung ke paket Simulasi CAT terkait Bab/Modul tersebut.
   - Katalog modul TWK menampilkan penanda klasifikasi (**Empat Konsensus**, **Kisi-Kisi Inti 2026**, dan **Pengayaan**).
   - Mendukung program khusus **Pelatihan PBJP Level-1** (6 Modul PDF + 20 soal latihan unik per modul) yang dibatasi aksesnya secara eksklusif untuk akun tertentu (`ModuleAccess`).

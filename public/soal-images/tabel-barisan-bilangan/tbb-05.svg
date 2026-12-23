@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 148" width="300" height="148">
+  <rect width="300" height="148" rx="12" fill="#f8fafc"/>
+  <rect x="18" y="14" width="88" height="40" fill="#1e3a8a" stroke="#1e40af" stroke-width="1.4"/>
+  <text x="62" y="40" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">18</text>
+  <rect x="106" y="14" width="88" height="40" fill="#1e3a8a" stroke="#1e40af" stroke-width="1.4"/>
+  <text x="150" y="40" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">24</text>
+  <rect x="194" y="14" width="88" height="40" fill="#1e3a8a" stroke="#1e40af" stroke-width="1.4"/>
+  <text x="238" y="40" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">32</text>
+  <rect x="18" y="54" width="88" height="40" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="62" y="80" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">6</text>
+  <rect x="106" y="54" width="88" height="40" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="150" y="80" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">6</text>
+  <rect x="194" y="54" width="88" height="40" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="238" y="80" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">4</text>
+  <rect x="18" y="94" width="88" height="40" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="62" y="120" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">12</text>
+  <rect x="106" y="94" width="88" height="40" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="150" y="120" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">16</text>
+  <rect x="194" y="94" width="88" height="40" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <text x="238" y="120" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#b45309">P</text>
+</svg>

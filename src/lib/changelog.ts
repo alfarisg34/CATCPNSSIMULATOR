@@ -24,6 +24,26 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.21.0",
+    date: "2026-12-23",
+    type: "MINOR",
+    title: "Penambahan 2 Modul TIU Pola Bilangan Tabel & Penyempurnaan Modul Barisan/Deret Aritmatika",
+    items: [
+      {
+        tag: "FEAT",
+        title: "2 Modul Baru TIU Numerikal: Pola Bilangan dalam Tabel & Tabel Barisan Bilangan",
+        description:
+          "Menambahkan sub-bab 'Pola Bilangan dalam Tabel' (/materi/tiu-num-pola-bilangan-tabel — kotak 2×2 Diketahui & Soal) dan 'Tabel Barisan Bilangan' (/materi/tiu-num-tabel-barisan-bilangan — matriks angka 3×3) lengkap dengan 2 PDF materi berilustrasi SVG serta total 20 soal latihan SVG (/soal-images/pola-bilangan-tabel/pbt-01..10.svg & /soal-images/tabel-barisan-bilangan/tbb-01..10.svg).",
+      },
+      {
+        tag: "CONTENT",
+        title: "Pembaruan Judul & Penambahan 10 Soal Barisan/Deret Aritmatika Standar",
+        description:
+          "Memperjelas judul modul tiu-num-deret-aritmatika menjadi 'Barisan & Deret Aritmatika (Standar & Model Tabel)' serta menambahkan 10 soal latihan baru (order 11–20) untuk pola barisan berurutan biasa (Uₙ), jumlah deret aritmatika (Sₙ), suku tengah, dan soal cerita tanpa tabel di database dan curriculum.json.",
+      },
+    ],
+  },
+  {
     version: "1.20.1",
     date: "2026-12-23",
     type: "PATCH",

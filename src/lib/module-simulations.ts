@@ -84,7 +84,7 @@ export const MODULE_SIMULATION_LINKS: ModuleSimulationLink[] = [
   },
   {
     moduleSlug: "tiu-num-deret-aritmatika",
-    moduleTitle: "Deret Aritmatika (Model Tabel & Suku ke-n)",
+    moduleTitle: "Barisan & Deret Aritmatika (Standar & Model Tabel)",
     simulationSlugs: [
       "cpns-fokus-tiu-deret-aritmatika-1",
       "cpns-fokus-tiu-deret-aritmatika-2",

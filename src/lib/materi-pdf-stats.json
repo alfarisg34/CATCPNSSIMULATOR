@@ -478,5 +478,13 @@
   "twk-bahasa-indonesia": {
     "sources": 1,
     "pages": 2
+  },
+  "tiu-num-pola-bilangan-tabel": {
+    "sources": 1,
+    "pages": 2
+  },
+  "tiu-num-tabel-barisan-bilangan": {
+    "sources": 1,
+    "pages": 2
   }
 }

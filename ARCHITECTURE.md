@@ -8,7 +8,7 @@
 - **Authentication:** Stateless JWT (`jose` HS256) di HTTP-only cookie (`cpns_cat_session`) + validasi state sesi aktif di PostgreSQL (`User.activeSessionId`)
 - **Password Hashing:** `bcryptjs` (`^3.0.3`)
 - **Analytics:** Vercel Web Analytics (`@vercel/analytics/next` terpasang di `src/app/layout.tsx`)
-- **PDF Processing & Generation (Offline Scripts):** Python `playwright` + `pymupdf` (`scripts/generate_tkp_pdfs.py`, `scripts/generate_tiu_pdfs.py`, `scripts/generate_twk_pdfs.py`) untuk 120 modul SKD modern berilustrasi SVG + `scripts/split_materi_pdfs.py` (utilitas pemotongan historis).
+- **PDF Processing & Generation (Offline Scripts):** Python `playwright` + `pymupdf` (`scripts/generate_tkp_pdfs.py`, `scripts/generate_tiu_pdfs.py`, `scripts/generate_twk_pdfs.py`, `scripts/generate_pola_tabel_modules.py`) untuk 122 modul SKD modern berilustrasi SVG + `scripts/split_materi_pdfs.py` (utilitas pemotongan historis).
 
 ---
 
@@ -23,8 +23,9 @@
 │       └── kepmenpanrb-2026-modules.ts # 4 modul kisi-kisi resmi 2026 + 65 soal latihan SVG/TKP
 ├── public/
 │   ├── logo.png                   # Logo aplikasi
-│   └── materi-pdfs/               # 120 PDF materi SKD CPNS modern (65 TWK, 35 TIU, 20 TKP) & subfolder pbjp/ (6 PDF Modul PBJP Level-1)
+│   └── materi-pdfs/               # 122 PDF materi SKD CPNS modern (65 TWK, 37 TIU, 20 TKP) & subfolder pbjp/ (6 PDF Modul PBJP Level-1)
 ├── scripts/
+│   ├── generate_pola_tabel_modules.py # Generator modul & 20 SVG Pola Bilangan dalam Tabel + Tabel Barisan Bilangan
 │   ├── generate_tkp_pdfs.py       # Generator 20 PDF TKP modern (SVG/ilustrasi + HOTS + rubrik 5-4-3-2-1)
 │   ├── generate_tiu_pdfs.py       # Generator 32 PDF TIU modern (SVG figural/geometri/Venn + HOTS 2026)
 │   ├── generate_twk_pdfs.py       # Generator 65 PDF TWK modern (SVG piramida/konstitusi/maritim/EYD V + HOTS)
