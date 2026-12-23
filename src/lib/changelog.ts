@@ -24,6 +24,38 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.20.0",
+    date: "2026-12-23",
+    type: "MINOR",
+    title: "Pembaruan Menyeluruh 120 PDF Materi SKD (TWK, TIU, TKP) Berbasis KepmenPANRB 674/2026 & Modal Pratinjau PDF Admin",
+    items: [
+      {
+        tag: "CONTENT",
+        title: "Pembuatan & Penggantian 65 PDF TWK Modern di Semua Level (Bab 1–12)",
+        description:
+          "Menggantikan seluruh scan buku TWK lama (yang terpotong antar-bab, ber-watermark, atau belum merujuk EYD Edisi V) dengan 65 PDF baru berilustrasi vektor SVG (Piramida Pancasila & Hierarki UU 12/2011, Garis Waktu 5 Era Konstitusi, Linimasa NKRI, Zona Maritim UNCLOS 1982 & Astagatra, 9 Nilai KPK + UPG 30 Hari, 5 Nilai Bela Negara UU 23/2019, dan Matriks EYD Edisi V), studi kasus HOTS, serta melengkapi 12 Bab Level 1.",
+      },
+      {
+        tag: "CONTENT",
+        title: "Pembuatan & Penggantian 32 PDF TIU Modern + Sinkronisasi 35 Modul TIU",
+        description:
+          "Melengkapi seluruh 5 Bab Level 1 TIU dan mengganti 27 Sub-Bab Level 2 (termasuk 3 modul inti baru KepmenPANRB 674/2026: Penalaran Induktif, Perbandingan Kuantitatif P vs Q, dan Penalaran Matriks 3×3) dengan PDF berilustrasi SVG presisi (Diagram Venn Silogisme, Atlas Rumus Geometri, Kiralitas Huruf F, Seri Rotasi, 11 Jaring Kubus, Jaring Ruang, & Matriks XOR), sekaligus mempertahankan 3 PDF TIU Numerik 6 halaman yang sudah ada.",
+      },
+      {
+        tag: "CONTENT",
+        title: "Pembuatan & Penggantian 20 PDF TKP Modern dengan Rubrik Skor 5–1 & Ilustrasi",
+        description:
+          "Menghasilkan 20 PDF TKP baru (Level 1 Pengetahuan Dasar TKP, Level 2 Aspek-Aspek TKP & Strategi HOTS, 16 Aspek TKP Level 3, serta Anti Radikalisme 2026) yang dilengkapi ilustrasi konseptual, rubrik perbedaan opsi poin 5–4–3–2–1, jebakan BKN, dan studi kasus ASN modern, serta membersihkan puluhan file pecahan usang *-sumber-1/2.pdf.",
+      },
+      {
+        tag: "UX",
+        title: "Modal Pop-Up Pratinjau PDF di Admin Modul & Dukungan PDF pada Level 1",
+        description:
+          "Memperbarui src/components/AdminModulEditClient.tsx agar tombol mata (pratinjau materi) membuka modal pop-up responsif di atas halaman daripada muncul di bagian paling bawah, serta memperbarui src/app/materi/[slug]/page.tsx dan src/app/admin/modul/[moduleId]/page.tsx agar modul induk Level 1 menampilkan PDF pengantar bab secara langsung dan menyinkronkan seluruh 120 tautan PDF di PostgreSQL, materi-pdfs.json, materi-pdf-stats.json, dan kepmenpanrb-2026-modules.ts.",
+      },
+    ],
+  },
+  {
     version: "1.19.2",
     date: "2026-12-23",
     type: "PATCH",

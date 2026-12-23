@@ -122,7 +122,7 @@ export const KEPMENPANRB_2026_MODULES: Kepmen2026Module[] = [
     description:
       "Mengukur kemampuan mengidentifikasi pola hubungan, tren, atau prinsip umum dari serangkaian informasi yang terpisah untuk merumuskan generalisasi, penjelasan, atau perkiraan yang paling berpeluang benar.",
     order: 72,
-    materialPdfUrls: [],
+    materialPdfUrls: ["/materi-pdfs/tiu-verbal-penalaran-induktif.pdf"],
     content: `PENALARAN INDUKTIF (KEPMENPANRB NO. 674 TAHUN 2026)
 
 1. Pengertian Resmi
@@ -394,7 +394,7 @@ d. Memperkuat / Memperlemah Argumen: Menentukan fakta tambahan yang membuat suat
     description:
       "Mengukur kemampuan individu untuk menarik kesimpulan hubungan kuantitatif berdasarkan dua atau tiga data kuantitatif yang diberikan.",
     order: 79,
-    materialPdfUrls: [],
+    materialPdfUrls: ["/materi-pdfs/tiu-num-perbandingan-kuantitatif.pdf"],
     content: `PERBANDINGAN KUANTITATIF (KEPMENPANRB NO. 674 TAHUN 2026)
 
 1. Pengertian Resmi
@@ -665,7 +665,7 @@ Jika hasil perbandingan berubah-ubah (kadang P > Q, kadang P < Q), maka jawabann
     description:
       "Mengukur kemampuan memahami pola gambar dalam susunan matriks (3×3) melalui berbagai perspektif (baris, kolom, diagonal, rotasi, dan kombinasi elemen) untuk menentukan gambar pelengkap yang tepat.",
     order: 95,
-    materialPdfUrls: [],
+    materialPdfUrls: ["/materi-pdfs/tiu-fig-penalaran-matriks.pdf"],
     content: `PENALARAN MATRIKS FIGURAL (KEPMENPANRB NO. 674 TAHUN 2026)
 
 1. Pengertian Resmi
@@ -1123,7 +1123,7 @@ d. Pola Superposisi / Gabungan (Sel 1 + Sel 2 = Sel 3): Gambar pada kolom 3 meru
     description:
       "Mengukur kemampuan berpikir dan bertindak secara bijak, menolak segala bentuk perilaku kekerasan dan/atau pemaksaan kehendak atas keyakinan pribadi (agama, politik, aliran), serta menerima perbedaan ideologi yang tidak bertentangan dengan ideologi bangsa.",
     order: 114,
-    materialPdfUrls: [],
+    materialPdfUrls: ["/materi-pdfs/tkp-aspek-anti-radikalisme.pdf"],
     content: `ASPEK ANTI RADIKALISME (KEPMENPANRB NO. 674 TAHUN 2026)
 
 1. Definisi Resmi

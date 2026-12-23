@@ -7,7 +7,7 @@
 - **Database & ORM:** PostgreSQL (Neon) + Prisma ORM `^6.19.3`
 - **Authentication:** Stateless JWT (`jose` HS256) di HTTP-only cookie (`cpns_cat_session`) + validasi state sesi aktif di PostgreSQL (`User.activeSessionId`)
 - **Password Hashing:** `bcryptjs` (`^3.0.3`)
-- **PDF Processing (Offline Script):** Python `pymupdf` (`scripts/split_materi_pdfs.py`)
+- **PDF Processing & Generation (Offline Scripts):** Python `playwright` + `pymupdf` (`scripts/generate_tkp_pdfs.py`, `scripts/generate_tiu_pdfs.py`, `scripts/generate_twk_pdfs.py`) untuk 120 modul SKD modern berilustrasi SVG + `scripts/split_materi_pdfs.py` (utilitas pemotongan historis).
 
 ---
 
@@ -22,9 +22,12 @@
 │       └── kepmenpanrb-2026-modules.ts # 4 modul kisi-kisi resmi 2026 + 65 soal latihan SVG/TKP
 ├── public/
 │   ├── logo.png                   # Logo aplikasi
-│   └── materi-pdfs/               # PDF materi CPNS (termasuk 3 PDF modul TIU Numerikal 2026 baru) & subfolder pbjp/ (6 PDF Modul PBJP Level-1)
+│   └── materi-pdfs/               # 120 PDF materi SKD CPNS modern (65 TWK, 35 TIU, 20 TKP) & subfolder pbjp/ (6 PDF Modul PBJP Level-1)
 ├── scripts/
-│   ├── split_materi_pdfs.py       # Pemotong PDF + generator manifest & statistik halaman
+│   ├── generate_tkp_pdfs.py       # Generator 20 PDF TKP modern (SVG/ilustrasi + HOTS + rubrik 5-4-3-2-1)
+│   ├── generate_tiu_pdfs.py       # Generator 32 PDF TIU modern (SVG figural/geometri/Venn + HOTS 2026)
+│   ├── generate_twk_pdfs.py       # Generator 65 PDF TWK modern (SVG piramida/konstitusi/maritim/EYD V + HOTS)
+│   ├── split_materi_pdfs.py       # Utilitas pemotongan PDF & statistik halaman historis
 │   └── check-changelog-before-push.mjs # Validator changelog sebelum git push
 ├── src/
 │   ├── app/
@@ -82,12 +85,11 @@
 ---
 
 ## 4. Pipeline Materi PDF & Estimasi Waktu
-1. `scripts/split_materi_pdfs.py` memotong 3 PDF sumber di folder `soal/` berdasarkan rentang halaman buku aktual (memperhitungkan offset halaman buku vs PDF reader dan halaman irisan antar sub-bab).
-2. Jika suatu sub-bab memiliki lebih dari 1 sumber, setiap sumber disimpan terpisah (`*-sumber-1.pdf`, `*-sumber-2.pdf`) dan dirender bertumpuk vertikal di `src/app/materi/[slug]/page.tsx`.
-3. Script menghasilkan:
-   - `src/lib/materi-pdfs.json` (daftar URL PDF per modul)
-   - `src/lib/materi-pdf-stats.json` (jumlah sumber & total halaman PDF per modul)
-4. `src/lib/study-time.ts` menghitung estimasi waktu belajar dari jumlah halaman PDF, jumlah sumber, dan jumlah soal, serta mengagregasi waktu sub-bab ke level Bab (`buildModuleDurationMap`).
+1. Seluruh **120 modul SKD CPNS** (`20` TKP, `35` TIU, `65` TWK) menggunakan pendekatan **1 Modul = 1 PDF Modern** (`/materi-pdfs/<slug>.pdf`) yang digenerate otomatis oleh `scripts/generate_tkp_pdfs.py`, `scripts/generate_tiu_pdfs.py`, dan `scripts/generate_twk_pdfs.py` (Playwright Chromium A4 + PyMuPDF stamping footer, disertai 3 PDF TIU Numerikal 2026 6 halaman).
+2. Setiap dokumen menggantikan scan buku lama dengan materi mutakhir berbasis **KepmenPANRB No. 674/2026**, **EYD Edisi V**, **diagram/ilustrasi vektor SVG**, daftar jebakan BKN, serta studi kasus HOTS.
+3. Pipeline sekaligus memperbarui `src/lib/materi-pdfs.json`, `src/lib/materi-pdf-stats.json`, dan menghapus file pecahan usang `*-sumber-1/2.pdf`.
+4. `src/app/materi/[slug]/page.tsx` dan `src/app/admin/modul/[moduleId]/page.tsx` merender PDF baik pada modul Level 1 (Bab induk) maupun Level 2–3, sementara `src/components/AdminModulEditClient.tsx` menyediakan **modal pop-up pratinjau PDF**.
+5. `src/lib/study-time.ts` menghitung estimasi waktu belajar dari jumlah halaman PDF, jumlah sumber, dan jumlah soal, serta mengagregasi waktu sub-bab ke level Bab (`buildModuleDurationMap`).
 
 ---
 

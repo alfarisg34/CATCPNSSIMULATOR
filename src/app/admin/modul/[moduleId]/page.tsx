@@ -8,8 +8,12 @@ import { AppNavbar } from "@/components/AppNavbar";
 import { AdminModulEditClient } from "@/components/AdminModulEditClient";
 
 function resolveDefaultPdfUrls(slug: string, level: number): string[] {
-  const key = level === 3 ? "tkp-aspek-shared" : slug;
-  return (materiPdfsMap as Record<string, string[]>)[key] ?? [];
+  const map = materiPdfsMap as Record<string, string[]>;
+  if (Array.isArray(map[slug])) return map[slug];
+  if (level === 3 && Array.isArray(map["tkp-aspek-shared"])) {
+    return map["tkp-aspek-shared"];
+  }
+  return [];
 }
 
 function resolveModulePdfUrls(mod: {
@@ -61,8 +65,7 @@ export default async function AdminEditModulPage({
 
   if (!mod) notFound();
 
-  const defaultPdfUrls =
-    mod._count.children > 0 ? [] : resolveDefaultPdfUrls(mod.slug, mod.level);
+  const defaultPdfUrls = resolveDefaultPdfUrls(mod.slug, mod.level);
   const initialPdfUrls = Array.isArray(mod.materialPdfUrls)
     ? resolveModulePdfUrls(mod)
     : defaultPdfUrls;

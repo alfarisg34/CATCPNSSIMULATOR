@@ -1,59 +1,59 @@
 {
   "twk-pancasila-pengertian": {
     "sources": 1,
-    "pages": 3
+    "pages": 1
   },
   "twk-pancasila-sejarah": {
-    "sources": 2,
-    "pages": 7
-  },
-  "twk-pancasila-rumusan": {
-    "sources": 2,
-    "pages": 3
-  },
-  "twk-pancasila-sistem-nilai": {
     "sources": 1,
     "pages": 2
   },
+  "twk-pancasila-rumusan": {
+    "sources": 1,
+    "pages": 2
+  },
+  "twk-pancasila-sistem-nilai": {
+    "sources": 1,
+    "pages": 1
+  },
   "twk-pancasila-ideologi": {
-    "sources": 2,
-    "pages": 4
+    "sources": 1,
+    "pages": 1
   },
   "twk-pancasila-makna-sila": {
-    "sources": 2,
-    "pages": 9
+    "sources": 1,
+    "pages": 2
   },
   "twk-pancasila-kedudukan": {
     "sources": 1,
-    "pages": 8
+    "pages": 1
   },
   "twk-pancasila-paradigma": {
     "sources": 1,
-    "pages": 4
+    "pages": 1
   },
   "twk-uud-pengertian-konstitusi": {
-    "sources": 2,
-    "pages": 5
+    "sources": 1,
+    "pages": 1
   },
   "twk-uud-sejarah-konstitusi": {
-    "sources": 2,
-    "pages": 26
+    "sources": 1,
+    "pages": 2
   },
   "twk-uud-hubungan-dasar": {
     "sources": 1,
-    "pages": 5
+    "pages": 1
   },
   "twk-uud-pembukaan": {
     "sources": 1,
-    "pages": 4
+    "pages": 2
   },
   "twk-uud-unsur-negara": {
     "sources": 1,
     "pages": 1
   },
   "twk-nkri-kolonial": {
-    "sources": 2,
-    "pages": 11
+    "sources": 1,
+    "pages": 1
   },
   "twk-nkri-konsep-uud": {
     "sources": 1,
@@ -61,7 +61,7 @@
   },
   "twk-nkri-proklamasi": {
     "sources": 1,
-    "pages": 6
+    "pages": 1
   },
   "twk-nkri-orde-baru": {
     "sources": 1,
@@ -69,27 +69,27 @@
   },
   "twk-nkri-reformasi": {
     "sources": 1,
-    "pages": 3
+    "pages": 1
   },
   "twk-bti-sejarah": {
-    "sources": 2,
-    "pages": 3
+    "sources": 1,
+    "pages": 1
   },
   "twk-bti-nilai-konteks": {
-    "sources": 2,
-    "pages": 4
+    "sources": 1,
+    "pages": 1
   },
   "twk-bti-implementasi": {
     "sources": 1,
-    "pages": 2
+    "pages": 1
   },
   "twk-bti-ancaman": {
     "sources": 1,
-    "pages": 2
+    "pages": 1
   },
   "twk-demokrasi-arti": {
     "sources": 1,
-    "pages": 2
+    "pages": 1
   },
   "twk-demokrasi-bentuk": {
     "sources": 1,
@@ -97,11 +97,11 @@
   },
   "twk-demokrasi-indonesia-sub": {
     "sources": 1,
-    "pages": 3
+    "pages": 1
   },
   "twk-ham-pengertian": {
     "sources": 1,
-    "pages": 2
+    "pages": 1
   },
   "twk-ham-uud1945": {
     "sources": 1,
@@ -109,39 +109,39 @@
   },
   "twk-ham-hak-kewajiban": {
     "sources": 1,
-    "pages": 2
+    "pages": 1
   },
   "twk-geo-wawasan-nusantara": {
     "sources": 1,
-    "pages": 2
+    "pages": 1
   },
   "twk-geo-geostrategi": {
     "sources": 1,
-    "pages": 2
+    "pages": 1
   },
   "twk-geo-wilayah-hukum": {
     "sources": 1,
-    "pages": 2
+    "pages": 1
   },
   "twk-geo-unsur-dasar": {
     "sources": 1,
-    "pages": 2
+    "pages": 1
   },
   "twk-sej-kerajaan": {
     "sources": 1,
-    "pages": 4
+    "pages": 2
   },
   "twk-sej-perjanjian": {
     "sources": 1,
-    "pages": 3
+    "pages": 1
   },
   "twk-sej-asean": {
     "sources": 1,
-    "pages": 2
+    "pages": 1
   },
   "twk-sej-kaa": {
     "sources": 1,
-    "pages": 2
+    "pages": 1
   },
   "twk-sej-pbb": {
     "sources": 1,
@@ -149,11 +149,11 @@
   },
   "twk-sej-revolusi-prancis": {
     "sources": 1,
-    "pages": 2
+    "pages": 1
   },
   "twk-sej-revolusi-amerika": {
     "sources": 1,
-    "pages": 2
+    "pages": 1
   },
   "twk-nas-pengertian": {
     "sources": 1,
@@ -161,7 +161,7 @@
   },
   "twk-nas-sejarah-dunia": {
     "sources": 1,
-    "pages": 2
+    "pages": 1
   },
   "twk-nas-indonesia": {
     "sources": 1,
@@ -173,7 +173,7 @@
   },
   "twk-int-korupsi": {
     "sources": 1,
-    "pages": 3
+    "pages": 1
   },
   "twk-int-sin": {
     "sources": 1,
@@ -181,7 +181,7 @@
   },
   "twk-bn-pengertian-hukum": {
     "sources": 1,
-    "pages": 2
+    "pages": 1
   },
   "twk-bn-ancaman": {
     "sources": 1,
@@ -193,67 +193,67 @@
   },
   "twk-bind-nonsastra": {
     "sources": 1,
-    "pages": 2
+    "pages": 1
   },
   "twk-bind-sastra": {
     "sources": 1,
-    "pages": 3
+    "pages": 1
   },
   "twk-bind-menulis": {
     "sources": 1,
-    "pages": 2
+    "pages": 1
   },
   "twk-bind-menyunting-kalimat": {
     "sources": 1,
-    "pages": 4
+    "pages": 1
   },
   "twk-bind-ejaan": {
     "sources": 1,
-    "pages": 5
+    "pages": 2
   },
   "tiu-verbal-sinonim": {
-    "sources": 2,
-    "pages": 8
+    "sources": 1,
+    "pages": 2
   },
   "tiu-verbal-antonim": {
-    "sources": 2,
-    "pages": 8
+    "sources": 1,
+    "pages": 2
   },
   "tiu-verbal-analogi": {
-    "sources": 2,
-    "pages": 8
+    "sources": 1,
+    "pages": 2
   },
   "tiu-verbal-pengelompokan": {
     "sources": 1,
-    "pages": 3
+    "pages": 1
   },
   "tiu-verbal-bacaan": {
-    "sources": 2,
-    "pages": 9
+    "sources": 1,
+    "pages": 1
   },
   "tiu-num-deret-angka": {
-    "sources": 2,
-    "pages": 5
+    "sources": 1,
+    "pages": 2
   },
   "tiu-num-deret-huruf": {
-    "sources": 2,
-    "pages": 4
+    "sources": 1,
+    "pages": 2
   },
   "tiu-num-berhitung-cepat": {
-    "sources": 2,
-    "pages": 11
+    "sources": 1,
+    "pages": 2
   },
   "tiu-num-aljabar": {
     "sources": 1,
-    "pages": 7
+    "pages": 1
   },
   "tiu-num-geometri": {
     "sources": 1,
-    "pages": 8
+    "pages": 2
   },
   "tiu-num-soal-cerita": {
     "sources": 1,
-    "pages": 3
+    "pages": 2
   },
   "tiu-num-deret-aritmatika": {
     "sources": 1,
@@ -269,11 +269,11 @@
   },
   "tiu-logis-dasar": {
     "sources": 1,
-    "pages": 3
+    "pages": 2
   },
   "tiu-logis-kesimpulan": {
     "sources": 1,
-    "pages": 7
+    "pages": 2
   },
   "tiu-analitis-kualitas": {
     "sources": 1,
@@ -289,23 +289,23 @@
   },
   "tiu-analitis-implikasi": {
     "sources": 1,
-    "pages": 3
+    "pages": 1
   },
   "tiu-fig-klasifikasi": {
-    "sources": 2,
-    "pages": 3
+    "sources": 1,
+    "pages": 2
   },
   "tiu-fig-seri": {
-    "sources": 2,
-    "pages": 3
+    "sources": 1,
+    "pages": 2
   },
   "tiu-fig-analogi": {
-    "sources": 2,
-    "pages": 3
+    "sources": 1,
+    "pages": 2
   },
   "tiu-fig-irama": {
     "sources": 1,
-    "pages": 1
+    "pages": 2
   },
   "tiu-fig-geometri-visual": {
     "sources": 1,
@@ -313,7 +313,7 @@
   },
   "tiu-fig-jaring-kubus": {
     "sources": 1,
-    "pages": 1
+    "pages": 2
   },
   "tiu-fig-jaring-ruang": {
     "sources": 1,
@@ -321,14 +321,162 @@
   },
   "tkp-pengetahuan-dasar": {
     "sources": 1,
-    "pages": 1
+    "pages": 2
   },
   "tkp-strategi-hots": {
-    "sources": 2,
-    "pages": 4
+    "sources": 1,
+    "pages": 3
   },
-  "tkp-aspek-shared": {
-    "sources": 2,
-    "pages": 11
+  "tkp-ringkasan-materi": {
+    "sources": 1,
+    "pages": 2
+  },
+  "tkp-aspek-aspek": {
+    "sources": 1,
+    "pages": 3
+  },
+  "tkp-aspek-pelayanan-publik": {
+    "sources": 1,
+    "pages": 2
+  },
+  "tkp-aspek-sosial-budaya": {
+    "sources": 1,
+    "pages": 2
+  },
+  "tkp-aspek-tik": {
+    "sources": 1,
+    "pages": 2
+  },
+  "tkp-aspek-profesionalisme": {
+    "sources": 1,
+    "pages": 2
+  },
+  "tkp-aspek-jejaring-kerja": {
+    "sources": 1,
+    "pages": 2
+  },
+  "tkp-aspek-integritas-diri": {
+    "sources": 1,
+    "pages": 2
+  },
+  "tkp-aspek-semangat-berprestasi": {
+    "sources": 1,
+    "pages": 2
+  },
+  "tkp-aspek-kreativitas-inovasi": {
+    "sources": 1,
+    "pages": 2
+  },
+  "tkp-aspek-orientasi-pelayanan": {
+    "sources": 1,
+    "pages": 3
+  },
+  "tkp-aspek-adaptasi": {
+    "sources": 1,
+    "pages": 2
+  },
+  "tkp-aspek-kendali-diri": {
+    "sources": 1,
+    "pages": 2
+  },
+  "tkp-aspek-mandiri-tuntas": {
+    "sources": 1,
+    "pages": 2
+  },
+  "tkp-aspek-belajar-berkelanjutan": {
+    "sources": 1,
+    "pages": 2
+  },
+  "tkp-aspek-kerja-sama": {
+    "sources": 1,
+    "pages": 2
+  },
+  "tkp-aspek-mengoordinir": {
+    "sources": 1,
+    "pages": 3
+  },
+  "tkp-aspek-anti-radikalisme": {
+    "sources": 1,
+    "pages": 2
+  },
+  "tiu-penalaran-verbal": {
+    "sources": 1,
+    "pages": 2
+  },
+  "tiu-verbal-penalaran-induktif": {
+    "sources": 1,
+    "pages": 2
+  },
+  "tiu-penalaran-logis": {
+    "sources": 1,
+    "pages": 2
+  },
+  "tiu-penalaran-numerikal": {
+    "sources": 1,
+    "pages": 2
+  },
+  "tiu-num-perbandingan-kuantitatif": {
+    "sources": 1,
+    "pages": 2
+  },
+  "tiu-penalaran-analitis": {
+    "sources": 1,
+    "pages": 2
+  },
+  "tiu-kemampuan-figural": {
+    "sources": 1,
+    "pages": 2
+  },
+  "tiu-fig-penalaran-matriks": {
+    "sources": 1,
+    "pages": 2
+  },
+  "twk-pancasila": {
+    "sources": 1,
+    "pages": 2
+  },
+  "twk-uud-1945": {
+    "sources": 1,
+    "pages": 2
+  },
+  "twk-nkri": {
+    "sources": 1,
+    "pages": 2
+  },
+  "twk-bhinneka-tunggal-ika": {
+    "sources": 1,
+    "pages": 2
+  },
+  "twk-demokrasi-indonesia": {
+    "sources": 1,
+    "pages": 2
+  },
+  "twk-ham": {
+    "sources": 1,
+    "pages": 2
+  },
+  "twk-geopolitik-indonesia": {
+    "sources": 1,
+    "pages": 2
+  },
+  "twk-peristiwa-sejarah": {
+    "sources": 1,
+    "pages": 2
+  },
+  "twk-nasionalisme": {
+    "sources": 1,
+    "pages": 2
+  },
+  "twk-integritas-nasional": {
+    "sources": 1,
+    "pages": 2
+  },
+  "twk-bela-negara": {
+    "sources": 1,
+    "pages": 2
+  },
+  "twk-bahasa-indonesia": {
+    "sources": 1,
+    "pages": 2
   }
 }

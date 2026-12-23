@@ -242,15 +242,20 @@ export default async function ModuleDetailPage({
               (u): u is string => typeof u === "string" && u.trim().length > 0
             )
           : null;
-        if (mod.children.length > 0 && (!customUrls || customUrls.length === 0)) {
+        const map = materiPdfsMap as Record<string, string[]>;
+        const mappedUrls = Array.isArray(map[mod.slug])
+          ? map[mod.slug]
+          : mod.level === 3 && Array.isArray(map["tkp-aspek-shared"])
+            ? map["tkp-aspek-shared"]
+            : null;
+        if (mod.children.length > 0 && (!customUrls || customUrls.length === 0) && (!mappedUrls || mappedUrls.length === 0)) {
           return null;
         }
-        const pdfKey = mod.level === 3 ? "tkp-aspek-shared" : mod.slug;
         const pdfUrls =
           customUrls !== null
             ? customUrls
-            : (materiPdfsMap as Record<string, string[]>)[pdfKey] ?? [
-                `/materi-pdfs/${pdfKey}.pdf`,
+            : mappedUrls ?? [
+                `/materi-pdfs/${mod.level === 3 ? "tkp-aspek-shared" : mod.slug}.pdf`,
               ];
         if (pdfUrls.length === 0) {
           if (!mod.content.trim()) return null;

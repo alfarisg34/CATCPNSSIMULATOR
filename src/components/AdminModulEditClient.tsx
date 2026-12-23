@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChangeEvent, FormEvent, useState } from "react";
+import { ChangeEvent, FormEvent, useEffect, useState } from "react";
 import { PdfViewerFrame } from "@/components/PdfViewerFrame";
 import { MathText } from "@/components/MathText";
 import {
@@ -18,6 +18,7 @@ import {
   Save,
   Trash2,
   Upload,
+  X,
 } from "lucide-react";
 
 type SkdCat = "TWK" | "TIU" | "TKP" | "PBJP";
@@ -102,9 +103,19 @@ export function AdminModulEditClient({
   const [newPdfUrl, setNewPdfUrl] = useState("");
   const [uploadingPdf, setUploadingPdf] = useState(false);
   const [savingPdf, setSavingPdf] = useState(false);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(
-    initialPdfUrls[0] ?? childMaterials.find((c) => c.pdfUrls.length > 0)?.pdfUrls[0] ?? null
-  );
+  const [previewItem, setPreviewItem] = useState<{
+    url: string;
+    label: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!previewItem) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPreviewItem(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [previewItem]);
 
   // 3. Latihan Soal Modul
   const [questions, setQuestions] = useState<ExampleQRow[]>(initialQuestions);
@@ -186,7 +197,6 @@ export function AdminModulEditClient({
       const next = [...pdfUrls, data.url];
       setPdfUrls(next);
       setHasCustomPdf(true);
-      setPreviewUrl(data.url);
       setFeedback({
         type: "ok",
         text: `File "${data.filename}" berhasil diunggah. Klik "Simpan Materi Belajar" untuk menerapkan.`,
@@ -204,7 +214,6 @@ export function AdminModulEditClient({
     setPdfUrls(next);
     setNewPdfUrl("");
     setHasCustomPdf(true);
-    setPreviewUrl(trimmed);
   }
 
   function movePdf(idx: number, dir: -1 | 1) {
@@ -214,7 +223,6 @@ export function AdminModulEditClient({
     [next[idx], next[target]] = [next[target], next[idx]];
     setPdfUrls(next);
     setHasCustomPdf(true);
-    setPreviewUrl(next[target]);
   }
 
   function removePdf(idx: number) {
@@ -222,8 +230,8 @@ export function AdminModulEditClient({
     const next = pdfUrls.filter((_, i) => i !== idx);
     setPdfUrls(next);
     setHasCustomPdf(true);
-    if (previewUrl === removed) {
-      setPreviewUrl(next[0] ?? null);
+    if (previewItem?.url === removed) {
+      setPreviewItem(null);
     }
   }
 
@@ -268,7 +276,7 @@ export function AdminModulEditClient({
       }
       setPdfUrls(defaultPdfUrls);
       setHasCustomPdf(false);
-      setPreviewUrl(defaultPdfUrls[0] ?? null);
+      setPreviewItem(null);
       setFeedback({ type: "ok", text: "Materi Belajar PDF dikembalikan ke default." });
       router.refresh();
     } finally {
@@ -630,7 +638,7 @@ export function AdminModulEditClient({
                         <div
                           key={`${child.id}-${uIdx}`}
                           className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 ${
-                            previewUrl === url
+                            previewItem?.url === url
                               ? "border-blue-300 bg-blue-50/50"
                               : "border-slate-200 bg-white"
                           }`}
@@ -648,7 +656,10 @@ export function AdminModulEditClient({
                             <button
                               type="button"
                               onClick={() =>
-                                setPreviewUrl(previewUrl === url ? null : url)
+                                setPreviewItem({
+                                  url,
+                                  label: `${child.title} — Sumber ${uIdx + 1}`,
+                                })
                               }
                               title="Pratinjau PDF"
                               className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:border-blue-300 hover:text-blue-700 cursor-pointer"
@@ -693,7 +704,7 @@ export function AdminModulEditClient({
               <div
                 key={`${url}-${idx}`}
                 className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3 text-xs ${
-                  previewUrl === url
+                  previewItem?.url === url
                     ? "border-blue-300 bg-blue-50/40"
                     : "border-slate-200 bg-slate-50/60"
                 }`}
@@ -712,7 +723,12 @@ export function AdminModulEditClient({
                 <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
-                    onClick={() => setPreviewUrl(previewUrl === url ? null : url)}
+                    onClick={() =>
+                      setPreviewItem({
+                        url,
+                        label: `${title} — Sumber ${idx + 1}`,
+                      })
+                    }
                     title="Pratinjau PDF"
                     className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-700 cursor-pointer"
                   >
@@ -782,29 +798,54 @@ export function AdminModulEditClient({
           </div>
         </div>
 
-        {/* Preview Iframe */}
-        {previewUrl && (
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs text-slate-500">
-              <span className="font-semibold text-slate-700">
-                Pratinjau: <span className="font-mono">{previewUrl}</span>
-              </span>
-              <a
-                href={previewUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline"
-              >
-                <ExternalLink className="h-3 w-3" />
-                Buka di Tab Baru
-              </a>
-            </div>
-            <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
-              <PdfViewerFrame
-                src={`${previewUrl}#toolbar=1&navpanes=0&view=FitH`}
-                title="Pratinjau PDF Materi Belajar"
-                className="w-full h-[540px] bg-white"
-              />
+        {/* Modal Popup Pratinjau PDF */}
+        {previewItem && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs"
+            onClick={() => setPreviewItem(null)}
+          >
+            <div
+              className="flex w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-3.5">
+                <div className="min-w-0">
+                  <div className="text-sm font-bold text-slate-900 truncate">
+                    Pratinjau Materi — {previewItem.label}
+                  </div>
+                  <div className="font-mono text-[11px] text-slate-500 truncate">
+                    {previewItem.url}
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <a
+                    href={previewItem.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    Buka di Tab Baru
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewItem(null)}
+                    aria-label="Tutup pratinjau PDF"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-slate-800 cursor-pointer"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+              <div className="bg-slate-100 p-3 sm:p-4">
+                <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+                  <PdfViewerFrame
+                    src={`${previewItem.url}#toolbar=1&navpanes=0&view=FitH`}
+                    title={`Pratinjau ${previewItem.label}`}
+                    className="w-full h-[75vh] bg-white"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         )}

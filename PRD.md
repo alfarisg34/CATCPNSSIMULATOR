@@ -37,12 +37,12 @@
 
 ### 3.2 Modul Materi SKD (`/materi` & `/materi/[slug]`)
 - **Hierarki 3 Tingkat:**
-  - Level 1: **Bab** (daftar sub-bab + **20 soal gabungan proporsional** dari modul di bawahnya tanpa duplikasi, tanpa ringkasan teks/PDF).
-  - Level 2: **Sub-Bab** (PDF materi terpotong per sub-bab + **5 soal latihan unik** pada sub-bab reguler atau **20 soal** pada sub-bab Kisi-Kisi 2026, dilengkapi **35 soal Figural SVG** untuk 7 sub-bab gambar; khusus `Aspek-Aspek TKP` berisi daftar **16 Aspek TKP** + **20 soal gabungan proporsional**).
-  - Level 3: **Sub-Sub-Bab** (**16 Aspek TKP**, masing-masing memiliki PDF materi + **5 soal latihan unik** tanpa duplikasi).
-- **PDF Materi Viewer:**
-  - Menampilkan halaman PDF asli yang dipotong berdasarkan halaman aktual buku (termasuk halaman irisan antar sub-bab).
-  - Jika sub-bab memiliki lebih dari 1 sumber buku, viewer ditampilkan bertumpuk vertikal dalam satu halaman tanpa mengekspos nama file atau nomor halaman sumber.
+  - Level 1: **Bab** (daftar sub-bab, **PDF Pengantar/Master Bab terkurasi** sesuai KepmenPANRB No. 674/2026, + **20 soal gabungan proporsional** dari modul di bawahnya tanpa duplikasi).
+  - Level 2: **Sub-Bab** (PDF materi modern terstruktur berilustrasi SVG per sub-bab + **5 soal latihan unik** pada sub-bab reguler atau **20 soal** pada sub-bab Kisi-Kisi 2026, dilengkapi **35 soal Figural SVG** untuk 7 sub-bab gambar; khusus `Aspek-Aspek TKP` berisi PDF ringkasan induk, daftar **16 Aspek TKP**, + **20 soal gabungan proporsional**).
+  - Level 3: **Sub-Sub-Bab** (**16 Aspek TKP**, masing-masing memiliki PDF materi modern lengkap dengan rubrik skor 5-4-3-2-1 & ilustrasi + **5 soal latihan unik** tanpa duplikasi).
+- **PDF Materi Viewer (120 Modul SKD Terkurasi):**
+  - Seluruh **120 modul SKD CPNS** (`65` TWK, `35` TIU, `20` TKP) di semua level kini memiliki **1 PDF resmi terstandarisasi** (`/materi-pdfs/<slug>.pdf`) yang menggantikan scan buku lama, lengkap dengan ilustrasi/diagram vektor SVG, tabel perbandingan, kotak jebakan BKN, dan studi kasus HOTS terbaru (`KepmenPANRB No. 674/2026` & `EYD Edisi V`).
+  - Halaman modul Level 1 dan Level 2–3 menampilkan PDF viewer langsung di halaman materi secara seragam.
 - **Estimasi Waktu Belajar:**
   - Dihitung dari jumlah halaman PDF, jumlah sumber, dan jumlah latihan soal.
   - Level Bab menjumlahkan estimasi waktu seluruh sub-bab di bawahnya + latihan soal Bab.
@@ -72,7 +72,7 @@
 ### 3.5 Panel Admin Terpadu
 - **Program (`/admin/program`):** CRUD program belajar (`CPNS`, `PBJP`, dan program baru), status aktif/default, serta sinkronisasi dinamis sub-menu dropdown sidebar admin.
 - **Akun (`/admin/akun`):** CRUD akun (`USER`/`ADMIN`), modal Tambah Akun dengan validasi username unik *case-insensitive* dan password default, filter peran, pengaturan akses program terpusat, menu aksi titik tiga (`⋮`) untuk **Salin Info Login** dan **Reset Password**, serta hapus akun dengan modal konfirmasi ketik ulang (`username` / `"HAPUS"`).
-- **Modul (`/admin/modul`):** Dropdown dinamis per program aktif (CPNS & PBJP) untuk CRUD modul (Bab/Sub-Bab/Sub-Sub-Bab), editor PDF materi belajar dengan unggahan file ke PostgreSQL, dukungan tampilan PDF sub-modul pada Bab induk, serta CRUD butir latihan.
+- **Modul (`/admin/modul`):** Dropdown dinamis per program aktif (CPNS & PBJP) untuk CRUD modul (Bab/Sub-Bab/Sub-Sub-Bab), editor PDF materi belajar dengan unggahan file ke PostgreSQL, **modal pop-up pratinjau PDF** (mata/preview) yang bersih, dukungan tampilan PDF modul induk maupun sub-modul pada Bab, serta CRUD butir latihan.
 - **Paket Soal (`/admin/paket-soal`):** Dropdown dinamis per program aktif untuk CRUD paket simulasi (judul, deskripsi, durasi, passing grade dinamis sesuai kategori soal, status Terbit/Draft) dan modal CRUD butir soal yang seragam dengan Bank Soal lengkap dengan toggle *Pilihan Ganda & Jawaban Benar* serta *Pembahasan* dan filter kategori dinamis per paket. Tersedia paket standar & paket fokus CPNS (TWK/TIU/TKP) serta paket **PBJP Level-1** (paket modul, gabungan 100 soal, tryout 100 soal Pusat Diklat Nasional, tryout 80 soal Pusdiklat Pemerintahan RI, dan paket latihan lainnya).
 - **Soal / Bank Soal (`/admin/soal`):** Dropdown dinamis per program aktif (**Soal CPNS** dengan taksonomi `subCategory` & `subSubCategory` yang mencakup **2.693** soal PDF dari *Bintang Wahyu*, *Grasindo*, *Garuda Eduka*, dan *1000 Soal SKD CPNS 2025* serta sumber **Modul Materi** dari DB, dan **Soal PBJP**), hitungan filter dinamis (`Status`, `Sumber`, `Lokasi Penggunaan`, `Status Reviu`) mengikuti filter aktif, pratinjau gambar soal (`imageUrl`) & penulisan matematika (`MathText`), tampilan kartu ringkas dengan toggle Pilihan Ganda, Pembahasan, dan Reviu Admin, tombol aksi ikon di ujung kanan (**Edit**, **Reviu**, **Tandai**, dan **Hapus** beserta modal konfirmasi hapus yang tersinkronisasi ke Modul/Paket Soal terkait), serta fitur **Edit Soal Langsung** yang otomatis tersinkronisasi ke `SimulationQuestion` & `ExampleQuestion` terkait.
 
