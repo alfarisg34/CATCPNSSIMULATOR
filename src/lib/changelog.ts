@@ -24,6 +24,26 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.19.2",
+    date: "2026-12-23",
+    type: "PATCH",
+    title: "Penyeimbangan Distribusi Opsi Jawaban Modul & Paket Soal serta Pembersihan Typo Halaman OCR",
+    items: [
+      {
+        tag: "CONTENT",
+        title: "Penyeimbangan Posisi Kunci Jawaban A–E / A–D di Seluruh Modul & Paket Simulasi",
+        description:
+          "Menjalankan scripts/rebalance-answer-options.mjs untuk menyeimbangkan distribusi kunci jawaban yang sebelumnya menumpuk (seperti 35,2% B pada TWK modul serta 29 modul ≥50% dan 28 paket simulasi ≥35% pada satu huruf): memperbarui 245 ExampleQuestion di 90 modul dan 346 SimulationQuestion berikut pemetaan ulang AttemptAnswer.selectedOption serta sinkronisasi curriculum.json dan kepmenpanrb-2026-modules.ts.",
+      },
+      {
+        tag: "FIX",
+        title: "Pembersihan Typo Sisa Nomor Halaman OCR pada Opsi Jawaban & Teks Soal",
+        description:
+          "Memperbaiki 'Nilai instrumental 591 i' → 'Nilai instrumental' serta 7 sisa kebocoran nomor halaman OCR lainnya ('Gabungan Politik Indonesia 171', '24 i 290 &', 'New York i 612', 'Undang-Undang 651 i', 'Jenderal Soedirman 715 i', '32, 34 717 i', dan '320 Rendra km.') pada pdf-question-bank.json, curriculum.json, dan tabel ExampleQuestion serta SimulationQuestion di PostgreSQL.",
+      },
+    ],
+  },
+  {
     version: "1.19.1",
     date: "2026-12-23",
     type: "PATCH",
