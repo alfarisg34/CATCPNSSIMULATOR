@@ -83,6 +83,41 @@ export const MODULE_SIMULATION_LINKS: ModuleSimulationLink[] = [
     simulationSlugs: ["cpns-fokus-bab-tiu-numerikal"],
   },
   {
+    moduleSlug: "tiu-num-deret-angka",
+    moduleTitle: "Deret Angka",
+    simulationSlugs: ["cpns-fokus-tiu-deret-angka"],
+  },
+  {
+    moduleSlug: "tiu-num-deret-huruf",
+    moduleTitle: "Deret Huruf",
+    simulationSlugs: ["cpns-fokus-tiu-deret-huruf"],
+  },
+  {
+    moduleSlug: "tiu-num-berhitung-cepat",
+    moduleTitle: "Berhitung Cepat",
+    simulationSlugs: ["cpns-fokus-tiu-berhitung-cepat"],
+  },
+  {
+    moduleSlug: "tiu-num-aljabar",
+    moduleTitle: "Matematika Aljabar",
+    simulationSlugs: ["cpns-fokus-tiu-aljabar"],
+  },
+  {
+    moduleSlug: "tiu-num-geometri",
+    moduleTitle: "Matematika Geometri",
+    simulationSlugs: ["cpns-fokus-tiu-geometri"],
+  },
+  {
+    moduleSlug: "tiu-num-soal-cerita",
+    moduleTitle: "Soal Cerita Matematika",
+    simulationSlugs: ["cpns-fokus-tiu-soal-cerita"],
+  },
+  {
+    moduleSlug: "tiu-num-perbandingan-kuantitatif",
+    moduleTitle: "Perbandingan Kuantitatif",
+    simulationSlugs: ["cpns-fokus-tiu-perbandingan-kuantitatif"],
+  },
+  {
     moduleSlug: "tiu-num-deret-aritmatika",
     moduleTitle: "Barisan & Deret Aritmatika (Standar & Model Tabel)",
     simulationSlugs: [
@@ -105,6 +140,16 @@ export const MODULE_SIMULATION_LINKS: ModuleSimulationLink[] = [
       "cpns-fokus-tiu-pembagian-setara-1",
       "cpns-fokus-tiu-pembagian-setara-2",
     ],
+  },
+  {
+    moduleSlug: "tiu-num-pola-bilangan-tabel",
+    moduleTitle: "Pola Bilangan dalam Tabel",
+    simulationSlugs: ["cpns-fokus-tiu-pola-bilangan-tabel"],
+  },
+  {
+    moduleSlug: "tiu-num-tabel-barisan-bilangan",
+    moduleTitle: "Tabel Barisan Bilangan",
+    simulationSlugs: ["cpns-fokus-tiu-tabel-barisan-bilangan"],
   },
   {
     moduleSlug: "tiu-penalaran-logis",
@@ -203,8 +248,9 @@ for (const entry of MODULE_SIMULATION_LINKS) {
 
 /**
  * Mengembalikan paket simulasi terkait untuk halaman modul (/materi/[slug]).
- * Jika modul adalah Sub-Bab (level 2/3) dan belum memiliki paket sendiri,
- * fallback ke paket Bab induknya sambil menandai `isFromParent`.
+ * Hanya menampilkan paket simulasi yang dipetakan langsung ke modul tersebut
+ * (misalnya paket Fokus Bab pada level Bab, atau paket Sub-Bab khusus yang sudah ada)
+ * tanpa fallback dari Bab induk ke Sub-Bab/Sub-Sub-Bab.
  */
 export function resolveSimulationsForModule(params: {
   slug: string;
@@ -222,26 +268,6 @@ export function resolveSimulationsForModule(params: {
       linkedModuleTitle: direct.moduleTitle,
       isFromParent: false,
     };
-  }
-  if (params.parentSlug) {
-    const parent = BY_MODULE_SLUG.get(params.parentSlug);
-    if (parent) {
-      return {
-        simulationSlugs: parent.simulationSlugs,
-        linkedModuleTitle: parent.moduleTitle,
-        isFromParent: true,
-      };
-    }
-  }
-  if (params.rootSlug) {
-    const root = BY_MODULE_SLUG.get(params.rootSlug);
-    if (root) {
-      return {
-        simulationSlugs: root.simulationSlugs,
-        linkedModuleTitle: root.moduleTitle,
-        isFromParent: true,
-      };
-    }
   }
   return {
     simulationSlugs: [],

@@ -288,18 +288,18 @@ export function LandingPage({
 
               {/* Right Mockup Preview of CAT Interface */}
               <div className="lg:col-span-5">
-                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-lg space-y-4">
-                  <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                    <div className="flex items-center gap-2">
-                      <span className="rounded-md bg-blue-100 px-2.5 py-1 text-[11px] font-bold text-blue-800">
+                <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-lg space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                      <span className="whitespace-nowrap shrink-0 rounded-md bg-blue-100 px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-bold text-blue-800">
                         TIU • NO. 42 / 110
                       </span>
-                      <span className="rounded-md bg-amber-50 border border-amber-200 px-2 py-0.5 text-[11px] font-semibold text-amber-800 inline-flex items-center gap-1">
-                        <Flag className="h-3 w-3" /> Ragu-ragu
+                      <span className="whitespace-nowrap shrink-0 rounded-md bg-amber-50 border border-amber-200 px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold text-amber-800 inline-flex items-center gap-1">
+                        <Flag className="h-3 w-3 shrink-0" /> Ragu-ragu
                       </span>
                     </div>
-                    <div className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1 font-mono text-xs font-bold text-white">
-                      <Clock className="h-3.5 w-3.5 text-emerald-400" />
+                    <div className="whitespace-nowrap shrink-0 ml-auto inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-2.5 sm:px-3 py-1 font-mono text-[11px] sm:text-xs font-bold text-white">
+                      <Clock className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
                       01:28:45
                     </div>
                   </div>
@@ -337,7 +337,7 @@ export function LandingPage({
                       </table>
                     </div>
 
-                    <div className="grid grid-cols-5 gap-1.5 text-xs font-semibold">
+                    <div className="grid grid-cols-5 gap-1.5 text-[11px] sm:text-xs font-semibold">
                       {[
                         { k: "A", v: "24", active: false },
                         { k: "B", v: "30", active: true },
@@ -347,7 +347,7 @@ export function LandingPage({
                       ].map((opt) => (
                         <div
                           key={opt.k}
-                          className={`rounded-lg border px-2 py-1.5 text-center ${
+                          className={`whitespace-nowrap rounded-lg border px-1 sm:px-2 py-1.5 text-center ${
                             opt.active
                               ? "border-blue-600 bg-blue-50 text-blue-800 font-bold"
                               : "border-slate-200 bg-slate-50 text-slate-600"
@@ -360,12 +360,12 @@ export function LandingPage({
                   </div>
 
                   {/* Passing Grade Indicator Footer */}
-                  <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-emerald-900">
+                  <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 flex items-center justify-between gap-2.5">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-emerald-900 leading-snug">
                       <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
                       <span>Evaluasi Passing Grade 5 Jalur Otomatis</span>
                     </div>
-                    <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold text-white">
+                    <span className="whitespace-nowrap shrink-0 rounded-full bg-emerald-600 px-2.5 py-1 text-[10px] font-bold text-white leading-none">
                       SKD BKN
                     </span>
                   </div>

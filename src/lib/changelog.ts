@@ -24,6 +24,32 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: "1.22.0",
+    date: "2026-12-24",
+    type: "MINOR",
+    title: "9 Paket Simulasi TIU Numerikal Sub-Bab, Audit Kunci TKP Menyeluruh, & Perbaikan UI Mobile",
+    items: [
+      {
+        tag: "FEAT",
+        title: "9 Paket Simulasi CAT Fokus Sub-Bab TIU Numerikal (25 Soal / 30 Menit)",
+        description:
+          "Menambahkan 9 paket simulasi CAT khusus di bawah Bab Penalaran Numerikal & Deret (Deret Angka, Deret Huruf, Berhitung Cepat, Aljabar, Geometri, Soal Cerita Matematika, Perbandingan Kuantitatif, Pola Bilangan dalam Tabel, dan Tabel Barisan Bilangan) masing-masing 25 soal / 30 menit lengkap dengan variasi kunci jawaban A–E, pembahasan jelas, serta aset SVG baru pada public/soal-images/.",
+      },
+      {
+        tag: "FIX",
+        title: "Audit & Perbaikan Kunci Jawaban serta Pembahasan 650 Baris Soal TKP",
+        description:
+          "Mengaudit seluruh 575 soal unik TKP (130 soal modul & 520 soal simulasi), membetulkan pergeseran tabel skor Garuda Eduka (termasuk No. 19, 24, 27, 28, dan 32 pada cpns-tkp-tanpa-waktu-45-soal), memisahkan 25 pembahasan ganda Grasindo, serta menyelaraskan optionScores (1–5), correctOption, dan pembahasan pada 41 ExampleQuestion, 196 SimulationQuestion, curriculum.json (41), dan pdf-question-bank.json (215).",
+      },
+      {
+        tag: "UX",
+        title: "Pemisahan Fokus Bab vs Sub-Bab di Halaman Modul & Responsivitas Mockup Landing Page",
+        description:
+          "Menghapus fallback otomatis paket simulasi dari Bab ke Sub-Bab pada src/lib/module-simulations.ts sehingga bagian Uji Pemahaman Mode CAT hanya tampil pada modul yang memiliki paket terkait langsung, serta menyempurnakan tampilan mobile kartu pratinjau CAT di LandingPage.tsx agar badge dan opsi tidak terpotong.",
+      },
+    ],
+  },
+  {
     version: "1.21.1",
     date: "2026-12-23",
     type: "PATCH",

@@ -43,7 +43,7 @@ Menyimpan penghitung percobaan login gagal dan status penguncian (*brute-force p
 - `updatedAt` (`DateTime`)
 
 ### 3.2 `Module`
-Menyimpan struktur kurikulum materi 3 tingkat (Bab → Sub-Bab → Sub-Sub-Bab, total `126` modul: `120` CPNS + `6` PBJP).
+Menyimpan struktur kurikulum materi 3 tingkat (Bab → Sub-Bab → Sub-Sub-Bab, total `128` modul: `122` CPNS + `6` PBJP).
 - `id` (`String`, PK, `cuid()`)
 - `slug` (`String`, unique)
 - `title` (`String`)
@@ -96,7 +96,7 @@ Paket ujian simulasi CAT.
 - Relasi: `questions` (`SimulationQuestion[]`), `attempts` (`SimulationAttempt[]`), `allowedUsers` (`SimulationAccess[]`)
 
 ### 3.6 `SimulationQuestion`
-Butir soal di dalam sebuah paket `Simulation` (total **2.842 butir soal** teraudit selaras dengan pembahasan, kunci jawaban, dan bobot skor).
+Butir soal di dalam sebuah paket `Simulation` (total **3.067 butir soal** pada **80 paket simulasi**, seluruh butir TWK/TIU/TKP termasuk 650 baris TKP telah diaudit kesesuaian kunci jawaban, bobot skor 1–5, dan pembahasannya).
 - `id` (`String`, PK)
 - `simulationId` (`String`, FK → `Simulation`, `onDelete: Cascade`)
 - `category` (`SkdCategory`), `subtopic` (`String?`)
